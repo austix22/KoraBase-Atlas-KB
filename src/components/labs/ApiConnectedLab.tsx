@@ -214,10 +214,10 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
     <div className="atlas-card rounded-3xl p-5 sm:p-7 space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {labMeta.title}
           </h2>
-          <p className="text-sm sm:text-[15px] text-[#4A4370] dark:text-[#C5CEEA]">
+          <p className="text-sm sm:text-[15px] text-[#475569] dark:text-[#C5CEEA]">
             Interactúa con la app de tareas y sigue el paquete HTTP viajando de izquierda a derecha hasta el backend JSON.
           </p>
         </div>
@@ -235,7 +235,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all self-start lg:self-auto whitespace-nowrap ${
             simulate500
               ? 'border-[#E489A4] bg-[#FFF3F6] dark:bg-[#3A1624] text-[#B55C76] dark:text-[#FFB8CC]'
-              : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4]'
+              : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
           }`}
         >
           <ServerCrash className="w-4 h-4" />
@@ -244,7 +244,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
       </div>
 
       {/* Mobile column tabs */}
-      <div className="flex lg:hidden items-center gap-1 p-1 rounded-2xl bg-[#F6F2FF] dark:bg-[#18132C] border border-[#D6E4F5] dark:border-[#233252]">
+      <div className="flex lg:hidden items-center gap-1 p-1 rounded-2xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#D6E4F5] dark:border-[#233252]">
         {[
           { id: 'frontend' as const, label: '1. App Frontend' },
           { id: 'canal' as const, label: '2. Canal HTTP' },
@@ -260,7 +260,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
             className={`flex-1 py-2 rounded-xl text-xs font-bold transition-colors ${
               mobileCol === t.id
                 ? 'atlas-pastel-active'
-                : 'text-[#4A4370] dark:text-[#C5CEEA]'
+                : 'text-[#475569] dark:text-[#C5CEEA]'
             }`}
           >
             {t.label}
@@ -272,7 +272,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Column 1: Simulated Frontend App */}
         <div
-          className={`lg:col-span-4 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#18132C] p-4 flex flex-col justify-between gap-4 ${
+          className={`lg:col-span-4 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0F172A] p-4 flex flex-col justify-between gap-4 ${
             mobileCol !== 'frontend' ? 'hidden lg:flex' : 'flex'
           }`}
         >
@@ -284,7 +284,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
               <button
                 type="button"
                 onClick={handleGetTasks}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] text-xs font-bold text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA]"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-xs font-bold text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8]"
               >
                 <RefreshCw className="w-3 h-3" />
                 GET
@@ -340,7 +340,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
                       className={`text-sm font-semibold truncate ${
                         task.hecha
                           ? 'line-through text-[#64748B]'
-                          : 'text-[#181432] dark:text-[#F8FAFC]'
+                          : 'text-[#0F172A] dark:text-[#F8FAFC]'
                       }`}
                     >
                       {task.titulo}
@@ -359,51 +359,50 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
                 </motion.div>
               ))}
               {tasks.length === 0 && (
-                <div className="rounded-xl border border-dashed border-[#D4C2FC] dark:border-[#263659] p-4 text-center text-xs text-[#64748B]">
+                <div className="rounded-xl border border-dashed border-[#BAE6FD] dark:border-[#263659] p-4 text-center text-xs text-[#64748B]">
                   Sin tareas. Crea una con POST.
                 </div>
               )}
             </div>
           </div>
 
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.97 }}
             onClick={handleCreateTask}
             className="atlas-pastel-cta w-full py-2.5 px-4 rounded-xl text-sm font-extrabold inline-flex items-center justify-center gap-1.5"
           >
             <Plus className="w-4 h-4" />
             Crear tarea (POST /api/tareas)
-          </motion.button>
+          </button>
         </div>
 
         {/* Column 2: Animated HTTP Channel */}
         <div
-          className={`lg:col-span-4 rounded-2xl border border-[#DDD2FA] dark:border-[#39426C] bg-gradient-to-b from-[#F6FAFF] to-[#E0F2FE] dark:from-[#151D3B] dark:to-[#10243E] p-4 flex flex-col justify-between gap-4 ${
+          className={`lg:col-span-4 rounded-2xl border border-[#CBD5E1] dark:border-[#263659] bg-gradient-to-b from-[#F6FAFF] to-[#E0F2FE] dark:from-[#151D3B] dark:to-[#10243E] p-4 flex flex-col justify-between gap-4 ${
             mobileCol !== 'canal' ? 'hidden lg:flex' : 'flex'
           }`}
         >
           <div className="space-y-4">
-            <div className="text-xs font-mono font-extrabold text-[#7C6CF6] dark:text-[#A78BFA]">
+            <div className="text-xs font-mono font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
               2. CANAL HTTP EN VIVO
             </div>
 
             {/* Animated Request Wire */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-mono font-bold text-[#181432] dark:text-[#F8FAFC]">
+              <div className="flex items-center justify-between text-xs font-mono font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                 <span className="inline-flex items-center gap-1">
                   Request <ArrowRight className="w-3.5 h-3.5 text-[#0EA5E9]" />
                 </span>
                 <span>{exchange ? `${exchange.method} ${exchange.path}` : 'Esperando acción'}</span>
               </div>
-              <div className="relative h-3 rounded-full bg-white dark:bg-[#0B1120] border border-[#DDD2FA] dark:border-[#233252] overflow-hidden">
+              <div className="relative h-3 rounded-full bg-white dark:bg-[#0B1120] border border-[#CBD5E1] dark:border-[#233252] overflow-hidden">
                 {phase === 'request' && (
                   <motion.div
                     key={`req-${exchange?.id ?? 'go'}`}
                     initial={{ x: '-30%' }}
                     animate={{ x: '260%' }}
                     transition={{ duration: 0.48, ease: 'easeInOut' }}
-                    className="h-full w-1/3 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#C084FC]"
+                    className="h-full w-1/3 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#38BDF8]"
                   />
                 )}
                 {phase === 'response' && (
@@ -415,8 +414,8 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
             {/* Animated Response Wire */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-mono font-bold">
-                <span className="inline-flex items-center gap-1 text-[#181432] dark:text-[#F8FAFC]">
-                  <ArrowLeft className="w-3.5 h-3.5 text-[#C084FC]" /> Response
+                <span className="inline-flex items-center gap-1 text-[#0F172A] dark:text-[#F8FAFC]">
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#38BDF8]" /> Response
                 </span>
                 <span className={statusColor}>
                   {exchange
@@ -424,7 +423,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
                     : '—'}
                 </span>
               </div>
-              <div className="relative h-3 rounded-full bg-white dark:bg-[#0B1120] border border-[#DDD2FA] dark:border-[#233252] overflow-hidden">
+              <div className="relative h-3 rounded-full bg-white dark:bg-[#0B1120] border border-[#CBD5E1] dark:border-[#233252] overflow-hidden">
                 {phase === 'response' && (
                   <motion.div
                     key={`res-${exchange?.id}`}
@@ -443,7 +442,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
 
             {/* Plain-Spanish Explanation of Status */}
             <div className="rounded-xl bg-white/85 dark:bg-[#0B1120] border border-[#D6E4F5] dark:border-[#233252] p-3.5 space-y-2">
-              <div className="text-xs font-mono font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+              <div className="text-xs font-mono font-bold text-[#0284C7] dark:text-[#38BDF8]">
                 Qué pasó en la red
               </div>
               <p className="text-sm leading-relaxed text-[#241E45] dark:text-[#E2E8F0]">
@@ -455,7 +454,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
           </div>
 
           {exchange && (
-            <div className="rounded-xl bg-[#0B1120] border border-[#3B3062] p-3 font-mono text-xs text-[#38BDF8] overflow-x-auto max-h-[120px]">
+            <div className="rounded-xl bg-[#0B1120] border border-[#233252] p-3 font-mono text-xs text-[#38BDF8] overflow-x-auto max-h-[120px]">
               <div className="text-xs text-[#94A3B8] mb-1">Respuesta JSON recibida:</div>
               <pre>{exchange.responseBody}</pre>
             </div>
@@ -464,13 +463,13 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
 
         {/* Column 3: Editable JSON Payload / Backend Inspector */}
         <div
-          className={`lg:col-span-4 rounded-2xl border border-[#3B3062] bg-[#0B1120] p-4 flex flex-col justify-between gap-3 ${
+          className={`lg:col-span-4 rounded-2xl border border-[#233252] bg-[#0B1120] p-4 flex flex-col justify-between gap-3 ${
             mobileCol !== 'backend' ? 'hidden lg:flex' : 'flex'
           }`}
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-mono font-extrabold text-[#A78BFA]">
+              <span className="text-xs font-mono font-extrabold text-[#38BDF8]">
                 3. CUERPO JSON (POST)
               </span>
               <button
@@ -509,7 +508,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
               playSound('click');
               setJsonDraft('{\n  "titulo": "Desplegar API con Docker"\n}');
             }}
-            className="w-full py-2 rounded-xl border border-[#3B3062] bg-[#16213B] text-xs font-mono font-bold text-[#38BDF8] hover:border-[#38BDF8]"
+            className="w-full py-2 rounded-xl border border-[#233252] bg-[#16213B] text-xs font-mono font-bold text-[#38BDF8] hover:border-[#38BDF8]"
           >
             Restaurar JSON válido
           </button>
@@ -523,7 +522,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
             playSound('step');
             onOpenModule(labMeta.moduleId);
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C6CF6] dark:text-[#38BDF8] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] hover:underline"
         >
           <BookOpen className="w-3.5 h-3.5" />
           Ver explicación ({labMeta.moduleLabel})

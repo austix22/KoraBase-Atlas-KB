@@ -256,7 +256,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
         key={guide.id}
         layout="position"
         whileHover={{ y: -3 }}
-        className="atlas-card rounded-3xl p-6 flex flex-col justify-between gap-4 hover:border-[#7C6CF6] dark:hover:border-[#38BDF8] transition-colors group"
+        className="atlas-card rounded-3xl p-6 flex flex-col justify-between gap-4 hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors group"
       >
         <button
           type="button"
@@ -264,23 +264,23 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
             playSound('step');
             setActiveTechGuide(guide);
           }}
-          className="text-left space-y-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] rounded-xl"
+          className="text-left space-y-2.5 rounded-xl"
         >
-          <div className="text-xs font-bold text-[#7C6CF6] dark:text-[#A78BFA] truncate">
+          <div className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] truncate">
             {showCategoryLabel
               ? `${String(cat.order).padStart(2, '0')}. ${cat.shortLabel} · ${guide.subtitle}`
               : guide.subtitle}
           </div>
 
-          <h3 className="text-lg font-extrabold text-[#181432] dark:text-[#F8FAFC] group-hover:text-[#7C6CF6] dark:group-hover:text-[#38BDF8] transition-colors leading-snug">
+          <h3 className="text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors leading-snug">
             {guide.name}
           </h3>
 
-          <p className="text-sm leading-relaxed text-[#332D57] dark:text-[#D5DDF4] line-clamp-2">
+          <p className="text-sm leading-relaxed text-[#334155] dark:text-[#D5DDF4] line-clamp-2">
             {guide.productionPurpose}
           </p>
 
-          <p className="text-xs leading-relaxed text-[#4A4370] dark:text-[#A9B6DB] line-clamp-2 pt-0.5">
+          <p className="text-xs leading-relaxed text-[#475569] dark:text-[#A9B6DB] line-clamp-2 pt-0.5">
             <span className="font-bold text-[#498A73] dark:text-[#9EE6CA]">Usar en: </span>
             {guide.whenToUse}
           </p>
@@ -294,7 +294,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                 playSound('step');
                 onOpenModule(guide.relatedModules[0].id);
               }}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA] hover:text-[#7C6CF6] dark:hover:text-[#38BDF8] transition-colors truncate"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#475569] dark:text-[#C5CEEA] hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors truncate"
               title={`Ir a ${guide.relatedModules[0].label} en la Ruta`}
             >
               <span className="truncate">{guide.relatedModules[0].label}</span>
@@ -310,7 +310,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
               playSound('step');
               setActiveTechGuide(guide);
             }}
-            className="inline-flex items-center gap-1 text-sm font-bold text-[#7C6CF6] dark:text-[#38BDF8] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] hover:underline whitespace-nowrap shrink-0"
           >
             Abrir guía
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -324,10 +324,10 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
     <div className="space-y-8 pb-16">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="max-w-[620px]">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {t.atlasTitle}
           </h1>
-          <p className="mt-2 text-base leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+          <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
             {t.atlasDesc}
           </p>
         </div>
@@ -358,8 +358,8 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                 }}
                 className={`relative px-4 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'text-[#181432]'
-                    : 'text-[#3F3868] dark:text-[#C5CEEA] hover:text-[#181432] dark:hover:text-white'
+                    ? 'text-[#0F172A]'
+                    : 'text-[#334155] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
                 }`}
               >
                 {active && (
@@ -381,13 +381,13 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
         <div className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="relative max-w-md w-full">
-              <Search className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA] absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={encSearch}
                 onChange={(e) => setEncSearch(e.target.value)}
                 placeholder="Buscar concepto o analogía (ej. lunchera, ACID, DNS)..."
-                className="w-full pl-11 pr-4 py-3 rounded-2xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[15px] text-[#181432] dark:text-[#F8FAFC] placeholder:text-[#6B628F] dark:placeholder:text-[#98A4C7] focus:outline-none focus:border-[#A78BFA]"
+                className="w-full pl-11 pr-4 py-3 rounded-2xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[15px] text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#98A4C7] focus:outline-none focus:border-[#38BDF8]"
               />
             </div>
 
@@ -403,7 +403,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                   className={`px-3.5 py-2 rounded-xl text-sm font-bold border transition-all whitespace-nowrap ${
                     encCategory === cat
                       ? 'atlas-pastel-active'
-                      : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA]'
+                      : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8]'
                   }`}
                 >
                   {cat}
@@ -423,24 +423,24 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                 className="atlas-card rounded-3xl p-6 space-y-4"
               >
                 <div className="flex items-center justify-between text-sm font-bold">
-                  <span className="text-[#7C6CF6] dark:text-[#A78BFA]">
+                  <span className="text-[#0284C7] dark:text-[#38BDF8]">
                     {entry.category}
                   </span>
-                  <span className="font-mono text-[#4A4370] dark:text-[#C5CEEA]">
+                  <span className="font-mono text-[#475569] dark:text-[#C5CEEA]">
                     Etapa {entry.stageRef}
                   </span>
                 </div>
                 <div>
-                  <h2 className="text-xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+                  <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                     {entry.term}
                   </h2>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                     {entry.oneLiner}
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-gradient-to-br from-[#F0F9FF] to-[#E0F2FE] dark:from-[#1D1D42] dark:to-[#281D3D] border border-[#DDD2FA] dark:border-[#3A3B6E] p-4">
-                  <div className="text-sm font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+                <div className="rounded-2xl bg-gradient-to-br from-[#F0F9FF] to-[#E0F2FE] dark:from-[#1D1D42] dark:to-[#281D3D] border border-[#CBD5E1] dark:border-[#3A3B6E] p-4">
+                  <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8]">
                     Analogía: {entry.analogyTitle}
                   </div>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-[#241E45] dark:text-[#E2E8F0]">
@@ -448,14 +448,14 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                   </p>
                 </div>
 
-                <p className="text-sm leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
-                  <strong className="font-bold text-[#181432] dark:text-[#F8FAFC]">
+                <p className="text-sm leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
+                  <strong className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                     En ingeniería:{' '}
                   </strong>
                   {entry.technical}
                 </p>
 
-                <pre className="rounded-2xl bg-[#18132B] border border-[#3B3062] px-4 py-3 font-mono text-[13px] text-[#38BDF8] overflow-x-auto">
+                <pre className="rounded-2xl bg-[#0F172A] border border-[#233252] px-4 py-3 font-mono text-[13px] text-[#38BDF8] overflow-x-auto">
                   {entry.example}
                 </pre>
 
@@ -467,7 +467,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                         playSound('step');
                         onOpenLab(getLabForEncyclopedia(entry.category, entry.term));
                       }}
-                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C6CF6] dark:text-[#38BDF8] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] hover:underline"
                     >
                       <FlaskConical className="w-3.5 h-3.5" />
                       Probar en laboratorio ({LAB_BY_ID[getLabForEncyclopedia(entry.category, entry.term)].shortLabel})
@@ -480,7 +480,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
           </div>
 
           {filteredEnc.length === 0 && (
-            <div className="atlas-card rounded-3xl p-10 text-center text-base font-medium text-[#4A4370] dark:text-[#C5CEEA]">
+            <div className="atlas-card rounded-3xl p-10 text-center text-base font-medium text-[#475569] dark:text-[#C5CEEA]">
               No hay conceptos que coincidan con ese filtro. Prueba otra palabra o vuelve a «Todos».
             </div>
           )}
@@ -503,7 +503,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                   className={`px-4 py-2 rounded-xl text-sm font-bold border transition-all whitespace-nowrap ${
                     cmdCategory === cat
                       ? 'atlas-pastel-active'
-                      : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA]'
+                      : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8]'
                   }`}
                 >
                   {cat}
@@ -542,40 +542,40 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#D6E4F5] dark:border-[#233252] bg-gradient-to-r from-[#F7F2FF] to-[#E0F2FE] dark:from-[#121936] dark:to-[#221836] text-sm text-[#3F3868] dark:text-[#D5DDF4]">
+                  <tr className="border-b border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0F192E] text-sm text-[#334155] dark:text-[#D5DDF4]">
                     <th className="py-3.5 px-5 font-bold">Área</th>
                     <th className="py-3.5 px-5 font-bold">Comando y ejemplo</th>
                     <th className="py-3.5 px-5 font-bold">Para qué sirve</th>
                     <th className="py-3.5 px-5 font-bold text-right">Acción</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECE5FC] dark:divide-[#242F56]">
+                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#242F56]">
                   {filteredCommands.map((item) => (
                     <tr
                       key={item.id}
-                      className="hover:bg-[#F8F5FF] dark:hover:bg-[#162044] transition-colors"
+                      className="hover:bg-[#F3F6FB] dark:hover:bg-[#162044] transition-colors"
                     >
                       <td className="py-4 px-5 align-top whitespace-nowrap">
-                        <span className="font-mono text-sm font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+                        <span className="font-mono text-sm font-bold text-[#0284C7] dark:text-[#38BDF8]">
                           {item.category}
                         </span>
                       </td>
                       <td className="py-4 px-5 align-top min-w-[260px]">
-                        <div className="font-mono text-sm font-bold text-[#181432] dark:text-[#F8FAFC] break-all">
+                        <div className="font-mono text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] break-all">
                           {item.command}
                         </div>
-                        <div className="mt-1 font-mono text-[13px] font-medium text-[#4A4370] dark:text-[#C5CEEA] break-all">
+                        <div className="mt-1 font-mono text-[13px] font-medium text-[#475569] dark:text-[#C5CEEA] break-all">
                           Ej: {item.example}
                         </div>
                       </td>
-                      <td className="py-4 px-5 align-top text-[15px] leading-relaxed text-[#332D57] dark:text-[#D5DDF4] min-w-[240px]">
+                      <td className="py-4 px-5 align-top text-[15px] leading-relaxed text-[#334155] dark:text-[#D5DDF4] min-w-[240px]">
                         {item.description}
                       </td>
                       <td className="py-4 px-5 align-top text-right whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => handleCopy(item.id, item.example)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DDD2FA] dark:border-[#3A3B6E] bg-[#F5F9FF] dark:bg-[#16213B] text-sm font-bold text-[#352C66] dark:text-[#E9D5FF] hover:border-[#A78BFA] hover:bg-[#E0F2FE] dark:hover:bg-[#1F2950] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#3A3B6E] bg-[#F5F9FF] dark:bg-[#16213B] text-sm font-bold text-[#1E293B] dark:text-[#BAE6FD] hover:border-[#38BDF8] hover:bg-[#E0F2FE] dark:hover:bg-[#1F2950] transition-colors"
                         >
                           {copiedId === item.id ? (
                             <>
@@ -619,7 +619,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                   className={`px-4 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap ${
                     osTab === os.id
                       ? 'atlas-pastel-active'
-                      : 'text-[#3F3868] dark:text-[#C5CEEA]'
+                      : 'text-[#334155] dark:text-[#C5CEEA]'
                   }`}
                 >
                   {os.label}
@@ -627,7 +627,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
               ))}
             </div>
 
-            <span className="text-sm font-mono font-bold text-[#7C6CF6] dark:text-[#A78BFA] tabular-nums">
+            <span className="text-sm font-mono font-bold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
               {completedSetupCount}/{SETUP_STEPS.length} listos
             </span>
           </div>
@@ -653,19 +653,19 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                             [step.id]: e.target.checked,
                           }));
                         }}
-                        className="mt-1 h-5 w-5 rounded accent-[#A78BFA]"
+                        className="mt-1 h-5 w-5 rounded accent-[#38BDF8]"
                       />
                       <div>
                         <div
                           className={`text-base font-extrabold ${
                             checked
-                              ? 'line-through text-[#6B628F] dark:text-[#98A4C7]'
-                              : 'text-[#181432] dark:text-[#F8FAFC]'
+                              ? 'line-through text-[#64748B] dark:text-[#98A4C7]'
+                              : 'text-[#0F172A] dark:text-[#F8FAFC]'
                           }`}
                         >
                           {step.title}
                         </div>
-                        <p className="mt-1 text-[15px] leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+                        <p className="mt-1 text-[15px] leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                           {step.why}
                         </p>
                       </div>
@@ -673,7 +673,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                   </div>
 
                   <div className="pl-8 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#18132B] border border-[#3B3062] px-4 py-3">
+                    <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#0F172A] border border-[#233252] px-4 py-3">
                       <code className="font-mono text-[13px] text-[#F8FAFC] overflow-x-auto">
                         {installCmd}
                       </code>
@@ -685,14 +685,14 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                         {copiedId === step.id ? 'Copiado' : 'Copiar'}
                       </button>
                     </div>
-                    <div className="text-sm font-mono font-medium text-[#4A4370] dark:text-[#C5CEEA]">
+                    <div className="text-sm font-mono font-medium text-[#475569] dark:text-[#C5CEEA]">
                       Verificar:{' '}
                       <span className="font-bold text-[#498A73] dark:text-[#9EE6CA]">
                         {step.verifyCommand}
                       </span>
                     </div>
                     {step.notes && step.notes.length > 0 && (
-                      <ul className="space-y-1 text-sm leading-relaxed text-[#433D66] dark:text-[#C5CEEA] pt-1">
+                      <ul className="space-y-1 text-sm leading-relaxed text-[#475569] dark:text-[#C5CEEA] pt-1">
                         {step.notes.map((n, i) => (
                           <li key={i}>• {n}</li>
                         ))}
@@ -713,30 +713,30 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
           <div className="atlas-card rounded-3xl p-5 sm:p-6 space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <div className="text-xs font-mono font-bold text-[#7C6CF6] dark:text-[#A78BFA] tabular-nums">
+                <div className="text-xs font-mono font-bold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
                   Enciclopedia Práctica de Producción · {PRODUCTION_TECH_GUIDES.length} herramientas · {TECH_CATEGORIES.length} categorías · {LAB_CATALOG.length} laboratorios conectados
                 </div>
-                <h2 className="mt-1 text-xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+                <h2 className="mt-1 text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   Guías directas para decidir, configurar y evitar errores reales
                 </h2>
               </div>
 
               <div className="flex items-center gap-2 w-full md:w-auto md:min-w-[360px]">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={techSearch}
                     onChange={(e) => setTechSearch(e.target.value)}
                     placeholder="Filtrar herramienta (ej. Kafka, Zod, Caddy, OWASP, RAG)..."
-                    className="w-full pl-10 pr-9 py-2.5 rounded-2xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#111A2E] text-sm font-medium text-[#181432] dark:text-[#F8FAFC] placeholder:text-[#6B628F] dark:placeholder:text-[#98A4C7] focus:outline-none focus:border-[#A78BFA]"
+                    className="w-full pl-10 pr-9 py-2.5 rounded-2xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#111A2E] text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#98A4C7] focus:outline-none focus:border-[#38BDF8]"
                   />
                   {techSearch && (
                     <button
                       type="button"
                       onClick={() => setTechSearch('')}
                       aria-label="Limpiar búsqueda"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#4A4370] dark:text-[#C5CEEA] hover:bg-[#F5F1FF] dark:hover:bg-[#1F2950]"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#475569] dark:text-[#CBD5E1] hover:bg-[#F0F9FF] dark:hover:bg-[#1B2C4E]"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -751,7 +751,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                       onOpenGlobalSearch();
                     }}
                     title="Abrir buscador global Ctrl+K"
-                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2.5 rounded-2xl border border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#121936] font-mono text-xs font-bold text-[#4C3E8F] dark:text-[#A78BFA] hover:border-[#A78BFA] transition-colors whitespace-nowrap shrink-0"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2.5 rounded-2xl border border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#121936] font-mono text-xs font-bold text-[#4C3E8F] dark:text-[#38BDF8] hover:border-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
                   >
                     Ctrl+K
                   </button>
@@ -770,7 +770,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap tabular-nums ${
                   techCategory === 'all'
                     ? 'atlas-pastel-active'
-                    : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA]'
+                    : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8]'
                 }`}
               >
                 Todas ({PRODUCTION_TECH_GUIDES.length})
@@ -790,7 +790,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                     className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap tabular-nums ${
                       active
                         ? 'atlas-pastel-active'
-                        : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA]'
+                        : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8]'
                     }`}
                   >
                     {cat.order}. {cat.shortLabel} ({count})
@@ -803,8 +803,8 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
           {/* Active results info bar when filtering */}
           {(techSearch.trim() !== '' || techCategory !== 'all') && (
             <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-              <div className="text-sm font-semibold text-[#4A4370] dark:text-[#C5CEEA] tabular-nums">
-                Mostrando <strong className="text-[#181432] dark:text-[#F8FAFC]">{filteredTechGuides.length}</strong>{' '}
+              <div className="text-sm font-semibold text-[#475569] dark:text-[#C5CEEA] tabular-nums">
+                Mostrando <strong className="text-[#0F172A] dark:text-[#F8FAFC]">{filteredTechGuides.length}</strong>{' '}
                 {filteredTechGuides.length === 1 ? 'guía práctica' : 'guías prácticas'}
                 {techCategory !== 'all' && ` en ${TECH_CATEGORY_MAP[techCategory].label}`}
                 {techSearch.trim() && ` para “${techSearch.trim()}”`}
@@ -816,7 +816,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                   setTechCategory('all');
                   setTechSearch('');
                 }}
-                className="text-sm font-bold text-[#7C6CF6] dark:text-[#38BDF8] hover:underline"
+                className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] hover:underline"
               >
                 Ver las 12 categorías
               </button>
@@ -826,10 +826,10 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
           {/* Grouped by 12 categories when browsing all without search, or clean grid when filtered */}
           {filteredTechGuides.length === 0 ? (
             <div className="atlas-card rounded-3xl p-12 text-center space-y-3">
-              <p className="text-base font-bold text-[#181432] dark:text-[#F8FAFC]">
+              <p className="text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                 No encontramos herramientas para “{techSearch}”.
               </p>
-              <p className="text-sm text-[#4A4370] dark:text-[#C5CEEA]">
+              <p className="text-sm text-[#475569] dark:text-[#C5CEEA]">
                 Prueba buscando por tecnología o problema: React, PostgreSQL, Docker, Nginx, OWASP, RAG o Playwright.
               </p>
               <button
@@ -853,14 +853,14 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                 <section key={category.id} className="space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[#D6E4F5] dark:border-[#233252] pb-3">
                     <div>
-                      <h3 className="text-xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+                      <h3 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                         {String(category.order).padStart(2, '0')}. {category.label}
                       </h3>
-                      <p className="mt-0.5 text-sm text-[#4A4370] dark:text-[#C5CEEA]">
+                      <p className="mt-0.5 text-sm text-[#475569] dark:text-[#C5CEEA]">
                         {category.description}
                       </p>
                     </div>
-                    <span className="font-mono text-xs font-bold text-[#7C6CF6] dark:text-[#A78BFA] tabular-nums shrink-0">
+                    <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] tabular-nums shrink-0">
                       {items.length} guías prácticas
                     </span>
                   </div>
@@ -894,7 +894,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveTechGuide(null)}
-              className="fixed inset-0 bg-[#110D26]/55 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#0F172A]/55 backdrop-blur-xs"
             />
 
             <motion.div
@@ -903,18 +903,16 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="relative z-10 w-full max-w-[780px] max-h-[88vh] flex flex-col rounded-3xl border border-[#DDD2FA] dark:border-[#494178] bg-[#FFFFFF] dark:bg-[#111A2E] shadow-2xl overflow-hidden"
+              className="relative z-10 w-full max-w-[780px] max-h-[88vh] flex flex-col rounded-2xl border border-[#CBD5E1] dark:border-[#2A3B5E] bg-[#FFFFFF] dark:bg-[#111A2E] shadow-2xl overflow-hidden"
             >
-              <div className="h-1.5 w-full atlas-pastel-bar shrink-0" />
-
               {/* Modal Header */}
               <div className="px-6 py-5 border-b border-[#D6E4F5] dark:border-[#233252] flex items-start justify-between gap-4 shrink-0">
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+                  <div className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
                     {String(TECH_CATEGORY_MAP[activeTechGuide.categoryId].order).padStart(2, '0')}.{' '}
                     {TECH_CATEGORY_MAP[activeTechGuide.categoryId].label} · {activeTechGuide.subtitle}
                   </div>
-                  <h2 className="mt-1 text-2xl font-extrabold text-[#181432] dark:text-[#F8FAFC] leading-tight">
+                  <h2 className="mt-1 text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
                     {activeTechGuide.name}
                   </h2>
                 </div>
@@ -923,7 +921,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                   type="button"
                   onClick={() => setActiveTechGuide(null)}
                   aria-label="Cerrar guía"
-                  className="p-2 rounded-xl border border-[#D6E4F5] dark:border-[#233252] text-[#4A4370] dark:text-[#C5CEEA] hover:bg-[#F5F1FF] dark:hover:bg-[#1B254A] transition-colors shrink-0"
+                  className="p-2 rounded-xl border border-[#D6E4F5] dark:border-[#233252] text-[#475569] dark:text-[#CBD5E1] hover:bg-[#F0F9FF] dark:hover:bg-[#1B2C4E] transition-colors shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -933,10 +931,10 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
               <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
                 {/* 1. Para qué sirve en producción */}
                 <section className="space-y-1.5">
-                  <div className="text-xs font-mono font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+                  <div className="text-xs font-mono font-bold text-[#0284C7] dark:text-[#38BDF8]">
                     1. Para qué sirve en producción
                   </div>
-                  <p className="text-[15.5px] leading-relaxed font-medium text-[#181432] dark:text-[#F8FAFC]">
+                  <p className="text-[15.5px] leading-relaxed font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                     {activeTechGuide.productionPurpose}
                   </p>
                 </section>
@@ -948,7 +946,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                       <CheckCircle2 className="w-4 h-4 shrink-0" />
                       <span>2. Cuándo usarla</span>
                     </div>
-                    <p className="text-sm leading-relaxed text-[#181432] dark:text-[#E2E8F0]">
+                    <p className="text-sm leading-relaxed text-[#0F172A] dark:text-[#E2E8F0]">
                       {activeTechGuide.whenToUse}
                     </p>
                   </div>
@@ -958,7 +956,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                       <XCircle className="w-4 h-4 shrink-0" />
                       <span>Cuándo NO usarla</span>
                     </div>
-                    <p className="text-sm leading-relaxed text-[#181432] dark:text-[#E2E8F0]">
+                    <p className="text-sm leading-relaxed text-[#0F172A] dark:text-[#E2E8F0]">
                       {activeTechGuide.whenNotToUse}
                     </p>
                   </div>
@@ -967,13 +965,13 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                 {/* 3. Pasos prácticos + Comandos / Código copiables */}
                 <section className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-xs font-mono font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+                    <div className="text-xs font-mono font-bold text-[#0284C7] dark:text-[#38BDF8]">
                       3. Pasos prácticos · {activeTechGuide.stepsLabel}
                     </div>
                     <button
                       type="button"
                       onClick={() => handleCopy(`guide-${activeTechGuide.id}`, activeTechGuide.codeSnippet)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#DDD2FA] dark:border-[#3A3B6E] bg-[#F5F9FF] dark:bg-[#16213B] text-xs font-bold text-[#352C66] dark:text-[#E9D5FF] hover:border-[#A78BFA] hover:bg-[#E0F2FE] dark:hover:bg-[#1F2950] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#CBD5E1] dark:border-[#3A3B6E] bg-[#F5F9FF] dark:bg-[#16213B] text-xs font-bold text-[#1E293B] dark:text-[#BAE6FD] hover:border-[#38BDF8] hover:bg-[#E0F2FE] dark:hover:bg-[#1F2950] transition-colors"
                     >
                       {copiedId === `guide-${activeTechGuide.id}` ? (
                         <>
@@ -989,10 +987,10 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                     </button>
                   </div>
 
-                  <ol className="space-y-2 text-sm leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+                  <ol className="space-y-2 text-sm leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                     {activeTechGuide.practicalSteps.map((step, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <span className="font-mono text-xs font-bold text-[#7C6CF6] dark:text-[#A78BFA] mt-0.5 shrink-0 tabular-nums">
+                        <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] mt-0.5 shrink-0 tabular-nums">
                           {idx + 1}.
                         </span>
                         <span>{step}</span>
@@ -1011,7 +1009,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                     <AlertTriangle className="w-4 h-4 shrink-0" />
                     <span>4. Error típico en producción o entrevista</span>
                   </div>
-                  <p className="text-sm leading-relaxed text-[#181432] dark:text-[#F8FAFC]">
+                  <p className="text-sm leading-relaxed text-[#0F172A] dark:text-[#F8FAFC]">
                     {activeTechGuide.typicalPitfall}
                   </p>
                   <div className="pt-2 border-t border-[#FDE68A]/70 dark:border-[#5B451B] flex items-start gap-2 text-sm leading-relaxed text-[#498A73] dark:text-[#9EE6CA]">
@@ -1027,7 +1025,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                 {(activeTechGuide.relatedModules.length > 0 ||
                   (onOpenLab && getLabForTechGuide(activeTechGuide))) && (
                   <section className="space-y-2.5">
-                    <div className="text-xs font-mono font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+                    <div className="text-xs font-mono font-bold text-[#0284C7] dark:text-[#38BDF8]">
                       5. Continúa aprendiendo en la Ruta o pruébalo en vivo
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -1060,7 +1058,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                                 setActiveTechGuide(null);
                                 onOpenLab(targetLab);
                               }}
-                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-[#DDD2FA] dark:border-[#39426C] bg-[#F5F9FF] dark:bg-[#16213B] text-sm font-extrabold text-[#352C66] dark:text-[#38BDF8] hover:border-[#A78BFA] hover:bg-[#E0F2FE] dark:hover:bg-[#1F2950] transition-colors whitespace-nowrap"
+                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-[#CBD5E1] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#16213B] text-sm font-extrabold text-[#1E293B] dark:text-[#38BDF8] hover:border-[#38BDF8] hover:bg-[#E0F2FE] dark:hover:bg-[#1F2950] transition-colors whitespace-nowrap"
                             >
                               <FlaskConical className="w-4 h-4" />
                               Probar en {LAB_BY_ID[targetLab].shortLabel}
@@ -1084,13 +1082,13 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                       setActiveTechGuide(filteredTechGuides[activeGuideIndex - 1]);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#332D57] dark:text-[#D5DDF4] hover:text-[#7C6CF6] dark:hover:text-[#38BDF8] disabled:opacity-35 disabled:pointer-events-none"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#334155] dark:text-[#D5DDF4] hover:text-[#0284C7] dark:hover:text-[#38BDF8] disabled:opacity-35 disabled:pointer-events-none"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   Anterior
                 </button>
 
-                <span className="font-mono text-xs font-semibold text-[#4A4370] dark:text-[#C5CEEA] tabular-nums">
+                <span className="font-mono text-xs font-semibold text-[#475569] dark:text-[#C5CEEA] tabular-nums">
                   {activeGuideIndex >= 0
                     ? `${activeGuideIndex + 1} de ${filteredTechGuides.length}`
                     : 'Esc para cerrar'}
@@ -1110,7 +1108,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                       setActiveTechGuide(filteredTechGuides[activeGuideIndex + 1]);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#332D57] dark:text-[#D5DDF4] hover:text-[#7C6CF6] dark:hover:text-[#38BDF8] disabled:opacity-35 disabled:pointer-events-none"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#334155] dark:text-[#D5DDF4] hover:text-[#0284C7] dark:hover:text-[#38BDF8] disabled:opacity-35 disabled:pointer-events-none"
                 >
                   Siguiente
                   <ArrowRight className="w-4 h-4" />

@@ -121,21 +121,21 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   return (
     <div className="space-y-8 pb-16">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="max-w-[620px]">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#110D26] dark:text-[#F8FAFC]">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {t.practiceTitle}
           </h1>
-          <p className="mt-2 text-base leading-relaxed text-[#2F2952] dark:text-[#D6DCF2]">
+          <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D6DCF2]">
             {t.practiceDesc}
           </p>
         </div>
 
-        {/* 3 Animated Tabs */}
+        {/* 3 Tactile Tabs — placed below subtitle on mobile/narrow with flex-wrap so labels never clip */}
         <div
           role="tablist"
           aria-label={t.practiceTitle}
-          className="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-[#FCFAFF] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] self-start sm:self-auto overflow-x-auto max-w-full shadow-xs"
+          className="surface-tactile inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full self-start lg:self-auto max-w-full"
         >
           {[
             { id: 'retos' as const, label: t.practiceTabChallenges },
@@ -153,17 +153,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   playSound('toggle');
                   onTabChange(tabItem.id);
                 }}
-                className={`relative px-4 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative px-4 py-2 rounded-full text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'text-[#181432]'
-                    : 'text-[#4A4370] dark:text-[#C5CEEA] hover:text-[#181432] dark:hover:text-white'
+                    ? 'text-[#0C4A6E] dark:text-[#F0F9FF]'
+                    : 'text-[#475569] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="practiceMainTabBg"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl atlas-pastel-active"
+                    className="absolute inset-0 rounded-full atlas-pastel-active"
                   />
                 )}
                 <span className="relative z-10">{tabItem.label}</span>
@@ -185,10 +185,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   playSound('click');
                   setStageFilter(st);
                 }}
-                className={`px-4 py-2 rounded-xl text-sm font-bold border transition-all whitespace-nowrap ${
+                className={`btn-tactile-soft px-4 py-2 rounded-full text-sm font-bold border transition-all whitespace-nowrap ${
                   stageFilter === st
                     ? 'atlas-pastel-active'
-                    : 'border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#152038] text-[#332D57] dark:text-[#D5DDF4] hover:border-[#C4B5FD] dark:hover:border-[#38BDF8]'
+                    : 'border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#152038] text-[#334155] dark:text-[#D5DDF4]'
                 }`}
               >
                 {st === 'all' ? t.practiceAllStages : `${stageWord} ${st}`}
@@ -201,14 +201,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               <section key={stage.number} className="space-y-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D6E4F5] dark:border-[#2A355B] pb-3">
                   <div>
-                    <span className="font-mono text-sm font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+                    <span className="font-mono text-sm font-bold text-[#0284C7] dark:text-[#38BDF8]">
                       {t.routeStageOf.replace('{n}', String(stage.number))}
                     </span>
-                    <h2 className="text-xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+                    <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                       {getStageTitle(stage.number, stage.title)}
                     </h2>
                   </div>
-                  <span className="text-sm font-mono font-semibold text-[#4A4370] dark:text-[#C5CEEA] tabular-nums">
+                  <span className="text-sm font-mono font-semibold text-[#475569] dark:text-[#C5CEEA] tabular-nums">
                     {stage.modules.length} módulos con 3 micro-niveles
                   </span>
                 </div>
@@ -226,28 +226,28 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                           playSound('step');
                           onOpenModuleChallenge(mod.id);
                         }}
-                        className="atlas-card text-left rounded-3xl p-5 hover:border-[#7C6CF6] dark:hover:border-[#38BDF8] transition-all flex flex-col justify-between gap-4 group"
+                        className="surface-tactile atlas-card text-left rounded-2xl p-5 transition-all flex flex-col justify-between gap-4 group"
                       >
                         <div>
-                          <div className="flex items-center justify-between text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+                          <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
                             <span>
                               {mod.stageNumber}.{mod.orderInStage} · {mod.area}
                             </span>
-                            <span className="font-mono text-[#7C6CF6] dark:text-[#A78BFA] tabular-nums">
+                            <span className="font-mono text-[#0284C7] dark:text-[#38BDF8] tabular-nums shrink-0">
                               {mod.lessons.length}{' '}
                               {mod.lessons.length === 1 ? 'reto' : 'lecciones'}
                             </span>
                           </div>
-                          <h3 className="mt-2.5 text-lg font-extrabold text-[#181432] dark:text-[#F8FAFC] group-hover:text-[#7C6CF6] dark:group-hover:text-[#38BDF8] transition-colors">
+                          <h3 className="mt-2.5 text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors">
                             {getModuleTitle(mod.id, mod.title)}
                           </h3>
                           <p className="mt-2 text-sm leading-relaxed text-[#423B66] dark:text-[#C9D2EB] line-clamp-2">
-                            1. Completar · 2. Detectar bug · 3. Resolver desde cero con pistas desbloqueables.
+                            {mod.shortDescription}
                           </p>
                         </div>
 
                         <div className="pt-3.5 border-t border-[#D6E4F5] dark:border-[#2A355B] flex items-center justify-between text-sm">
-                          <span className="font-mono font-semibold tabular-nums text-[#4A4370] dark:text-[#C5CEEA]">
+                          <span className="font-mono font-semibold tabular-nums text-[#475569] dark:text-[#C5CEEA]">
                             {solvedCount > 0 ? (
                               <span className="inline-flex items-center gap-1.5 text-[#55967F] dark:text-[#9EE6CA] font-bold">
                                 <CheckCircle2 className="w-4 h-4" />
@@ -257,7 +257,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                               '0/3'
                             )}
                           </span>
-                          <span className="inline-flex items-center gap-1 font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+                          <span className="inline-flex items-center gap-1 font-bold text-[#0284C7] dark:text-[#38BDF8]">
                             {t.practiceOpenChallenge}{' '}
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </span>
@@ -278,10 +278,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           {/* Compact Top Selector Bar + Discrete Tried Counter */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <div className="text-sm font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+              <div className="text-sm font-bold text-[#475569] dark:text-[#C5CEEA]">
                 {t.practiceLabsBanner}
               </div>
-              <div className="font-mono text-xs font-bold text-[#7C6CF6] dark:text-[#A78BFA] tabular-nums">
+              <div className="font-mono text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
                 {triedLabIds.size}/{LAB_CATALOG.length} {t.practiceLabsTried}
                 {dbState ? ' · .db' : ''}
               </div>
@@ -297,28 +297,26 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 const active = activeLab === lab.id;
                 const tried = triedLabIds.has(lab.id);
                 return (
-                  <motion.button
+                  <button
                     key={lab.id}
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    whileHover={{ y: -1 }}
-                    whileTap={{ scale: 0.98 }}
                     onClick={() => {
                       playSound('click');
                       setActiveLab(lab.id);
                     }}
-                    className={`relative rounded-2xl border px-3 py-2.5 text-left transition-all flex items-center gap-2 ${
+                    className={`btn-tactile-soft relative rounded-2xl border px-3 py-2.5 text-left flex items-center gap-2 ${
                       active
                         ? 'atlas-pastel-active'
-                        : 'border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#152038] text-[#332D57] dark:text-[#D5DDF4] hover:border-[#7C6CF6] dark:hover:border-[#38BDF8]'
+                        : 'border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#152038] text-[#334155] dark:text-[#D5DDF4]'
                     }`}
                   >
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
                         active
-                          ? 'text-[#181432]'
-                          : 'text-[#7C6CF6] dark:text-[#38BDF8]'
+                          ? 'text-[#0F172A]'
+                          : 'text-[#0284C7] dark:text-[#38BDF8]'
                       }`}
                     />
                     <span className="text-xs font-extrabold leading-tight truncate flex-1">
@@ -329,12 +327,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         aria-label="Probado"
                         className={`w-3.5 h-3.5 shrink-0 ${
                           active
-                            ? 'text-[#181432]'
+                            ? 'text-[#0F172A]'
                             : 'text-[#55967F] dark:text-[#9EE6CA]'
                         }`}
                       />
                     )}
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>
@@ -406,12 +404,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       {/* Tab 3: Repaso rápido (SRS) */}
       {activeTab === 'srs' && (
         <div className="max-w-[720px] space-y-5">
-          <div className="flex items-center justify-between text-sm font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+          <div className="flex items-center justify-between text-sm font-bold text-[#475569] dark:text-[#C5CEEA]">
             <span>
               Tarjeta {(srsIdx % SRS_CARDS.length) + 1} de {SRS_CARDS.length} ·{' '}
               {currentSrsCard.area}
             </span>
-            <span className="font-mono text-[#7C6CF6] dark:text-[#A78BFA] tabular-nums">
+            <span className="font-mono text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
               Repasadas hoy: {srsSessionCount}
             </span>
           </div>
@@ -428,14 +426,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.28, ease: 'easeOut' }}
-              className="atlas-card-lilac relative overflow-hidden rounded-3xl p-7 sm:p-9 min-h-[320px] flex flex-col justify-between"
+              className="surface-tactile atlas-card-lilac relative overflow-hidden rounded-2xl p-7 sm:p-9 min-h-[320px] flex flex-col justify-between"
             >
-              <div className="absolute top-0 inset-x-0 h-1.5 atlas-pastel-bar" />
               <div>
-                <div className="text-sm font-extrabold text-[#7C6CF6] dark:text-[#A78BFA]">
+                <div className="text-sm font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
                   {currentSrsCard.term}
                 </div>
-                <h2 className="mt-2.5 text-2xl font-extrabold text-[#181432] dark:text-[#F8FAFC] leading-snug">
+                <h2 className="mt-2.5 text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-snug">
                   {currentSrsCard.question}
                 </h2>
 
@@ -443,22 +440,22 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   <motion.div
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="mt-6 pt-6 border-t border-[#DDD2FA] dark:border-[#39366B] space-y-4"
+                    className="mt-6 pt-6 border-t border-[#CBD5E1] dark:border-[#233252] space-y-4"
                   >
                     <div className="rounded-2xl bg-white/95 dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] p-4">
-                      <div className="text-sm font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+                      <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8]">
                         Analogía rápida
                       </div>
-                      <p className="mt-1.5 text-[15px] leading-relaxed text-[#262044] dark:text-[#E2E8F0]">
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-[#1E293B] dark:text-[#E2E8F0]">
                         {currentSrsCard.analogy}
                       </p>
                     </div>
 
                     <div>
-                      <div className="text-sm font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+                      <div className="text-sm font-bold text-[#475569] dark:text-[#C5CEEA]">
                         Definición técnica
                       </div>
-                      <p className="mt-1.5 text-[15px] leading-relaxed text-[#181432] dark:text-[#F8FAFC]">
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-[#0F172A] dark:text-[#F8FAFC]">
                         {currentSrsCard.answer}
                       </p>
                     </div>
@@ -474,54 +471,46 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
               <div className="mt-8">
                 {!srsFlipped ? (
-                  <motion.button
+                  <button
                     type="button"
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.985 }}
                     onClick={() => {
                       playSound('step');
                       setSrsFlipped(true);
                     }}
-                    className="atlas-pastel-cta w-full py-3.5 rounded-2xl text-base font-extrabold hover:brightness-[1.03] transition-all"
+                    className="btn-tactile-primary w-full py-3.5 rounded-2xl text-base font-extrabold transition-all"
                   >
                     Mostrar respuesta
-                  </motion.button>
+                  </button>
                 ) : (
                   <div className="grid grid-cols-3 gap-3">
-                    <motion.button
+                    <button
                       type="button"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.97 }}
                       onClick={() => handleRateSrs('again')}
-                      className="py-3 rounded-2xl border border-[#FFB8CC] bg-[#FFF3F6] dark:bg-[#F5A4BC]/15 text-sm font-bold text-[#B55C76] dark:text-[#FFB8CC] hover:bg-[#FFE4E6] transition-colors"
+                      className="btn-tactile-soft py-3 rounded-2xl border border-[#FFB8CC] bg-[#FFF3F6] dark:bg-[#F5A4BC]/15 text-sm font-bold text-[#B55C76] dark:text-[#FFB8CC] hover:bg-[#FFE4E6] transition-colors"
                     >
                       Difícil · 1d
-                    </motion.button>
-                    <motion.button
+                    </button>
+                    <button
                       type="button"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.97 }}
                       onClick={() => handleRateSrs('good')}
-                      className="py-3 rounded-2xl border border-[#C4B5FD] dark:border-[#A78BFA]/60 bg-gradient-to-r from-[#F5EEFF] to-[#E0F2FE] dark:from-[#8B5CF6]/20 dark:to-[#0EA5E9]/20 text-sm font-bold text-[#4C3B99] dark:text-[#E9D5FF] hover:brightness-[0.98] transition-all"
+                      className="btn-tactile-soft py-3 rounded-2xl border border-[#7DD3FC] dark:border-[#38BDF8]/60 bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] dark:from-[#0EA5E9]/20 dark:to-[#0EA5E9]/20 text-sm font-bold text-[#0C4A6E] dark:text-[#BAE6FD] transition-all"
                     >
                       Bien · 4d
-                    </motion.button>
-                    <motion.button
+                    </button>
+                    <button
                       type="button"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.97 }}
                       onClick={() => handleRateSrs('easy')}
-                      className="py-3 rounded-2xl border border-[#6EE7B7] bg-[#F1FBF6] dark:bg-[#9EE6CA]/15 text-sm font-bold text-[#498A73] dark:text-[#9EE6CA] hover:bg-[#D1FAE5] transition-colors"
+                      className="btn-tactile-soft py-3 rounded-2xl border border-[#6EE7B7] bg-[#F1FBF6] dark:bg-[#9EE6CA]/15 text-sm font-bold text-[#498A73] dark:text-[#9EE6CA] hover:bg-[#D1FAE5] transition-colors"
                     >
                       Fácil · 9d
-                    </motion.button>
+                    </button>
                   </div>
                 )}
               </div>
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex items-center justify-between gap-3 text-sm font-medium text-[#4A4370] dark:text-[#C5CEEA]">
+          <div className="flex items-center justify-between gap-3 text-sm font-medium text-[#475569] dark:text-[#C5CEEA]">
             <span>
               {dbState
                 ? 'Cada calificación se registra en la tabla repasos_srs de tu archivo .db.'
@@ -534,7 +523,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 setSrsIdx(0);
                 setSrsFlipped(false);
               }}
-              className="inline-flex items-center gap-1.5 font-bold text-[#7C6CF6] dark:text-[#A78BFA] hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 font-bold text-[#0284C7] dark:text-[#38BDF8] hover:underline shrink-0"
             >
               <RotateCcw className="w-4 h-4" />
               Reiniciar mazo

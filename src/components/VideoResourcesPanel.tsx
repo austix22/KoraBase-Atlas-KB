@@ -44,11 +44,11 @@ export const ModuleVideoResourcesPanel: React.FC<ModuleVideoPanelProps> = ({
     <section className="atlas-card-lilac rounded-3xl p-5 sm:p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0284C7] dark:text-[#38BDF8]">
             <Video className="w-4 h-4" />
             <span>{t.videosExtraBadge}</span>
           </div>
-          <h3 className="text-lg font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+          <h3 className="text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {t.videosSectionTitle}
           </h3>
         </div>
@@ -71,7 +71,7 @@ export const ModuleVideoResourcesPanel: React.FC<ModuleVideoPanelProps> = ({
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${
                 langFilter === tab.id
                   ? 'atlas-pastel-active'
-                  : 'text-[#4A4370] dark:text-[#C5CEEA]'
+                  : 'text-[#475569] dark:text-[#C5CEEA]'
               }`}
             >
               {tab.label}
@@ -89,14 +89,14 @@ export const ModuleVideoResourcesPanel: React.FC<ModuleVideoPanelProps> = ({
             rel="noopener noreferrer"
             whileHover={{ y: -2 }}
             onClick={() => playSound('click')}
-            className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#111A2E] p-4 flex flex-col justify-between gap-3 hover:border-[#7C6CF6] dark:hover:border-[#38BDF8] transition-all group"
+            className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#111A2E] p-4 flex flex-col justify-between gap-3 hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-all group"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2 text-xs font-mono font-bold">
                 <span
                   className={
                     video.lang === 'es'
-                      ? 'text-[#7C6CF6] dark:text-[#A78BFA]'
+                      ? 'text-[#0284C7] dark:text-[#38BDF8]'
                       : 'text-[#498A73] dark:text-[#9EE6CA]'
                   }
                 >
@@ -108,16 +108,16 @@ export const ModuleVideoResourcesPanel: React.FC<ModuleVideoPanelProps> = ({
                 </span>
               </div>
 
-              <div className="text-[15px] font-extrabold text-[#181432] dark:text-[#F8FAFC] group-hover:text-[#7C6CF6] dark:group-hover:text-[#38BDF8] leading-snug">
+              <div className="text-[15px] font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] leading-snug">
                 {video.title}
               </div>
 
-              <p className="text-xs leading-relaxed text-[#4A4370] dark:text-[#C5CEEA]">
+              <p className="text-xs leading-relaxed text-[#475569] dark:text-[#C5CEEA]">
                 {video.focus}
               </p>
             </div>
 
-            <div className="pt-2.5 border-t border-[#ECE5FC] dark:border-[#2E254D] flex items-center justify-between text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
+            <div className="pt-2.5 border-t border-[#E2E8F0] dark:border-[#233252] flex items-center justify-between text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
               <span className="inline-flex items-center gap-1.5">
                 <PlayCircle className="w-4 h-4" />
                 {t.videosWatchBtn}
@@ -188,28 +188,28 @@ export const VideoResourcesLibrary: React.FC<VideoResourcesLibraryProps> = ({
       <div className="atlas-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0284C7] dark:text-[#38BDF8]">
               <Video className="w-4 h-4" />
               <span>
                 {EXTRA_VIDEO_RESOURCES.length} videos · 21 módulos · ES & EN
               </span>
             </div>
-            <h2 className="mt-1 text-xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+            <h2 className="mt-1 text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               {t.videosSectionTitle}
             </h2>
-            <p className="mt-1 text-sm text-[#4A4370] dark:text-[#C5CEEA]">
+            <p className="mt-1 text-sm text-[#475569] dark:text-[#C5CEEA]">
               {t.videosSectionDesc}
             </p>
           </div>
 
           <div className="relative w-full md:w-[320px]">
-            <Search className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.videosSearchPlaceholder}
-              className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#111A2E] text-sm font-medium text-[#181432] dark:text-[#F8FAFC] placeholder:text-[#6B628F] dark:placeholder:text-[#98A4C7] focus:outline-none focus:border-[#A78BFA]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#111A2E] text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#98A4C7] focus:outline-none focus:border-[#38BDF8]"
             />
           </div>
         </div>
@@ -228,7 +228,7 @@ export const VideoResourcesLibrary: React.FC<VideoResourcesLibraryProps> = ({
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap ${
                   stageFilter === st
                     ? 'atlas-pastel-active'
-                    : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA]'
+                    : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8]'
                 }`}
               >
                 {st === 'all' ? t.practiceAllStages : `${t.routeStageOf} ${st}`}
@@ -254,7 +254,7 @@ export const VideoResourcesLibrary: React.FC<VideoResourcesLibraryProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${
                   langFilter === opt.id
                     ? 'atlas-pastel-active'
-                    : 'text-[#4A4370] dark:text-[#C5CEEA]'
+                    : 'text-[#475569] dark:text-[#C5CEEA]'
                 }`}
               >
                 {opt.label}
@@ -269,10 +269,10 @@ export const VideoResourcesLibrary: React.FC<VideoResourcesLibraryProps> = ({
         {stagesToShow.map(({ stageNumber, items }) => (
           <section key={stageNumber} className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D6E4F5] dark:border-[#233252] pb-3">
-              <h3 className="text-xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+              <h3 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                 {t.routeStageOf} {stageNumber} · {getStageTitle(stageNumber, '')}
               </h3>
-              <span className="font-mono text-xs font-bold text-[#7C6CF6] dark:text-[#A78BFA] tabular-nums">
+              <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
                 {items.length} videos
               </span>
             </div>
@@ -292,7 +292,7 @@ export const VideoResourcesLibrary: React.FC<VideoResourcesLibraryProps> = ({
                         <span
                           className={
                             video.lang === 'es'
-                              ? 'text-[#7C6CF6] dark:text-[#A78BFA]'
+                              ? 'text-[#0284C7] dark:text-[#38BDF8]'
                               : 'text-[#498A73] dark:text-[#9EE6CA]'
                           }
                         >
@@ -310,11 +310,11 @@ export const VideoResourcesLibrary: React.FC<VideoResourcesLibraryProps> = ({
                         </div>
                       )}
 
-                      <h4 className="text-base font-extrabold text-[#181432] dark:text-[#F8FAFC] leading-snug">
+                      <h4 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-snug">
                         {video.title}
                       </h4>
 
-                      <p className="text-xs leading-relaxed text-[#4A4370] dark:text-[#C5CEEA]">
+                      <p className="text-xs leading-relaxed text-[#475569] dark:text-[#C5CEEA]">
                         {video.focus}
                       </p>
 
@@ -330,7 +330,7 @@ export const VideoResourcesLibrary: React.FC<VideoResourcesLibraryProps> = ({
                           playSound('step');
                           onOpenModule(video.moduleId);
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA] hover:text-[#7C6CF6] dark:hover:text-[#A78BFA]"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#475569] dark:text-[#C5CEEA] hover:text-[#0284C7] dark:hover:text-[#38BDF8]"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         {t.videosOpenModule}

@@ -697,28 +697,27 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
     <div className="atlas-card rounded-3xl p-5 sm:p-7 space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {labMeta.title}
           </h2>
-          <p className="text-sm sm:text-[15px] text-[#4A4370] dark:text-[#C5CEEA]">
+          <p className="text-sm sm:text-[15px] text-[#475569] dark:text-[#C5CEEA]">
             Edita el pseudocódigo o JS básico y observa cada variable en RAM con su dirección hexadecimal y tipo.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.97 }}
             onClick={handleStep}
             className="atlas-pastel-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-extrabold whitespace-nowrap"
           >
             <SkipForward className="w-4 h-4" />
             Ejecutar paso a paso
-          </motion.button>
+          </button>
           <button
             type="button"
             onClick={handleRunAll}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] text-sm font-bold text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-bold text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8] whitespace-nowrap"
           >
             <Play className="w-4 h-4 text-[#55967F] dark:text-[#9EE6CA]" />
             Correr todo
@@ -726,7 +725,7 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-bold text-[#4A4370] dark:text-[#C5CEEA] hover:border-[#A78BFA]"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-bold text-[#475569] dark:text-[#C5CEEA] hover:border-[#38BDF8]"
           >
             <RotateCcw className="w-4 h-4" />
             Reiniciar
@@ -744,7 +743,7 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
             className={`px-3.5 py-1.5 rounded-xl border text-sm font-bold transition-all whitespace-nowrap ${
               presetId === p.id
                 ? 'atlas-pastel-active'
-                : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA]'
+                : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8]'
             }`}
           >
             {p.label}
@@ -756,7 +755,7 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Code & Active Execution Line */}
         <div className="lg:col-span-6 space-y-3">
-          <div className="rounded-2xl border border-[#3B3062] bg-[#0B1120] overflow-hidden">
+          <div className="rounded-2xl border border-[#233252] bg-[#0B1120] overflow-hidden">
             <div className="px-4 py-2.5 border-b border-[#1E2949] flex items-center justify-between text-xs font-mono text-[#A9B6DB]">
               <span>Editor editable (pseudocódigo / JS)</span>
               <span>
@@ -800,7 +799,7 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
                         isErrorLine
                           ? 'bg-[#E489A4]/25 text-[#FFB8CC] font-bold'
                           : isActiveLine
-                            ? 'bg-gradient-to-r from-[#C084FC]/30 to-[#0EA5E9]/25 text-white font-bold'
+                            ? 'bg-gradient-to-r from-[#38BDF8]/30 to-[#0EA5E9]/25 text-white font-bold'
                             : 'text-[#8FA1C7]'
                       }`}
                     >
@@ -827,13 +826,13 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
 
         {/* Right: Animated RAM Inspector + Console + Spanish Error Translator */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="rounded-2xl border border-[#DDD2FA] dark:border-[#39426C] bg-[#FAF7FF] dark:bg-[#18132C] p-4 sm:p-5 space-y-4">
+          <div className="rounded-2xl border border-[#CBD5E1] dark:border-[#263659] bg-[#F8FAFC] dark:bg-[#0F172A] p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-[#181432] dark:text-[#F8FAFC]">
-                <Cpu className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA]" />
+              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                <Cpu className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                 <span>Inspector de Memoria RAM</span>
               </div>
-              <span className="font-mono text-xs font-bold text-[#7C6CF6] dark:text-[#38BDF8] tabular-nums">
+              <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
                 {currentStep ? `${currentStep.ram.length} cajas activas` : '0 cajas activas'}
               </span>
             </div>
@@ -846,10 +845,10 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="rounded-xl bg-gradient-to-r from-[#EFE5FF] to-[#E3F5FF] dark:from-[#261E52] dark:to-[#30214A] border border-[#C4B5FD] dark:border-[#634C87] px-3.5 py-2 flex items-center justify-between gap-2 text-xs font-mono font-bold text-[#181432] dark:text-[#F8FAFC]"
+                  className="rounded-xl bg-gradient-to-r from-[#EFE5FF] to-[#E3F5FF] dark:from-[#261E52] dark:to-[#30214A] border border-[#7DD3FC] dark:border-[#634C87] px-3.5 py-2 flex items-center justify-between gap-2 text-xs font-mono font-bold text-[#0F172A] dark:text-[#F8FAFC]"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <ArrowLeftRight className="w-3.5 h-3.5 text-[#7C6CF6] dark:text-[#38BDF8]" />
+                    <ArrowLeftRight className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#38BDF8]" />
                     Copia en RAM: {currentStep.transfer.from} → {currentStep.transfer.to}
                   </span>
                   <span className="text-[#0284C7] dark:text-[#38BDF8]">
@@ -879,15 +878,15 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
                     }`}
                   >
                     <div className="flex items-center justify-between font-mono text-xs font-bold">
-                      <span className="text-[#7C6CF6] dark:text-[#A78BFA]">
+                      <span className="text-[#0284C7] dark:text-[#38BDF8]">
                         {slot.address}
                       </span>
-                      <span className="text-[#4A4370] dark:text-[#A9B6DB]">
+                      <span className="text-[#475569] dark:text-[#A9B6DB]">
                         {slot.type}
                       </span>
                     </div>
                     <div className="mt-1.5 flex items-baseline justify-between gap-2">
-                      <span className="font-mono text-sm font-bold text-[#181432] dark:text-[#F8FAFC] truncate">
+                      <span className="font-mono text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] truncate">
                         {slot.name}
                       </span>
                       <motion.span
@@ -903,14 +902,14 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
                 ))}
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-[#D4C2FC] dark:border-[#263659] p-5 text-center text-sm text-[#5E5785] dark:text-[#98A4C7]">
+              <div className="rounded-xl border border-dashed border-[#BAE6FD] dark:border-[#263659] p-5 text-center text-sm text-[#64748B] dark:text-[#98A4C7]">
                 La RAM está vacía. Avanza un paso para ver cómo se reservan direcciones (`0x1A0`, `0x1A4`...).
               </div>
             )}
           </div>
 
           {/* Output Console */}
-          <div className="rounded-2xl border border-[#3B3062] bg-[#0B1120] p-4 space-y-2">
+          <div className="rounded-2xl border border-[#233252] bg-[#0B1120] p-4 space-y-2">
             <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#38BDF8]">
               <Terminal className="w-3.5 h-3.5" />
               <span>Consola de salida</span>
@@ -943,7 +942,7 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
                     Línea {execution.error.lineNumber} · {execution.error.title}
                   </span>
                 </div>
-                <p className="text-sm text-[#181432] dark:text-[#F8FAFC]">
+                <p className="text-sm text-[#0F172A] dark:text-[#F8FAFC]">
                   {execution.error.detail}
                 </p>
                 <p className="text-xs font-semibold text-[#498A73] dark:text-[#9EE6CA]">
@@ -960,7 +959,7 @@ export const MemorySandboxLab: React.FC<LabCommonProps> = ({
                 playSound('step');
                 onOpenModule(labMeta.moduleId);
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C6CF6] dark:text-[#38BDF8] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] hover:underline"
             >
               <BookOpen className="w-3.5 h-3.5" />
               Ver explicación ({labMeta.moduleLabel})

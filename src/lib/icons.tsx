@@ -109,7 +109,7 @@ function makeStickerIcon(
         aria-hidden={ariaLabel ? ariaHidden : (ariaHidden ?? true)}
         data-explicit-color={color ? 'true' : undefined}
         style={sizeStyle}
-        className={`sticker-decal-wrap inline-flex items-center justify-center shrink-0 select-none ${positionClass} ${className}`}
+        className={`icon-sticker sticker-decal-wrap inline-flex items-center justify-center shrink-0 select-none ${positionClass} ${className}`}
       >
         {/* 1. BACK LAYER: Pure white interior + thick smooth rounded white outer contour */}
         <RawIcon

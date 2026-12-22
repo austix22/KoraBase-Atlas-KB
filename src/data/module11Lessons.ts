@@ -1,4 +1,5 @@
 import { CodeLanguage, LessonUnit, OpenReadingReference } from '../types/atlas';
+import { CHAPTER_1_1_LESSON_1 } from './chapter11L1';
 
 export const MODULE_1_1_OPEN_READINGS: {
   disclaimer: string;
@@ -32,10 +33,11 @@ export const MODULE_1_1_LESSONS: LessonUnit[] = [
   {
     id: 'm11-l1-algoritmo-eps',
     order: 1,
-    title: 'Qué es un algoritmo y Entrada → Proceso → Salida',
+    title: 'Pensamiento algorítmico y Entrada → Proceso → Salida',
     shortSummary:
-      'Convierte una tarea cotidiana (como calcular una compra o preparar café) en pasos finitos sin ambigüedad.',
-    durationMin: 10,
+      'Capítulo completo de ingeniería (25–30 min): rigor algorítmico, modelo E→P→S en software real, pruebas de escritorio, casos borde y práctica independiente.',
+    durationMin: 25,
+    deepChapter: CHAPTER_1_1_LESSON_1,
     content: {
       analogy: {
         title: 'Preparar un café filtrado sigue el mismo patrón que cualquier programa',

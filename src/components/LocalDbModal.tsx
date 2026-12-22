@@ -77,7 +77,7 @@ export const LocalDbModal: React.FC<LocalDbModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#110D26]/55 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#0F172A]/55 backdrop-blur-xs"
           />
 
           <motion.div
@@ -85,23 +85,23 @@ export const LocalDbModal: React.FC<LocalDbModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.18 }}
-            className="relative z-10 w-full max-w-[580px] max-h-[88vh] overflow-y-auto rounded-3xl border border-[#DDD2FA] dark:border-[#494178] bg-[#FFFFFF] dark:bg-[#141C35] p-6 sm:p-7 shadow-2xl"
+            className="relative z-10 w-full max-w-[580px] max-h-[88vh] overflow-y-auto rounded-2xl border border-[#CBD5E1] dark:border-[#2A3B5E] bg-[#FFFFFF] dark:bg-[#111A2E] p-6 sm:p-7 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="atlas-pastel-cta w-11 h-11 rounded-2xl flex items-center justify-center shrink-0">
-                  <Database className="w-5 h-5 text-[#181432]" />
+                <div className="w-11 h-11 rounded-xl bg-[#E0F2FE] dark:bg-[#142A4A] border border-[#BAE6FD] dark:border-[#23436E] text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
+                  <Database className="w-5 h-5" />
                 </div>
                 <div>
                   <h2
                     id="db-modal-title"
-                    className="text-xl font-extrabold text-[#181432] dark:text-[#F8FAFC]"
+                    className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]"
                   >
                     {dbState
                       ? 'Progreso local activo (.db)'
                       : 'Activar progreso local (.db)'}
                   </h2>
-                  <p className="text-sm font-medium text-[#4A4370] dark:text-[#C5CEEA]">
+                  <p className="text-sm font-medium text-[#475569] dark:text-[#CBD5E1]">
                     Sin cuentas, sin nube y sin rastreo. Tu avance vive solo en tu equipo.
                   </p>
                 </div>
@@ -110,15 +110,15 @@ export const LocalDbModal: React.FC<LocalDbModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Cerrar ventana"
-                className="p-2 rounded-xl text-[#4A4370] dark:text-[#C5CEEA] hover:bg-[#F5F1FF] dark:hover:bg-[#1E274E]"
+                className="p-2 rounded-xl text-[#475569] dark:text-[#CBD5E1] hover:bg-[#F0F9FF] dark:hover:bg-[#1B2C4E]"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Privacy explanation */}
-            <div className="mt-5 rounded-2xl border border-[#D6E4F5] dark:border-[#263659] bg-gradient-to-br from-[#F7F2FF] to-[#E0F2FE] dark:from-[#121936] dark:to-[#221836] p-4 space-y-2.5 text-sm leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
-              <div className="flex items-center gap-2 font-bold text-[#181432] dark:text-[#F8FAFC]">
+            <div className="mt-5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#0D1528] p-4 space-y-2.5 text-sm leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
+              <div className="flex items-center gap-2 font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                 <ShieldCheck className="w-4 h-4 text-[#55967F] dark:text-[#9EE6CA]" />
                 Arquitectura 100% offline-first
               </div>
@@ -129,7 +129,7 @@ export const LocalDbModal: React.FC<LocalDbModalProps> = ({
               </p>
               <p>
                 Al activar el archivo local{' '}
-                <code className="font-mono font-bold text-[#7C6CF6] dark:text-[#38BDF8]">
+                <code className="font-mono font-bold text-[#0284C7] dark:text-[#38BDF8]">
                   korabase-progreso.db
                 </code>
                 , se habilitan el bloque <strong>Continuar donde lo dejaste</strong> y las cuatro
@@ -151,33 +151,33 @@ export const LocalDbModal: React.FC<LocalDbModalProps> = ({
                       ? `Sincronizado con disco: ${linkedFileName}`
                       : `Activo: ${dbState.archivo_nombre}`}
                   </div>
-                  <span className="font-mono text-xs font-semibold text-[#3F3868] dark:text-[#C5CEEA]">
+                  <span className="font-mono text-xs font-semibold text-[#334155] dark:text-[#C5CEEA]">
                     SQLite local
                   </span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2.5 text-center">
                   <div className="rounded-xl bg-white dark:bg-[#16213B] p-3 border border-[#D6E4F5] dark:border-[#263659]">
-                    <div className="font-mono text-lg font-extrabold text-[#181432] dark:text-[#F8FAFC] tabular-nums">
+                    <div className="font-mono text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
                       {dbState.lecciones_completadas.filter((l) => l.completada).length}
                     </div>
-                    <div className="text-xs font-semibold text-[#4A4370] dark:text-[#C5CEEA]">
+                    <div className="text-xs font-semibold text-[#475569] dark:text-[#C5CEEA]">
                       Lecciones
                     </div>
                   </div>
                   <div className="rounded-xl bg-white dark:bg-[#16213B] p-3 border border-[#D6E4F5] dark:border-[#263659]">
-                    <div className="font-mono text-lg font-extrabold text-[#181432] dark:text-[#F8FAFC] tabular-nums">
+                    <div className="font-mono text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
                       {dbState.retos_resueltos.length}
                     </div>
-                    <div className="text-xs font-semibold text-[#4A4370] dark:text-[#C5CEEA]">
+                    <div className="text-xs font-semibold text-[#475569] dark:text-[#C5CEEA]">
                       Retos
                     </div>
                   </div>
                   <div className="rounded-xl bg-white dark:bg-[#16213B] p-3 border border-[#D6E4F5] dark:border-[#263659]">
-                    <div className="font-mono text-lg font-extrabold text-[#181432] dark:text-[#F8FAFC] tabular-nums">
+                    <div className="font-mono text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
                       {dbState.repasos_srs.length}
                     </div>
-                    <div className="text-xs font-semibold text-[#4A4370] dark:text-[#C5CEEA]">
+                    <div className="text-xs font-semibold text-[#475569] dark:text-[#C5CEEA]">
                       Repasos SRS
                     </div>
                   </div>
@@ -190,21 +190,21 @@ export const LocalDbModal: React.FC<LocalDbModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowSchema((s) => !s)}
-                className="text-sm font-bold text-[#7C6CF6] dark:text-[#A78BFA] hover:underline"
+                className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] hover:underline"
               >
                 {showSchema
                   ? 'Ocultar esquema SQLite'
                   : 'Ver esquema SQLite (4 tablas locales)'}
               </button>
               {showSchema && (
-                <pre className="mt-2 rounded-2xl bg-[#18132B] border border-[#3B3062] p-4 font-mono text-xs leading-5 text-[#E2E8F0] overflow-x-auto max-h-52">
+                <pre className="mt-2 rounded-2xl bg-[#0F172A] border border-[#233252] p-4 font-mono text-xs leading-5 text-[#E2E8F0] overflow-x-auto max-h-52">
                   {SQLITE_SCHEMA_DDL}
                 </pre>
               )}
             </div>
 
             {statusMessage && (
-              <div className="mt-4 rounded-2xl border border-[#DDD2FA] dark:border-[#494178] bg-[#F7F2FF] dark:bg-[#1E1F46] px-4 py-3 text-sm font-medium text-[#181432] dark:text-[#F8FAFC]">
+              <div className="mt-4 rounded-xl border border-[#CBD5E1] dark:border-[#2A3B5E] bg-[#F0F9FF] dark:bg-[#142744] px-4 py-3 text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                 {statusMessage}
               </div>
             )}
@@ -235,7 +235,7 @@ export const LocalDbModal: React.FC<LocalDbModalProps> = ({
                         await onActivateDb(true);
                         playSound('success');
                       }}
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#DDD2FA] dark:border-[#3A3B6E] bg-white dark:bg-[#16213B] text-sm font-bold text-[#181432] dark:text-[#F8FAFC] hover:border-[#A78BFA] transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#CBD5E1] dark:border-[#3A3B6E] bg-white dark:bg-[#16213B] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#38BDF8] transition-colors"
                     >
                       <FolderOpen className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                       Vincular archivo real con File System Access API
@@ -245,7 +245,7 @@ export const LocalDbModal: React.FC<LocalDbModalProps> = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D6E4F5] dark:border-[#263659] text-sm font-semibold text-[#3F3868] dark:text-[#D5DDF4] hover:border-[#A78BFA] transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D6E4F5] dark:border-[#263659] text-sm font-semibold text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8] transition-colors"
                   >
                     <Upload className="w-4 h-4" />
                     Importar un korabase-progreso.db existente
@@ -269,7 +269,7 @@ export const LocalDbModal: React.FC<LocalDbModalProps> = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#DDD2FA] dark:border-[#3A3B6E] text-sm font-bold text-[#181432] dark:text-[#F8FAFC] hover:border-[#A78BFA] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#CBD5E1] dark:border-[#3A3B6E] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#38BDF8] transition-colors"
                   >
                     <Upload className="w-4 h-4" />
                     Importar .db

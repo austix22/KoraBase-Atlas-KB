@@ -7,6 +7,10 @@ import {
   OpenReadingReference,
 } from '../types/atlas';
 import {
+  getModuleEstimatedHours,
+  getModuleRecommendedWeeks,
+} from './courseBlueprints';
+import {
   MODULE_1_1_LESSONS,
   MODULE_1_1_OPEN_READINGS,
 } from './module11Lessons';
@@ -123,35 +127,35 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
     ],
     openReadings: {
       disclaimer:
-        'Contenido original de KoraBase Atlas basado en fundamentos universales. Profundiza con estas obras abiertas de referencia:',
+        'Contenido 100% original de KoraBase Atlas. Para complementar con lecturas y ejercicios públicos de licencia abierta:',
       references: [
         {
-          title: 'Think Python (2nd / 3rd Ed.)',
-          author: 'Allen B. Downey',
-          license: 'CC BY-NC-SA',
-          url: 'https://greenteapress.com/wp/think-python-2e/',
-          note: 'Pensamiento algorítmico, funciones y depuración desde cero.',
+          title: 'CS50x — Introduction to Computer Science',
+          author: 'Harvard University',
+          license: 'CC BY-NC-SA 4.0',
+          url: 'https://cs50.harvard.edu/x/',
+          note: 'Pensamiento algorítmico, memoria y fundamentos de programación universitaria.',
         },
         {
-          title: 'Automate the Boring Stuff with Python',
-          author: 'Al Sweigart',
-          license: 'CC BY-NC-SA',
-          url: 'https://automatetheboringstuff.com/',
-          note: 'Ejercicios prácticos con listas, diccionarios y automatización.',
+          title: 'Python Programming MOOC',
+          author: 'University of Helsinki',
+          license: 'CC BY-NC-SA 4.0',
+          url: 'https://programming-24.mooc.fi/',
+          note: 'Cientos de ejercicios graduados de programación real desde cero.',
         },
         {
-          title: 'Eloquent JavaScript',
-          author: 'Marijn Haverbeke',
-          license: 'CC BY-NC 3.0',
-          url: 'https://eloquentjavascript.net/',
-          note: 'Fundamentos sólidos de JavaScript, funciones y estructuras.',
+          title: 'OpenStax — Introduction to Python Programming',
+          author: 'Rice University / OpenStax',
+          license: 'CC BY 4.0',
+          url: 'https://openstax.org/details/books/introduction-python-programming',
+          note: 'Libro universitario abierto y revisado por pares para practicar desde cero.',
         },
         {
-          title: 'SQLite Documentation',
-          author: 'SQLite Consortium',
-          license: 'Dominio Público',
-          url: 'https://www.sqlite.org/docs.html',
-          note: 'Referencia oficial de consultas SQL, claves primarias y tipos.',
+          title: 'Database Design (2nd Ed.)',
+          author: 'Adrienne Watt (BCcampus)',
+          license: 'CC BY 4.0',
+          url: 'https://opentextbc.ca/dbdesign01/',
+          note: 'Modelado relacional, normalización y fundamentos sólidos de SQL.',
         },
       ],
     },
@@ -220,7 +224,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
     ],
     openReadings: {
       disclaimer:
-        'Lecturas abiertas y documentación oficial para profundizar en POO, administración de bases de datos y Git:',
+        'Lecturas abiertas y cursos universitarios públicos para profundizar en POO, administración de bases de datos y Git:',
       references: [
         {
           title: 'Pro Git (2nd Edition)',
@@ -230,18 +234,18 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
           note: 'La guía abierta definitiva sobre ramas, merges y flujo de trabajo.',
         },
         {
+          title: 'The Missing Semester of Your CS Education',
+          author: 'MIT CSAIL',
+          license: 'CC BY-NC-SA 4.0',
+          url: 'https://missing.csail.mit.edu/',
+          note: 'Curso abierto del MIT sobre terminal, Git, depuración y herramientas de ingeniería.',
+        },
+        {
           title: 'PostgreSQL Official Documentation',
           author: 'PostgreSQL Global Development Group',
           license: 'PostgreSQL License',
           url: 'https://www.postgresql.org/docs/',
           note: 'Índices B-Tree, transacciones ACID, EXPLAIN y administración.',
-        },
-        {
-          title: 'The Linux Command Line',
-          author: 'William Shotts',
-          license: 'CC BY-NC-ND',
-          url: 'https://linuxcommand.org/tlcl.php',
-          note: 'Dominio práctico de archivos, permisos y tuberías en terminal.',
         },
       ],
     },
@@ -310,28 +314,28 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
     ],
     openReadings: {
       disclaimer:
-        'Material abierto recomendado para algoritmos, estándares web y diseño de APIs:',
+        'Material abierto recomendado para estructuras de datos, arquitectura, estándares web y APIs:',
       references: [
         {
           title: 'Open Data Structures',
           author: 'Pat Morin',
-          license: 'CC BY 2.5',
+          license: 'CC BY 4.0',
           url: 'https://opendatastructures.org/',
-          note: 'Explicación rigurosa y abierta de listas, pilas, tablas hash y árboles.',
+          note: 'Explicación rigurosa y abierta de listas, pilas, tablas hash, árboles y grafos.',
         },
         {
-          title: 'MDN Web Docs (HTML, CSS, JS y HTTP)',
-          author: 'Mozilla Contributors',
-          license: 'CC BY-SA 2.5',
+          title: 'Full Stack Open (University of Helsinki)',
+          author: 'University of Helsinki',
+          license: 'CC BY-NC-SA 3.0',
+          url: 'https://fullstackopen.com/es/',
+          note: 'Curso universitario gratuito en español sobre React, Node, TypeScript y APIs.',
+        },
+        {
+          title: 'The Odin Project + MDN Web Docs',
+          author: 'Comunidad Open Source & Mozilla',
+          license: 'MIT / CC BY-SA 2.5',
           url: 'https://developer.mozilla.org/es/',
-          note: 'Estándar abierto de accesibilidad, DOM, fetch y códigos HTTP.',
-        },
-        {
-          title: 'roadmap.sh (Frontend & Backend)',
-          author: 'Comunidad Open Source',
-          license: 'MIT / Abierto',
-          url: 'https://roadmap.sh/',
-          note: 'Mapas visuales comunitarios para contrastar tu avance por área.',
+          note: 'Currículo web por proyectos y referencia oficial de HTML, CSS, JS y HTTP.',
         },
       ],
     },
@@ -400,28 +404,28 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
     ],
     openReadings: {
       disclaimer:
-        'Guías abiertas y estándares comunitarios sobre Linux, redes, SQL analítico y seguridad aplicativa:',
+        'Textos universitarios y estándares abiertos sobre redes, sistemas operativos, Docker y seguridad aplicativa:',
       references: [
         {
-          title: 'The Linux Command Line',
-          author: 'William Shotts',
-          license: 'CC BY-NC-ND',
-          url: 'https://linuxcommand.org/tlcl.php',
-          note: 'Procesos, permisos, redirecciones y administración diaria de servidores.',
+          title: 'Computer Networks: A Systems Approach',
+          author: 'Larry L. Peterson & Bruce S. Davie',
+          license: 'CC BY 4.0',
+          url: 'https://book.systemsapproach.org/',
+          note: 'Fundamentos completos de protocolos TCP/IP, enrutamiento y redes modernas.',
         },
         {
-          title: 'PostgreSQL Window Functions & Analytics',
-          author: 'PostgreSQL Docs',
-          license: 'PostgreSQL License',
-          url: 'https://www.postgresql.org/docs/current/tutorial-window.html',
-          note: 'Consultas analíticas, OVER(), PARTITION BY y agregaciones avanzadas.',
+          title: 'Operating Systems: Three Easy Pieces (OSTEP)',
+          author: 'Remzi & Andrea Arpaci-Dusseau',
+          license: 'Edición gratuita oficial',
+          url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/',
+          note: 'Procesos, memoria, concurrencia y sistemas de archivos explicados con claridad.',
         },
         {
-          title: 'OSSU Computer Science Curriculum',
-          author: 'Open Source Society University',
-          license: 'MIT',
-          url: 'https://github.com/ossu/computer-science',
-          note: 'Currículo abierto de sistemas operativos, redes y seguridad.',
+          title: 'OWASP Cheat Sheet Series & Docker Curriculum',
+          author: 'OWASP Foundation · Prakhar Srivastav',
+          license: 'CC BY-SA 4.0 / MIT',
+          url: 'https://cheatsheetseries.owasp.org/',
+          note: 'Defensa real contra SQLi/XSS/IDOR y práctica guiada con contenedores Docker.',
         },
       ],
     },
@@ -518,28 +522,28 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
     ],
     openReadings: {
       disclaimer:
-        'Rutas abiertas y guías comunitarias para seguir creciendo al llevar tus proyectos a producción:',
+        'Obras abiertas y guías públicas de ingeniería de software, confiabilidad y arquitectura en producción:',
       references: [
         {
-          title: 'roadmap.sh (QA, DevOps & Software Architect)',
-          author: 'Comunidad Open Source',
-          license: 'Abierto',
-          url: 'https://roadmap.sh/',
-          note: 'Especializaciones guiadas después de completar tu proyecto integrador.',
+          title: 'Software Engineering: A Modern Approach',
+          author: 'Marco Tulio Valente',
+          license: 'Acceso abierto gratuito',
+          url: 'https://softengbook.org/',
+          note: 'Ingeniería de software moderna, pruebas automatizadas, refactoring y diseño.',
         },
         {
-          title: 'OSSU Computer Science',
-          author: 'Open Source Society University',
-          license: 'MIT',
-          url: 'https://github.com/ossu/computer-science',
-          note: 'Plan de estudios abierto de ingeniería de software y ciencias de la computación.',
+          title: 'Google SRE Book (Site Reliability Engineering)',
+          author: 'Google',
+          license: 'CC BY-NC-ND 4.0',
+          url: 'https://sre.google/books/',
+          note: 'Operación real en producción, monitoreo, SLOs y gestión de incidentes.',
         },
         {
-          title: 'MDN Web Docs — Testing & Performance',
-          author: 'Mozilla Contributors',
-          license: 'CC BY-SA 2.5',
-          url: 'https://developer.mozilla.org/es/docs/Learn',
-          note: 'Buenas prácticas de calidad, accesibilidad y despliegue web.',
+          title: 'The Architecture of Open Source Applications (AOSA)',
+          author: 'Amy Brown & Greg Wilson (Eds.)',
+          license: 'CC BY 3.0',
+          url: 'https://aosabook.org/en/',
+          note: 'Cómo están construidos sistemas reales open-source explicados por sus autores.',
         },
       ],
     },
@@ -569,6 +573,8 @@ export const CURRICULUM_STAGES: CurriculumStage[] = RAW_CURRICULUM_STAGES.map(
             ];
       return {
         ...rest,
+        estimatedHours: getModuleEstimatedHours(raw.id),
+        recommendedWeeks: getModuleRecommendedWeeks(raw.id),
         lessons: normalizedLessons,
       };
     }),

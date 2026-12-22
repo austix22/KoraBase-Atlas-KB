@@ -34,7 +34,7 @@ export const StickerIcon: React.FC<StickerIconProps> = ({
 }) => {
   return (
     <span
-      className={`sticker-decal-wrap relative inline-flex items-center justify-center shrink-0 select-none ${className}`}
+      className={`icon-sticker sticker-decal-wrap relative inline-flex items-center justify-center shrink-0 select-none ${className}`}
     >
       {/* 1. BACK LAYER: Pure white interior backing + thick smooth rounded outer white border */}
       <Icon

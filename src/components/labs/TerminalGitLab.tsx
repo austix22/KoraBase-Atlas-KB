@@ -521,16 +521,16 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
       {/* Header + Mode Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {labMeta.title}
           </h2>
-          <p className="text-sm sm:text-[15px] text-[#4A4370] dark:text-[#C5CEEA]">
+          <p className="text-sm sm:text-[15px] text-[#475569] dark:text-[#C5CEEA]">
             Alterna entre Bash, PowerShell/CMD y Git mientras observas las carpetas virtuales y el árbol de ramas moverse en vivo.
           </p>
         </div>
 
         <div className="flex items-center gap-2 self-start lg:self-auto">
-          <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F6F2FF] dark:bg-[#18132C] border border-[#D6E4F5] dark:border-[#233252]">
+          <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#D6E4F5] dark:border-[#233252]">
             {[
               { id: 'git' as const, label: 'Git' },
               { id: 'bash' as const, label: 'Bash / Linux' },
@@ -548,8 +548,8 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
                   }}
                   className={`relative px-3.5 py-1.5 rounded-xl text-sm font-bold transition-colors whitespace-nowrap ${
                     active
-                      ? 'text-[#181432]'
-                      : 'text-[#3F3868] dark:text-[#C5CEEA] hover:text-[#181432] dark:hover:text-white'
+                      ? 'text-[#0F172A]'
+                      : 'text-[#334155] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
                   }`}
                 >
                   {active && (
@@ -569,7 +569,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
             type="button"
             onClick={resetAll}
             title="Reiniciar terminal y Git"
-            className="p-2.5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#4A4370] dark:text-[#C5CEEA] hover:border-[#A78BFA]"
+            className="p-2.5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#475569] dark:text-[#C5CEEA] hover:border-[#38BDF8]"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -583,7 +583,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
             key={cmd}
             type="button"
             onClick={() => runCommand(cmd)}
-            className="px-3 py-1.5 rounded-xl border border-[#DDD2FA] dark:border-[#39426C] bg-[#F5F9FF] dark:bg-[#16213B] font-mono text-xs font-bold text-[#352C66] dark:text-[#E9D5FF] hover:border-[#A78BFA] hover:bg-[#E0F2FE] dark:hover:bg-[#1F2950] transition-colors"
+            className="px-3 py-1.5 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#16213B] font-mono text-xs font-bold text-[#1E293B] dark:text-[#BAE6FD] hover:border-[#38BDF8] hover:bg-[#E0F2FE] dark:hover:bg-[#1F2950] transition-colors"
           >
             {cmd}
           </button>
@@ -593,7 +593,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
       {/* Split Layout: Terminal (Left) | Git Graph + Virtual Folder Inspector (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left: Interactive Console */}
-        <div className="lg:col-span-6 rounded-2xl border border-[#3B3062] bg-[#0B1120] flex flex-col overflow-hidden min-h-[340px]">
+        <div className="lg:col-span-6 rounded-2xl border border-[#233252] bg-[#0B1120] flex flex-col overflow-hidden min-h-[340px]">
           <div className="px-4 py-2.5 border-b border-[#1E2949] flex items-center justify-between text-xs font-mono text-[#A9B6DB]">
             <span className="inline-flex items-center gap-2 text-[#38BDF8] font-bold">
               <TerminalIcon className="w-3.5 h-3.5" />
@@ -617,7 +617,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
                       : line.tone === 'err'
                         ? 'text-[#FFB8CC]'
                         : line.tone === 'info'
-                          ? 'text-[#A78BFA]'
+                          ? 'text-[#38BDF8]'
                           : 'text-[#CBD5E1]'
                 }
               >
@@ -650,7 +650,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
             />
             <button
               type="submit"
-              className="px-3 py-1 rounded-lg bg-gradient-to-r from-[#A78BFA] to-[#38BDF8] text-[#0F172A] font-mono text-xs font-extrabold shrink-0"
+              className="px-3 py-1 rounded-lg bg-gradient-to-r from-[#38BDF8] to-[#0EA5E9] text-[#0F172A] font-mono text-xs font-extrabold shrink-0"
             >
               Ejecutar
             </button>
@@ -660,10 +660,10 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
         {/* Right: Animated Git Branch Tree SVG + Virtual Filesystem */}
         <div className="lg:col-span-6 space-y-4 flex flex-col justify-between">
           {/* Animated Git Graph */}
-          <div className="rounded-2xl border border-[#DDD2FA] dark:border-[#39426C] bg-[#FAF7FF] dark:bg-[#0D1528] p-4 space-y-3">
+          <div className="rounded-2xl border border-[#CBD5E1] dark:border-[#263659] bg-[#F8FAFC] dark:bg-[#0D1528] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-[#181432] dark:text-[#F8FAFC]">
-                <GitBranch className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA]" />
+              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                <GitBranch className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                 <span>Árbol visual de ramas y HEAD</span>
               </div>
               <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
@@ -693,7 +693,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
                     <text
                       x="10"
                       y={34 + laneIdx * 68}
-                      className="fill-[#7C6CF6] dark:fill-[#A78BFA] text-[13px] font-mono font-bold"
+                      className="fill-[#0284C7] dark:fill-[#38BDF8] text-[13px] font-mono font-bold"
                     >
                       {bName}
                     </text>
@@ -713,7 +713,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
                         key={`${pid}-${commit.id}`}
                         d={d}
                         fill="none"
-                        stroke={to.node.lane === 0 ? '#0EA5E9' : '#C084FC'}
+                        stroke={to.node.lane === 0 ? '#0EA5E9' : '#38BDF8'}
                         strokeWidth="3"
                         initial={{ pathLength: 0 }}
                         animate={{ pathLength: 1 }}
@@ -736,8 +736,8 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={{ type: 'spring', stiffness: 360, damping: 22 }}
-                        fill={commit.lane === 0 ? '#0EA5E9' : '#C084FC'}
-                        stroke={isHead ? '#181432' : '#FFFFFF'}
+                        fill={commit.lane === 0 ? '#0EA5E9' : '#38BDF8'}
+                        stroke={isHead ? '#0F172A' : '#FFFFFF'}
                         strokeWidth={isHead ? 3.5 : 2}
                       />
                       <text
@@ -752,7 +752,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
                         x={pos.x}
                         y={pos.y + 33}
                         textAnchor="middle"
-                        className="fill-[#332D57] dark:fill-[#CBD5E1] text-[12.5px] font-mono"
+                        className="fill-[#334155] dark:fill-[#CBD5E1] text-[12.5px] font-mono"
                       >
                         {commit.message.slice(0, 14)}
                       </text>
@@ -764,7 +764,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
                             width="56"
                             height="21"
                             rx="7"
-                            fill="#181432"
+                            fill="#0F172A"
                           />
                           <text
                             x={pos.x}
@@ -785,9 +785,9 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
 
           {/* Virtual Filesystem Live View */}
           <div className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#111A2E] p-4 space-y-2.5">
-            <div className="flex items-center justify-between text-xs font-mono font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+            <div className="flex items-center justify-between text-xs font-mono font-bold text-[#475569] dark:text-[#C5CEEA]">
               <span className="inline-flex items-center gap-1.5">
-                <FolderOpen className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA]" />
+                <FolderOpen className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                 Carpeta actual: /{cwd.join('/')}
               </span>
               <span>{currentFolderEntries.length} elementos</span>
@@ -806,7 +806,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
                           : `cat ${name}`
                     )
                   }
-                  className="px-3 py-1.5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#16213B] font-mono text-xs font-bold text-[#181432] dark:text-[#F8FAFC] hover:border-[#A78BFA]"
+                  className="px-3 py-1.5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#16213B] font-mono text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#38BDF8]"
                 >
                   {node.type === 'dir' ? `📁 ${name}/` : `📄 ${name}`}
                 </button>
@@ -823,7 +823,7 @@ export const TerminalGitLab: React.FC<LabCommonProps> = ({
             playSound('step');
             onOpenModule(labMeta.moduleId);
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C6CF6] dark:text-[#38BDF8] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] hover:underline"
         >
           <BookOpen className="w-3.5 h-3.5" />
           Ver explicación ({labMeta.moduleLabel})

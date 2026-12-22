@@ -254,29 +254,28 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
     <div className="atlas-card rounded-3xl p-5 sm:p-7 space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {labMeta.title}
           </h2>
-          <p className="text-sm sm:text-[15px] text-[#4A4370] dark:text-[#C5CEEA]">
+          <p className="text-sm sm:text-[15px] text-[#475569] dark:text-[#C5CEEA]">
             Observa las dos tablas relacionadas, ajusta las cláusulas o edita el SQL y mira qué filas se iluminan al unirse.
           </p>
         </div>
 
-        <motion.button
+        <button
           type="button"
-          whileTap={{ scale: 0.97 }}
           onClick={triggerRunAnimation}
           className="atlas-pastel-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold self-start lg:self-auto whitespace-nowrap"
         >
           <Play className="w-4 h-4" />
           Ejecutar consulta
-        </motion.button>
+        </button>
       </div>
 
       {/* Visual Query Builder Controls */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0D1528] p-4">
         <label className="space-y-1">
-          <span className="block text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+          <span className="block text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
             Unión (JOIN)
           </span>
           <select
@@ -288,7 +287,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
               setJoinMode(e.target.value as JoinMode);
               setPulseKey((k) => k + 1);
             }}
-            className="w-full px-3 py-2 rounded-xl border border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] font-mono text-xs font-bold text-[#181432] dark:text-[#F8FAFC]"
+            className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] font-mono text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]"
           >
             <option value="INNER">INNER JOIN</option>
             <option value="LEFT">LEFT JOIN</option>
@@ -297,7 +296,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
         </label>
 
         <label className="space-y-1">
-          <span className="block text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+          <span className="block text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
             WHERE estado
           </span>
           <select
@@ -309,7 +308,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
               setEstadoFilter(e.target.value as EstadoFilter);
               setPulseKey((k) => k + 1);
             }}
-            className="w-full px-3 py-2 rounded-xl border border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] font-mono text-xs font-bold text-[#181432] dark:text-[#F8FAFC]"
+            className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] font-mono text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]"
           >
             <option value="todos">Todos</option>
             <option value="pagado">pagado</option>
@@ -319,7 +318,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
         </label>
 
         <label className="space-y-1">
-          <span className="block text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+          <span className="block text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
             WHERE monto ≥ (${minMonto})
           </span>
           <input
@@ -333,12 +332,12 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
               setUsingCustom(false);
               setMinMonto(Number(e.target.value));
             }}
-            className="w-full accent-[#A78BFA] mt-2"
+            className="w-full accent-[#38BDF8] mt-2"
           />
         </label>
 
         <label className="space-y-1">
-          <span className="block text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+          <span className="block text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
             ORDER BY
           </span>
           <select
@@ -348,7 +347,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
               setUsingCustom(false);
               setSortMode(e.target.value as SortMode);
             }}
-            className="w-full px-3 py-2 rounded-xl border border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] font-mono text-xs font-bold text-[#181432] dark:text-[#F8FAFC]"
+            className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] font-mono text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]"
           >
             <option value="monto_desc">Monto mayor → menor</option>
             <option value="monto_asc">Monto menor → mayor</option>
@@ -370,7 +369,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
             className={`w-full px-3 py-2 rounded-xl border font-mono text-xs font-bold transition-all disabled:opacity-40 ${
               groupByUser && joinMode !== 'NONE'
                 ? 'atlas-pastel-active'
-                : 'border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4]'
+                : 'border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
             }`}
           >
             GROUP BY usuario: {groupByUser && joinMode !== 'NONE' ? 'SÍ' : 'NO'}
@@ -382,16 +381,16 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-11 gap-4 items-center">
         {/* Table 1: usuarios */}
         <div className="lg:col-span-5 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#111A2E] overflow-hidden">
-          <div className="px-4 py-2.5 bg-[#F6F2FF] dark:bg-[#161F3E] border-b border-[#D6E4F5] dark:border-[#233252] flex items-center justify-between text-xs font-mono font-bold">
-            <span className="inline-flex items-center gap-1.5 text-[#7C6CF6] dark:text-[#A78BFA]">
+          <div className="px-4 py-2.5 bg-[#F1F5F9] dark:bg-[#161F3E] border-b border-[#D6E4F5] dark:border-[#233252] flex items-center justify-between text-xs font-mono font-bold">
+            <span className="inline-flex items-center gap-1.5 text-[#0284C7] dark:text-[#38BDF8]">
               <Database className="w-3.5 h-3.5" />
               usuarios
             </span>
-            <span className="text-[#4A4370] dark:text-[#A9B6DB]">PK: id</span>
+            <span className="text-[#475569] dark:text-[#A9B6DB]">PK: id</span>
           </div>
           <table className="w-full text-left font-mono text-xs">
             <thead>
-              <tr className="border-b border-[#ECE5FC] dark:border-[#242F56] text-[#5E5785] dark:text-[#A9B6DB]">
+              <tr className="border-b border-[#E2E8F0] dark:border-[#242F56] text-[#64748B] dark:text-[#A9B6DB]">
                 <th className="py-2 px-3">id</th>
                 <th className="py-2 px-3">nombre</th>
                 <th className="py-2 px-3">ciudad</th>
@@ -409,7 +408,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
                     transition={{ duration: 0.3 }}
                     className={
                       matched
-                        ? 'font-bold text-[#181432] dark:text-white'
+                        ? 'font-bold text-[#0F172A] dark:text-white'
                         : 'text-[#64748B] dark:text-[#64748B]'
                     }
                   >
@@ -436,7 +435,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
           >
             <Link2 className="w-4 h-4" />
           </motion.div>
-          <span className="font-mono text-xs font-bold text-center text-[#7C6CF6] dark:text-[#A78BFA]">
+          <span className="font-mono text-xs font-bold text-center text-[#0284C7] dark:text-[#38BDF8]">
             {parsedConfig.joinMode === 'NONE' ? 'Sin JOIN' : 'u.id = p.usuario_id'}
           </span>
         </div>
@@ -448,11 +447,11 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
               <Database className="w-3.5 h-3.5" />
               pedidos
             </span>
-            <span className="text-[#4A4370] dark:text-[#A9B6DB]">FK: usuario_id</span>
+            <span className="text-[#475569] dark:text-[#A9B6DB]">FK: usuario_id</span>
           </div>
           <table className="w-full text-left font-mono text-xs">
             <thead>
-              <tr className="border-b border-[#ECE5FC] dark:border-[#242F56] text-[#5E5785] dark:text-[#A9B6DB]">
+              <tr className="border-b border-[#E2E8F0] dark:border-[#242F56] text-[#64748B] dark:text-[#A9B6DB]">
                 <th className="py-2 px-3">id</th>
                 <th className="py-2 px-3">usuario_id</th>
                 <th className="py-2 px-3">monto</th>
@@ -466,17 +465,17 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
                   <motion.tr
                     key={`${p.id}-${pulseKey}`}
                     animate={{
-                      backgroundColor: matched ? 'rgba(192, 132, 252, 0.16)' : 'rgba(0,0,0,0)',
+                      backgroundColor: matched ? 'rgba(14, 165, 233, 0.16)' : 'rgba(0,0,0,0)',
                     }}
                     transition={{ duration: 0.3 }}
                     className={
                       matched
-                        ? 'font-bold text-[#181432] dark:text-white'
+                        ? 'font-bold text-[#0F172A] dark:text-white'
                         : 'text-[#64748B] dark:text-[#64748B]'
                     }
                   >
                     <td className="py-2 px-3">{p.id}</td>
-                    <td className="py-2 px-3 text-[#7C6CF6] dark:text-[#A78BFA]">{p.usuario_id}</td>
+                    <td className="py-2 px-3 text-[#0284C7] dark:text-[#38BDF8]">{p.usuario_id}</td>
                     <td className="py-2 px-3">${p.monto}</td>
                     <td className="py-2 px-3">{p.estado}</td>
                   </motion.tr>
@@ -490,7 +489,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
       {/* Editable SQL Box + Plain-Spanish Translation + Result Table */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-6 space-y-3">
-          <div className="rounded-2xl border border-[#3B3062] bg-[#0B1120] overflow-hidden">
+          <div className="rounded-2xl border border-[#233252] bg-[#0B1120] overflow-hidden">
             <div className="px-4 py-2 border-b border-[#1E2949] flex items-center justify-between text-xs font-mono text-[#38BDF8]">
               <span>Consulta SQL editable</span>
               {usingCustom && (
@@ -500,7 +499,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
                     playSound('click');
                     setUsingCustom(false);
                   }}
-                  className="text-[#A78BFA] hover:underline"
+                  className="text-[#38BDF8] hover:underline"
                 >
                   Volver al constructor visual
                 </button>
@@ -521,8 +520,8 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
           </div>
 
           {/* Plain-Spanish Explanation */}
-          <div className="rounded-2xl border border-[#DDD2FA] dark:border-[#39426C] bg-gradient-to-r from-[#F6FAFF] to-[#E0F2FE] dark:from-[#171C3B] dark:to-[#10243E] p-4 flex items-start gap-2.5">
-            <Sparkles className="w-4 h-4 text-[#7C6CF6] dark:text-[#38BDF8] shrink-0 mt-0.5" />
+          <div className="rounded-2xl border border-[#CBD5E1] dark:border-[#263659] bg-gradient-to-r from-[#F6FAFF] to-[#E0F2FE] dark:from-[#171C3B] dark:to-[#10243E] p-4 flex items-start gap-2.5">
+            <Sparkles className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5" />
             <div className="text-sm leading-relaxed text-[#241E45] dark:text-[#E2E8F0]">
               <strong className="font-extrabold">En español: </strong>
               {parsedConfig.error ? parsedConfig.error : spanishTranslation}
@@ -536,7 +535,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
             <span className="text-[#498A73] dark:text-[#9EE6CA]">
               Resultado de la consulta
             </span>
-            <span className="text-[#4A4370] dark:text-[#C5CEEA] tabular-nums">
+            <span className="text-[#475569] dark:text-[#C5CEEA] tabular-nums">
               {queryOutput.rows.length} {queryOutput.rows.length === 1 ? 'fila' : 'filas'}
             </span>
           </div>
@@ -544,7 +543,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left font-mono text-xs">
               <thead>
-                <tr className="border-b border-[#ECE5FC] dark:border-[#242F56] text-[#5E5785] dark:text-[#A9B6DB]">
+                <tr className="border-b border-[#E2E8F0] dark:border-[#242F56] text-[#64748B] dark:text-[#A9B6DB]">
                   {queryOutput.columns.map((col) => (
                     <th key={col} className="py-2.5 px-3 font-bold">
                       {col}
@@ -560,7 +559,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: idx * 0.04 }}
-                      className="text-[#181432] dark:text-[#F8FAFC]"
+                      className="text-[#0F172A] dark:text-[#F8FAFC]"
                     >
                       {row.map((cell, cIdx) => (
                         <td
@@ -597,7 +596,7 @@ export const SqlVisualLab: React.FC<LabCommonProps> = ({
             playSound('step');
             onOpenModule(labMeta.moduleId);
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C6CF6] dark:text-[#38BDF8] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] hover:underline"
         >
           <BookOpen className="w-3.5 h-3.5" />
           Ver explicación ({labMeta.moduleLabel})

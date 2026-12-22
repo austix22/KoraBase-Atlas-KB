@@ -59,10 +59,10 @@ const WEB_TEMPLATES: WebTemplate[] = [
   display: grid;
   place-items: center;
   font-weight: 800;
-  color: #181432;
-  background: linear-gradient(135deg, #A78BFA, #38BDF8);
+  color: #0F172A;
+  background: linear-gradient(135deg, #38BDF8, #38BDF8);
 }
-h2 { margin: 0; font-size: 18px; color: #181432; }
+h2 { margin: 0; font-size: 18px; color: #0F172A; }
 p { margin: 6px 0 16px; font-size: 14px; color: #475569; }
 button {
   width: 100%;
@@ -71,7 +71,7 @@ button {
   border-radius: 12px;
   font-weight: 700;
   cursor: pointer;
-  background: #181432;
+  background: #0F172A;
   color: white;
 }
 button.active {
@@ -186,7 +186,7 @@ document.getElementById('reset').onclick = () => { count = 0; render(); };`,
   margin: 0;
   font-family: system-ui, sans-serif;
   background: #f5f7fb;
-  color: #181432;
+  color: #0F172A;
 }
 .nav {
   display: flex;
@@ -198,7 +198,7 @@ document.getElementById('reset').onclick = () => { count = 0; render(); };`,
   background: white;
   border-bottom: 1px solid #e2e8f0;
 }
-.brand { font-weight: 800; color: #7C6CF6; }
+.brand { font-weight: 800; color: #0284C7; }
 .links { display: flex; gap: 12px; }
 .links a {
   text-decoration: none;
@@ -313,15 +313,15 @@ ${safeJs}
       {/* Header + Sub-tabs */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {labMeta.title}
           </h2>
-          <p className="text-sm sm:text-[15px] text-[#4A4370] dark:text-[#C5CEEA]">
+          <p className="text-sm sm:text-[15px] text-[#475569] dark:text-[#C5CEEA]">
             Escribe código web real en un entorno aislado o diseña layouts CSS viendo las cajas reacomodarse al instante.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F6F2FF] dark:bg-[#18132C] border border-[#D6E4F5] dark:border-[#233252] self-start lg:self-auto">
+        <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#D6E4F5] dark:border-[#233252] self-start lg:self-auto">
           {[
             { id: 'editor' as const, label: 'Editor HTML/CSS/JS', icon: Code2 },
             { id: 'layout' as const, label: 'Flexbox / Grid', icon: LayoutGrid },
@@ -339,8 +339,8 @@ ${safeJs}
                 }}
                 className={`relative px-3.5 py-2 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap ${
                   active
-                    ? 'text-[#181432]'
-                    : 'text-[#3F3868] dark:text-[#C5CEEA] hover:text-[#181432] dark:hover:text-white'
+                    ? 'text-[#0F172A]'
+                    : 'text-[#334155] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
                 }`}
               >
                 {active && (
@@ -371,7 +371,7 @@ ${safeJs}
                   className={`px-3.5 py-1.5 rounded-xl border text-sm font-bold transition-all whitespace-nowrap ${
                     templateId === tpl.id
                       ? 'atlas-pastel-active'
-                      : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA]'
+                      : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8]'
                   }`}
                 >
                   {tpl.label}
@@ -389,7 +389,7 @@ ${safeJs}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 ${
                   viewport === 'desktop'
                     ? 'atlas-pastel-active'
-                    : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#4A4370] dark:text-[#C5CEEA]'
+                    : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#475569] dark:text-[#C5CEEA]'
                 }`}
               >
                 <Monitor className="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@ ${safeJs}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 ${
                   viewport === 'mobile'
                     ? 'atlas-pastel-active'
-                    : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#4A4370] dark:text-[#C5CEEA]'
+                    : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#475569] dark:text-[#C5CEEA]'
                 }`}
               >
                 <Smartphone className="w-3.5 h-3.5" />
@@ -417,7 +417,7 @@ ${safeJs}
                   const found = WEB_TEMPLATES.find((t) => t.id === templateId) || WEB_TEMPLATES[0];
                   handleLoadTemplate(found);
                 }}
-                className="p-2 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#4A4370] dark:text-[#C5CEEA] hover:border-[#A78BFA]"
+                className="p-2 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#475569] dark:text-[#C5CEEA] hover:border-[#38BDF8]"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
@@ -426,7 +426,7 @@ ${safeJs}
 
           {/* Left: HTML/CSS/JS Editor | Right: Sandboxed Live Preview */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div className="lg:col-span-6 rounded-2xl border border-[#3B3062] bg-[#0B1120] overflow-hidden flex flex-col">
+            <div className="lg:col-span-6 rounded-2xl border border-[#233252] bg-[#0B1120] overflow-hidden flex flex-col">
               <div className="px-3 py-2 border-b border-[#1E2949] flex items-center gap-1.5">
                 {(['html', 'css', 'js'] as const).map((t) => (
                   <button
@@ -438,7 +438,7 @@ ${safeJs}
                     }}
                     className={`px-3 py-1 rounded-lg font-mono text-xs font-bold uppercase transition-colors ${
                       codeTab === t
-                        ? 'bg-gradient-to-r from-[#A78BFA] to-[#38BDF8] text-[#0F172A]'
+                        ? 'bg-gradient-to-r from-[#38BDF8] to-[#0EA5E9] text-[#0F172A]'
                         : 'text-[#A9B6DB] hover:text-white'
                     }`}
                   >
@@ -462,7 +462,7 @@ ${safeJs}
             </div>
 
             <div className="lg:col-span-6 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F4F1FC] dark:bg-[#0D1528] p-3 flex flex-col items-center justify-center min-h-[340px]">
-              <div className="w-full flex items-center justify-between text-xs font-mono text-[#4A4370] dark:text-[#A9B6DB] px-1 pb-2">
+              <div className="w-full flex items-center justify-between text-xs font-mono text-[#475569] dark:text-[#A9B6DB] px-1 pb-2">
                 <span>Vista previa en vivo (iframe seguro)</span>
                 <span>{viewport === 'desktop' ? '100%' : '320px'}</span>
               </div>
@@ -487,9 +487,9 @@ ${safeJs}
         /* Sub-tab 2: Visual Flexbox / Grid Playground */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Controls */}
-          <div className="lg:col-span-5 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#18132C] p-5 space-y-4">
+          <div className="lg:col-span-5 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0F172A] p-5 space-y-4">
             <div className="space-y-1.5">
-              <div className="text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+              <div className="text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
                 Modo de diseño (`display`)
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -505,7 +505,7 @@ ${safeJs}
                     className={`py-2 rounded-xl border font-mono text-sm font-bold transition-all ${
                       displayMode === m
                         ? 'atlas-pastel-active'
-                        : 'border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4]'
+                        : 'border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
                     }`}
                   >
                     display: {m}
@@ -517,7 +517,7 @@ ${safeJs}
             {displayMode === 'flex' ? (
               <>
                 <div className="space-y-1.5">
-                  <div className="text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+                  <div className="text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
                     flex-direction
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -532,7 +532,7 @@ ${safeJs}
                         className={`py-1.5 rounded-xl border font-mono text-xs font-bold ${
                           flexDir === dir
                             ? 'atlas-pastel-active'
-                            : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4]'
+                            : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
                         }`}
                       >
                         {dir}
@@ -542,7 +542,7 @@ ${safeJs}
                 </div>
 
                 <div className="space-y-1.5">
-                  <div className="text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+                  <div className="text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
                     justify-content (eje principal)
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -558,7 +558,7 @@ ${safeJs}
                           className={`py-1.5 px-2 rounded-xl border font-mono text-xs font-bold ${
                             justify === j
                               ? 'atlas-pastel-active'
-                              : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4]'
+                              : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
                           }`}
                         >
                           {j}
@@ -570,7 +570,7 @@ ${safeJs}
               </>
             ) : (
               <div className="space-y-1.5">
-                <div className="text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+                <div className="text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
                   Columnas (`grid-template-columns`)
                 </div>
                 <div className="grid grid-cols-3 gap-2">
@@ -585,7 +585,7 @@ ${safeJs}
                       className={`py-1.5 rounded-xl border font-mono text-xs font-bold ${
                         gridCols === cols
                           ? 'atlas-pastel-active'
-                          : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4]'
+                          : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
                       }`}
                     >
                       {cols} cols
@@ -596,7 +596,7 @@ ${safeJs}
             )}
 
             <div className="space-y-1.5">
-              <div className="text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+              <div className="text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
                 align-items (eje cruzado)
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -611,7 +611,7 @@ ${safeJs}
                     className={`py-1.5 px-2 rounded-xl border font-mono text-xs font-bold ${
                       align === a
                         ? 'atlas-pastel-active'
-                        : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4]'
+                        : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
                     }`}
                   >
                     {a}
@@ -622,7 +622,7 @@ ${safeJs}
 
             <div className="grid grid-cols-2 gap-3 pt-1">
               <label className="space-y-1">
-                <span className="flex justify-between text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+                <span className="flex justify-between text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
                   <span>gap</span>
                   <span className="font-mono">{gapPx}px</span>
                 </span>
@@ -633,12 +633,12 @@ ${safeJs}
                   step={4}
                   value={gapPx}
                   onChange={(e) => setGapPx(Number(e.target.value))}
-                  className="w-full accent-[#A78BFA]"
+                  className="w-full accent-[#38BDF8]"
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="flex justify-between text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+                <span className="flex justify-between text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
                   <span>Cajas</span>
                   <span className="font-mono">{boxCount}</span>
                 </span>
@@ -658,7 +658,7 @@ ${safeJs}
           {/* Live Animated Container + Copyable CSS */}
           <div className="lg:col-span-7 space-y-4">
             <div
-              className="rounded-2xl border-2 border-dashed border-[#C4B5FD] dark:border-[#3A4370] bg-[#F9F6FF] dark:bg-[#0B1120] p-4 min-h-[240px]"
+              className="rounded-2xl border border-dashed border-[#93C5FD] dark:border-[#2B4068] bg-[#F8FAFC] dark:bg-[#0B1120] p-4 min-h-[240px]"
               style={{
                 display: displayMode,
                 flexDirection: displayMode === 'flex' ? flexDir : undefined,
@@ -677,8 +677,8 @@ ${safeJs}
                   transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                   className={`rounded-xl px-4 py-3 font-mono text-sm font-extrabold flex items-center justify-center shadow-xs ${
                     idx % 2 === 0
-                      ? 'bg-gradient-to-br from-[#E6D3FF] to-[#D6BCFA] text-[#181432]'
-                      : 'bg-gradient-to-br from-[#E0F2FE] to-[#38BDF8] text-[#181432]'
+                      ? 'bg-gradient-to-br from-[#E0F2FE] to-[#D6BCFA] text-[#0F172A]'
+                      : 'bg-gradient-to-br from-[#E0F2FE] to-[#38BDF8] text-[#0F172A]'
                   }`}
                   style={{
                     minWidth: displayMode === 'flex' ? '72px' : undefined,
@@ -690,7 +690,7 @@ ${safeJs}
               ))}
             </div>
 
-            <div className="rounded-2xl border border-[#3B3062] bg-[#0B1120] p-4 space-y-2.5">
+            <div className="rounded-2xl border border-[#233252] bg-[#0B1120] p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-mono font-bold text-[#38BDF8]">
                   CSS exacto generado
@@ -729,7 +729,7 @@ ${safeJs}
             playSound('step');
             onOpenModule(labMeta.moduleId);
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C6CF6] dark:text-[#38BDF8] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] hover:underline"
         >
           <BookOpen className="w-3.5 h-3.5" />
           Ver explicación ({labMeta.moduleLabel})

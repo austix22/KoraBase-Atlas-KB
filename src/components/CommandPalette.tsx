@@ -198,7 +198,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#110D26]/55 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#0F172A]/55 backdrop-blur-xs"
           />
 
           <motion.div
@@ -206,11 +206,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.16 }}
-            className="relative z-10 w-full max-w-[640px] rounded-3xl border border-[#DDD2FA] dark:border-[#494178] bg-[#FFFFFF] dark:bg-[#141C35] shadow-2xl overflow-hidden"
+            className="relative z-10 w-full max-w-[640px] rounded-2xl border border-[#CBD5E1] dark:border-[#2A3B5E] bg-[#FFFFFF] dark:bg-[#111A2E] shadow-2xl overflow-hidden"
           >
-            <div className="h-1 w-full atlas-pastel-bar" />
             <div className="flex items-center gap-3 px-5 py-4 border-b border-[#D6E4F5] dark:border-[#233252]">
-              <Search className="w-5 h-5 text-[#7C6CF6] dark:text-[#A78BFA] shrink-0" />
+              <Search className="w-5 h-5 text-[#0284C7] dark:text-[#38BDF8] shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -221,13 +220,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   if (e.key === 'Enter' && results[0]) results[0].action();
                 }}
                 placeholder="Buscar lecciones, tecnologías (React, Kafka, Docker, OWASP), retos..."
-                className="w-full bg-transparent text-base font-medium text-[#181432] dark:text-[#F8FAFC] placeholder:text-[#6B628F] dark:placeholder:text-[#98A4C7] focus:outline-none"
+                className="w-full bg-transparent text-base font-medium text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#98A4C7] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Cerrar buscador"
-                className="p-1.5 rounded-xl text-[#4A4370] dark:text-[#C5CEEA] hover:bg-[#F5F1FF] dark:hover:bg-[#1E274E]"
+                className="p-1.5 rounded-xl text-[#475569] dark:text-[#CBD5E1] hover:bg-[#F0F9FF] dark:hover:bg-[#1B2C4E]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -235,7 +234,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
             <div className="max-h-[56vh] overflow-y-auto p-2.5">
               {results.length === 0 ? (
-                <div className="py-10 text-center text-base font-medium text-[#4A4370] dark:text-[#C5CEEA]">
+                <div className="py-10 text-center text-base font-medium text-[#475569] dark:text-[#C5CEEA]">
                   Sin resultados para “{query}”. Prueba con “SQL”, “Kafka”, “Docker”, “OWASP” o “RAG”.
                 </div>
               ) : (
@@ -245,36 +244,36 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       <button
                         type="button"
                         onClick={item.action}
-                        className="w-full text-left px-3.5 py-3 rounded-2xl hover:bg-gradient-to-r hover:from-[#F6F1FF] hover:to-[#E0F2FE] dark:hover:from-[#1D244A] dark:hover:to-[#172B4A] flex items-center justify-between gap-3 transition-colors group"
+                        className="w-full text-left px-3.5 py-3 rounded-xl hover:bg-[#F0F9FF] dark:hover:bg-[#162744] flex items-center justify-between gap-3 transition-colors group"
                       >
                         <div className="flex items-start gap-3 min-w-0">
                           <span className="mt-0.5 shrink-0">
                             {item.kind === 'Lección' ? (
                               <Compass className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                             ) : item.kind === 'Tecnología' ? (
-                              <Layers className="w-4 h-4 text-[#7C6CF6] dark:text-[#38BDF8]" />
+                              <Layers className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                             ) : item.kind === 'Reto' ? (
-                              <FlaskConical className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA]" />
+                              <FlaskConical className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                             ) : item.kind === 'Enciclopedia' ? (
-                              <BookOpen className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA]" />
+                              <BookOpen className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                             ) : (
                               <Terminal className="w-4 h-4 text-[#55967F] dark:text-[#9EE6CA]" />
                             )}
                           </span>
                           <div className="min-w-0">
                             <div
-                              className={`text-[15px] font-bold text-[#181432] dark:text-[#F8FAFC] leading-snug ${
+                              className={`text-[15px] font-bold text-[#0F172A] dark:text-[#F8FAFC] leading-snug ${
                                 item.kind === 'Comando' ? 'font-mono text-sm' : ''
                               }`}
                             >
                               {item.title}
                             </div>
-                            <div className="text-sm font-medium text-[#4A4370] dark:text-[#C5CEEA] truncate">
+                            <div className="text-sm font-medium text-[#475569] dark:text-[#C5CEEA] truncate">
                               {item.kind} · {item.subtitle}
                             </div>
                           </div>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#7C6CF6] dark:text-[#38BDF8] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
                       </button>
                     </li>
                   ))}
@@ -282,7 +281,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               )}
             </div>
 
-            <div className="px-5 py-3 border-t border-[#D6E4F5] dark:border-[#233252] bg-gradient-to-r from-[#F7F2FF] to-[#E0F2FE] dark:from-[#101730] dark:to-[#10203A] flex items-center justify-between text-xs font-semibold text-[#4A4370] dark:text-[#C5CEEA]">
+            <div className="px-5 py-3 border-t border-[#D6E4F5] dark:border-[#233252] bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] dark:from-[#101730] dark:to-[#10203A] flex items-center justify-between text-xs font-semibold text-[#475569] dark:text-[#C5CEEA]">
               <span>Navega lecciones, retos y atlas sin conexión</span>
               <span className="font-mono">Enter abrir · Esc cerrar</span>
             </div>

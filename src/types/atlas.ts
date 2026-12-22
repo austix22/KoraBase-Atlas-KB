@@ -172,6 +172,134 @@ export interface LessonChallengeStep {
   };
 }
 
+export interface DeepReadingSubsection {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bulletPoints?: Array<{ title: string; detail: string }>;
+  callout?: {
+    label: string;
+    tone: 'info' | 'warning' | 'architecture';
+    body: string;
+  };
+  comparisonTable?: {
+    caption: string;
+    headers: string[];
+    rows: string[][];
+  };
+  diagramSnippet?: {
+    title: string;
+    code: string;
+  };
+}
+
+export interface DeepDeskTraceRow {
+  step: string;
+  instruction: string;
+  values: Record<string, string>;
+  note: string;
+}
+
+export interface DeepWorkedExample {
+  id: string;
+  badge: string;
+  level: 'Simple' | 'Intermedio' | 'Intermedio · Caso borde';
+  title: string;
+  statement: string;
+  analysis: {
+    inputs: string[];
+    outputs: string[];
+    constraints: string[];
+  };
+  pseudocode: string;
+  traceTitle: string;
+  traceColumns: string[];
+  traceRows: DeepDeskTraceRow[];
+  pythonCode: string;
+  javascriptCode: string;
+  engineeringNote: string;
+}
+
+export interface DeepGuidedPracticeStep {
+  stepNumber: 1 | 2 | 3;
+  title: string;
+  goal: string;
+  instructions: string[];
+  promptPlaceholder: string;
+  solutionSummary: string;
+  solutionPseudocode?: string;
+  solutionPython?: string;
+  solutionJavascript?: string;
+  solutionTrace?: {
+    columns: string[];
+    rows: DeepDeskTraceRow[];
+  };
+}
+
+export interface DeepGuidedPractice {
+  title: string;
+  scenario: string;
+  contextDetails: string[];
+  steps: DeepGuidedPracticeStep[];
+}
+
+export interface DeepIndependentProblem {
+  id: string;
+  number: 1 | 2;
+  title: string;
+  difficulty: string;
+  statement: string;
+  requirements: string[];
+  ioExamples: Array<{
+    label: string;
+    input: string;
+    expectedOutput: string;
+    note?: string;
+  }>;
+  evaluationCriteria: string[];
+  starterScratchpad: Record<'pseudocode' | 'python' | 'javascript', string>;
+}
+
+export interface DeepReasoningQuestion {
+  id: string;
+  number: 1 | 2 | 3;
+  title: string;
+  scenario: string;
+  codeSnippet?: string;
+  question: string;
+  options: Array<{
+    id: string;
+    label: string;
+    isCorrect: boolean;
+  }>;
+  detailedFeedback: {
+    diagnosis: string;
+    whyItFails: string;
+    howToFix: string;
+    fixedSnippet?: string;
+  };
+}
+
+export interface DeepChapterContent {
+  chapterTag: string;
+  estimatedMinutes: string;
+  learningObjectives: string[];
+  reading: {
+    intro: string;
+    subsections: DeepReadingSubsection[];
+  };
+  workedExamples: DeepWorkedExample[];
+  guidedPractice: DeepGuidedPractice;
+  independentPractice: {
+    intro: string;
+    problems: DeepIndependentProblem[];
+  };
+  reasoningQuestions: {
+    intro: string;
+    questions: DeepReasoningQuestion[];
+  };
+}
+
 export interface LessonContent {
   analogy: LessonAnalogyStep;
   pseudocode: LessonPseudocodeStep;
@@ -186,6 +314,7 @@ export interface LessonUnit {
   shortSummary: string;
   durationMin: number;
   content: LessonContent;
+  deepChapter?: DeepChapterContent;
 }
 
 export interface OpenReadingReference {
@@ -194,6 +323,67 @@ export interface OpenReadingReference {
   note: string;
   license?: string;
   url?: string;
+  type?: 'Curso universitario' | 'Libro abierto' | 'Documentación oficial' | 'Currículo abierto' | 'Guía técnica';
+}
+
+export interface CourseWeekUnit {
+  weekLabel: string;
+  focusTitle: string;
+  hoursTarget: number;
+  objectives: string[];
+  practiceDeliverable: string;
+}
+
+export interface CoursePracticeProject {
+  id: string;
+  level: 'Práctica guiada' | 'Problema intermedio' | 'Proyecto integrador';
+  estimatedHours: string;
+  title: string;
+  scenario: string;
+  requirements: string[];
+  edgeCases: string[];
+  evaluationRubric: string[];
+}
+
+export interface CourseBlueprint {
+  moduleId: string;
+  estimatedHours: number;
+  recommendedWeeks: string;
+  hoursBreakdown: {
+    theory: number;
+    guidedPractice: number;
+    projectsAndLabs: number;
+  };
+  prerequisites: string[];
+  learningOutcomes: string[];
+  deepEngineeringContext: {
+    whyItMatters: string;
+    commonPitfalls: string[];
+    industryStandard: string;
+  };
+  weeklyPlan: CourseWeekUnit[];
+  practiceProjects: CoursePracticeProject[];
+  openReferences: OpenReadingReference[];
+}
+
+export interface StudyPlanPhase {
+  title: string;
+  stageNumbers: Array<1 | 2 | 3 | 4 | 5>;
+  moduleIds: string[];
+  milestoneDeliverable: string;
+  focusTip: string;
+}
+
+export interface StudyPlanPreset {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  idealFor: string;
+  hoursPerWeek: number;
+  weeklyRhythm: string;
+  dailySessionStructure: string;
+  phases: StudyPlanPhase[];
 }
 
 export interface CurriculumModule {
@@ -204,6 +394,8 @@ export interface CurriculumModule {
   shortDescription: string;
   area: Exclude<CurriculumArea, 'Todos'>;
   durationMin: number;
+  estimatedHours?: number;
+  recommendedWeeks?: string;
   levelLabel: 'Inicial' | 'Intermedio' | 'Avanzado' | 'Producción';
   tags: string[];
   hasFullInteractiveLesson: boolean;

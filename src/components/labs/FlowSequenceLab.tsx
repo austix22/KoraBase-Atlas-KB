@@ -544,15 +544,15 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
       {/* Header & Mode Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {labMeta.title}
           </h2>
-          <p className="text-sm sm:text-[15px] text-[#4A4370] dark:text-[#C5CEEA]">
+          <p className="text-sm sm:text-[15px] text-[#475569] dark:text-[#C5CEEA]">
             {tpl.shortDesc}
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F6F2FF] dark:bg-[#18132C] border border-[#D6E4F5] dark:border-[#233252] self-start lg:self-auto">
+        <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#D6E4F5] dark:border-[#233252] self-start lg:self-auto">
           {[
             { id: 'flujo' as const, label: 'Flujo lógico', icon: GitBranch },
             { id: 'secuencia' as const, label: 'Secuencia (3 capas)', icon: Layers },
@@ -572,8 +572,8 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                 }}
                 className={`relative px-3.5 py-2 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap ${
                   active
-                    ? 'text-[#181432]'
-                    : 'text-[#3F3868] dark:text-[#C5CEEA] hover:text-[#181432] dark:hover:text-white'
+                    ? 'text-[#0F172A]'
+                    : 'text-[#334155] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
                 }`}
               >
                 {active && (
@@ -602,7 +602,7 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
               className={`px-3.5 py-2 rounded-xl border text-sm font-bold transition-all whitespace-nowrap ${
                 templateId === item.id
                   ? 'atlas-pastel-active'
-                  : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA]'
+                  : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8]'
               }`}
             >
               {item.label}
@@ -611,22 +611,21 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.97 }}
             onClick={handleToggleAuto}
             className="atlas-pastel-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-extrabold whitespace-nowrap"
           >
             {autoRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             {autoRunning ? 'Pausar' : 'Ejecutar paso a paso'}
-          </motion.button>
+          </button>
 
           <button
             type="button"
             onClick={handleStepNext}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] text-sm font-bold text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-bold text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8] whitespace-nowrap"
           >
-            <SkipForward className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA]" />
+            <SkipForward className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
             Paso ({stepIdx >= 0 ? stepIdx + 1 : 0}/{totalSteps})
           </button>
 
@@ -635,7 +634,7 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
             onClick={handleReset}
             aria-label="Reiniciar recorrido"
             title="Reiniciar"
-            className="p-2 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#4A4370] dark:text-[#C5CEEA] hover:border-[#A78BFA]"
+            className="p-2 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#475569] dark:text-[#C5CEEA] hover:border-[#38BDF8]"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -643,9 +642,9 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
       </div>
 
       {/* Live Editable Rule Controls */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-[#D6E4F5] dark:border-[#3B3062] bg-[#F5F9FF] dark:bg-[#0D1528] p-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0D1528] p-4">
         <label className="space-y-1">
-          <span className="block text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+          <span className="block text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
             {tpl.inputLabel} {tpl.unit ? `(${tpl.unit})` : ''}
           </span>
           <input
@@ -655,12 +654,12 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
               onMarkTried('flujo');
               setInputNum(Number(e.target.value) || 0);
             }}
-            className="w-full px-3 py-2 rounded-xl border border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] font-mono text-sm font-bold text-[#181432] dark:text-[#F8FAFC] focus:outline-none focus:border-[#A78BFA]"
+            className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] font-mono text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8]"
           />
         </label>
 
         <label className="space-y-1">
-          <span className="block text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+          <span className="block text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
             {tpl.thresholdLabel} {tpl.unit ? `(${tpl.unit})` : ''}
           </span>
           <input
@@ -670,13 +669,13 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
               onMarkTried('flujo');
               setThreshold(Number(e.target.value) || 0);
             }}
-            className="w-full px-3 py-2 rounded-xl border border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] font-mono text-sm font-bold text-[#181432] dark:text-[#F8FAFC] focus:outline-none focus:border-[#A78BFA]"
+            className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] font-mono text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8]"
           />
         </label>
 
         {tpl.textLabel && (
           <label className="space-y-1">
-            <span className="block text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA]">
+            <span className="block text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
               {tpl.textLabel}
             </span>
             <input
@@ -686,7 +685,7 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                 onMarkTried('flujo');
                 setTextVal(e.target.value);
               }}
-              className="w-full px-3 py-2 rounded-xl border border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] font-mono text-sm font-medium text-[#181432] dark:text-[#F8FAFC] focus:outline-none focus:border-[#A78BFA]"
+              className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] font-mono text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8]"
             />
           </label>
         )}
@@ -704,7 +703,7 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
             className={`w-full px-3.5 py-2.5 rounded-xl border text-sm font-bold transition-all text-left flex items-center justify-between ${
               flagVal
                 ? 'atlas-pastel-active'
-                : 'border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] text-[#332D57] dark:text-[#D5DDF4]'
+                : 'border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
             }`}
           >
             <span className="truncate">{tpl.toggleLabel}</span>
@@ -812,14 +811,14 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                   className={
                     isNodeActive('entrada')
                       ? 'fill-[#FFF0F6] dark:fill-[#2D1F42] stroke-[#0EA5E9]'
-                      : 'fill-white dark:fill-[#16213B] stroke-[#C4B5FD] dark:stroke-[#39426C]'
+                      : 'fill-white dark:fill-[#16213B] stroke-[#7DD3FC] dark:stroke-[#263659]'
                   }
                   strokeWidth={isNodeActive('entrada') ? 3 : 1.75}
                 />
-                <text x="80" y="128" textAnchor="middle" className="fill-[#7C6CF6] dark:fill-[#A78BFA] text-[13px] font-bold">
+                <text x="80" y="128" textAnchor="middle" className="fill-[#0284C7] dark:fill-[#38BDF8] text-[13px] font-bold">
                   ENTRADA
                 </text>
-                <text x="80" y="150" textAnchor="middle" className="fill-[#181432] dark:fill-[#F8FAFC] text-[13.5px] font-mono font-bold">
+                <text x="80" y="150" textAnchor="middle" className="fill-[#0F172A] dark:fill-[#F8FAFC] text-[13.5px] font-mono font-bold">
                   {tpl.unit ? `${tpl.unit}${inputNum}` : textVal.slice(0, 12)}
                 </text>
               </g>
@@ -830,15 +829,15 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                   points="285,78 366,135 285,192 204,135"
                   className={
                     isNodeActive('condicion')
-                      ? 'fill-[#F0E6FF] dark:fill-[#2C245B] stroke-[#C084FC]'
-                      : 'fill-white dark:fill-[#16213B] stroke-[#C4B5FD] dark:stroke-[#39426C]'
+                      ? 'fill-[#F0E6FF] dark:fill-[#2C245B] stroke-[#38BDF8]'
+                      : 'fill-white dark:fill-[#16213B] stroke-[#7DD3FC] dark:stroke-[#263659]'
                   }
                   strokeWidth={isNodeActive('condicion') ? 3 : 1.75}
                 />
-                <text x="285" y="128" textAnchor="middle" className="fill-[#7C6CF6] dark:fill-[#A78BFA] text-[12.5px] font-bold">
+                <text x="285" y="128" textAnchor="middle" className="fill-[#0284C7] dark:fill-[#38BDF8] text-[12.5px] font-bold">
                   ¿CONDICIÓN?
                 </text>
-                <text x="285" y="148" textAnchor="middle" className="fill-[#181432] dark:fill-[#F8FAFC] text-[12.5px] font-mono font-bold">
+                <text x="285" y="148" textAnchor="middle" className="fill-[#0F172A] dark:fill-[#F8FAFC] text-[12.5px] font-mono font-bold">
                   {evaluation.conditionText.slice(0, 18)}
                 </text>
               </g>
@@ -861,7 +860,7 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                 <text x="441" y="45" textAnchor="middle" className="fill-[#498A73] dark:fill-[#9EE6CA] text-[12.5px] font-bold">
                   PROCESO (SÍ)
                 </text>
-                <text x="441" y="66" textAnchor="middle" className="fill-[#181432] dark:fill-[#F8FAFC] text-[13px] font-mono font-bold">
+                <text x="441" y="66" textAnchor="middle" className="fill-[#0F172A] dark:fill-[#F8FAFC] text-[13px] font-mono font-bold">
                   {evaluation.yesText}
                 </text>
               </g>
@@ -884,7 +883,7 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                 <text x="441" y="211" textAnchor="middle" className="fill-[#B55C76] dark:fill-[#FFB8CC] text-[12.5px] font-bold">
                   PROCESO (SINO)
                 </text>
-                <text x="441" y="232" textAnchor="middle" className="fill-[#181432] dark:fill-[#F8FAFC] text-[13px] font-mono font-bold">
+                <text x="441" y="232" textAnchor="middle" className="fill-[#0F172A] dark:fill-[#F8FAFC] text-[13px] font-mono font-bold">
                   {evaluation.noText}
                 </text>
               </g>
@@ -907,7 +906,7 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                 <text x="615" y="128" textAnchor="middle" className="fill-[#0284C7] dark:fill-[#38BDF8] text-[12.5px] font-bold">
                   SALIDA
                 </text>
-                <text x="615" y="149" textAnchor="middle" className="fill-[#181432] dark:fill-[#F8FAFC] text-[12.5px] font-mono font-bold">
+                <text x="615" y="149" textAnchor="middle" className="fill-[#0F172A] dark:fill-[#F8FAFC] text-[12.5px] font-mono font-bold">
                   {evaluation.outputText.slice(0, 15)}
                 </text>
               </g>
@@ -919,7 +918,7 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
               <div className="grid grid-cols-3 gap-3 text-center">
                 {[
                   { id: 'frontend', label: 'Frontend (Navegador)', accent: 'text-[#0284C7] dark:text-[#38BDF8]' },
-                  { id: 'api', label: 'API Backend', accent: 'text-[#7C6CF6] dark:text-[#A78BFA]' },
+                  { id: 'api', label: 'API Backend', accent: 'text-[#0284C7] dark:text-[#38BDF8]' },
                   { id: 'db', label: 'Base de Datos (SQL)', accent: 'text-[#498A73] dark:text-[#9EE6CA]' },
                 ].map((actor) => {
                   const involved =
@@ -972,11 +971,11 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                       }`}
                     >
                       <div className={`${marginClass} space-y-1.5`}>
-                        <div className="flex items-center justify-between gap-2 text-xs font-mono font-bold text-[#181432] dark:text-[#F8FAFC]">
+                        <div className="flex items-center justify-between gap-2 text-xs font-mono font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                           <span>
                             {i + 1}. {step.label}
                           </span>
-                          <span className="text-xs text-[#7C6CF6] dark:text-[#A78BFA]">
+                          <span className="text-xs text-[#0284C7] dark:text-[#38BDF8]">
                             {rightToLeft ? '← respuesta' : 'petición →'}
                           </span>
                         </div>
@@ -1004,9 +1003,9 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
         </div>
 
         {/* Live Data Traveling Inspector */}
-        <div className="lg:col-span-4 rounded-2xl border border-[#DDD2FA] dark:border-[#39426C] bg-gradient-to-br from-[#FAF7FF] to-[#F0F9FF] dark:from-[#151D3B] dark:to-[#10243E] p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-4 rounded-2xl border border-[#CBD5E1] dark:border-[#263659] bg-[#F8FAFC] dark:bg-[#0F192E] p-5 flex flex-col justify-between gap-4">
           <div className="space-y-3">
-            <div className="text-xs font-mono font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+            <div className="text-xs font-mono font-bold text-[#0284C7] dark:text-[#38BDF8]">
               Dato viajando en este instante
             </div>
 
@@ -1019,13 +1018,13 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                   exit={{ opacity: 0, y: -4 }}
                   className="space-y-3"
                 >
-                  <div className="text-base font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+                  <div className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                     {activeFlowStep ? activeFlowStep.title : `${stepIdx + 1}. ${activeSeqStep?.label}`}
                   </div>
                   <div className="rounded-xl bg-[#0B1120] border border-[#233252] p-3 font-mono text-xs leading-relaxed text-[#38BDF8] break-words">
                     {activeFlowStep ? activeFlowStep.payload : activeSeqStep?.payload}
                   </div>
-                  <p className="text-sm leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+                  <p className="text-sm leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                     {activeFlowStep ? activeFlowStep.explanation : activeSeqStep?.explanation}
                   </p>
                 </motion.div>
@@ -1036,13 +1035,13 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                   animate={{ opacity: 1 }}
                   className="space-y-2.5"
                 >
-                  <div className="text-base font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+                  <div className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                     Listo para ejecutar
                   </div>
-                  <p className="text-sm leading-relaxed text-[#4A4370] dark:text-[#C5CEEA]">
+                  <p className="text-sm leading-relaxed text-[#475569] dark:text-[#C5CEEA]">
                     Edita los valores arriba y pulsa <strong>Ejecutar paso a paso</strong> para ver qué dato exacto entra, qué rama se ilumina y qué respuesta sale.
                   </p>
-                  <div className="rounded-xl bg-white/80 dark:bg-[#18132C] border border-[#D6E4F5] dark:border-[#233252] p-3 font-mono text-xs text-[#181432] dark:text-[#E2E8F0]">
+                  <div className="rounded-xl bg-white/80 dark:bg-[#0F172A] border border-[#D6E4F5] dark:border-[#233252] p-3 font-mono text-xs text-[#0F172A] dark:text-[#E2E8F0]">
                     Resultado previsto: <strong>{evaluation.outputText}</strong>
                   </div>
                 </motion.div>
@@ -1051,7 +1050,7 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
           </div>
 
           <div className="pt-3 border-t border-[#D6E4F5] dark:border-[#233252] flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[#4A4370] dark:text-[#A9B6DB]">
+            <span className="text-xs font-semibold text-[#475569] dark:text-[#A9B6DB]">
               ¿Quieres la teoría completa?
             </span>
             <button
@@ -1060,7 +1059,7 @@ export const FlowSequenceLab: React.FC<LabCommonProps> = ({
                 playSound('step');
                 onOpenModule(labMeta.moduleId);
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C6CF6] dark:text-[#38BDF8] hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] hover:underline whitespace-nowrap"
             >
               <BookOpen className="w-3.5 h-3.5" />
               Ver explicación ({labMeta.moduleLabel})

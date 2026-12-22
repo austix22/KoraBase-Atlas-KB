@@ -25,6 +25,9 @@ import { CodeLanguage, CurriculumModule, LessonUnit } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { useI18n } from '../lib/i18n';
 import { ModuleVideoResourcesPanel } from './VideoResourcesPanel';
+import { DeepChapterReader } from './DeepChapterReader';
+import { CourseSyllabusPanel } from './CourseSyllabusPanel';
+import { getCourseBlueprint } from '../data/courseBlueprints';
 
 interface LessonStudioProps {
   module: CurriculumModule;
@@ -95,6 +98,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
   const [step, setStep] = useState<number>(Math.min(4, Math.max(1, initialStep)));
   const [mobileIndexOpen, setMobileIndexOpen] = useState(false);
+  const [studioTab, setStudioTab] = useState<'lecciones' | 'programa'>('lecciones');
+  const courseBlueprint = useMemo(() => getCourseBlueprint(module.id), [module.id]);
 
   // Interactive values shared across steps 1–3
   const defaultValues = useMemo(() => {
@@ -160,6 +165,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
     setLevel3Validation(null);
     setSolvedLevels({ 1: false, 2: false, 3: false });
     setShowProTip(false);
+    setStudioTab('lecciones');
   }, [activeLesson.id]);
 
   // Sync starter code when user switches preferred language
@@ -365,7 +371,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 onClick={() => updateControl('comoTexto', true)}
                 className={`px-3 py-1 rounded-md text-xs font-medium ${
                   comoTexto
-                    ? 'bg-[#0F172A] text-white dark:bg-[#C084FC] dark:text-[#0B1120] font-semibold'
+                    ? 'bg-[#0F172A] text-white dark:bg-[#38BDF8] dark:text-[#0B1120] font-semibold'
                     : 'text-[#475569] dark:text-[#94A3B8]'
                 }`}
               >
@@ -396,14 +402,14 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             <div
               className={`rounded-xl border p-3.5 ${
                 comoTexto
-                  ? 'border-[#C084FC]/60 bg-[#C084FC]/10'
+                  ? 'border-[#38BDF8]/60 bg-[#38BDF8]/10'
                   : 'border-[#9EE6CA]/60 bg-[#9EE6CA]/10'
               }`}
             >
               <div
                 className={`text-xs font-mono font-semibold ${
                   comoTexto
-                    ? 'text-[#7E22CE] dark:text-[#C084FC]'
+                    ? 'text-[#7E22CE] dark:text-[#38BDF8]'
                     : 'text-[#55967F] dark:text-[#9EE6CA]'
                 }`}
               >
@@ -915,32 +921,32 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   </div>
                 )}
                 <div>else<span className="text-[#0EA5E9] font-bold">:</span></div>
-                <div className={!hot ? 'bg-[#C084FC]/15 rounded px-1' : 'opacity-50 px-1'}>
+                <div className={!hot ? 'bg-[#38BDF8]/15 rounded px-1' : 'opacity-50 px-1'}>
                   <span className="text-[#94A3B8]">····</span>aviso = &quot;Clima moderado&quot;
                 </div>
               </pre>
             </div>
 
             <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111A2E] p-3.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-[#9333EA] dark:text-[#C084FC] mb-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8] mb-2">
                 <span>JavaScript · Bloques con llaves</span>
                 <span className="font-mono">{'{ }'} y ;</span>
               </div>
               <pre className="font-mono text-xs leading-6 text-[#0F172A] dark:text-[#F1F5F9] overflow-x-auto">
-                <div>if (temperatura &gt;= 28) <span className="text-[#C084FC] font-bold">{'{'}</span></div>
+                <div>if (temperatura &gt;= 28) <span className="text-[#38BDF8] font-bold">{'{'}</span></div>
                 <div className={hot ? 'bg-[#0EA5E9]/10 rounded px-1' : 'opacity-50 px-1'}>
-                  {'  '}aviso = &quot;Alerta de calor&quot;<span className="text-[#C084FC]">;</span>
+                  {'  '}aviso = &quot;Alerta de calor&quot;<span className="text-[#38BDF8]">;</span>
                 </div>
                 {consejo && (
                   <div className={hot ? 'bg-[#0EA5E9]/10 rounded px-1' : 'opacity-50 px-1'}>
-                    {'  '}consejo = &quot;Lleva agua&quot;<span className="text-[#C084FC]">;</span>
+                    {'  '}consejo = &quot;Lleva agua&quot;<span className="text-[#38BDF8]">;</span>
                   </div>
                 )}
-                <div><span className="text-[#C084FC] font-bold">{'}'}</span> else <span className="text-[#C084FC] font-bold">{'{'}</span></div>
-                <div className={!hot ? 'bg-[#C084FC]/15 rounded px-1' : 'opacity-50 px-1'}>
-                  {'  '}aviso = &quot;Clima moderado&quot;<span className="text-[#C084FC]">;</span>
+                <div><span className="text-[#38BDF8] font-bold">{'}'}</span> else <span className="text-[#38BDF8] font-bold">{'{'}</span></div>
+                <div className={!hot ? 'bg-[#38BDF8]/15 rounded px-1' : 'opacity-50 px-1'}>
+                  {'  '}aviso = &quot;Clima moderado&quot;<span className="text-[#38BDF8]">;</span>
                 </div>
-                <div><span className="text-[#C084FC] font-bold">{'}'}</span></div>
+                <div><span className="text-[#38BDF8] font-bold">{'}'}</span></div>
               </pre>
             </div>
           </div>
@@ -1297,7 +1303,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 className="flex items-center justify-between rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111A2E] px-3.5 py-2.5"
               >
                 <div>
-                  <div className="font-mono text-xs font-semibold text-[#9333EA] dark:text-[#C084FC]">
+                  <div className="font-mono text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8]">
                     {pair.k}
                   </div>
                   <div className="text-xs text-[#475569] dark:text-[#94A3B8]">{pair.t}</div>
@@ -1350,8 +1356,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
               </span>
             </div>
 
-            <div className="rounded-xl border border-dashed border-[#C084FC] bg-[#C084FC]/10 p-3.5">
-              <div className="text-xs font-semibold text-[#9333EA] dark:text-[#C084FC]">
+            <div className="rounded-xl border border-dashed border-[#38BDF8] bg-[#38BDF8]/10 p-3.5">
+              <div className="text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8]">
                 Cuarto privado: calcularImpuesto(100) — Ámbito Local
               </div>
               <div className="mt-1.5 font-mono text-xs text-[#0F172A] dark:text-[#F1F5F9]">
@@ -1581,14 +1587,20 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
           {t.lessonBackToRoute}
         </button>
 
-        <div className="flex items-center gap-2 text-xs text-[#475569] dark:text-[#94A3B8]">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#475569] dark:text-[#94A3B8]">
           <span>
-            Etapa {module.stageNumber} · Módulo {module.stageNumber}.{module.orderInStage}
+            Etapa {module.stageNumber} · Curso {module.stageNumber}.{module.orderInStage}
           </span>
           <span aria-hidden="true">·</span>
           <span>{module.area}</span>
-          <span aria-hidden="true">·</span>
-          <span className="tabular-nums">{activeLesson.durationMin} min</span>
+          {courseBlueprint && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono font-bold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
+                {courseBlueprint.estimatedHours} h ({courseBlueprint.recommendedWeeks})
+              </span>
+            </>
+          )}
           {isCompleted && (
             <>
               <span aria-hidden="true">·</span>
@@ -1676,23 +1688,22 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
         {hasMultipleLessons && (
           <aside
             aria-label={`Índice de lecciones de ${module.title}`}
-            className="hidden lg:block lg:w-76 shrink-0 sticky top-20 atlas-card relative overflow-hidden rounded-3xl p-4"
+            className="hidden lg:block lg:w-76 shrink-0 sticky top-20 atlas-card relative overflow-hidden rounded-2xl p-4"
           >
-            <div className="absolute top-0 inset-x-0 h-1.5 atlas-pastel-bar" />
-            <div className="px-2 pt-1 pb-3.5 border-b border-[#D6E4F5] dark:border-[#2A355B]">
-              <div className="text-xs font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+            <div className="px-2 pt-1 pb-3.5 border-b border-[#D6E4F5] dark:border-[#233252]">
+              <div className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
                 Módulo {module.stageNumber}.{module.orderInStage}
               </div>
-              <h2 className="mt-1 text-base font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+              <h2 className="mt-1 text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                 {localizedModuleTitle}
               </h2>
-              <div className="mt-2.5 flex items-center justify-between text-xs font-mono font-bold text-[#4A4370] dark:text-[#C5CEEA] tabular-nums">
+              <div className="mt-2.5 flex items-center justify-between text-xs font-mono font-bold text-[#475569] dark:text-[#C5CEEA] tabular-nums">
                 <span>
                   {moduleDoneCount}/{module.lessons.length} {t.lessonsLabel}
                 </span>
                 <span>{modulePct}%</span>
               </div>
-              <div className="mt-1.5 h-2 w-full rounded-full bg-[#EFE9FD] dark:bg-[#232D54] overflow-hidden">
+              <div className="mt-1.5 h-2 w-full rounded-full bg-[#E2E8F0] dark:bg-[#1E293B] overflow-hidden">
                 <div
                   className="h-full atlas-pastel-bar transition-all duration-300"
                   style={{ width: `${modulePct}%` }}
@@ -1716,14 +1727,14 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     className={`w-full text-left px-3 py-2.5 rounded-2xl text-sm transition-all flex items-start gap-2.5 ${
                       active
                         ? 'atlas-pastel-active font-bold'
-                        : 'text-[#332D57] dark:text-[#D5DDF4] font-medium hover:text-[#181432] dark:hover:text-white hover:bg-[#F6F0FF] dark:hover:bg-[#1B2448]'
+                        : 'text-[#334155] dark:text-[#D5DDF4] font-medium hover:text-[#0F172A] dark:hover:text-white hover:bg-[#F0F9FF] dark:hover:bg-[#1B2448]'
                     }`}
                   >
                     <span
                       className={`font-mono text-xs font-bold tabular-nums shrink-0 mt-0.5 ${
                         active
                           ? 'text-[#3B2E7E]'
-                          : 'text-[#7C6CF6] dark:text-[#A78BFA]'
+                          : 'text-[#0284C7] dark:text-[#38BDF8]'
                       }`}
                     >
                       {unit.order}.
@@ -1740,39 +1751,133 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 );
               })}
             </nav>
+            {courseBlueprint && (
+              <div className="mt-3 pt-3 border-t border-[#D6E4F5] dark:border-[#233252]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSound('toggle');
+                    setStudioTab((prev) => (prev === 'programa' ? 'lecciones' : 'programa'));
+                  }}
+                  className={`btn-tactile-soft w-full px-3 py-2.5 rounded-2xl border text-left text-xs font-extrabold flex items-center justify-between gap-2 ${
+                    studioTab === 'programa'
+                      ? 'atlas-pastel-active'
+                      : 'border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#0D1528] text-[#0F172A] dark:text-[#E2E8F0]'
+                  }`}
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <BookOpen className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0" />
+                    <span className="truncate">Guía semanal y proyectos</span>
+                  </span>
+                  <span className="font-mono text-[#0284C7] dark:text-[#38BDF8] shrink-0">
+                    {courseBlueprint.estimatedHours} h
+                  </span>
+                </button>
+              </div>
+            )}
           </aside>
         )}
 
         {/* Active Lesson Content Column */}
         <div className="flex-1 min-w-0 w-full">
-          <div className="max-w-[700px] mb-6">
+          {/* Course View Switcher: Lesson vs Full Multi-Hour Syllabus & Projects */}
+          {courseBlueprint && (
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div
+                role="tablist"
+                aria-label="Modo de estudio del curso"
+                className="surface-tactile inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl sm:rounded-full"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={studioTab === 'lecciones'}
+                  onClick={() => {
+                    playSound('toggle');
+                    setStudioTab('lecciones');
+                  }}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-colors whitespace-nowrap ${
+                    studioTab === 'lecciones'
+                      ? 'atlas-pastel-active'
+                      : 'text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white'
+                  }`}
+                >
+                  Lección {activeLesson.order} de {module.lessons.length}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={studioTab === 'programa'}
+                  onClick={() => {
+                    playSound('toggle');
+                    setStudioTab('programa');
+                  }}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-colors whitespace-nowrap ${
+                    studioTab === 'programa'
+                      ? 'atlas-pastel-active'
+                      : 'text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white'
+                  }`}
+                >
+                  Guía semanal y {courseBlueprint.practiceProjects.length} proyectos ({courseBlueprint.estimatedHours} h)
+                </button>
+              </div>
+            </div>
+          )}
+
+          {studioTab === 'programa' && courseBlueprint ? (
+            <CourseSyllabusPanel
+              module={module}
+              blueprint={courseBlueprint}
+              onJumpToLessons={() => setStudioTab('lecciones')}
+              playSound={playSound}
+            />
+          ) : (
+            <>
+          <div className="max-w-[720px] mb-6">
             {hasMultipleLessons && (
-              <div className="text-sm font-mono font-bold text-[#7C6CF6] dark:text-[#A78BFA] mb-1.5 tabular-nums">
+              <div className="text-sm font-mono font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1.5 tabular-nums">
                 {activeLesson.order}/{module.lessons.length} · {localizedModuleTitle}
               </div>
             )}
-            <h1 className="text-3xl sm:text-[34px] font-extrabold text-[#181432] dark:text-[#F8FAFC] leading-tight">
+            <h1 className="text-3xl sm:text-[34px] font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
               {hasMultipleLessons
                 ? `${activeLesson.order}. ${activeLesson.title}`
                 : `${module.stageNumber}.${module.orderInStage} ${localizedModuleTitle}`}
             </h1>
-            <p className="mt-2.5 text-base leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+            <p className="mt-2.5 text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
               {activeLesson.shortSummary}
             </p>
           </div>
 
+          {activeLesson.deepChapter ? (
+            <DeepChapterReader
+              key={activeLesson.id}
+              chapter={activeLesson.deepChapter}
+              lessonId={activeLesson.id}
+              isCompleted={isCompleted}
+              isDbActive={isDbActive}
+              onCompleteLesson={onCompleteLesson}
+              nextLessonInModule={nextLessonInModule}
+              onSelectLesson={onSelectLesson}
+              completedLabelDb={t.lessonCompletedDb}
+              completedLabelFree={t.lessonCompletedFree}
+              completeCtaLabel={t.lessonComplete}
+              playSound={playSound}
+            />
+          ) : (
+            <>
           {/* Animated 4-step segmented stepper */}
           <div
             role="tablist"
             aria-label={localizedModuleTitle}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-[#FCFAFF] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] mb-8 shadow-xs"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] mb-8 shadow-xs"
           >
             {localizedSteps.map((item) => {
               const active = step === item.num;
               const visited = step > item.num;
               const labelShort =
                 item.num === 3 && practicalTemplate && t.lessonStep3.includes('Código')
-                  ? '3. Plantilla práctica'
+                  ? '3. Plantilla'
                   : item.short;
               return (
                 <button
@@ -1783,8 +1888,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   onClick={() => goToStep(item.num)}
                   className={`relative px-3.5 py-2.5 rounded-xl text-left transition-colors flex items-center justify-between gap-2 ${
                     active
-                      ? 'text-[#181432] font-bold'
-                      : 'text-[#4A4370] dark:text-[#C5CEEA] font-semibold hover:bg-[#F6F0FF] dark:hover:bg-[#1B2448]'
+                      ? 'text-[#0C4A6E] dark:text-[#F0F9FF] font-bold'
+                      : 'text-[#475569] dark:text-[#C5CEEA] font-semibold hover:bg-[#F0F9FF] dark:hover:bg-[#1B2448]'
                   }`}
                 >
                   {active && (
@@ -1794,7 +1899,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       className="absolute inset-0 rounded-xl atlas-pastel-active"
                     />
                   )}
-                  <span className="relative z-10 text-sm whitespace-nowrap truncate">
+                  <span className="relative z-10 text-sm whitespace-nowrap">
                     {labelShort}
                   </span>
                   {visited && !active && (
@@ -1814,41 +1919,87 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18 }}
-                className="max-w-[700px] space-y-6"
+                className="max-w-[720px] space-y-6"
               >
                 <div className="atlas-card rounded-3xl p-6 sm:p-8">
-                  <div className="text-sm font-bold text-[#7C6CF6] dark:text-[#A78BFA] mb-2">
-                    Paso 1 de 4 · Idea en 1 minuto (Analogía)
+                  <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-2">
+                    Paso 1 de 4 · Fundamento conceptual y contexto de ingeniería
                   </div>
-                  <h2 className="text-2xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+                  <h2 className="text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                     {lessonContent.analogy.title}
                   </h2>
-                  <p className="mt-4 text-base leading-[1.75] text-[#262044] dark:text-[#E2E8F0]">
+                  <p className="mt-4 text-base leading-[1.78] text-[#1E293B] dark:text-[#E2E8F0]">
                     {lessonContent.analogy.everydayStory}
                   </p>
 
                   <div className="mt-6">{renderAnalogyDiagram()}</div>
 
-                  <div className="mt-6 rounded-2xl border border-[#DDD2FA] dark:border-[#39366B] bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] dark:from-[#211E47] dark:to-[#10243E] p-4 flex items-start gap-3">
-                    <Lightbulb className="w-5 h-5 text-[#7C6CF6] dark:text-[#A78BFA] shrink-0 mt-0.5" />
-                    <p className="text-[15px] leading-relaxed text-[#181432] dark:text-[#F8FAFC]">
-                      <strong className="font-bold">Idea clave: </strong>
+                  <div className="mt-6 rounded-2xl border border-[#CBD5E1] dark:border-[#233252] bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] dark:from-[#122642] dark:to-[#10243E] p-4 flex items-start gap-3">
+                    <Lightbulb className="w-5 h-5 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5" />
+                    <p className="text-[15px] leading-relaxed text-[#0F172A] dark:text-[#F8FAFC]">
+                      <strong className="font-bold">Principio clave de ingeniería: </strong>
                       {lessonContent.analogy.takeaway}
                     </p>
                   </div>
+
+                  {courseBlueprint && (
+                    <div className="mt-6 pt-6 border-t border-[#DCE7F5] dark:border-[#233252] space-y-4">
+                      <div>
+                        <h3 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                          Cómo se aplica en proyectos reales de producción
+                        </h3>
+                        <p className="mt-1.5 text-[15px] leading-[1.72] text-[#334155] dark:text-[#CBD5E1]">
+                          {courseBlueprint.deepEngineeringContext.whyItMatters}
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+                          <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Estándar profesional: </strong>
+                          {courseBlueprint.deepEngineeringContext.industryStandard}
+                        </p>
+                      </div>
+
+                      <div className="rounded-2xl border border-[#F3DFC1] dark:border-[#3D2E1D] bg-[#FFFBF5] dark:bg-[#1A150F] p-4 space-y-2">
+                        <div className="text-xs font-extrabold uppercase tracking-wide text-[#C2410C] dark:text-[#FDBA74] flex items-center gap-1.5">
+                          <AlertTriangle className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C]" />
+                          Errores frecuentes que debes vigilar al practicar
+                        </div>
+                        <ul className="space-y-1.5">
+                          {courseBlueprint.deepEngineeringContext.commonPitfalls.map((pit) => (
+                            <li
+                              key={pit}
+                              className="text-sm leading-relaxed text-[#334155] dark:text-[#E2E8F0] flex items-start gap-2"
+                            >
+                              <span className="text-[#EA580C] dark:text-[#FB923C] font-bold">•</span>
+                              <span>{pit}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                <div className="flex items-center justify-end">
-                  <motion.button
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  {courseBlueprint && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playSound('click');
+                        setStudioTab('programa');
+                      }}
+                      className="btn-tactile-soft inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-bold text-[#334155] dark:text-[#CBD5E1]"
+                    >
+                      <BookOpen className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
+                      Ver guía semanal y proyectos ({courseBlueprint.estimatedHours} h)
+                    </button>
+                  )}
+                  <button
                     type="button"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
                     onClick={() => goToStep(2)}
-                    className="atlas-pastel-cta inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-extrabold hover:brightness-[1.03] transition-all whitespace-nowrap"
+                    className="atlas-pastel-cta inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-extrabold whitespace-nowrap ml-auto"
                   >
-                    Pasar a Pseudocódigo en español
+                    Pasar a Lógica y Simulador
                     <ArrowRight className="w-4 h-4" />
-                  </motion.button>
+                  </button>
                 </div>
               </motion.section>
             )}
@@ -1863,10 +2014,10 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 className="space-y-6"
               >
                 <div className="max-w-[700px]">
-                  <div className="text-sm font-bold text-[#7C6CF6] dark:text-[#A78BFA] mb-1">
+                  <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1">
                     Paso 2 de 4 · Pseudocódigo en español
                   </div>
-                  <p className="text-base leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+                  <p className="text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                     {lessonContent.pseudocode.intro}
                   </p>
                 </div>
@@ -1963,27 +2114,27 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
                 {/* Split Stage: Pseudocode + Memory Inspector */}
                 <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
-                  <div className="xl:col-span-7 atlas-card rounded-3xl p-5 flex flex-col">
+                  <div className="xl:col-span-7 atlas-card rounded-2xl p-5 flex flex-col">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-sm font-bold text-[#110D26] dark:text-[#F8FAFC]">
+                      <span className="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                         Pseudocódigo paso a paso
                       </span>
-                      <span className="text-xs font-semibold text-[#5B4F8A] dark:text-[#C4CBE3]">
+                      <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
                         Líneas resaltadas = ejecutadas
                       </span>
                     </div>
 
-                    <div className="rounded-2xl bg-[#FAF7FF] dark:bg-[#0D132B] border border-[#D6E4F5] dark:border-[#233252] p-3.5 font-mono text-[13.5px] leading-6 overflow-x-auto flex-1 space-y-0.5">
+                    <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#0B1224] border border-[#D6E4F5] dark:border-[#233252] p-3.5 font-mono text-[13.5px] leading-6 overflow-x-auto flex-1 space-y-0.5">
                       {pseudoEval.lines.map((line) => (
                         <div
                           key={line.num}
-                          className={`flex items-baseline gap-3 px-2.5 py-0.5 rounded-lg transition-all ${
+                          className={`flex items-baseline gap-3 px-2.5 py-0.5 rounded-lg transition-colors ${
                             line.active
-                              ? 'bg-gradient-to-r from-[#EDE2FF] to-[#FFF0F6] dark:from-[#302A63] dark:to-[#3A2754] text-[#181432] dark:text-white font-semibold border-l-2 border-[#A78BFA] dark:border-[#38BDF8]'
-                              : 'text-[#5A5282] dark:text-[#98A4C7]'
+                              ? 'bg-[#E0F2FE] dark:bg-[#142D4F] text-[#0C4A6E] dark:text-[#F0F9FF] font-semibold ring-1 ring-inset ring-[#BAE6FD] dark:ring-[#2B6CB0]/60'
+                              : 'text-[#64748B] dark:text-[#94A3B8]'
                           }`}
                         >
-                          <span className="w-5 text-right text-xs select-none tabular-nums font-bold text-[#6D6296] dark:text-[#8E9BC2]">
+                          <span className="w-5 text-right text-xs select-none tabular-nums font-bold text-[#64748B] dark:text-[#64748B]">
                             {line.num}
                           </span>
                           <span className="whitespace-pre">{line.text}</span>
@@ -1991,8 +2142,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       ))}
                     </div>
 
-                    <div className="mt-4 rounded-2xl border border-[#DDD2FA] dark:border-[#39366B] bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] dark:from-[#211E47] dark:to-[#10243E] px-4 py-3 text-sm text-[#262044] dark:text-[#E2E8F0]">
-                      <span className="font-bold text-[#7C6CF6] dark:text-[#A78BFA]">
+                    <div className="mt-4 rounded-xl border border-[#CBD5E1] dark:border-[#233252] bg-[#F0F9FF] dark:bg-[#11223E] px-4 py-3 text-sm text-[#1E293B] dark:text-[#E2E8F0]">
+                      <span className="font-bold text-[#0284C7] dark:text-[#38BDF8]">
                         Traza:{' '}
                       </span>
                       {pseudoEval.branchSummary}
@@ -2002,8 +2153,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   {/* Memory Inspector */}
                   <div className="xl:col-span-5 atlas-card rounded-3xl p-5 flex flex-col">
                     <div className="flex items-center gap-2 mb-3">
-                      <Cpu className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA]" />
-                      <span className="text-sm font-bold text-[#181432] dark:text-[#F8FAFC]">
+                      <Cpu className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
+                      <span className="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                         Inspector de Memoria
                       </span>
                     </div>
@@ -2013,18 +2164,18 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                         <motion.div
                           key={item.name}
                           layout
-                          className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#FCFAFF] dark:bg-[#0E1530] px-4 py-3 flex items-center justify-between gap-3"
+                          className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F8FAFC] dark:bg-[#0E1530] px-4 py-3 flex items-center justify-between gap-3"
                         >
                           <div className="min-w-0">
-                            <div className="font-mono text-sm font-bold text-[#181432] dark:text-[#F8FAFC] truncate">
+                            <div className="font-mono text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] truncate">
                               {item.name}
                             </div>
-                            <div className="text-xs font-medium text-[#4A4370] dark:text-[#C5CEEA]">
+                            <div className="text-xs font-medium text-[#475569] dark:text-[#C5CEEA]">
                               {item.type}
                               {item.note ? ` · ${item.note}` : ''}
                             </div>
                           </div>
-                          <div className="font-mono text-base font-extrabold text-[#7C6CF6] dark:text-[#38BDF8] tabular-nums shrink-0">
+                          <div className="font-mono text-base font-extrabold text-[#0284C7] dark:text-[#38BDF8] tabular-nums shrink-0">
                             {item.value}
                           </div>
                         </motion.div>
@@ -2032,7 +2183,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     </div>
 
                     <div className="mt-4 pt-3.5 border-t border-[#D6E4F5] dark:border-[#2A355B]">
-                      <div className="text-xs font-bold text-[#4A4370] dark:text-[#C5CEEA] mb-1">
+                      <div className="text-xs font-bold text-[#475569] dark:text-[#C5CEEA] mb-1">
                         Salida visible
                       </div>
                       <div className="font-mono text-sm font-bold text-[#498A73] dark:text-[#9EE6CA]">
@@ -2120,10 +2271,10 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   <>
                     <div className="flex flex-wrap items-end justify-between gap-4">
                       <div className="max-w-[600px]">
-                        <div className="text-sm font-bold text-[#7C6CF6] dark:text-[#A78BFA] mb-1">
+                        <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1">
                           Paso 3 de 4 · Plantilla práctica ({practicalTemplate.badge})
                         </div>
-                        <p className="text-base leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+                        <p className="text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                           {practicalTemplate.description}
                         </p>
                       </div>
@@ -2150,11 +2301,11 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
                       <div className="xl:col-span-8 atlas-card rounded-3xl p-5">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                          <div className="flex items-center gap-2 text-sm font-bold text-[#181432] dark:text-[#F8FAFC]">
-                            <FileText className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA]" />
+                          <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                            <FileText className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                             <span>{practicalTemplate.title}</span>
                           </div>
-                          <span className="font-mono text-xs font-semibold text-[#4A4370] dark:text-[#C5CEEA]">
+                          <span className="font-mono text-xs font-semibold text-[#475569] dark:text-[#C5CEEA]">
                             {practicalTemplate.formatLabel}
                           </span>
                         </div>
@@ -2165,10 +2316,10 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
                       <div className="xl:col-span-4 atlas-card rounded-3xl p-5 flex flex-col justify-between gap-4">
                         <div>
-                          <div className="text-sm font-bold text-[#181432] dark:text-[#F8FAFC] mb-3">
+                          <div className="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] mb-3">
                             Cómo aplicarla bien
                           </div>
-                          <ul className="space-y-2.5 text-sm leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+                          <ul className="space-y-2.5 text-sm leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                             {practicalTemplate.usageChecklist.map((point, idx) => (
                               <li key={idx} className="flex items-start gap-2">
                                 <CheckCircle2 className="w-4 h-4 text-[#55967F] dark:text-[#9EE6CA] shrink-0 mt-0.5" />
@@ -2199,7 +2350,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     <div className="atlas-card rounded-3xl p-5">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2 text-sm font-medium text-[#3B3264] dark:text-[#D5DDF4]">
-                          <Terminal className="w-4 h-4 text-[#7C6CF6] dark:text-[#38BDF8]" />
+                          <Terminal className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                           <span>
                             Verificador rápido · Evalúa los parámetros del Paso 2 frente a esta plantilla
                           </span>
@@ -2232,7 +2383,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                                 <AlertTriangle className="w-4 h-4 shrink-0" />
                                 Error frecuente explicado: {runResult.spanishErrorTitle}
                               </div>
-                              <p className="text-sm leading-relaxed text-[#262044] dark:text-[#E2E8F0]">
+                              <p className="text-sm leading-relaxed text-[#1E293B] dark:text-[#E2E8F0]">
                                 {runResult.spanishErrorDetail}
                               </p>
                               {runResult.spanishErrorFix && (
@@ -2250,16 +2401,16 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   <>
                     <div className="flex flex-wrap items-end justify-between gap-4">
                       <div className="max-w-[560px]">
-                        <div className="text-sm font-bold text-[#7C6CF6] dark:text-[#A78BFA] mb-1">
+                        <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1">
                           Paso 3 de 4 · Salto a código real
                         </div>
-                        <p className="text-base leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+                        <p className="text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                           {lessonContent.realCode.intro}
                         </p>
                       </div>
 
                       {/* Language selector */}
-                      <div className="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-[#FCFAFF] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252]">
+                      <div className="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252]">
                         {LANG_OPTIONS.map((lang) => (
                           <button
                             key={lang.id}
@@ -2271,7 +2422,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                             className={`px-3.5 py-1.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap ${
                               preferredLanguage === lang.id
                                 ? 'atlas-pastel-active'
-                                : 'text-[#4A4370] dark:text-[#C5CEEA] hover:text-[#181432] dark:hover:text-white'
+                                : 'text-[#475569] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
                             }`}
                           >
                             {lang.label}
@@ -2288,7 +2439,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                         className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all ${
                           mobileCompareTab === 'pseudo'
                             ? 'atlas-pastel-active'
-                            : 'text-[#4A4370] dark:text-[#C5CEEA]'
+                            : 'text-[#475569] dark:text-[#C5CEEA]'
                         }`}
                       >
                         Pseudocódigo
@@ -2299,7 +2450,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                         className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all ${
                           mobileCompareTab === 'real'
                             ? 'atlas-pastel-active'
-                            : 'text-[#4A4370] dark:text-[#C5CEEA]'
+                            : 'text-[#475569] dark:text-[#C5CEEA]'
                         }`}
                       >
                         Código en {LANG_OPTIONS.find((l) => l.id === preferredLanguage)?.label}
@@ -2367,7 +2518,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     {/* Execution toolbar */}
                     <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111A2E] p-5">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 text-xs text-[#4A4370] dark:text-[#C5CEEA]">
+                        <div className="flex items-center gap-2 text-xs text-[#475569] dark:text-[#C5CEEA]">
                           <Terminal className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                           <span>
                             Consola interactiva local · Usa los valores configurados en el Paso 2
@@ -2429,7 +2580,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   <button
                     type="button"
                     onClick={() => goToStep(4)}
-                    className="atlas-pastel-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-extrabold hover:brightness-[1.03] transition-all whitespace-nowrap"
+                    className="btn-tactile-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-extrabold transition-all whitespace-nowrap"
                   >
                     Ir al reto gradual
                     <ArrowRight className="w-4 h-4" />
@@ -2448,16 +2599,16 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 className="max-w-[700px] space-y-6"
               >
                 <div>
-                  <div className="text-sm font-bold text-[#7C6CF6] dark:text-[#A78BFA] mb-1">
+                  <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1">
                     Paso 4 de 4 · Reto gradual (3 micro-niveles)
                   </div>
-                  <p className="text-base text-[#332D57] dark:text-[#D5DDF4]">
+                  <p className="text-base text-[#334155] dark:text-[#D5DDF4]">
                     Avanza sin saltos bruscos: primero completas, luego depuras un bug real y al final escribes desde cero con pistas opcionales.
                   </p>
                 </div>
 
                 {/* Micro-level switcher */}
-                <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#FCFAFF] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252]">
+                <div className="surface-tactile grid grid-cols-3 gap-2 p-1.5 rounded-2xl">
                   {[
                     { id: 1 as const, label: 'Nivel 1 · Completar' },
                     { id: 2 as const, label: 'Nivel 2 · Bug' },
@@ -2473,7 +2624,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       className={`px-3 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
                         challengeLevel === lvl.id
                           ? 'atlas-pastel-active'
-                          : 'text-[#4A4370] dark:text-[#C5CEEA] hover:bg-[#F6F0FF] dark:hover:bg-[#1B2448]'
+                          : 'text-[#475569] dark:text-[#C5CEEA] hover:bg-[#F0F9FF] dark:hover:bg-[#1B2448]'
                       }`}
                     >
                       {solvedLevels[lvl.id] && (
@@ -2492,7 +2643,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
                 {/* Level 1 */}
                 {challengeLevel === 1 && (
-                  <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111A2E] p-6 space-y-4">
+                  <div className="surface-tactile rounded-2xl p-6 space-y-4">
                     <p className="text-sm font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                       {lessonContent.challenge.level1.prompt}
                     </p>
@@ -2512,18 +2663,18 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                         }}
                         placeholder={lessonContent.challenge.level1.blankPlaceholder}
                         aria-label="Espacio por completar en el código"
-                        className="inline-block w-24 mx-1 px-2 py-0.5 rounded bg-[#1E293B] border border-[#C084FC] text-[#0EA5E9] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]"
+                        className="inline-block w-24 mx-1 px-2 py-0.5 rounded bg-[#1E293B] border border-[#38BDF8] text-[#0EA5E9] font-mono text-sm focus:outline-none"
                       />
                       <span className="whitespace-pre-wrap">
                         {lessonContent.challenge.level1.codeAfter}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                       <button
                         type="button"
                         onClick={handleVerifyLevel1}
-                        className="px-4 py-2 rounded-xl bg-[#0F172A] text-white dark:bg-[#C084FC] dark:text-[#0B1120] text-xs font-semibold hover:opacity-90 transition-opacity"
+                        className="btn-tactile-primary px-5 py-2.5 rounded-xl text-sm font-extrabold transition-all"
                       >
                         Comprobar Nivel 1
                       </button>
@@ -2531,7 +2682,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                         <button
                           type="button"
                           onClick={() => setChallengeLevel(2)}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] dark:text-[#0EA5E9]"
+                          className="btn-tactile-soft inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]"
                         >
                           Seguir al Nivel 2 <ChevronRight className="w-3.5 h-3.5" />
                         </button>
@@ -2553,7 +2704,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
                 {/* Level 2 */}
                 {challengeLevel === 2 && (
-                  <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111A2E] p-6 space-y-4">
+                  <div className="surface-tactile rounded-2xl p-6 space-y-4">
                     <div className="flex items-start gap-2.5">
                       <Bug className="w-4 h-4 text-[#F5A4BC] shrink-0 mt-0.5" />
                       <p className="text-sm font-medium text-[#0F172A] dark:text-[#F1F5F9]">
@@ -2619,7 +2770,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                                   ? 'border-[#9EE6CA] bg-[#9EE6CA]/10 text-[#447E6A] dark:text-[#9EE6CA]'
                                   : chosen && !opt.isCorrect
                                     ? 'border-[#F5A4BC] bg-[#F5A4BC]/10 text-[#B55C76] dark:text-[#F5A4BC]'
-                                    : 'border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#C084FC] text-[#0F172A] dark:text-[#F1F5F9]'
+                                    : 'border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#38BDF8] text-[#0F172A] dark:text-[#F1F5F9]'
                               }`}
                             >
                               <div className="font-mono font-medium">{opt.label}</div>
@@ -2632,7 +2783,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                             <button
                               type="button"
                               onClick={() => setChallengeLevel(3)}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] dark:text-[#0EA5E9]"
+                              className="btn-tactile-soft inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]"
                             >
                               Seguir al Nivel 3 <ChevronRight className="w-3.5 h-3.5" />
                             </button>
@@ -2645,7 +2796,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
                 {/* Level 3 */}
                 {challengeLevel === 3 && (
-                  <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111A2E] p-6 space-y-4">
+                  <div className="surface-tactile rounded-2xl p-6 space-y-4">
                     <div className="flex items-start justify-between gap-3">
                       <p className="text-sm font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                         {lessonContent.challenge.level3.prompt}
@@ -2663,18 +2814,18 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       rows={6}
                       spellCheck={false}
                       aria-label="Editor de código del Nivel 3"
-                      className="w-full rounded-xl bg-[#0B1120] border border-[#1E293B] p-4 font-mono text-[13px] leading-6 text-[#F1F5F9] focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]"
+                      className="w-full rounded-xl bg-[#0B1120] border border-[#1E293B] p-4 font-mono text-[13px] leading-6 text-[#F1F5F9] focus:outline-none"
                     />
 
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2.5">
                         <button
                           type="button"
                           onClick={handleVerifyLevel3}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] text-white dark:bg-[#C084FC] dark:text-[#0B1120] text-xs font-semibold hover:opacity-90 transition-opacity"
+                          className="btn-tactile-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold transition-all"
                         >
-                          <Code2 className="w-3.5 h-3.5" />
-                          Validar solución
+                          <Code2 className="w-4 h-4" />
+                          Comprobar Nivel 3
                         </button>
 
                         {visibleHints < lessonContent.challenge.level3.hints.length && (
@@ -2684,7 +2835,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                               playSound('click');
                               setVisibleHints((h) => h + 1);
                             }}
-                            className="px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
+                            className="btn-tactile-soft px-3.5 py-2 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-xs font-bold text-[#334155] dark:text-[#D5DDF4]"
                           >
                             Ver pista ({visibleHints}/
                             {lessonContent.challenge.level3.hints.length})
@@ -2715,7 +2866,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                               key={idx}
                               className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F5F7FB] dark:bg-[#0B1120]/60 px-3.5 py-2.5 text-xs text-[#334155] dark:text-[#CBD5E1]"
                             >
-                              <strong className="font-semibold text-[#9333EA] dark:text-[#C084FC]">
+                              <strong className="font-semibold text-[#0284C7] dark:text-[#38BDF8]">
                                 Pista {idx + 1}:{' '}
                               </strong>
                               {hint}
@@ -2762,7 +2913,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 )}
 
                 {/* Optional "Dato pro" expandable block */}
-                <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111A2E] overflow-hidden">
+                <div className="surface-tactile rounded-2xl overflow-hidden">
                   <button
                     type="button"
                     onClick={() => {
@@ -2773,20 +2924,20 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F5F7FB]/60 dark:hover:bg-[#0B1120]/40 transition-colors"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Sparkles className="w-4 h-4 text-[#7C6CF6] dark:text-[#38BDF8]" />
-                      <span className="text-sm font-semibold text-[#181432] dark:text-[#F1F5F9]">
+                      <Sparkles className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
+                      <span className="text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         Dato pro (opcional): {lessonContent.challenge.proTip.title}
                       </span>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#4A4370] dark:text-[#C5CEEA] transition-transform ${
+                      className={`w-4 h-4 text-[#475569] dark:text-[#C5CEEA] transition-transform ${
                         showProTip ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {showProTip && (
                     <div className="px-5 pb-5 pt-1 border-t border-[#D6E4F5] dark:border-[#233252] space-y-3">
-                      <p className="text-sm leading-relaxed text-[#332D57] dark:text-[#D5DDF4]">
+                      <p className="text-sm leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                         {lessonContent.challenge.proTip.body}
                       </p>
                       {lessonContent.challenge.proTip.example && (
@@ -2798,12 +2949,39 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   )}
                 </div>
 
+                {/* Extended Multi-Hour Practice Bridge */}
+                {courseBlueprint && courseBlueprint.practiceProjects.length > 0 && (
+                  <div className="surface-tactile rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="text-xs font-extrabold uppercase tracking-wide text-[#0284C7] dark:text-[#38BDF8]">
+                        Práctica extendida sin pistas ({courseBlueprint.hoursBreakdown.projectsAndLabs} h de proyectos)
+                      </div>
+                      <h3 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                        Lleva esto a tu editor con los {courseBlueprint.practiceProjects.length} proyectos del curso
+                      </h3>
+                      <p className="text-sm text-[#475569] dark:text-[#CBD5E1]">
+                        Incluye enunciados reales, casos borde obligatorios y rúbrica interactiva de autoevaluación.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playSound('step');
+                        setStudioTab('programa');
+                      }}
+                      className="btn-tactile-soft px-4 py-2.5 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-extrabold text-[#0284C7] dark:text-[#38BDF8] whitespace-nowrap self-start sm:self-auto"
+                    >
+                      Abrir proyectos del curso →
+                    </button>
+                  </div>
+                )}
+
                 {/* Complete lesson & continue footer */}
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#D6E4F5] dark:border-[#233252]">
                   <button
                     type="button"
                     onClick={() => goToStep(3)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4A4370] dark:text-[#C5CEEA] hover:text-[#181432] dark:hover:text-[#F1F5F9]"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Anterior
@@ -2865,16 +3043,20 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
               </motion.section>
             )}
           </AnimatePresence>
+            </>
+          )}
 
           {/* Discreet "Lecturas abiertas recomendadas" at the bottom of module 1.1 */}
           {module.openReadings && (
-            <div className="max-w-[700px]">{renderOpenReadings()}</div>
+            <div className="max-w-[720px]">{renderOpenReadings()}</div>
           )}
 
           {/* Extra curated bilingual video resources (Spanish & English) for every module */}
           <div className="max-w-[780px] mt-8">
             <ModuleVideoResourcesPanel moduleId={module.id} playSound={playSound} />
           </div>
+            </>
+          )}
         </div>
       </div>
     </div>

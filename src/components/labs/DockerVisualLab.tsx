@@ -169,24 +169,23 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
     <div className="atlas-card rounded-3xl p-5 sm:p-7 space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {labMeta.title}
           </h2>
-          <p className="text-sm sm:text-[15px] text-[#4A4370] dark:text-[#C5CEEA]">
+          <p className="text-sm sm:text-[15px] text-[#475569] dark:text-[#C5CEEA]">
             Enciende o apaga contenedores, simula tráfico real sobre la red privada de Docker Compose y prueba qué pasa al recrear la base de datos con o sin volumen.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.97 }}
             onClick={simulateWebRequest}
             className="atlas-pastel-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-extrabold whitespace-nowrap"
           >
             <Send className="w-4 h-4" />
             Simular petición web
-          </motion.button>
+          </button>
           <button
             type="button"
             onClick={composeUp}
@@ -207,12 +206,12 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
       </div>
 
       {/* Docker Compose Bridge Network Visual Canvas */}
-      <div className="rounded-2xl border-2 border-dashed border-[#C4B5FD] dark:border-[#39426C] bg-[#F5F9FF] dark:bg-[#0B1120] p-4 sm:p-5 space-y-4">
+      <div className="rounded-2xl border border-dashed border-[#93C5FD] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#0B1120] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold">
-          <span className="text-[#7C6CF6] dark:text-[#A78BFA]">
+          <span className="text-[#0284C7] dark:text-[#38BDF8]">
             Red privada Docker Compose: bridge «app_net»
           </span>
-          <span className="text-[#4A4370] dark:text-[#A9B6DB] tabular-nums">
+          <span className="text-[#475569] dark:text-[#A9B6DB] tabular-nums">
             {containers.filter((c) => c.running).length}/4 contenedores activos
           </span>
         </div>
@@ -231,7 +230,7 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-[#181432] dark:text-[#F8FAFC]">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                     <Box className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
                     {c.name}
                   </span>
@@ -246,7 +245,7 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
                   </span>
                 </div>
 
-                <div className="font-mono text-xs text-[#4A4370] dark:text-[#A9B6DB] space-y-0.5">
+                <div className="font-mono text-xs text-[#475569] dark:text-[#A9B6DB] space-y-0.5">
                   <div>Imagen: {c.image}</div>
                   <div>Puerto: {c.port}</div>
                   <div>Acceso: {c.exposure}</div>
@@ -272,10 +271,10 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
 
       {/* Persistent Volume Lab + Live Logs */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div className="lg:col-span-5 rounded-2xl border border-[#DDD2FA] dark:border-[#39426C] bg-[#FAF7FF] dark:bg-[#18132C] p-4 space-y-3">
+        <div className="lg:col-span-5 rounded-2xl border border-[#CBD5E1] dark:border-[#263659] bg-[#F8FAFC] dark:bg-[#0F172A] p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-2 text-sm font-extrabold text-[#181432] dark:text-[#F8FAFC]">
-              <HardDrive className="w-4 h-4 text-[#7C6CF6] dark:text-[#A78BFA]" />
+            <span className="inline-flex items-center gap-2 text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+              <HardDrive className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
               Volumen persistente (`pg_data`)
             </span>
             <span className="inline-flex items-center gap-1 font-mono text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
@@ -284,7 +283,7 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
             </span>
           </div>
 
-          <p className="text-xs leading-relaxed text-[#4A4370] dark:text-[#C5CEEA]">
+          <p className="text-xs leading-relaxed text-[#475569] dark:text-[#C5CEEA]">
             Los contenedores son efímeros. Monta un volumen para que tus datos sobrevivan cuando destruyes o actualizas `postgres-db`.
           </p>
 
@@ -301,7 +300,7 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
               className={`px-3 py-2 rounded-xl border text-xs font-bold transition-all ${
                 volumeMounted
                   ? 'atlas-pastel-active'
-                  : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#4A4370] dark:text-[#C5CEEA]'
+                  : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#475569] dark:text-[#C5CEEA]'
               }`}
             >
               Volumen montado: {volumeMounted ? 'SÍ' : 'NO'}
@@ -310,7 +309,7 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
             <button
               type="button"
               onClick={rebuildPostgres}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#DDD2FA] dark:border-[#39426C] bg-white dark:bg-[#16213B] text-xs font-bold text-[#332D57] dark:text-[#D5DDF4] hover:border-[#A78BFA]"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-xs font-bold text-[#334155] dark:text-[#D5DDF4] hover:border-[#38BDF8]"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Recrear Postgres
@@ -319,7 +318,7 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
         </div>
 
         {/* Live Docker Logs */}
-        <div className="lg:col-span-7 rounded-2xl border border-[#3B3062] bg-[#0B1120] p-4 space-y-2">
+        <div className="lg:col-span-7 rounded-2xl border border-[#233252] bg-[#0B1120] p-4 space-y-2">
           <div className="text-xs font-mono font-bold text-[#38BDF8]">
             docker compose logs -f
           </div>
@@ -349,7 +348,7 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
             playSound('step');
             onOpenModule(labMeta.moduleId);
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C6CF6] dark:text-[#38BDF8] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] hover:underline"
         >
           <BookOpen className="w-3.5 h-3.5" />
           Ver explicación ({labMeta.moduleLabel})
