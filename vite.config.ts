@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/KoraBase-Atlas-KB/', // <-- AÑADIDO PARA GITHUB PAGES
     plugins: [
       react(),
       tailwindcss(),
