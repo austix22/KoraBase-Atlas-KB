@@ -1,0 +1,6 @@
+{
+  "name": "KoraBase Atlas",
+  "description": "Plataforma gratuita y offline-first para aprender ingeniería de software de cero a producción con pseudocódigo, código real, laboratorios y progreso local.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

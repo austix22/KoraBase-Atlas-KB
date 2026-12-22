@@ -1,0 +1,627 @@
+import {
+  CurriculumArea,
+  CurriculumModule,
+  CurriculumStage,
+  LessonContent,
+  LessonUnit,
+  OpenReadingReference,
+} from '../types/atlas';
+import {
+  MODULE_1_1_LESSONS,
+  MODULE_1_1_OPEN_READINGS,
+} from './module11Lessons';
+import {
+  MODULE_1_2_LESSONS,
+  MODULE_1_2_OPEN_READINGS,
+} from './module12Lessons';
+import {
+  MODULE_1_3_LESSONS,
+  MODULE_1_3_OPEN_READINGS,
+} from './module13Lessons';
+import {
+  MODULE_2_1_LESSONS,
+  MODULE_2_2_LESSONS,
+  MODULE_2_3_LESSONS,
+  MODULE_2_4_LESSONS,
+} from './stage2Lessons';
+import {
+  MODULE_3_1_LESSONS,
+  MODULE_3_2_LESSONS,
+  MODULE_3_3_LESSONS,
+  MODULE_3_4_LESSONS,
+} from './stage3Lessons';
+import {
+  MODULE_4_1_LESSONS,
+  MODULE_4_2_LESSONS,
+  MODULE_4_3_LESSONS,
+  MODULE_4_4_LESSONS,
+} from './stage4Lessons';
+import {
+  MODULE_5_1_LESSONS,
+  MODULE_5_2_LESSONS,
+  MODULE_5_3_LESSONS,
+  MODULE_5_4_LESSONS,
+  MODULE_5_5_LESSONS,
+  MODULE_5_6_LESSONS,
+} from './stage5Lessons';
+
+interface RawModule extends Omit<CurriculumModule, 'lessons'> {
+  lesson?: LessonContent;
+  lessons?: LessonUnit[];
+  openReadings?: {
+    disclaimer: string;
+    references: OpenReadingReference[];
+  };
+}
+
+interface RawStage {
+  number: 1 | 2 | 3 | 4 | 5;
+  title: string;
+  subtitle: string;
+  modules: RawModule[];
+  openReadings?: {
+    disclaimer: string;
+    references: OpenReadingReference[];
+  };
+}
+
+function sumMinutes(lessons: LessonUnit[]): number {
+  return lessons.reduce((acc, item) => acc + item.durationMin, 0);
+}
+
+const RAW_CURRICULUM_STAGES: RawStage[] = [
+  {
+    number: 1,
+    title: 'Fundamentos (Empezar desde cero)',
+    subtitle: 'Piensa como ingeniero antes de memorizar sintaxis: lógica, variables y tus primeras consultas SQL.',
+    modules: [
+      {
+        id: 'etapa-1-logica-pseudocodigo',
+        stageNumber: 1,
+        orderInStage: 1,
+        title: 'Lógica y Pseudocódigo',
+        shortDescription:
+          'Curso completo de 8 lecciones: desde Entrada → Proceso → Salida y variables hasta ciclos, funciones y prueba de escritorio.',
+        area: 'Código',
+        durationMin: 101,
+        levelLabel: 'Inicial',
+        tags: ['Pseudocódigo', 'Lógica', '8 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_1_1_LESSONS,
+        openReadings: MODULE_1_1_OPEN_READINGS,
+      },
+      {
+        id: 'etapa-1-fundamentos-programacion',
+        stageNumber: 1,
+        orderInStage: 2,
+        title: 'Fundamentos de Programación',
+        shortDescription:
+          'Curso completo de 8 lecciones: sintaxis real, conversión de tipos, funciones con return, listas, diccionarios, scope y mini-proyecto.',
+        area: 'Código',
+        durationMin: 101,
+        levelLabel: 'Inicial',
+        tags: ['Funciones', 'Listas', '8 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_1_2_LESSONS,
+        openReadings: MODULE_1_2_OPEN_READINGS,
+      },
+      {
+        id: 'etapa-1-bases-datos-sql',
+        stageNumber: 1,
+        orderInStage: 3,
+        title: 'Fundamentos de Bases de Datos (SQL básico)',
+        shortDescription:
+          'Curso completo de 8 lecciones: tablas y llaves (PK/FK), SELECT/WHERE, ORDER BY/LIMIT, INSERT/UPDATE/DELETE, GROUP BY y JOINs.',
+        area: 'Bases de Datos',
+        durationMin: sumMinutes(MODULE_1_3_LESSONS),
+        levelLabel: 'Inicial',
+        tags: ['SQL', 'Tablas', '8 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_1_3_LESSONS,
+        openReadings: MODULE_1_3_OPEN_READINGS,
+      },
+    ],
+    openReadings: {
+      disclaimer:
+        'Contenido original de KoraBase Atlas basado en fundamentos universales. Profundiza con estas obras abiertas de referencia:',
+      references: [
+        {
+          title: 'Think Python (2nd / 3rd Ed.)',
+          author: 'Allen B. Downey',
+          license: 'CC BY-NC-SA',
+          url: 'https://greenteapress.com/wp/think-python-2e/',
+          note: 'Pensamiento algorítmico, funciones y depuración desde cero.',
+        },
+        {
+          title: 'Automate the Boring Stuff with Python',
+          author: 'Al Sweigart',
+          license: 'CC BY-NC-SA',
+          url: 'https://automatetheboringstuff.com/',
+          note: 'Ejercicios prácticos con listas, diccionarios y automatización.',
+        },
+        {
+          title: 'Eloquent JavaScript',
+          author: 'Marijn Haverbeke',
+          license: 'CC BY-NC 3.0',
+          url: 'https://eloquentjavascript.net/',
+          note: 'Fundamentos sólidos de JavaScript, funciones y estructuras.',
+        },
+        {
+          title: 'SQLite Documentation',
+          author: 'SQLite Consortium',
+          license: 'Dominio Público',
+          url: 'https://www.sqlite.org/docs.html',
+          note: 'Referencia oficial de consultas SQL, claves primarias y tipos.',
+        },
+      ],
+    },
+  },
+  {
+    number: 2,
+    title: 'Profundización en Código y Datos',
+    subtitle: 'Organiza sistemas más grandes con objetos, bases NoSQL, administración DBA y control de versiones profesional.',
+    modules: [
+      {
+        id: 'etapa-2-lenguajes-poo',
+        stageNumber: 2,
+        orderInStage: 1,
+        title: 'Lenguajes y POO',
+        shortDescription:
+          'Curso de 6 lecciones: tipos y memoria, clases y objetos, encapsulación, herencia/composición, try/catch con archivos y organización de proyectos.',
+        area: 'Código',
+        durationMin: sumMinutes(MODULE_2_1_LESSONS),
+        levelLabel: 'Intermedio',
+        tags: ['POO', 'Clases', '6 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_2_1_LESSONS,
+      },
+      {
+        id: 'etapa-2-bases-datos-nosql',
+        stageNumber: 2,
+        orderInStage: 2,
+        title: 'Bases de Datos NoSQL',
+        shortDescription:
+          'Curso de 5 lecciones: NoSQL vs SQL, documentos MongoDB, caché clave-valor Redis, modelado embebido/referenciado y consistencia eventual.',
+        area: 'Bases de Datos',
+        durationMin: sumMinutes(MODULE_2_2_LESSONS),
+        levelLabel: 'Intermedio',
+        tags: ['MongoDB', 'Redis', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_2_2_LESSONS,
+      },
+      {
+        id: 'etapa-2-dba',
+        stageNumber: 2,
+        orderInStage: 3,
+        title: 'Administración de Bases de Datos (DBA)',
+        shortDescription:
+          'Curso de 5 lecciones: roles y mínimo privilegio, backups y restauración, índices, transacciones ACID y mantenimiento/migraciones.',
+        area: 'Bases de Datos',
+        durationMin: sumMinutes(MODULE_2_3_LESSONS),
+        levelLabel: 'Intermedio',
+        tags: ['Índices', 'ACID', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_2_3_LESSONS,
+      },
+      {
+        id: 'etapa-2-git-terminal',
+        stageNumber: 2,
+        orderInStage: 4,
+        title: 'Git y Terminal básica',
+        shortDescription:
+          'Curso de 6 lecciones: terminal sin miedo, primer commit, ramas y merge, resolución de conflictos, Pull Requests y flujo limpio en equipo.',
+        area: 'Infraestructura',
+        durationMin: sumMinutes(MODULE_2_4_LESSONS),
+        levelLabel: 'Intermedio',
+        tags: ['Git', 'Bash', '6 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_2_4_LESSONS,
+      },
+    ],
+    openReadings: {
+      disclaimer:
+        'Lecturas abiertas y documentación oficial para profundizar en POO, administración de bases de datos y Git:',
+      references: [
+        {
+          title: 'Pro Git (2nd Edition)',
+          author: 'Scott Chacon & Ben Straub',
+          license: 'CC BY-NC-SA 3.0',
+          url: 'https://git-scm.com/book/es/v2',
+          note: 'La guía abierta definitiva sobre ramas, merges y flujo de trabajo.',
+        },
+        {
+          title: 'PostgreSQL Official Documentation',
+          author: 'PostgreSQL Global Development Group',
+          license: 'PostgreSQL License',
+          url: 'https://www.postgresql.org/docs/',
+          note: 'Índices B-Tree, transacciones ACID, EXPLAIN y administración.',
+        },
+        {
+          title: 'The Linux Command Line',
+          author: 'William Shotts',
+          license: 'CC BY-NC-ND',
+          url: 'https://linuxcommand.org/tlcl.php',
+          note: 'Dominio práctico de archivos, permisos y tuberías en terminal.',
+        },
+      ],
+    },
+  },
+  {
+    number: 3,
+    title: 'Estructuras, Arquitectura y Desarrollo Web',
+    subtitle: 'Domina estructuras de datos, diseño limpio de sistemas, interfaces modernas y APIs REST listas para escalar.',
+    modules: [
+      {
+        id: 'etapa-3-estructuras-datos',
+        stageNumber: 3,
+        orderInStage: 1,
+        title: 'Estructuras de Datos',
+        shortDescription:
+          'Curso de 6 lecciones: pilas (LIFO), colas (FIFO), listas enlazadas, tablas hash, árboles básicos, grafos y noción de rendimiento Big-O.',
+        area: 'Código',
+        durationMin: sumMinutes(MODULE_3_1_LESSONS),
+        levelLabel: 'Intermedio',
+        tags: ['Big-O', 'Hash/Grafos', '6 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_3_1_LESSONS,
+      },
+      {
+        id: 'etapa-3-analisis-diseno',
+        stageNumber: 3,
+        orderInStage: 2,
+        title: 'Análisis y Diseño de Sistemas',
+        shortDescription:
+          'Curso de 5 lecciones: requerimientos (RF/RNF), historias de usuario, diagramas de flujo y casos de uso, arquitectura en capas y elección de stack.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_3_2_LESSONS),
+        levelLabel: 'Intermedio',
+        tags: ['Arquitectura', 'Capas', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_3_2_LESSONS,
+      },
+      {
+        id: 'etapa-3-frontend',
+        stageNumber: 3,
+        orderInStage: 3,
+        title: 'Desarrollo Frontend',
+        shortDescription:
+          'Curso de 6 lecciones: HTML semántico y accesibilidad, Flexbox/Grid, JS/TS interactivo, estado y componentes, formularios y diseño responsive.',
+        area: 'Web',
+        durationMin: sumMinutes(MODULE_3_3_LESSONS),
+        levelLabel: 'Intermedio',
+        tags: ['HTML/CSS', 'React', '6 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_3_3_LESSONS,
+      },
+      {
+        id: 'etapa-3-backend-apis',
+        stageNumber: 3,
+        orderInStage: 4,
+        title: 'Desarrollo Backend y APIs',
+        shortDescription:
+          'Curso de 6 lecciones: cliente-servidor y HTTP, rutas REST, JSON y códigos de estado, autenticación, conexión a BD y manejo centralizado de errores.',
+        area: 'Web',
+        durationMin: sumMinutes(MODULE_3_4_LESSONS),
+        levelLabel: 'Intermedio',
+        tags: ['REST', 'HTTP', '6 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_3_4_LESSONS,
+      },
+    ],
+    openReadings: {
+      disclaimer:
+        'Material abierto recomendado para algoritmos, estándares web y diseño de APIs:',
+      references: [
+        {
+          title: 'Open Data Structures',
+          author: 'Pat Morin',
+          license: 'CC BY 2.5',
+          url: 'https://opendatastructures.org/',
+          note: 'Explicación rigurosa y abierta de listas, pilas, tablas hash y árboles.',
+        },
+        {
+          title: 'MDN Web Docs (HTML, CSS, JS y HTTP)',
+          author: 'Mozilla Contributors',
+          license: 'CC BY-SA 2.5',
+          url: 'https://developer.mozilla.org/es/',
+          note: 'Estándar abierto de accesibilidad, DOM, fetch y códigos HTTP.',
+        },
+        {
+          title: 'roadmap.sh (Frontend & Backend)',
+          author: 'Comunidad Open Source',
+          license: 'MIT / Abierto',
+          url: 'https://roadmap.sh/',
+          note: 'Mapas visuales comunitarios para contrastar tu avance por área.',
+        },
+      ],
+    },
+  },
+  {
+    number: 4,
+    title: 'Datos Avanzados, Redes, Infraestructura y Seguridad',
+    subtitle: 'Analiza datos a escala, comprende cómo viajan tus paquetes, domina Linux/Docker y blinda tus aplicaciones.',
+    modules: [
+      {
+        id: 'etapa-4-ciencia-datos',
+        stageNumber: 4,
+        orderInStage: 1,
+        title: 'Ciencia de Datos y SQL Analítico',
+        shortDescription:
+          'Curso de 5 lecciones: limpieza de datos, estadística sin tecnicismos, SQL analítico (CASE/CTEs), funciones de ventana y gráficas honestas.',
+        area: 'Bases de Datos',
+        durationMin: sumMinutes(MODULE_4_1_LESSONS),
+        levelLabel: 'Avanzado',
+        tags: ['SQL Analítico', 'Datos', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_4_1_LESSONS,
+      },
+      {
+        id: 'etapa-4-redes',
+        stageNumber: 4,
+        orderInStage: 2,
+        title: 'Redes y Telecomunicaciones',
+        shortDescription:
+          'Curso de 6 lecciones: direcciones IP y LAN, DNS, puertos y sockets, HTTPS/TLS, CORS explicado fácil y diagnóstico con ping, traceroute y curl.',
+        area: 'Infraestructura',
+        durationMin: sumMinutes(MODULE_4_2_LESSONS),
+        levelLabel: 'Avanzado',
+        tags: ['DNS/TLS', 'CORS/Red', '6 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_4_2_LESSONS,
+      },
+      {
+        id: 'etapa-4-sistemas-docker',
+        stageNumber: 4,
+        orderInStage: 3,
+        title: 'Sistemas Operativos, Servidores y Docker',
+        shortDescription:
+          'Curso de 6 lecciones: procesos/RAM y permisos, Bash/Linux, PowerShell/CMD, contenedores Docker, Dockerfile/docker-compose y proxies inversos.',
+        area: 'Infraestructura',
+        durationMin: sumMinutes(MODULE_4_3_LESSONS),
+        levelLabel: 'Avanzado',
+        tags: ['Linux', 'Docker', '6 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_4_3_LESSONS,
+      },
+      {
+        id: 'etapa-4-cloud-seguridad',
+        stageNumber: 4,
+        orderInStage: 4,
+        title: 'Cloud Computing y Seguridad (AppSec)',
+        shortDescription:
+          'Curso de 5 lecciones: nube (IaaS/PaaS/SaaS), variables de entorno y claves, inyección SQL, XSS/validación y principio de mínimo privilegio.',
+        area: 'Infraestructura',
+        durationMin: sumMinutes(MODULE_4_4_LESSONS),
+        levelLabel: 'Avanzado',
+        tags: ['Cloud', 'OWASP', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_4_4_LESSONS,
+      },
+    ],
+    openReadings: {
+      disclaimer:
+        'Guías abiertas y estándares comunitarios sobre Linux, redes, SQL analítico y seguridad aplicativa:',
+      references: [
+        {
+          title: 'The Linux Command Line',
+          author: 'William Shotts',
+          license: 'CC BY-NC-ND',
+          url: 'https://linuxcommand.org/tlcl.php',
+          note: 'Procesos, permisos, redirecciones y administración diaria de servidores.',
+        },
+        {
+          title: 'PostgreSQL Window Functions & Analytics',
+          author: 'PostgreSQL Docs',
+          license: 'PostgreSQL License',
+          url: 'https://www.postgresql.org/docs/current/tutorial-window.html',
+          note: 'Consultas analíticas, OVER(), PARTITION BY y agregaciones avanzadas.',
+        },
+        {
+          title: 'OSSU Computer Science Curriculum',
+          author: 'Open Source Society University',
+          license: 'MIT',
+          url: 'https://github.com/ossu/computer-science',
+          note: 'Currículo abierto de sistemas operativos, redes y seguridad.',
+        },
+      ],
+    },
+  },
+  {
+    number: 5,
+    title: 'Calidad, Gestión, Producto y Producción',
+    subtitle: 'Entrega software confiable: pruebas automatizadas, gestión realista, BI, comunicación técnica y tu proyecto final.',
+    modules: [
+      {
+        id: 'etapa-5-qa-testing',
+        stageNumber: 5,
+        orderInStage: 1,
+        title: 'QA y Testing',
+        shortDescription:
+          'Curso de 5 lecciones: casos de prueba y valores límite, reporte reproducible de bugs, pruebas unitarias AAA, integración/E2E y automatización CI.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_5_1_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['Tests', 'CI', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_5_1_LESSONS,
+      },
+      {
+        id: 'etapa-5-gestion-proyectos',
+        stageNumber: 5,
+        orderInStage: 2,
+        title: 'Gestión de Proyectos Informáticos',
+        shortDescription:
+          'Curso de 5 lecciones: alcance y scope creep, estimación realista, tableros Kanban y WIP, Scrum sin burocracia y gestión de riesgos.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_5_2_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['MVP', 'Kanban', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_5_2_LESSONS,
+      },
+      {
+        id: 'etapa-5-bi',
+        stageNumber: 5,
+        orderInStage: 3,
+        title: 'Inteligencia de Negocios (BI)',
+        shortDescription:
+          'Curso de 4 lecciones: KPIs efectivos, métricas de vanidad vs accionables, diseño de tableros legibles y correlación vs causalidad.',
+        area: 'Bases de Datos',
+        durationMin: sumMinutes(MODULE_5_3_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['KPIs', 'Tableros', '4 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_5_3_LESSONS,
+      },
+      {
+        id: 'etapa-5-comunicacion',
+        stageNumber: 5,
+        orderInStage: 4,
+        title: 'Comunicación e Investigación',
+        shortDescription:
+          'Curso de 4 lecciones: buscar documentación oficial, escribir READMEs claros, decisiones cortas (ADRs) y presentaciones para audiencias no técnicas.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_5_4_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['README', 'ADRs', '4 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_5_4_LESSONS,
+      },
+      {
+        id: 'etapa-5-gestion-innovacion',
+        stageNumber: 5,
+        orderInStage: 5,
+        title: 'Gestión de la Innovación',
+        shortDescription:
+          'Curso de 4 lecciones: detectar problemas reales, validación rápida con prototipos, definir un MVP funcional e iterar con feedback real.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_5_5_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['Producto', 'Iteración', '4 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_5_5_LESSONS,
+      },
+      {
+        id: 'etapa-5-proyecto-final',
+        stageNumber: 5,
+        orderInStage: 6,
+        title: 'Proyecto Final Integrador',
+        shortDescription:
+          'Guía en 5 pasos: idea y alcance MVP, arquitectura y modelo de datos, código/UI/API, auditoría QA/AppSec y despliegue con métricas y presentación.',
+        area: 'Web',
+        durationMin: sumMinutes(MODULE_5_6_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['Full-Stack', 'Deploy', '5 pasos'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_5_6_LESSONS,
+      },
+    ],
+    openReadings: {
+      disclaimer:
+        'Rutas abiertas y guías comunitarias para seguir creciendo al llevar tus proyectos a producción:',
+      references: [
+        {
+          title: 'roadmap.sh (QA, DevOps & Software Architect)',
+          author: 'Comunidad Open Source',
+          license: 'Abierto',
+          url: 'https://roadmap.sh/',
+          note: 'Especializaciones guiadas después de completar tu proyecto integrador.',
+        },
+        {
+          title: 'OSSU Computer Science',
+          author: 'Open Source Society University',
+          license: 'MIT',
+          url: 'https://github.com/ossu/computer-science',
+          note: 'Plan de estudios abierto de ingeniería de software y ciencias de la computación.',
+        },
+        {
+          title: 'MDN Web Docs — Testing & Performance',
+          author: 'Mozilla Contributors',
+          license: 'CC BY-SA 2.5',
+          url: 'https://developer.mozilla.org/es/docs/Learn',
+          note: 'Buenas prácticas de calidad, accesibilidad y despliegue web.',
+        },
+      ],
+    },
+  },
+];
+
+export const CURRICULUM_STAGES: CurriculumStage[] = RAW_CURRICULUM_STAGES.map(
+  (stage) => ({
+    number: stage.number,
+    title: stage.title,
+    subtitle: stage.subtitle,
+    openReadings: stage.openReadings,
+    modules: stage.modules.map((raw): CurriculumModule => {
+      const { lesson, lessons, ...rest } = raw;
+      const normalizedLessons: LessonUnit[] =
+        lessons && lessons.length > 0
+          ? lessons
+          : [
+              {
+                id: `${raw.id}-l1`,
+                order: 1,
+                title: raw.title,
+                shortSummary: raw.shortDescription,
+                durationMin: raw.durationMin,
+                content: lesson!,
+              },
+            ];
+      return {
+        ...rest,
+        lessons: normalizedLessons,
+      };
+    }),
+  })
+);
+
+export const ALL_MODULES: CurriculumModule[] = CURRICULUM_STAGES.flatMap(
+  (stage) => stage.modules
+);
+
+export const ALL_LESSONS: Array<{
+  module: CurriculumModule;
+  lesson: LessonUnit;
+}> = ALL_MODULES.flatMap((module) =>
+  module.lessons.map((lesson) => ({ module, lesson }))
+);
+
+export const CURRICULUM_AREAS: CurriculumArea[] = [
+  'Todos',
+  'Código',
+  'Bases de Datos',
+  'Web',
+  'Infraestructura',
+  'Gestión y Calidad',
+];
+
+export function findModuleById(id: string): CurriculumModule | undefined {
+  return ALL_MODULES.find((m) => m.id === id);
+}
+
+export function findLessonLocation(lessonOrModuleId: string): {
+  module: CurriculumModule;
+  lesson: LessonUnit;
+} | null {
+  for (const mod of ALL_MODULES) {
+    const found = mod.lessons.find((l) => l.id === lessonOrModuleId);
+    if (found) {
+      return { module: mod, lesson: found };
+    }
+    if (mod.id === lessonOrModuleId && mod.lessons[0]) {
+      return { module: mod, lesson: mod.lessons[0] };
+    }
+  }
+  return null;
+}
+
+export function getModuleCompletion(
+  mod: CurriculumModule,
+  completedIds: Set<string>
+): { completed: number; total: number } {
+  const total = mod.lessons.length;
+  const completed = mod.lessons.filter(
+    (l) => completedIds.has(l.id) || (total === 1 && completedIds.has(mod.id))
+  ).length;
+  return { completed, total };
+}

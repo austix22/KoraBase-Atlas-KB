@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KoraBase Atlas — Software Engineering from Zero to Production</title>
+    <meta
+      name="description"
+      content="Free, offline-first platform to learn software engineering from zero to production with pseudocode, real code, interactive labs, curated ES/EN videos, and local progress."
+    />
+    <meta property="og:title" content="KoraBase Atlas — Software Engineering from Zero to Production" />
+    <meta
+      property="og:description"
+      content="Learn logic, real code, databases, web, infrastructure, and architecture with zero accounts or mandatory servers."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var supported = ['en', 'es', 'pt', 'fr', 'ja'];
+          var saved = localStorage.getItem('korabase_lang');
+          var detected = 'en';
+          if (saved && supported.indexOf(saved) !== -1) {
+            detected = saved;
+          } else {
+            var langs = (navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || 'en']);
+            for (var i = 0; i < langs.length; i++) {
+              var code = String(langs[i] || '').toLowerCase().slice(0, 2);
+              if (supported.indexOf(code) !== -1) {
+                detected = code;
+                break;
+              }
+            }
+          }
+          document.documentElement.lang = detected;
+        } catch (e) {
+          document.documentElement.lang = 'en';
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;800&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#EBEEF5] text-[#0F172A] dark:bg-[#070B15] dark:text-[#F1F5F9] antialiased selection:bg-[#38BDF8]/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
