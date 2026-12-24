@@ -642,7 +642,7 @@ export const SETUP_STEPS: SetupStep[] = [
   {
     id: 'setup-git',
     title: '2. Control de versiones (Git)',
-    why: 'Indispensable para guardar historial local, crear ramas seguras y colaborar en cualquier equipo.',
+    why: 'Permite guardar historial local, crear ramas seguras y colaborar en cualquier equipo.',
     installByOs: {
       windows: 'winget install Git.Git',
       macos: 'xcode-select --install',

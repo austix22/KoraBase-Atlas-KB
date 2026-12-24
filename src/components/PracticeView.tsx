@@ -1,88 +1,48 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
-  Box,
   CheckCircle2,
-  Code2,
-  Cpu,
-  Database,
-  GitBranch,
-  Globe,
+  FlaskConical,
   RotateCcw,
-  Terminal,
 } from '../lib/icons';
 import { ALL_MODULES, CURRICULUM_STAGES } from '../data/curriculum';
 import { SRS_CARDS } from '../data/atlasData';
 import { KoraBaseDbState } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
-import { LAB_CATALOG, LabId } from './labs/labTypes';
-import { FlowSequenceLab } from './labs/FlowSequenceLab';
-import { MemorySandboxLab } from './labs/MemorySandboxLab';
-import { WebBuilderLab } from './labs/WebBuilderLab';
-import { TerminalGitLab } from './labs/TerminalGitLab';
-import { SqlVisualLab } from './labs/SqlVisualLab';
-import { ApiConnectedLab } from './labs/ApiConnectedLab';
-import { DockerVisualLab } from './labs/DockerVisualLab';
+import { LAB_CATALOG } from './labs/labTypes';
 import { useI18n } from '../lib/i18n';
 
-export type PracticeTab = 'retos' | 'laboratorios' | 'srs';
+export type PracticeTab = 'retos' | 'srs';
 
 interface PracticeViewProps {
   activeTab: PracticeTab;
   onTabChange: (tab: PracticeTab) => void;
   dbState: KoraBaseDbState | null;
-  onOpenModule: (moduleId: string, lessonId?: string, step?: number) => void;
   onOpenModuleChallenge: (moduleId: string) => void;
   onRecordSrsReview: (cardId: string, rating: 'again' | 'good' | 'easy') => void;
-  triedLabIds: Set<LabId>;
-  onMarkLabTried: (labId: LabId) => void;
-  initialLabId?: LabId | null;
-  onClearInitialLab?: () => void;
+  onOpenSimulators: () => void;
+  triedLabsCount: number;
   playSound: (kind: SoundKind) => void;
 }
-
-const LAB_ICONS: Record<LabId, React.ComponentType<{ className?: string }>> = {
-  flujo: GitBranch,
-  memoria: Cpu,
-  web: Code2,
-  terminal: Terminal,
-  sql: Database,
-  http: Globe,
-  docker: Box,
-};
 
 export const PracticeView: React.FC<PracticeViewProps> = ({
   activeTab,
   onTabChange,
   dbState,
-  onOpenModule,
   onOpenModuleChallenge,
   onRecordSrsReview,
-  triedLabIds,
-  onMarkLabTried,
-  initialLabId,
-  onClearInitialLab,
+  onOpenSimulators,
+  triedLabsCount,
   playSound,
 }) => {
   const { t, getStageTitle, getModuleTitle } = useI18n();
   const stageWord = t.routeStageOf.split(' ')[0];
 
   // Retos filter by stage
-  const [stageFilter, setStageFilter] = useState<'all' | 1 | 2 | 3 | 4 | 5>('all');
+  const [stageFilter, setStageFilter] = useState<'all' | 1 | 2 | 3 | 4 | 5 | 6>('all');
 
-  // Active Interactive Simulation Lab (lazy-rendered)
-  const [activeLab, setActiveLab] = useState<LabId>('flujo');
-
-  // Sync deep-link from Atlas or elsewhere into a specific laboratory
-  useEffect(() => {
-    if (initialLabId && activeTab === 'laboratorios') {
-      setActiveLab(initialLabId);
-      onClearInitialLab?.();
-    }
-  }, [initialLabId, activeTab, onClearInitialLab]);
-
-  // Tab 3: SRS State
+  // SRS State
   const [srsIdx, setSrsIdx] = useState(0);
   const [srsFlipped, setSrsFlipped] = useState(false);
   const [srsSessionCount, setSrsSessionCount] = useState(0);
@@ -120,9 +80,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   }, [stageFilter]);
 
   return (
-    <div className="space-y-8 pb-16">
+    <div className="space-y-7 pb-16">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="max-w-[620px]">
+        <div className="max-w-[640px]">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {t.practiceTitle}
           </h1>
@@ -131,7 +91,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </p>
         </div>
 
-        {/* 3 Tactile Tabs — placed below subtitle on mobile/narrow with flex-wrap so labels never clip */}
+        {/* 2 Focused Tactile Tabs: Retos graduales + Tarjetas SRS */}
         <div
           role="tablist"
           aria-label={t.practiceTitle}
@@ -139,7 +99,6 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         >
           {[
             { id: 'retos' as const, label: t.practiceTabChallenges },
-            { id: 'laboratorios' as const, label: t.practiceTabLabs },
             { id: 'srs' as const, label: t.practiceTabSrs },
           ].map((tabItem) => {
             const active = activeTab === tabItem.id;
@@ -173,11 +132,39 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       </div>
 
+      {/* Quick shortcut banner to the dedicated Simulators section */}
+      <div className="rounded-2xl border border-[#BAE6FD] dark:border-[#233D63] bg-[#F0F9FF]/90 dark:bg-[#101E38]/90 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="w-9 h-9 rounded-xl bg-white dark:bg-[#162848] border border-[#BAE6FD] dark:border-[#2B4874] text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
+            <FlaskConical className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-sm font-bold text-[#0C4A6E] dark:text-[#E0F2FE]">
+              ¿Buscas los {LAB_CATALOG.length} laboratorios interactivos offline?
+            </div>
+            <p className="text-xs text-[#334155] dark:text-[#94A3B8]">
+              Ahora tienen su propia galería dedicada en Simuladores ({triedLabsCount}/{LAB_CATALOG.length} probados).
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            playSound('click');
+            onOpenSimulators();
+          }}
+          className="btn-tactile-soft self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#7DD3FC] dark:border-[#38BDF8]/40 bg-white dark:bg-[#162848] text-xs sm:text-sm font-extrabold text-[#0284C7] dark:text-[#38BDF8] hover:bg-[#E0F2FE] dark:hover:bg-[#1C3359] transition-colors whitespace-nowrap"
+        >
+          Ir a Simuladores
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+
       {/* Tab 1: Retos graduales (todos los 21 módulos agrupados por etapa) */}
       {activeTab === 'retos' && (
         <div className="space-y-6">
           <div className="flex flex-wrap items-center gap-2">
-            {(['all', 1, 2, 3, 4, 5] as const).map((st) => (
+            {(['all', 1, 2, 3, 4, 5, 6] as const).map((st) => (
               <button
                 key={st}
                 type="button"
@@ -196,20 +183,20 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             ))}
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-8 relative z-10">
             {visibleStages.map((stage) => (
-              <section key={stage.number} className="space-y-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D6E4F5] dark:border-[#2A355B] pb-3">
+              <section key={stage.number} className="relative z-10 space-y-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F8FBFF]/95 dark:bg-[#0F172A]/95 px-5 py-3.5 shadow-xs">
                   <div>
-                    <span className="font-mono text-sm font-bold text-[#0284C7] dark:text-[#38BDF8]">
-                      {t.routeStageOf.replace('{n}', String(stage.number))}
+                    <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
+                      {t.routeStageOf} {stage.number} / {CURRICULUM_STAGES.length}
                     </span>
-                    <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                    <h2 className="mt-0.5 text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                       {getStageTitle(stage.number, stage.title)}
                     </h2>
                   </div>
                   <span className="text-sm font-mono font-semibold text-[#475569] dark:text-[#C5CEEA] tabular-nums">
-                    {stage.modules.length} módulos con 3 micro-niveles
+                    {stage.modules.length} módulos · Predecir · Depurar · Construir
                   </span>
                 </div>
 
@@ -272,136 +259,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       )}
 
-      {/* Tab 2: Centro de Simulación en Tiempo Real (6 laboratorios + Docker visual) */}
-      {activeTab === 'laboratorios' && (
-        <div className="space-y-5">
-          {/* Compact Top Selector Bar + Discrete Tried Counter */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <div className="text-sm font-bold text-[#475569] dark:text-[#C5CEEA]">
-                {t.practiceLabsBanner}
-              </div>
-              <div className="font-mono text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
-                {triedLabIds.size}/{LAB_CATALOG.length} {t.practiceLabsTried}
-                {dbState ? ' · .db' : ''}
-              </div>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="Seleccionar laboratorio interactivo"
-              className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"
-            >
-              {LAB_CATALOG.map((lab) => {
-                const Icon = LAB_ICONS[lab.id];
-                const active = activeLab === lab.id;
-                const tried = triedLabIds.has(lab.id);
-                return (
-                  <button
-                    key={lab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => {
-                      playSound('click');
-                      setActiveLab(lab.id);
-                    }}
-                    className={`btn-tactile-soft relative rounded-2xl border px-3 py-2.5 text-left flex items-center gap-2 ${
-                      active
-                        ? 'atlas-pastel-active'
-                        : 'border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#152038] text-[#334155] dark:text-[#D5DDF4]'
-                    }`}
-                  >
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${
-                        active
-                          ? 'text-[#0F172A]'
-                          : 'text-[#0284C7] dark:text-[#38BDF8]'
-                      }`}
-                    />
-                    <span className="text-xs font-extrabold leading-tight truncate flex-1">
-                      {lab.shortLabel}
-                    </span>
-                    {tried && (
-                      <CheckCircle2
-                        aria-label="Probado"
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          active
-                            ? 'text-[#0F172A]'
-                            : 'text-[#55967F] dark:text-[#9EE6CA]'
-                        }`}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Lazy-Mounted Active Laboratory */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeLab}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-            >
-              {activeLab === 'flujo' && (
-                <FlowSequenceLab
-                  playSound={playSound}
-                  onOpenModule={onOpenModule}
-                  onMarkTried={onMarkLabTried}
-                />
-              )}
-              {activeLab === 'memoria' && (
-                <MemorySandboxLab
-                  playSound={playSound}
-                  onOpenModule={onOpenModule}
-                  onMarkTried={onMarkLabTried}
-                />
-              )}
-              {activeLab === 'web' && (
-                <WebBuilderLab
-                  playSound={playSound}
-                  onOpenModule={onOpenModule}
-                  onMarkTried={onMarkLabTried}
-                />
-              )}
-              {activeLab === 'terminal' && (
-                <TerminalGitLab
-                  playSound={playSound}
-                  onOpenModule={onOpenModule}
-                  onMarkTried={onMarkLabTried}
-                />
-              )}
-              {activeLab === 'sql' && (
-                <SqlVisualLab
-                  playSound={playSound}
-                  onOpenModule={onOpenModule}
-                  onMarkTried={onMarkLabTried}
-                />
-              )}
-              {activeLab === 'http' && (
-                <ApiConnectedLab
-                  playSound={playSound}
-                  onOpenModule={onOpenModule}
-                  onMarkTried={onMarkLabTried}
-                />
-              )}
-              {activeLab === 'docker' && (
-                <DockerVisualLab
-                  playSound={playSound}
-                  onOpenModule={onOpenModule}
-                  onMarkTried={onMarkLabTried}
-                />
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      )}
-
-      {/* Tab 3: Repaso rápido (SRS) */}
+      {/* Tab 2: Repaso rápido (SRS) */}
       {activeTab === 'srs' && (
         <div className="max-w-[720px] space-y-5">
           <div className="flex items-center justify-between text-sm font-bold text-[#475569] dark:text-[#C5CEEA]">

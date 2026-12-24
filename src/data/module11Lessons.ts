@@ -275,6 +275,78 @@ export const MODULE_1_1_LESSONS: LessonUnit[] = [
     shortSummary:
       'Entiende cajas con etiqueta, constantes que no deben cambiar y por qué texto, número y booleano se comportan distinto.',
     durationMin: 12,
+    embeddedSimulator: {
+      id: 'rayosx',
+      preset: 'envio-variables',
+      caption:
+        'Pulsa Play o avanza paso a paso para ver cómo se crean las cajas en memoria RAM y cómo cambia el valor de `subtotal` y `envio` al reasignarse.',
+    },
+    officialSources: [
+      { label: 'Python Docs — Tutorial oficial (Variables y tipos)', url: 'https://docs.python.org/3/tutorial/' },
+      { label: 'MDN Web Docs — Guía de JavaScript', url: 'https://developer.mozilla.org/es/docs/Web/JavaScript' },
+    ],
+    predictionGate: {
+      question: '¿Qué valor tendrá `total` al terminar de ejecutarse este bloque?',
+      codeLanguage: 'Python',
+      codeLines: [
+        'precio_unitario = 40',
+        'cantidad = 3',
+        'envio = 15',
+        'subtotal = precio_unitario * cantidad',
+        'total = subtotal + envio',
+        'envio = 0',
+        'print(total)',
+      ],
+      options: [
+        {
+          id: 'opt-135',
+          label: '135',
+          isCorrect: true,
+        },
+        {
+          id: 'opt-120',
+          label: '120 (porque al final envio cambia a 0)',
+          isCorrect: false,
+          whyTrap:
+            'Es el error mental más común al empezar: pensar que `total` es una fórmula viva como en Excel. En programación imperativa, `total` guarda el número `135` en la línea 5 y no se recalcula solo cuando `envio` cambia después.',
+        },
+        {
+          id: 'opt-55',
+          label: '55 (suma 40 + 15)',
+          isCorrect: false,
+          whyTrap:
+            'Ignora la multiplicación `precio_unitario * cantidad` de la línea 4 (`40 * 3 = 120`).',
+        },
+        {
+          id: 'opt-err',
+          label: 'Error de reasignación en la línea 6',
+          isCorrect: false,
+          whyTrap:
+            '`envio` es una variable normal, no una constante inmutable; reasignarla a `0` en la línea 6 es totalmente válido en Python.',
+        },
+      ],
+      stepByStepTrace: [
+        'Línea 1–3: se guardan en memoria `precio_unitario = 40`, `cantidad = 3` y `envio = 15`.',
+        'Línea 4: `subtotal` recibe `40 * 3` → `120`.',
+        'Línea 5: `total` recibe `120 + 15` → `135` (valor fijo ya calculado).',
+        'Línea 6: `envio` pasa de `15` a `0`, pero `total` NO se recalcula retroactivamente.',
+        'Línea 7: `print(total)` imprime `135`.',
+      ],
+      explanation:
+        'Las variables guardan el valor resultante en el instante exacto de la asignación; cambiar `envio` en la línea 6 solo afecta cálculos futuros, nunca valores ya guardados en `total`.',
+    },
+    commonMistake: {
+      title: 'Sumar texto recibido del usuario con un número sin convertirlo primero',
+      language: 'Python',
+      brokenCode:
+        '1 | precio_texto = "120"\n2 | impuesto = 19\n3 | total = precio_texto + impuesto   # <-- falla aquí\n4 | print(total)',
+      symptomOutput:
+        'Traceback (most recent call last):\n  File "checkout.py", line 3, in <module>\n    total = precio_texto + impuesto\nTypeError: can only concatenate str (not "int") to str',
+      fixedCode:
+        '1 | precio_texto = "120"\n2 | impuesto = 19\n3 | total = int(precio_texto) + impuesto\n4 | print(total)  # 139',
+      whyItHappens:
+        'Los formularios y entradas de teclado suelen llegar como texto (`str`). En Python sumar `str + int` lanza `TypeError`, y en JavaScript concatena `"12019"` silenciosamente en lugar de sumar.',
+    },
     content: {
       analogy: {
         title: 'Una variable es una caja etiquetada; su tipo define qué puedes hacer con ella',
@@ -751,6 +823,16 @@ export const MODULE_1_1_LESSONS: LessonUnit[] = [
     shortSummary:
       'Toma decisiones con caminos excluyentes (Si / Sino Si / Sino) sin dejar huecos ni casos solapados.',
     durationMin: 14,
+    embeddedSimulator: {
+      id: 'rayosx',
+      preset: 'acceso-if-else',
+      caption:
+        'Observa en vivo cómo se evalúa cada rama `if / else if / else`, qué líneas se saltan y por qué solo se ejecuta un único camino.',
+    },
+    officialSources: [
+      { label: 'Python Docs — Control de flujo (if / elif / else)', url: 'https://docs.python.org/3/tutorial/controlflow.html' },
+      { label: 'MDN Web Docs — Control de flujo y manejo de errores', url: 'https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Control_flow_and_error_handling' },
+    ],
     content: {
       analogy: {
         title: 'Una caseta de tarifas clasifica cada caso en un único carril',
@@ -1226,6 +1308,70 @@ export const MODULE_1_1_LESSONS: LessonUnit[] = [
     shortSummary:
       'Repite una acción mientras una condición siga siendo verdadera y aprende la regla de oro contra ciclos infinitos.',
     durationMin: 13,
+    embeddedSimulator: {
+      id: 'rayosx',
+      preset: 'clave-while',
+      caption:
+        'Sigue cada intento de contraseña en el ciclo `while` y comprueba cómo la bandera `autorizado` y el contador `intento` detienen el bucle.',
+    },
+    officialSources: [
+      { label: 'MDN Web Docs — Bucles e iteración (while y for)', url: 'https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Loops_and_iteration' },
+      { label: 'Python Docs — Tutorial oficial de Python 3', url: 'https://docs.python.org/3/tutorial/' },
+    ],
+    predictionGate: {
+      question: '¿Qué valor tendrá `intentos` al terminar este ciclo `while`?',
+      codeLanguage: 'Python',
+      codeLines: [
+        'bateria = 70',
+        'intentos = 0',
+        'while bateria < 100:',
+        '    bateria = bateria + 15',
+        '    intentos = intentos + 1',
+        'print(intentos, bateria)',
+      ],
+      options: [
+        {
+          id: 'opt-2-100',
+          label: '2 intentos y bateria = 100',
+          isCorrect: true,
+        },
+        {
+          id: 'opt-3-115',
+          label: '3 intentos y bateria = 115',
+          isCorrect: false,
+          whyTrap:
+            'Confunde `bateria < 100` con `bateria <= 100`. Cuando `bateria` llega exactamente a `100`, la condición `100 < 100` ya es falsa y el ciclo se detiene.',
+        },
+        {
+          id: 'opt-1-85',
+          label: '1 intento y bateria = 85',
+          isCorrect: false,
+          whyTrap:
+            'Después de la primera vuelta `bateria` vale `85`; como `85 < 100` sigue siendo verdadero, el ciclo ejecuta una segunda vuelta.',
+        },
+      ],
+      stepByStepTrace: [
+        'Inicio: `bateria = 70`, `intentos = 0`.',
+        'Vuelta 1: `70 < 100` es verdadero → `bateria` pasa a `85`, `intentos` pasa a `1`.',
+        'Vuelta 2: `85 < 100` es verdadero → `bateria` pasa a `100`, `intentos` pasa a `2`.',
+        'Chequeo 3: `100 < 100` es falso → el ciclo termina sin dar una tercera vuelta.',
+        'Salida: imprime `2 100`.',
+      ],
+      explanation:
+        'La condición se vuelve a comprobar al inicio de cada iteración: al alcanzar `100`, `100 < 100` evalúa a `False` y el programa continúa a `print`.',
+    },
+    commonMistake: {
+      title: 'Olvidar actualizar la variable de control dentro de un ciclo while (bucle infinito)',
+      language: 'Python',
+      brokenCode:
+        '1 | intentos = 1\n2 | while intentos <= 3:\n3 |     print("Reintentando conexión...", intentos)\n4 |     # falta incrementar intentos += 1',
+      symptomOutput:
+        'Reintentando conexión... 1\nReintentando conexión... 1\nReintentando conexión... 1\n^C KeyboardInterrupt (proceso congelado en bucle infinito)',
+      fixedCode:
+        '1 | intentos = 1\n2 | while intentos <= 3:\n3 |     print("Reintentando conexión...", intentos)\n4 |     intentos += 1',
+      whyItHappens:
+        'Si nada dentro del bloque acerca la condición hacia `False`, `intentos` permanece siempre en `1` y el proceso consume CPU indefinidamente hasta que lo detienes manualmente.',
+    },
     content: {
       analogy: {
         title: 'Cargar una batería es un ciclo Mientras con condición de parada',
@@ -1449,6 +1595,16 @@ export const MODULE_1_1_LESSONS: LessonUnit[] = [
     shortSummary:
       'Recorre colecciones de datos elemento por elemento para sumar totales y contar coincidencias.',
     durationMin: 14,
+    embeddedSimulator: {
+      id: 'rayosx',
+      preset: 'carrito-for',
+      caption:
+        'Mira cómo el contador `i` recorre cada índice de `precios` y cómo el acumulador `total` crece en RAM en cada vuelta del ciclo `for`.',
+    },
+    officialSources: [
+      { label: 'Python Docs — Sentencias for y range()', url: 'https://docs.python.org/3/tutorial/controlflow.html' },
+      { label: 'MDN Web Docs — Bucles e iteración', url: 'https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Loops_and_iteration' },
+    ],
     content: {
       analogy: {
         title: 'Una caja registradora usa un acumulador y un contador en cada producto',
@@ -1679,7 +1835,7 @@ export const MODULE_1_1_LESSONS: LessonUnit[] = [
       analogy: {
         title: 'Dividir en funciones es como tener estaciones en una cocina; la prueba de escritorio es tu lupa',
         everydayStory:
-          'Si un restaurante hace todo en una sola mesa gigante, cualquier fallo arruina la noche. Por eso divide el trabajo en estaciones independientes: una calcula el subtotal, otra aplica el descuento y otra arma la factura (funciones). Y cuando una cuenta sale mal, tomas papel y lápiz y anotas fila por fila cuánto valía cada variable en cada paso: eso es una **prueba de escritorio** (*trace table*), la técnica más poderosa para depurar sin adivinar.',
+          'Si un restaurante hace todo en una sola mesa gigante, cualquier fallo arruina la noche. Por eso divide el trabajo en estaciones independientes: una calcula el subtotal, otra aplica el descuento y otra arma la factura (funciones). Y cuando una cuenta sale mal, tomas papel y lápiz y anotas fila por fila cuánto valía cada variable en cada paso: eso es una **prueba de escritorio** (*trace table*), una técnica directa para depurar paso a paso sin adivinar.',
         takeaway:
           'Una función resuelve una tarea puntual con entradas y salida claras; la prueba de escritorio te deja ver el estado exacto de cada variable paso a paso.',
         diagramType: 'desk_trace',

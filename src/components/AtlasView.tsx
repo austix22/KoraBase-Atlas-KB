@@ -36,17 +36,27 @@ import { SoundKind } from '../lib/sound';
 import { LAB_BY_ID, LAB_CATALOG, LabId } from './labs/labTypes';
 import { useI18n } from '../lib/i18n';
 import { VideoResourcesLibrary } from './VideoResourcesPanel';
+import { WorkTemplatesPanel } from './WorkTemplatesPanel';
 
-export type AtlasTab = 'enciclopedia' | 'comandos' | 'setup' | 'lenguajes' | 'videos';
+export type AtlasTab =
+  | 'enciclopedia'
+  | 'comandos'
+  | 'setup'
+  | 'lenguajes'
+  | 'plantillas'
+  | 'videos';
 
 interface AtlasViewProps {
   activeTab: AtlasTab;
   onTabChange: (tab: AtlasTab) => void;
   onOpenModule: (moduleId: string, lessonId?: string, step?: number) => void;
   onOpenLab?: (labId: LabId) => void;
+  onOpenPortfolio?: () => void;
   playSound: (kind: SoundKind) => void;
   initialTechId?: string | null;
   onClearInitialTech?: () => void;
+  initialTemplateId?: string | null;
+  onClearInitialTemplate?: () => void;
   onOpenGlobalSearch?: () => void;
 }
 
@@ -142,9 +152,12 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
   onTabChange,
   onOpenModule,
   onOpenLab,
+  onOpenPortfolio,
   playSound,
   initialTechId,
   onClearInitialTech,
+  initialTemplateId,
+  onClearInitialTemplate,
   onOpenGlobalSearch,
 }) => {
   const { t } = useI18n();
@@ -322,8 +335,8 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
 
   return (
     <div className="space-y-8 pb-16">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="max-w-[620px]">
+      <div className="flex flex-col gap-4">
+        <div className="max-w-[700px]">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {t.atlasTitle}
           </h1>
@@ -332,17 +345,18 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
           </p>
         </div>
 
-        {/* 5 Animated Pastel Tabs */}
+        {/* 6 Clean Responsive Tabs — wraps cleanly without clipping on any viewport */}
         <div
           role="tablist"
           aria-label={t.atlasTitle}
-          className="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-[#F5F9FF] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] self-start lg:self-auto overflow-x-auto max-w-full shadow-xs"
+          className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-[#F5F9FF] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] self-start max-w-full shadow-xs"
         >
           {[
             { id: 'enciclopedia' as const, label: t.atlasTabEncyclopedia },
             { id: 'comandos' as const, label: t.atlasTabCommands },
             { id: 'setup' as const, label: t.atlasTabSetup },
             { id: 'lenguajes' as const, label: t.atlasTabTech },
+            { id: 'plantillas' as const, label: t.atlasTabTemplates },
             { id: 'videos' as const, label: t.atlasTabVideos },
           ].map((tab) => {
             const active = activeTab === tab.id;
@@ -356,9 +370,9 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                   playSound('toggle');
                   onTabChange(tab.id);
                 }}
-                className={`relative px-4 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative px-3.5 sm:px-4 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'text-[#0F172A]'
+                    ? 'text-[#0C4A6E] dark:text-[#F0F9FF]'
                     : 'text-[#334155] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
                 }`}
               >
@@ -875,7 +889,18 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
         </div>
       )}
 
-      {/* Tab 5: Extra Video Resources (Spanish & English) across all 5 stages */}
+      {/* Tab 5: Plantillas de Trabajo copiables con 1 clic */}
+      {activeTab === 'plantillas' && (
+        <WorkTemplatesPanel
+          onOpenModule={onOpenModule}
+          onOpenPortfolio={onOpenPortfolio}
+          initialTemplateId={initialTemplateId}
+          onClearInitialTemplate={onClearInitialTemplate}
+          playSound={playSound}
+        />
+      )}
+
+      {/* Tab 6: Extra Video Resources (Spanish & English) across all stages */}
       {activeTab === 'videos' && (
         <VideoResourcesLibrary onOpenModule={onOpenModule} playSound={playSound} />
       )}

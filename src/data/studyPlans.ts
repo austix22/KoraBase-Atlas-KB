@@ -7,9 +7,9 @@ export const STUDY_PLAN_PRESETS: StudyPlanPreset[] = [
   {
     id: 'ingeniero-completo-constante',
     badge: 'Recomendado · 0 a Producción',
-    title: 'Plan Ingeniero Completo (Ritmo Constante)',
+    title: 'Plan Completo de Autoestudio (Ritmo Constante)',
     subtitle:
-      'Las 5 etapas completas (~642 h reales) diseñadas para dominar fundamentos, web, datos, infraestructura y calidad mientras estudias o trabajas.',
+      'Las 5 etapas completas (~642 h estimadas de práctica) organizadas para practicar fundamentos, web, datos, infraestructura y calidad mientras estudias o trabajas.',
     idealFor: 'Quien empieza desde cero o quiere cerrar vacíos profundos con disciplina sostenible.',
     hoursPerWeek: 10,
     weeklyRhythm: '5 días × 1.5 h entre semana + 1 sesión de proyecto de 2.5 h el fin de semana',
@@ -81,10 +81,10 @@ export const STUDY_PLAN_PRESETS: StudyPlanPreset[] = [
   {
     id: 'bootcamp-intensivo-fullstack',
     badge: 'Intensivo · 25 h/sem',
-    title: 'Plan Bootcamp Intensivo Full-Stack',
+    title: 'Plan Intensivo Full-Stack (Ritmo Acelerado)',
     subtitle:
-      'Dedicación casi a tiempo completo enfocada en llegar a construir y desplegar productos Full-Stack sólidos en ~6 meses.',
-    idealFor: 'Personas con disponibilidad diaria alta (4–5 h/día) buscando construir portafolio profesional rápido sin sacrificar fundamentos.',
+      'Dedicación diaria intensiva enfocada en practicar y construir proyectos Full-Stack propios de principio a fin.',
+    idealFor: 'Personas con disponibilidad diaria alta (4–5 h/día) que desean avanzar rápido y construir un resumen de portafolio sólido.',
     hoursPerWeek: 25,
     weeklyRhythm: 'Lunes a viernes 4.5 h/día + sábado 2.5 h de retrospectiva, depuración y SRS',
     dailySessionStructure: '1 h lectura + teoría · 2.5 h implementación guiada/proyectos · 1 h pruebas, Git y documentación',
@@ -145,7 +145,7 @@ export const STUDY_PLAN_PRESETS: StudyPlanPreset[] = [
     badge: 'Flexible · 6 h/sem',
     title: 'Plan Fin de Semana (Sin Prisa, Máxima Retención)',
     subtitle:
-      'Ideal si tienes jornada laboral o universitaria exigente y prefieres avanzar con calma, entendiendo cada tema a profundidad sin quemarte.',
+      'Ideal si tienes jornada laboral o de estudios exigente y prefieres avanzar con calma, entendiendo cada tema a profundidad sin quemarte.',
     idealFor: 'Profesionales en transición o estudiantes con pocas horas libres entre semana.',
     hoursPerWeek: 6,
     weeklyRhythm: 'Sábado 2.5 h + Domingo 2.5 h + 2 micro-sesiones de 30 min entre semana (SRS + 1 ejercicio)',
@@ -315,7 +315,7 @@ export const STUDY_METHODOLOGY_PILLARS: StudyMethodologyPillar[] = [
     title: 'Portafolio ético y fuentes abiertas verificadas',
     ratio: '100% trabajo propio y atribución clara',
     summary:
-      'Todo el contenido didáctico de KoraBase Atlas es original y se complementa únicamente con cursos universitarios, libros y documentación bajo licencias públicas/abiertas.',
+      'Todo el contenido didáctico de KoraBase Atlas es original y se complementa únicamente con guías abiertas, libros libres y documentación oficial bajo licencias públicas.',
     actions: [
       'Nunca copies repositorios ajenos como si fueran tuyos: implementa tu propia versión y explica tus decisiones en el README.',
       'Cuando profundices con recursos abiertos (MIT OCW, CS50, Helsinki MOOC, OpenStax, MDN), cita la fuente en tus apuntes.',
@@ -332,54 +332,54 @@ export interface OpenLibraryCategory {
 
 export const GLOBAL_OPEN_LIBRARY: OpenLibraryCategory[] = [
   {
-    category: 'Currículos Universitarios y Fundamentos CS',
-    description: 'Cursos completos y hojas de ruta de universidades públicas y comunidades open-source.',
+    category: 'Guías Abiertas y Fundamentos de Computación',
+    description: 'Material abierto y hojas de ruta públicas mantenidas por comunidades open-source.',
     resources: [
       {
         title: 'CS50x — Introduction to Computer Science',
-        author: 'Harvard University',
+        author: 'CS50 Open Material',
         license: 'CC BY-NC-SA 4.0',
-        type: 'Curso universitario',
+        type: 'Material abierto',
         url: 'https://cs50.harvard.edu/x/',
         note: 'Fundamentos rigurosos de algoritmos, memoria, C, Python, SQL y web.',
       },
       {
         title: 'MIT OpenCourseWare (6.0001 / 6.006 / Missing Semester)',
-        author: 'Massachusetts Institute of Technology',
+        author: 'MIT OpenCourseWare',
         license: 'CC BY-NC-SA 4.0',
-        type: 'Curso universitario',
+        type: 'Material abierto',
         url: 'https://ocw.mit.edu/',
-        note: 'Clases completas, apuntes y problem sets públicos de ciencias de la computación.',
+        note: 'Apuntes abiertos y problem sets públicos de ciencias de la computación.',
       },
       {
         title: 'OSSU Computer Science Curriculum',
-        author: 'Open Source Society University',
+        author: 'OSSU Open Source Community',
         license: 'MIT License',
         type: 'Currículo abierto',
         url: 'https://github.com/ossu/computer-science',
-        note: 'Plan de estudios abierto equivalente a una carrera universitaria completa de CS.',
+        note: 'Hoja de ruta abierta de autoestudio en fundamentos de ciencias de la computación.',
       },
       {
         title: 'Teach Yourself Computer Science',
-        author: 'Bradfield School of CS',
+        author: 'Teach Yourself CS',
         license: 'Guía educativa pública',
         type: 'Currículo abierto',
         url: 'https://teachyourselfcs.com/',
-        note: 'Guía seleccionada para dominar las 9 materias troncales de ciencias de la computación.',
+        note: 'Guía de referencia seleccionada para profundizar en 9 áreas clave de computación.',
       },
     ],
   },
   {
     category: 'Programación, Algoritmos y Desarrollo Web',
-    description: 'Libros con licencia abierta, MOOCs interactivos y estándares web públicos.',
+    description: 'Libros con licencia abierta, plataformas interactivas libres y estándares web públicos.',
     resources: [
       {
         title: 'Python & Java Programming MOOC + Full Stack Open',
-        author: 'University of Helsinki',
+        author: 'MOOC.fi / Full Stack Open',
         license: 'CC BY-NC-SA',
-        type: 'Curso universitario',
+        type: 'Material abierto',
         url: 'https://fullstackopen.com/es/',
-        note: 'Cursos universitarios finlandeses con cientos de ejercicios prácticos en Python, Java y React/Node.',
+        note: 'Material abierto con cientos de ejercicios prácticos en Python, Java, React y Node.',
       },
       {
         title: 'The Odin Project',
@@ -387,15 +387,15 @@ export const GLOBAL_OPEN_LIBRARY: OpenLibraryCategory[] = [
         license: 'MIT License',
         type: 'Currículo abierto',
         url: 'https://www.theodinproject.com/',
-        note: 'Currículo web 100% basado en proyectos reales con HTML, CSS, JavaScript y Node.js.',
+        note: 'Guía web abierta basada en proyectos prácticos con HTML, CSS, JavaScript y Node.js.',
       },
       {
         title: 'OpenStax — Introduction to Python Programming',
-        author: 'Rice University / OpenStax',
+        author: 'OpenStax',
         license: 'CC BY 4.0',
         type: 'Libro abierto',
         url: 'https://openstax.org/details/books/introduction-python-programming',
-        note: 'Libro de texto universitario libre y revisado por pares.',
+        note: 'Libro técnico libre y revisado por pares para practicar programación desde cero.',
       },
       {
         title: 'Open Data Structures',
@@ -433,7 +433,7 @@ export const GLOBAL_OPEN_LIBRARY: OpenLibraryCategory[] = [
         license: 'CC BY 4.0',
         type: 'Libro abierto',
         url: 'https://book.systemsapproach.org/',
-        note: 'Texto universitario abierto sobre TCP/IP, enrutamiento y protocolos de internet.',
+        note: 'Texto técnico abierto sobre TCP/IP, enrutamiento y protocolos de internet.',
       },
       {
         title: 'Operating Systems: Three Easy Pieces (OSTEP)',

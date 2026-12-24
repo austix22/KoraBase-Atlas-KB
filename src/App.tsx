@@ -2,9 +2,11 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
+  Briefcase,
   ChevronRight,
   Compass,
   Database,
+  FlaskConical,
   Home,
   Languages,
   Moon,
@@ -36,8 +38,10 @@ import { playUiSound, useUiSound } from './lib/sound';
 import { ALL_LESSONS, ALL_MODULES, findModuleById } from './data/curriculum';
 import { HomeView } from './components/HomeView';
 import { RouteView } from './components/RouteView';
+import { SimulatorsView } from './components/SimulatorsView';
 import { PracticeTab, PracticeView } from './components/PracticeView';
 import { AtlasTab, AtlasView } from './components/AtlasView';
+import { PortfolioView } from './components/PortfolioView';
 import { LessonStudio } from './components/LessonStudio';
 import { LocalDbModal } from './components/LocalDbModal';
 import { CommandPalette } from './components/CommandPalette';
@@ -46,9 +50,26 @@ import { FloatingStudyDock } from './components/FloatingStudyDock';
 import { LabId } from './components/labs/labTypes';
 import { AppLocale, LOCALE_OPTIONS, useI18n } from './lib/i18n';
 import { StickerIcon } from './components/StickerIcon';
+import { KoraBaseLogo } from './components/KoraBaseLogo';
+import { LegalAboutModal } from './components/LegalAboutModal';
 import type { LucideProps } from 'lucide-react';
 
 const SIDEBAR_PREF_KEY = 'korabase_sidebar_expanded';
+const COMPLETED_LESSONS_STORAGE_KEY = 'korabase_completed_lessons_v1';
+
+function loadLocalCompletedLessons(): Set<string> {
+  try {
+    const raw = localStorage.getItem(COMPLETED_LESSONS_STORAGE_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return new Set(parsed.filter((item): item is string => typeof item === 'string'));
+    }
+  } catch {
+    // ignore malformed localStorage state
+  }
+  return new Set();
+}
 
 export default function App() {
   const { locale, setLocale, t } = useI18n();
@@ -73,6 +94,13 @@ export default function App() {
       subtitle: t.navRouteSub,
       icon: Compass,
       color: '#2563EB',
+    },
+    {
+      id: 'simuladores',
+      label: t.navSimulators,
+      subtitle: t.navSimulatorsSub,
+      icon: FlaskConical,
+      color: '#0284C7',
     },
     {
       id: 'practicar',
@@ -111,7 +139,9 @@ export default function App() {
   const [practiceTab, setPracticeTab] = useState<PracticeTab>('retos');
   const [atlasTab, setAtlasTab] = useState<AtlasTab>('enciclopedia');
   const [pendingTechGuideId, setPendingTechGuideId] = useState<string | null>(null);
+  const [pendingTemplateId, setPendingTemplateId] = useState<string | null>(null);
   const [pendingLabId, setPendingLabId] = useState<LabId | null>(null);
+  const [simulatorsResetTick, setSimulatorsResetTick] = useState(0);
 
   // Active Lesson Studio state (Module -> Lesson -> Step)
   const [activeModuleId, setActiveModuleId] = useState<string | null>(null);
@@ -121,13 +151,16 @@ export default function App() {
   // Local optional `.db` state (null = Modo libre by default)
   const [dbState, setDbState] = useState<KoraBaseDbState | null>(null);
   const [fileHandle, setFileHandle] = useState<LocalFileHandle | null>(null);
-  const [freeCompletedIds, setFreeCompletedIds] = useState<Set<string>>(new Set());
+  const [freeCompletedIds, setFreeCompletedIds] = useState<Set<string>>(() =>
+    loadLocalCompletedLessons()
+  );
   const [freeTriedLabs, setFreeTriedLabs] = useState<Set<LabId>>(new Set());
 
   // Modals & Popovers
   const [isDbModalOpen, setIsDbModalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileSettingsOpen, setIsMobileSettingsOpen] = useState(false);
+  const [isLegalModalOpen, setIsLegalModalOpen] = useState(false);
 
   // Sync dark class on <html>
   useEffect(() => {
@@ -253,9 +286,20 @@ export default function App() {
   const handleNavigate = (target: NavSection, subTab?: string) => {
     setActiveModuleId(null);
     setActiveLessonId(null);
+    if (target === 'practicar' && subTab === 'laboratorios') {
+      setPendingLabId(null);
+      setSimulatorsResetTick((n) => n + 1);
+      setSection('simuladores');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (target === 'simuladores') {
+      setPendingLabId(null);
+      setSimulatorsResetTick((n) => n + 1);
+    }
     setSection(target);
-    if (target === 'practicar' && subTab) {
-      setPracticeTab(subTab as PracticeTab);
+    if (target === 'practicar' && (subTab === 'retos' || subTab === 'srs')) {
+      setPracticeTab(subTab);
     }
     if (target === 'atlas' && subTab) {
       setAtlasTab(subTab as AtlasTab);
@@ -330,7 +374,19 @@ export default function App() {
   };
 
   const handleCompleteLesson = (lessonId: string) => {
-    setFreeCompletedIds((prev) => new Set(prev).add(lessonId));
+    setFreeCompletedIds((prev) => {
+      const next = new Set(prev);
+      next.add(lessonId);
+      try {
+        localStorage.setItem(
+          COMPLETED_LESSONS_STORAGE_KEY,
+          JSON.stringify(Array.from(next))
+        );
+      } catch {
+        // ignore storage quota errors
+      }
+      return next;
+    });
     if (dbState) {
       const now = new Date().toISOString();
       commitDbUpdate((prev) => {
@@ -401,8 +457,21 @@ export default function App() {
   };
 
   const handleOpenLab = (labId: LabId) => {
+    setActiveModuleId(null);
+    setActiveLessonId(null);
     setPendingLabId(labId);
-    handleNavigate('practicar', 'laboratorios');
+    setSection('simuladores');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenAtlasResource = (tab: AtlasTab, techGuideId?: string) => {
+    setPendingTechGuideId(techGuideId ?? null);
+    handleNavigate('atlas', tab);
+  };
+
+  const handleOpenTemplate = (templateId?: string) => {
+    setPendingTemplateId(templateId ?? null);
+    handleNavigate('atlas', 'plantillas');
   };
 
   const triedLabIds = useMemo<Set<LabId>>(() => {
@@ -530,14 +599,7 @@ export default function App() {
             title="KoraBase Atlas · Inicio"
             className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 rounded-xl p-1"
           >
-            <span className="w-9 h-9 rounded-xl bg-white border border-[#D6E4F5] dark:border-[#334155] p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_0_rgba(148,163,184,0.22),0_4px_10px_-4px_rgba(15,23,42,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_0_rgba(2,6,20,0.58),0_4px_12px_-4px_rgba(2,6,20,0.68)]">
-              <img
-                src="/assets/korabase-logo-blue.jpg"
-                alt="KoraBase Atlas"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-contain"
-              />
-            </span>
+            <KoraBaseLogo className="w-9 h-9" />
             {sidebarExpanded && (
               <div className="leading-tight">
                 <div className="text-[16px] font-extrabold tracking-[-0.03em] text-[#0F172A] dark:text-[#F8FAFC]">
@@ -685,8 +747,45 @@ export default function App() {
           })}
         </nav>
 
-        {/* Sidebar Bottom Discreet Preference: Movable Study Dock (single location on desktop) */}
-        <div className="p-3 border-t border-[#D6E4F5] dark:border-[#233252]">
+        {/* Sidebar Bottom Discreet Utilities: Mi Portafolio + Movable Study Dock */}
+        <div className="p-3 border-t border-[#D6E4F5] dark:border-[#233252] space-y-2">
+          <button
+            type="button"
+            onClick={() => {
+              playSound('click');
+              handleNavigate('portafolio');
+            }}
+            aria-current={section === 'portafolio' && !activeModule ? 'page' : undefined}
+            title={t.navPortfolio}
+            className={`btn-tactile-soft w-full rounded-2xl border transition-all flex items-center ${
+              sidebarExpanded
+                ? 'px-3.5 py-2.5 gap-2.5 justify-between'
+                : 'p-2.5 justify-center'
+            } ${
+              section === 'portafolio' && !activeModule
+                ? 'atlas-pastel-active font-bold'
+                : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
+            }`}
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              <StickerIcon
+                icon={Briefcase}
+                color="#0D9488"
+                stickerStrokeWidth={8.8}
+                strokeWidth={2.2}
+                sizeClass="w-5 h-5"
+              />
+              {sidebarExpanded && (
+                <span className="text-sm font-bold truncate">{t.navPortfolio}</span>
+              )}
+            </span>
+            {sidebarExpanded && (
+              <span className="text-[11px] font-mono font-extrabold text-[#0D9488] dark:text-[#2DD4BF] shrink-0">
+                .md
+              </span>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={() => {
@@ -746,14 +845,7 @@ export default function App() {
             }}
             className="md:hidden flex items-center gap-2 whitespace-nowrap shrink-0 rounded-xl p-0.5"
           >
-            <span className="w-8 h-8 rounded-xl bg-white border border-[#D6E4F5] dark:border-[#334155] p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_0_rgba(148,163,184,0.22),0_4px_10px_-4px_rgba(15,23,42,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_0_rgba(2,6,20,0.58),0_4px_12px_-4px_rgba(2,6,20,0.68)]">
-              <img
-                src="/assets/korabase-logo-blue.jpg"
-                alt="KoraBase Atlas"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-contain"
-              />
-            </span>
+            <KoraBaseLogo className="w-8 h-8" />
             <span className="text-[15px] font-extrabold tracking-[-0.03em] text-[#0F172A] dark:text-[#F8FAFC]">
               KoraBase
             </span>
@@ -1017,6 +1109,30 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => {
+                        playSound('click');
+                        setIsMobileSettingsOpen(false);
+                        handleNavigate('portafolio');
+                      }}
+                      className="btn-tactile-soft w-full px-3 py-2.5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] flex items-center justify-between gap-2 text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <StickerIcon
+                          icon={Briefcase}
+                          color="#0D9488"
+                          stickerStrokeWidth={8.5}
+                          strokeWidth={2.2}
+                          sizeClass="w-4 h-4"
+                        />
+                        <span>{t.navPortfolio}</span>
+                      </span>
+                      <span className="font-mono text-xs text-[#0D9488] dark:text-[#2DD4BF]">
+                        .md
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
                         playSound('toggle');
                         setIsMobileSettingsOpen(false);
                         setIsFloatingDockOpen((v) => !v);
@@ -1064,8 +1180,8 @@ export default function App() {
           </div>
         </header>
 
-        {/* Main Content Viewport — pb-28 on mobile ensures fixed bottom nav never covers content */}
-        <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-28 md:pb-12">
+        {/* Main Content Viewport */}
+        <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={viewKey}
@@ -1092,6 +1208,9 @@ export default function App() {
                     setActiveLessonId(null);
                     setSection('ruta');
                   }}
+                  onOpenLab={handleOpenLab}
+                  onMarkLabTried={handleMarkLabTried}
+                  onOpenSetupPc={() => handleNavigate('atlas', 'setup')}
                   onOpenNextModule={
                     nextModule
                       ? () => handleOpenModule(nextModule.id, nextModule.lessons[0]?.id, 1)
@@ -1105,6 +1224,8 @@ export default function App() {
                   dbState={dbState}
                   completedLessonIds={completedLessonIds}
                   onOpenModule={handleOpenModule}
+                  onOpenLab={handleOpenLab}
+                  onOpenAtlasResource={handleOpenAtlasResource}
                   onNavigate={handleNavigate}
                   onOpenDbModal={() => setIsDbModalOpen(true)}
                   onOpenFloatingDock={() => setIsFloatingDockOpen(true)}
@@ -1115,6 +1236,19 @@ export default function App() {
                   dbState={dbState}
                   completedLessonIds={completedLessonIds}
                   onOpenModule={handleOpenModule}
+                  onOpenLab={handleOpenLab}
+                  onOpenPortfolio={() => handleNavigate('portafolio')}
+                  playSound={playSound}
+                />
+              ) : section === 'simuladores' ? (
+                <SimulatorsView
+                  dbState={dbState}
+                  triedLabIds={triedLabIds}
+                  onMarkLabTried={handleMarkLabTried}
+                  onOpenModule={handleOpenModule}
+                  initialLabId={pendingLabId}
+                  onClearInitialLab={() => setPendingLabId(null)}
+                  galleryResetTick={simulatorsResetTick}
                   playSound={playSound}
                 />
               ) : section === 'practicar' ? (
@@ -1122,13 +1256,17 @@ export default function App() {
                   activeTab={practiceTab}
                   onTabChange={setPracticeTab}
                   dbState={dbState}
-                  onOpenModule={handleOpenModule}
                   onOpenModuleChallenge={(modId) => handleOpenModule(modId, undefined, 4)}
                   onRecordSrsReview={handleRecordSrsReview}
-                  triedLabIds={triedLabIds}
-                  onMarkLabTried={handleMarkLabTried}
-                  initialLabId={pendingLabId}
-                  onClearInitialLab={() => setPendingLabId(null)}
+                  onOpenSimulators={() => handleNavigate('simuladores')}
+                  triedLabsCount={triedLabIds.size}
+                  playSound={playSound}
+                />
+              ) : section === 'portafolio' ? (
+                <PortfolioView
+                  completedLessonIds={completedLessonIds}
+                  onOpenModule={handleOpenModule}
+                  onOpenTemplate={handleOpenTemplate}
                   playSound={playSound}
                 />
               ) : (
@@ -1137,21 +1275,43 @@ export default function App() {
                   onTabChange={setAtlasTab}
                   onOpenModule={handleOpenModule}
                   onOpenLab={handleOpenLab}
+                  onOpenPortfolio={() => handleNavigate('portafolio')}
                   playSound={playSound}
                   initialTechId={pendingTechGuideId}
                   onClearInitialTech={() => setPendingTechGuideId(null)}
+                  initialTemplateId={pendingTemplateId}
+                  onClearInitialTemplate={() => setPendingTemplateId(null)}
                   onOpenGlobalSearch={() => setIsSearchOpen(true)}
                 />
               )}
             </motion.div>
           </AnimatePresence>
         </main>
+
+        {/* Discreet Legal Footer — pb-24 on mobile clears the fixed bottom navigation bar */}
+        <footer className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-24 md:pb-8 border-t border-[#D6E4F5]/90 dark:border-[#233252]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8] max-w-4xl">
+              KoraBase Atlas es una guía independiente y gratuita de autoaprendizaje y referencia técnica. No es una institución educativa acreditada ni otorga títulos, grados académicos o certificaciones oficiales. El contenido de comunicación y habilidades laborales es estrictamente informativo y no sustituye asesoría psicológica, médica ni legal.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click');
+                setIsLegalModalOpen(true);
+              }}
+              className="self-start sm:self-center shrink-0 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] hover:text-[#0369A1] dark:hover:text-[#7DD3FC] underline underline-offset-4 decoration-[#0284C7]/40 hover:decoration-[#0284C7] transition-colors"
+            >
+              Acerca de y Aviso Legal
+            </button>
+          </div>
+        </footer>
       </div>
 
-      {/* Mobile Fixed 4-Icon Bottom Navigation Bar with Animated Pastel Active Highlight */}
+      {/* Mobile Fixed 5-Icon Bottom Navigation Bar with Animated Pastel Active Highlight */}
       <nav
         aria-label="Navegación móvil"
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 h-[68px] border-t border-[#D6E4F5] dark:border-[#233252] bg-[#F8FBFF]/95 dark:bg-[#0F172A]/95 backdrop-blur-xl grid grid-cols-4 px-2 py-1.5 gap-1"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 h-[68px] border-t border-[#D6E4F5] dark:border-[#233252] bg-[#F8FBFF]/95 dark:bg-[#0F172A]/95 backdrop-blur-xl grid grid-cols-5 px-1.5 py-1.5 gap-1"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -1165,7 +1325,7 @@ export default function App() {
                 handleNavigate(item.id);
               }}
               aria-current={active ? 'page' : undefined}
-              className={`relative flex flex-col items-center justify-center gap-1 rounded-xl text-[13px] transition-colors ${
+              className={`relative flex flex-col items-center justify-center gap-1 rounded-xl px-0.5 text-[11px] sm:text-xs transition-colors min-w-0 ${
                 active
                   ? 'text-[#0C4A6E] dark:text-[#F0F9FF] font-extrabold'
                   : 'text-[#475569] dark:text-[#CBD5E1] font-semibold'
@@ -1186,7 +1346,9 @@ export default function App() {
                 sizeClass="w-5 h-5"
                 className="relative z-10"
               />
-              <span className="relative z-10 leading-none">{item.label}</span>
+              <span className="relative z-10 leading-none truncate max-w-full">
+                {item.label}
+              </span>
             </button>
           );
         })}
@@ -1217,11 +1379,19 @@ export default function App() {
         onClose={() => setIsSearchOpen(false)}
         onOpenModule={(modId, lessonId) => handleOpenModule(modId, lessonId, 1)}
         onOpenChallenge={(modId) => handleOpenModule(modId, undefined, 4)}
+        onOpenLab={handleOpenLab}
         onOpenTechGuide={(techId) => {
           setPendingTechGuideId(techId);
           handleNavigate('atlas', 'lenguajes');
         }}
+        onOpenTemplate={handleOpenTemplate}
         onNavigate={handleNavigate}
+      />
+
+      {/* About & Legal Notice Modal */}
+      <LegalAboutModal
+        isOpen={isLegalModalOpen}
+        onClose={() => setIsLegalModalOpen(false)}
       />
     </div>
   );

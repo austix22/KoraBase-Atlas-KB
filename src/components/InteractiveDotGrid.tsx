@@ -98,37 +98,37 @@ export const InteractiveDotGrid: React.FC<InteractiveDotGridProps> = ({ theme })
             }
           }
 
-          const radius = 1.2 + cursorBoost * 1.75;
+          const radius = 1.1 + cursorBoost * 1.1;
 
           const red = Math.round(
-            baseColor[0] * (1 - cursorBoost * 0.85) + hoverColor[0] * (cursorBoost * 0.85)
+            baseColor[0] * (1 - cursorBoost * 0.7) + hoverColor[0] * (cursorBoost * 0.7)
           );
           const green = Math.round(
-            baseColor[1] * (1 - cursorBoost * 0.85) + hoverColor[1] * (cursorBoost * 0.85)
+            baseColor[1] * (1 - cursorBoost * 0.7) + hoverColor[1] * (cursorBoost * 0.7)
           );
           const blue = Math.round(
-            baseColor[2] * (1 - cursorBoost * 0.85) + hoverColor[2] * (cursorBoost * 0.85)
+            baseColor[2] * (1 - cursorBoost * 0.7) + hoverColor[2] * (cursorBoost * 0.7)
           );
 
-          const alpha = (isDark ? 0.22 : 0.28) + cursorBoost * 0.48;
+          const alpha = (isDark ? 0.14 : 0.17) + cursorBoost * 0.22;
 
-          ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${Math.min(0.82, alpha)})`;
+          ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${Math.min(0.42, alpha)})`;
           ctx.beginPath();
           ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // Subtle constellation links strictly under the cursor on hover
+      // Whisper-subtle constellation links strictly behind content so text stays 100% legible
       if (highlighted.length > 1 && !prefersReducedMotion) {
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 0.85;
         for (let i = 0; i < highlighted.length; i++) {
           const a = highlighted[i];
           for (let j = i + 1; j < highlighted.length; j++) {
             const b = highlighted[j];
             const dist = Math.hypot(a.x - b.x, a.y - b.y);
-            if (dist < spacing * 1.5) {
-              const lineAlpha = Math.min(a.strength, b.strength) * (isDark ? 0.34 : 0.28);
+            if (dist < spacing * 1.45) {
+              const lineAlpha = Math.min(a.strength, b.strength) * (isDark ? 0.12 : 0.09);
               ctx.strokeStyle = isDark
                 ? `rgba(56, 189, 248, ${lineAlpha})`
                 : `rgba(14, 165, 233, ${lineAlpha})`;
@@ -160,7 +160,7 @@ export const InteractiveDotGrid: React.FC<InteractiveDotGridProps> = ({ theme })
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0"
+      className="pointer-events-none fixed inset-0 z-0 opacity-65"
     />
   );
 };

@@ -1,8 +1,15 @@
 import {
   AnalogyDiagramType,
+  EmbeddedSimulatorSpec,
+  LessonCommonMistakeBlock,
   LessonContent,
+  LessonPcBridgeBlock,
+  LessonPredictBlock,
   LessonUnit,
+  LocalBridgeSpec,
+  OfficialSourceLink,
   PracticalTemplateSpec,
+  PredictionGateSpec,
 } from '../types/atlas';
 
 export interface StructuredLessonSpec {
@@ -56,6 +63,14 @@ export interface StructuredLessonSpec {
   proTitle: string;
   proBody: string;
   proExample: string;
+  realProblem?: string;
+  predictionGate?: PredictionGateSpec;
+  predictBlock?: LessonPredictBlock;
+  commonMistake?: LessonCommonMistakeBlock;
+  localBridge?: LocalBridgeSpec;
+  pcBridge?: LessonPcBridgeBlock;
+  embeddedSimulator?: EmbeddedSimulatorSpec;
+  officialSources?: OfficialSourceLink[];
 }
 
 export function buildLessonUnit(spec: StructuredLessonSpec): LessonUnit {
@@ -263,5 +278,13 @@ export function buildLessonUnit(spec: StructuredLessonSpec): LessonUnit {
     shortSummary: spec.shortSummary,
     durationMin: spec.durationMin,
     content,
+    ...(spec.realProblem ? { realProblem: spec.realProblem } : {}),
+    ...(spec.predictionGate ? { predictionGate: spec.predictionGate } : {}),
+    ...(spec.predictBlock ? { predictBlock: spec.predictBlock } : {}),
+    ...(spec.commonMistake ? { commonMistake: spec.commonMistake } : {}),
+    ...(spec.localBridge ? { localBridge: spec.localBridge } : {}),
+    ...(spec.pcBridge ? { pcBridge: spec.pcBridge } : {}),
+    ...(spec.embeddedSimulator ? { embeddedSimulator: spec.embeddedSimulator } : {}),
+    ...(spec.officialSources ? { officialSources: spec.officialSources } : {}),
   };
 }

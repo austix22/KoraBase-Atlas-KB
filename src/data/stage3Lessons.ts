@@ -969,6 +969,22 @@ export const MODULE_3_4_LESSONS: LessonUnit[] = [
     proTitle: 'Idempotencia en HTTP',
     proBody: 'Ejecutar el mismo `GET`, `PUT` o `DELETE` dos veces debe producir el mismo estado; `POST` en cambio suele crear un recurso nuevo cada vez.',
     proExample: 'curl -i http://localhost:3000/api/salud',
+    embeddedSimulator: {
+      id: 'http',
+      preset: 'get-list',
+      caption:
+        'Pulsa "Enviar petición" para ver el paquete recorrer Cliente → Servidor API → Base de Datos → Respuesta al Cliente con tiempos reales en milisegundos.',
+    },
+    officialSources: [
+      {
+        label: 'MDN Web Docs — Protocolo HTTP (Español)',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP',
+      },
+      {
+        label: 'MDN Web Docs — Generalidades del protocolo HTTP',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP/Overview',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm34-l2-rutas-rest',
@@ -1017,6 +1033,22 @@ export const MODULE_3_4_LESSONS: LessonUnit[] = [
     proTitle: 'PUT vs PATCH',
     proBody: '`PUT` reemplaza el recurso completo; `PATCH` actualiza únicamente los campos enviados (por ejemplo, cambiar solo el estado de una tarea).',
     proExample: 'PATCH /api/tareas/12  { "completada": true }',
+    embeddedSimulator: {
+      id: 'http',
+      preset: 'post-create',
+      caption:
+        'Crea una tarea nueva con POST /api/tareas, consúltala después con GET /api/tareas, actualízala con PUT y bórrala con DELETE en memoria.',
+    },
+    officialSources: [
+      {
+        label: 'MDN Web Docs — Métodos de petición HTTP',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP/Methods',
+      },
+      {
+        label: 'MDN Web Docs — Protocolo HTTP',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm34-l3-json-codigos-estado',
@@ -1068,6 +1100,22 @@ export const MODULE_3_4_LESSONS: LessonUnit[] = [
     proTitle: 'Formato consistente de errores JSON',
     proBody: 'Usa siempre la misma forma `{ "error": { "code": "NOT_FOUND", "message": "..." } }` en todas tus rutas para simplificar el frontend.',
     proExample: 'res.status(422).json({ error: "Correo ya registrado" });',
+    embeddedSimulator: {
+      id: 'http',
+      preset: 'not-found',
+      caption:
+        'Envía GET /api/tareas/999 para observar un 404 Not Found y prueba provocar un 400 Bad Request enviando JSON mal formado en POST.',
+    },
+    officialSources: [
+      {
+        label: 'MDN Web Docs — Códigos de estado de respuesta HTTP',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP/Status',
+      },
+      {
+        label: 'MDN Web Docs — Protocolo HTTP',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm34-l4-autenticacion-sesiones-tokens',
@@ -1120,6 +1168,22 @@ export const MODULE_3_4_LESSONS: LessonUnit[] = [
     proTitle: '401 vs 403',
     proBody: '401 significa "¿quién eres?" (sin sesión o token vencido); 403 significa "sé quién eres, pero no tienes permiso para esto".',
     proExample: 'res.cookie("sid", id, { httpOnly: true, secure: true, sameSite: "lax" });',
+    embeddedSimulator: {
+      id: 'http',
+      preset: 'auth-401',
+      caption:
+        'Alterna entre "Sin token" (401), "Token inválido" (403) y "Token válido" y comprueba cómo el Servidor API frena peticiones no autorizadas antes de tocar la Base de Datos.',
+    },
+    officialSources: [
+      {
+        label: 'MDN Web Docs — Autenticación en HTTP',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP/Authentication',
+      },
+      {
+        label: 'MDN Web Docs — Protocolo HTTP',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm34-l5-conectar-api-db',
@@ -1222,5 +1286,21 @@ export const MODULE_3_4_LESSONS: LessonUnit[] = [
     proTitle: 'ID de correlación (`requestId`)',
     proBody: 'Devolver un pequeño identificador de error (`ref: "req_8f2a"`) permite al usuario reportarlo y a ti hallar el log exacto en segundos.',
     proExample: 'res.status(500).json({ error: "Error interno", ref: reqId });',
+    embeddedSimulator: {
+      id: 'http',
+      preset: 'db-500',
+      caption:
+        'Activa "Simular caída de BD" para provocar un 500 Internal Server Error controlado y compara la respuesta limpia al navegador frente al log interno del servidor.',
+    },
+    officialSources: [
+      {
+        label: 'MDN Web Docs — Códigos de estado de respuesta HTTP',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP/Status',
+      },
+      {
+        label: 'MDN Web Docs — Protocolo HTTP',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP',
+      },
+    ],
   }),
 ];

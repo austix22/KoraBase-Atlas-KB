@@ -1,4 +1,10 @@
-export type NavSection = 'inicio' | 'ruta' | 'practicar' | 'atlas';
+export type NavSection =
+  | 'inicio'
+  | 'ruta'
+  | 'simuladores'
+  | 'practicar'
+  | 'atlas'
+  | 'portafolio';
 
 export type CodeLanguage = 'python' | 'javascript' | 'java' | 'csharp';
 
@@ -307,14 +313,84 @@ export interface LessonContent {
   challenge: LessonChallengeStep;
 }
 
+export interface EmbeddedSimulatorSpec {
+  id: string;
+  preset?: string;
+  caption?: string;
+}
+
+export interface OfficialSourceLink {
+  label: string;
+  url: string;
+}
+
+export interface PredictionGateOption {
+  id: string;
+  label: string;
+  isCorrect: boolean;
+  whyTrap?: string;
+}
+
+export interface PredictionGateSpec {
+  question: string;
+  codeLanguage?: string;
+  codeLines: string[];
+  options: PredictionGateOption[];
+  stepByStepTrace: string[];
+  explanation: string;
+}
+
+export interface LessonPredictBlock {
+  prompt: string;
+  snippetLanguage?: string;
+  snippetLines: string[];
+  options: PredictionGateOption[];
+  stepByStepTrace?: string[];
+  explanation: string;
+}
+
+export interface LessonCommonMistakeBlock {
+  title: string;
+  language?: string;
+  brokenCode: string;
+  symptomOutput: string;
+  fixedCode: string;
+  whyItHappens: string;
+}
+
+export interface LocalBridgeSpec {
+  id?: string;
+  title: string;
+  goal: string;
+  toolHint?: string;
+  steps: string[];
+  successCriterion: string;
+}
+
+export interface LessonPcBridgeBlock {
+  title: string;
+  goal: string;
+  toolHint?: string;
+  steps: string[];
+  verifyHint: string;
+}
+
 export interface LessonUnit {
   id: string;
   order: number;
   title: string;
   shortSummary: string;
   durationMin: number;
+  realProblem?: string;
+  predictionGate?: PredictionGateSpec;
+  predictBlock?: LessonPredictBlock;
+  commonMistake?: LessonCommonMistakeBlock;
+  localBridge?: LocalBridgeSpec;
+  pcBridge?: LessonPcBridgeBlock;
   content: LessonContent;
   deepChapter?: DeepChapterContent;
+  embeddedSimulator?: EmbeddedSimulatorSpec;
+  officialSources?: OfficialSourceLink[];
 }
 
 export interface OpenReadingReference {
@@ -323,7 +399,7 @@ export interface OpenReadingReference {
   note: string;
   license?: string;
   url?: string;
-  type?: 'Curso universitario' | 'Libro abierto' | 'Documentación oficial' | 'Currículo abierto' | 'Guía técnica';
+  type?: 'Material abierto' | 'Libro abierto' | 'Documentación oficial' | 'Currículo abierto' | 'Guía técnica';
 }
 
 export interface CourseWeekUnit {
@@ -368,7 +444,7 @@ export interface CourseBlueprint {
 
 export interface StudyPlanPhase {
   title: string;
-  stageNumbers: Array<1 | 2 | 3 | 4 | 5>;
+  stageNumbers: Array<1 | 2 | 3 | 4 | 5 | 6>;
   moduleIds: string[];
   milestoneDeliverable: string;
   focusTip: string;
@@ -388,7 +464,7 @@ export interface StudyPlanPreset {
 
 export interface CurriculumModule {
   id: string;
-  stageNumber: 1 | 2 | 3 | 4 | 5;
+  stageNumber: 1 | 2 | 3 | 4 | 5 | 6;
   orderInStage: number;
   title: string;
   shortDescription: string;
@@ -399,6 +475,7 @@ export interface CurriculumModule {
   levelLabel: 'Inicial' | 'Intermedio' | 'Avanzado' | 'Producción';
   tags: string[];
   hasFullInteractiveLesson: boolean;
+  moduleNotice?: string;
   lessons: LessonUnit[];
   openReadings?: {
     disclaimer: string;
@@ -407,7 +484,7 @@ export interface CurriculumModule {
 }
 
 export interface CurriculumStage {
-  number: 1 | 2 | 3 | 4 | 5;
+  number: 1 | 2 | 3 | 4 | 5 | 6;
   title: string;
   subtitle: string;
   modules: CurriculumModule[];

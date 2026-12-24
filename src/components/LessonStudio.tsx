@@ -13,9 +13,11 @@ import {
   Code2,
   Copy,
   Cpu,
+  ExternalLink,
   FileText,
   Lightbulb,
   ListTree,
+  MessageSquare,
   Play,
   RotateCcw,
   Sparkles,
@@ -28,6 +30,21 @@ import { ModuleVideoResourcesPanel } from './VideoResourcesPanel';
 import { DeepChapterReader } from './DeepChapterReader';
 import { CourseSyllabusPanel } from './CourseSyllabusPanel';
 import { getCourseBlueprint } from '../data/courseBlueprints';
+import { LabId } from './labs/labTypes';
+import { EmbeddedLessonSimulator } from './EmbeddedLessonSimulator';
+import {
+  CommonMistakeCard,
+  LocalBridgeCard,
+  PredictionGateCard,
+  PrimmRealProblemBanner,
+} from './PrimmBlocks';
+import {
+  resolveCommonMistakeBlock,
+  resolveLocalBridge,
+  resolveOfficialSources,
+  resolvePredictionGate,
+  resolveRealProblem,
+} from '../data/primmHelpers';
 
 interface LessonStudioProps {
   module: CurriculumModule;
@@ -42,6 +59,9 @@ interface LessonStudioProps {
   onCompleteLesson: (lessonId: string) => void;
   onSolveChallengeLevel: (lessonId: string, level: 1 | 2 | 3, lang: CodeLanguage) => void;
   onBack: () => void;
+  onOpenLab?: (labId: LabId) => void;
+  onMarkLabTried?: (labId: LabId) => void;
+  onOpenSetupPc?: () => void;
   onOpenNextModule?: () => void;
   nextModuleTitle?: string;
   playSound: (kind: SoundKind) => void;
@@ -67,6 +87,9 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   onCompleteLesson,
   onSolveChallengeLevel,
   onBack,
+  onOpenLab,
+  onMarkLabTried,
+  onOpenSetupPc,
   onOpenNextModule,
   nextModuleTitle,
   playSound,
@@ -100,6 +123,30 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   const [mobileIndexOpen, setMobileIndexOpen] = useState(false);
   const [studioTab, setStudioTab] = useState<'lecciones' | 'programa'>('lecciones');
   const courseBlueprint = useMemo(() => getCourseBlueprint(module.id), [module.id]);
+
+  // PRIMM + Cognitive Load resolved blocks (100% offline, works on every lesson)
+  const isLastLessonInModule =
+    currentLessonIdx >= 0 && currentLessonIdx === module.lessons.length - 1;
+  const realProblem = useMemo(
+    () => resolveRealProblem(activeLesson, module),
+    [activeLesson, module]
+  );
+  const predictionGate = useMemo(
+    () => resolvePredictionGate(activeLesson, preferredLanguage),
+    [activeLesson, preferredLanguage]
+  );
+  const commonMistake = useMemo(
+    () => resolveCommonMistakeBlock(activeLesson, preferredLanguage),
+    [activeLesson, preferredLanguage]
+  );
+  const localBridgeInfo = useMemo(
+    () => resolveLocalBridge(activeLesson, module, isLastLessonInModule),
+    [activeLesson, module, isLastLessonInModule]
+  );
+  const officialSources = useMemo(
+    () => resolveOfficialSources(activeLesson, module),
+    [activeLesson, module]
+  );
 
   // Interactive values shared across steps 1–3
   const defaultValues = useMemo(() => {
@@ -1589,7 +1636,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#475569] dark:text-[#94A3B8]">
           <span>
-            Etapa {module.stageNumber} · Curso {module.stageNumber}.{module.orderInStage}
+            Etapa {module.stageNumber} · Módulo {module.stageNumber}.{module.orderInStage}
           </span>
           <span aria-hidden="true">·</span>
           <span>{module.area}</span>
@@ -1785,7 +1832,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div
                 role="tablist"
-                aria-label="Modo de estudio del curso"
+                aria-label="Modo de estudio del módulo"
                 className="surface-tactile inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl sm:rounded-full"
               >
                 <button
@@ -1833,6 +1880,37 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             />
           ) : (
             <>
+          {module.moduleNotice && (
+            <div
+              role="note"
+              className="max-w-[780px] mb-4 rounded-xl border border-[#BAE6FD] dark:border-[#24426D] bg-[#F0F9FF]/90 dark:bg-[#0F1E36]/90 px-4 py-3 text-xs sm:text-[13px] leading-relaxed text-[#334155] dark:text-[#CBD5E1]"
+            >
+              {module.moduleNotice}
+            </div>
+          )}
+
+          {module.stageNumber === 6 && onOpenLab && (
+            <div className="max-w-[780px] mb-5 rounded-xl border border-[#99F6E4] dark:border-[#0D9488]/35 bg-[#F0FDFA] dark:bg-[#0D9488]/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-[#0F766E] dark:text-[#99F6E4]">
+                <MessageSquare className="w-4 h-4 shrink-0" />
+                <span>
+                  Practica estos conceptos en el <strong>Simulador de Escenarios Laborales</strong> (8 casos interactivos).
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  playSound('step');
+                  onOpenLab('laboral');
+                }}
+                className="btn-tactile-soft self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#5EEAD4] dark:border-[#0D9488]/50 bg-white dark:bg-[#14233C] text-xs font-extrabold text-[#0F766E] dark:text-[#2DD4BF] whitespace-nowrap"
+              >
+                Abrir simulador
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
           <div className="max-w-[720px] mb-6">
             {hasMultipleLessons && (
               <div className="text-sm font-mono font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1.5 tabular-nums">
@@ -1919,11 +1997,25 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18 }}
-                className="max-w-[720px] space-y-6"
+                className={
+                  activeLesson.embeddedSimulator
+                    ? 'max-w-[940px] space-y-6'
+                    : 'max-w-[720px] space-y-6'
+                }
               >
-                <div className="atlas-card rounded-3xl p-6 sm:p-8">
+                <div
+                  className={activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''}
+                >
+                  <PrimmRealProblemBanner problem={realProblem} />
+                </div>
+
+                <div
+                  className={`atlas-card rounded-3xl p-6 sm:p-8 ${
+                    activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''
+                  }`}
+                >
                   <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-2">
-                    Paso 1 de 4 · Fundamento conceptual y contexto de ingeniería
+                    2. Concepto mínimo y analogía concreta
                   </div>
                   <h2 className="text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                     {lessonContent.analogy.title}
@@ -1977,6 +2069,25 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     </div>
                   )}
                 </div>
+
+                <div
+                  className={activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''}
+                >
+                  <PredictionGateCard
+                    lessonId={activeLesson.id}
+                    gate={predictionGate}
+                    playSound={playSound}
+                  />
+                </div>
+
+                {activeLesson.embeddedSimulator && (
+                  <EmbeddedLessonSimulator
+                    spec={activeLesson.embeddedSimulator}
+                    playSound={playSound}
+                    onOpenLab={onOpenLab}
+                    onMarkLabTried={onMarkLabTried}
+                  />
+                )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   {courseBlueprint && (
@@ -2568,6 +2679,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   </>
                 )}
 
+                <CommonMistakeCard block={commonMistake} />
+
                 <div className="flex items-center justify-between pt-2">
                   <button
                     type="button"
@@ -2600,19 +2713,19 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
               >
                 <div>
                   <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1">
-                    Paso 4 de 4 · Reto gradual (3 micro-niveles)
+                    6. Acción inmediata · Práctica con fricción real (3 niveles)
                   </div>
                   <p className="text-base text-[#334155] dark:text-[#D5DDF4]">
-                    Avanza sin saltos bruscos: primero completas, luego depuras un bug real y al final escribes desde cero con pistas opcionales.
+                    Entrena memoria muscular sin lectura pasiva: predice y completa, depura un error real a partir de su síntoma y construye contemplando casos borde.
                   </p>
                 </div>
 
                 {/* Micro-level switcher */}
                 <div className="surface-tactile grid grid-cols-3 gap-2 p-1.5 rounded-2xl">
                   {[
-                    { id: 1 as const, label: 'Nivel 1 · Completar' },
-                    { id: 2 as const, label: 'Nivel 2 · Bug' },
-                    { id: 3 as const, label: 'Nivel 3 · Desde cero' },
+                    { id: 1 as const, label: '1 · Predecir y completar' },
+                    { id: 2 as const, label: '2 · Depurar (Debug)' },
+                    { id: 3 as const, label: '3 · Construir' },
                   ].map((lvl) => (
                     <button
                       key={lvl.id}
@@ -2712,6 +2825,16 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       </p>
                     </div>
 
+                    <div className="rounded-xl border border-[#FECDD3] dark:border-[#5C2434] bg-[#FFF4F7] dark:bg-[#24121B] px-3.5 py-2.5 space-y-1">
+                      <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#9F1239] dark:text-[#FDA4AF]">
+                        <Terminal className="w-3.5 h-3.5 shrink-0" />
+                        <span>Síntoma observado en consola / pantalla</span>
+                      </div>
+                      <pre className="font-mono text-xs text-[#9F1239] dark:text-[#FECDD3] whitespace-pre-wrap overflow-x-auto">
+                        {commonMistake.symptomOutput}
+                      </pre>
+                    </div>
+
                     <div className="rounded-xl bg-[#0B1120] border border-[#1E293B] p-3 font-mono text-[13px] space-y-1">
                       {lessonContent.challenge.level2.lines.map((line) => {
                         const picked = selectedBugLine === line.num;
@@ -2807,6 +2930,10 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                           : LANG_OPTIONS.find((l) => l.id === preferredLanguage)?.label}
                       </span>
                     </div>
+
+                    <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                      Casos borde recomendados: comprueba cómo reacciona tu solución ante valores límite como <code className="font-mono">0</code>, listas vacías, nulos o texto inesperado.
+                    </p>
 
                     <textarea
                       value={level3Code}
@@ -2953,11 +3080,11 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 {courseBlueprint && courseBlueprint.practiceProjects.length > 0 && (
                   <div className="surface-tactile rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1">
-                      <div className="text-xs font-extrabold uppercase tracking-wide text-[#0284C7] dark:text-[#38BDF8]">
-                        Práctica extendida sin pistas ({courseBlueprint.hoursBreakdown.projectsAndLabs} h de proyectos)
+                      <div className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
+                        Práctica extendida sin pistas (~{courseBlueprint.hoursBreakdown.projectsAndLabs} h estimadas de proyectos)
                       </div>
                       <h3 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                        Lleva esto a tu editor con los {courseBlueprint.practiceProjects.length} proyectos del curso
+                        Lleva esto a tu editor con los {courseBlueprint.practiceProjects.length} proyectos del módulo
                       </h3>
                       <p className="text-sm text-[#475569] dark:text-[#CBD5E1]">
                         Incluye enunciados reales, casos borde obligatorios y rúbrica interactiva de autoevaluación.
@@ -2971,9 +3098,19 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       }}
                       className="btn-tactile-soft px-4 py-2.5 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-extrabold text-[#0284C7] dark:text-[#38BDF8] whitespace-nowrap self-start sm:self-auto"
                     >
-                      Abrir proyectos del curso →
+                      Abrir proyectos del módulo →
                     </button>
                   </div>
+                )}
+
+                {localBridgeInfo.shouldShow && (
+                  <LocalBridgeCard
+                    bridgeId={localBridgeInfo.bridgeId}
+                    bridge={localBridgeInfo.bridge}
+                    isStageClosing={localBridgeInfo.isStageClosing}
+                    onOpenSetupPc={onOpenSetupPc}
+                    playSound={playSound}
+                  />
                 )}
 
                 {/* Complete lesson & continue footer */}
@@ -3044,6 +3181,38 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             )}
           </AnimatePresence>
             </>
+          )}
+
+          {/* Clean "Fuentes oficiales verificables" block at the end of every lesson */}
+          {officialSources.length > 0 && (
+            <section
+              aria-label="Fuentes oficiales verificables"
+              className="max-w-[780px] mt-8 surface-tactile rounded-2xl p-5 space-y-3"
+            >
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
+                <BookOpen className="w-4 h-4" />
+                <span>7. Fuentes oficiales verificables</span>
+              </div>
+              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#CBD5E1]">
+                Documentación pública y referencias estables para profundizar este tema sin depender de fuentes de pago.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {officialSources.map((src) => (
+                  <a
+                    key={src.url}
+                    href={src.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#0F172A] hover:bg-white dark:hover:bg-[#16213B] hover:border-[#38BDF8] px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition-colors group"
+                  >
+                    <span className="text-xs sm:text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] leading-snug">
+                      {src.label}
+                    </span>
+                    <ExternalLink className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] shrink-0" />
+                  </a>
+                ))}
+              </div>
+            </section>
           )}
 
           {/* Discreet "Lecturas abiertas recomendadas" at the bottom of module 1.1 */}

@@ -36,6 +36,16 @@ export const MODULE_1_2_LESSONS: LessonUnit[] = [
     shortSummary:
       'Entiende sintaxis, sangría frente a llaves, punto y coma y por qué una computadora interpreta cada carácter al pie de la letra.',
     durationMin: 11,
+    embeddedSimulator: {
+      id: 'rayosx',
+      preset: 'acceso-if-else',
+      caption:
+        'Alterna entre Pseudocódigo, Python y JavaScript mientras ejecutas paso a paso: notarás que la lógica y la línea activa coinciden exactamente.',
+    },
+    officialSources: [
+      { label: 'Python Docs — Tutorial oficial de Python 3', url: 'https://docs.python.org/3/tutorial/' },
+      { label: 'MDN Web Docs — Guía de JavaScript', url: 'https://developer.mozilla.org/es/docs/Web/JavaScript' },
+    ],
     content: {
       analogy: {
         title: 'La computadora no adivina intenciones: sigue signos de puntuación exactos',
@@ -268,6 +278,16 @@ export const MODULE_1_2_LESSONS: LessonUnit[] = [
     shortSummary:
       'Comprende por qué `"5" + "5"` produce `"55"`, cuándo ocurre coerción implícita y cómo convertir tipos explícitamente.',
     durationMin: 12,
+    embeddedSimulator: {
+      id: 'rayosx',
+      preset: 'envio-variables',
+      caption:
+        'Inspecciona los tipos de dato (`número`, `booleano`) y la reasignación de variables en RAM mientras el programa calcula el total del envío.',
+    },
+    officialSources: [
+      { label: 'MDN Web Docs — Estructuras y tipos de datos en JS', url: 'https://developer.mozilla.org/es/docs/Web/JavaScript/Data_structures' },
+      { label: 'Python Docs — Tipos integrados (Built-in Types)', url: 'https://docs.python.org/3/library/stdtypes.html' },
+    ],
     content: {
       analogy: {
         title: 'Convertir tipos (casting) es como sacar monedas de un sobre etiquetado',
@@ -919,6 +939,16 @@ export const MODULE_1_2_LESSONS: LessonUnit[] = [
     shortSummary:
       'Agrupa varios elementos en orden, accede mediante índices que arrancan en 0, agrega o quita ítems y recórrelos.',
     durationMin: 13,
+    embeddedSimulator: {
+      id: 'rayosx',
+      preset: 'carrito-for',
+      caption:
+        'Observa cómo el índice `i` empieza en 0 y recorre cada posición de la lista `precios` hasta sumar todo el carrito.',
+    },
+    officialSources: [
+      { label: 'Python Docs — Estructuras de datos (Listas)', url: 'https://docs.python.org/3/tutorial/datastructures.html' },
+      { label: 'MDN Web Docs — Referencia de Array', url: 'https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array' },
+    ],
     content: {
       analogy: {
         title: 'Un arreglo es una fila de casilleros cuya numeración empieza en el 0',

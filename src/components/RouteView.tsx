@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, CheckCircle2, Clock, ExternalLink } from '../lib/icons';
+import { ArrowRight, BookOpen, Briefcase, CheckCircle2, Clock, ExternalLink, MessageSquare } from '../lib/icons';
 import {
   ALL_MODULES,
   CURRICULUM_AREAS,
@@ -17,11 +17,14 @@ import { CurriculumArea, KoraBaseDbState } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { useI18n } from '../lib/i18n';
 import { StudyPlansView } from './StudyPlansView';
+import { LAB_CATALOG, LabId } from './labs/labTypes';
 
 interface RouteViewProps {
   dbState: KoraBaseDbState | null;
   completedLessonIds: Set<string>;
   onOpenModule: (moduleId: string, lessonId?: string, step?: number) => void;
+  onOpenLab?: (labId: LabId) => void;
+  onOpenPortfolio?: () => void;
   playSound: (kind: SoundKind) => void;
 }
 
@@ -29,6 +32,8 @@ export const RouteView: React.FC<RouteViewProps> = ({
   dbState,
   completedLessonIds,
   onOpenModule,
+  onOpenLab,
+  onOpenPortfolio,
   playSound,
 }) => {
   const { t, getStageTitle, getModuleTitle } = useI18n();
@@ -54,58 +59,76 @@ export const RouteView: React.FC<RouteViewProps> = ({
           <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
             {t.routeDesc}
           </p>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
-            <span className="inline-flex items-center gap-1.5 font-mono">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
+            <span>{CURRICULUM_STAGES.length} etapas prácticas</span>
+            <span aria-hidden="true" className="text-[#94A3B8]">·</span>
+            <span>{ALL_MODULES.length} módulos de autoestudio</span>
+            <span aria-hidden="true" className="text-[#94A3B8]">·</span>
+            <span>{LAB_CATALOG.length} laboratorios y {totalProjectsCount} proyectos</span>
+            <span aria-hidden="true" className="text-[#94A3B8]">·</span>
+            <span className="inline-flex items-center gap-1 font-mono tabular-nums">
               <Clock className="w-3.5 h-3.5" />
-              {totalCurriculumHours} horas de formación real
+              ~{totalCurriculumHours} h estimadas de práctica
             </span>
-            <span aria-hidden="true" className="text-[#94A3B8]">·</span>
-            <span>{ALL_MODULES.length} cursos extensos</span>
-            <span aria-hidden="true" className="text-[#94A3B8]">·</span>
-            <span>{totalProjectsCount} proyectos prácticos</span>
           </div>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Modo de vista de la ruta"
-          className="surface-tactile inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl sm:rounded-full self-start lg:self-auto"
-        >
-          {(
-            [
-              { id: 'guiado', label: t.routeGuided },
-              { id: 'planes', label: 'Planes y guías' },
-              { id: 'explorar', label: t.routeExplore },
-            ] as const
-          ).map((tab) => {
-            const active = viewMode === tab.id;
-            return (
-              <button
-                key={tab.id}
-                role="tab"
-                aria-selected={active}
-                type="button"
-                onClick={() => {
-                  playSound('toggle');
-                  setViewMode(tab.id);
-                }}
-                className={`relative px-4 py-2 rounded-full text-sm font-bold transition-colors whitespace-nowrap ${
-                  active
-                    ? 'text-[#0C4A6E]'
-                    : 'text-[#334155] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="routeViewTabBg"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="atlas-pastel-active absolute inset-0 rounded-full"
-                  />
-                )}
-                <span className="relative z-10">{tab.label}</span>
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+          <div
+            role="tablist"
+            aria-label="Modo de vista de la ruta"
+            className="surface-tactile inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl sm:rounded-full"
+          >
+            {(
+              [
+                { id: 'guiado', label: t.routeGuided },
+                { id: 'planes', label: 'Planes y guías' },
+                { id: 'explorar', label: t.routeExplore },
+              ] as const
+            ).map((tab) => {
+              const active = viewMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={active}
+                  type="button"
+                  onClick={() => {
+                    playSound('toggle');
+                    setViewMode(tab.id);
+                  }}
+                  className={`relative px-4 py-2 rounded-full text-sm font-bold transition-colors whitespace-nowrap ${
+                    active
+                      ? 'text-[#0C4A6E]'
+                      : 'text-[#334155] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="routeViewTabBg"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="atlas-pastel-active absolute inset-0 rounded-full"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {onOpenPortfolio && (
+            <button
+              type="button"
+              onClick={() => {
+                playSound('step');
+                onOpenPortfolio();
+              }}
+              className="btn-tactile-soft inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] hover:border-[#38BDF8] transition-colors whitespace-nowrap"
+            >
+              <Briefcase className="w-4 h-4" />
+              {t.navPortfolio}
+            </button>
+          )}
         </div>
       </div>
 
@@ -146,9 +169,9 @@ export const RouteView: React.FC<RouteViewProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-5 border-b border-[#D6E4F5] dark:border-[#233252]">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-[#0284C7] dark:text-[#38BDF8]">
-                      <span>{t.routeStageOf} {stage.number} / 5</span>
+                      <span>{t.routeStageOf} {stage.number} / {CURRICULUM_STAGES.length}</span>
                       <span aria-hidden="true" className="text-[#94A3B8]">·</span>
-                      <span className="font-mono">{stageHoursTotal} h de curso</span>
+                      <span className="font-mono tabular-nums">~{stageHoursTotal} h estimadas de práctica</span>
                     </div>
                     <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                       {getStageTitle(stage.number, stage.title)}
@@ -251,6 +274,40 @@ export const RouteView: React.FC<RouteViewProps> = ({
                     );
                   })}
                 </div>
+
+                {/* Direct shortcut to Workplace Scenarios Simulator inside Stage 6 */}
+                {stage.number === 6 && onOpenLab && (
+                  <div className="mt-5 rounded-2xl border border-[#BAE6FD] dark:border-[#24426D] bg-[#F0F9FF] dark:bg-[#0F1E36] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      <div className="w-11 h-11 rounded-2xl border border-[#99F6E4] dark:border-[#0D9488]/35 bg-[#CCFBF1] dark:bg-[#0D9488]/15 text-[#0F766E] dark:text-[#2DD4BF] flex items-center justify-center shrink-0">
+                        <MessageSquare className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-extrabold uppercase tracking-wider text-[#0F766E] dark:text-[#2DD4BF]">
+                          Simulador práctico de Etapa 6 · 100% offline
+                        </div>
+                        <h3 className="mt-0.5 text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                          Simulador de Escenarios Laborales
+                        </h3>
+                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
+                          Entrena 8 conversaciones reales de los módulos 6.1 a 6.4 (Code Reviews, clientes, scope creep, bloqueos, límites de horario, IA con código privado y entrevistas) midiendo confianza, proyecto y bienestar.
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playSound('step');
+                        onOpenLab('laboral');
+                      }}
+                      className="btn-tactile-primary self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold whitespace-nowrap"
+                    >
+                      Abrir simulador
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
 
                 {/* Discreet Open-Source Readings per Stage */}
                 {stage.openReadings && stage.openReadings.references.length > 0 && (

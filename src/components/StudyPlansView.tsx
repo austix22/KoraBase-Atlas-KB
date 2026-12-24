@@ -137,25 +137,25 @@ export const StudyPlansView: React.FC<StudyPlansViewProps> = ({
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
               <Compass className="w-4 h-4" />
-              Formación extensa y real · 100% original
+              Guía independiente de autoestudio · 100% original
             </div>
             <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-              Planes de estudio preestablecidos y guías de ingeniería
+              Planes de autoestudio preestablecidos y guías prácticas
             </h2>
             <p className="mt-2 text-[15px] leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
-              Aprender ingeniería de software de verdad no toma 30 minutos por tema: requiere lectura profunda,
-              cientos de horas de práctica deliberada, proyectos completos y repaso espaciado. Elige un plan
-              preestablecido según tu ritmo semanal y sigue las fases paso a paso.
+              Aprender ingeniería de software por tu cuenta requiere lectura profunda, práctica deliberada,
+              proyectos propios y repaso espaciado. Elige un plan de referencia según tu ritmo semanal y sigue
+              los módulos guiados paso a paso.
             </p>
           </div>
 
           <div className="grid grid-cols-3 gap-3 shrink-0">
             <div className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0D1528] px-4 py-3 text-center">
               <div className="font-mono text-xl sm:text-2xl font-extrabold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
-                {academyTotalHours} h
+                ~{academyTotalHours} h
               </div>
               <div className="mt-0.5 text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">
-                Formación total
+                Práctica estimada
               </div>
             </div>
             <div className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0D1528] px-4 py-3 text-center">
@@ -163,7 +163,7 @@ export const StudyPlansView: React.FC<StudyPlansViewProps> = ({
                 {ALL_MODULES.length}
               </div>
               <div className="mt-0.5 text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">
-                Cursos reales
+                Módulos guiados
               </div>
             </div>
             <div className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0D1528] px-4 py-3 text-center">
@@ -425,7 +425,7 @@ export const StudyPlansView: React.FC<StudyPlansViewProps> = ({
             2. Guía de estudio para aprender de verdad (sin quedarte en tutoriales)
           </h3>
           <p className="mt-1 text-sm text-[#475569] dark:text-[#CBD5E1]">
-            Método práctico diseñado para cursos largos de ingeniería donde el objetivo es resolver problemas reales por tu cuenta.
+            Método práctico diseñado para módulos de autoestudio en ingeniería donde el objetivo es resolver problemas reales por tu cuenta.
           </p>
         </div>
 
@@ -471,18 +471,17 @@ export const StudyPlansView: React.FC<StudyPlansViewProps> = ({
       <section className="surface-tactile atlas-card rounded-2xl p-6 sm:p-7 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#D6E4F5] dark:border-[#233252]">
           <div className="max-w-3xl space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0D9488] dark:text-[#5EEAD4]">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0D9488] dark:text-[#5EEAD4]">
               <ShieldCheck className="w-4 h-4" />
-              Licencias públicas abiertas · Cero copias con copyright
+              Fuentes abiertas con atribución
             </div>
             <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               3. Biblioteca abierta de referencia global
             </h3>
             <p className="text-sm leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
               Todas las explicaciones, ejercicios y proyectos de <strong>KoraBase Atlas</strong> están escritos de forma
-              100% original. Cuando quieras complementar con libros completos, clases universitarias o documentación oficial,
-              aquí tienes únicamente fuentes públicas con licencias abiertas verificadas (Creative Commons, MIT, Apache 2.0 y
-              Dominio Público) con su atribución correspondiente.
+              100% original. Cuando quieras complementar con libros libres, guías técnicas abiertas o documentación oficial,
+              aquí tienes fuentes públicas reconocidas con su atribución correspondiente.
             </p>
           </div>
         </div>

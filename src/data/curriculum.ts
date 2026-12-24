@@ -48,6 +48,17 @@ import {
   MODULE_5_5_LESSONS,
   MODULE_5_6_LESSONS,
 } from './stage5Lessons';
+import {
+  MODULE_6_1_LESSONS,
+  MODULE_6_1_OPEN_READINGS,
+  MODULE_6_2_LESSONS,
+  MODULE_6_2_OPEN_READINGS,
+  MODULE_6_3_LESSONS,
+  MODULE_6_3_OPEN_READINGS,
+  MODULE_6_3_WELLBEING_NOTICE,
+  MODULE_6_4_LESSONS,
+  MODULE_6_4_OPEN_READINGS,
+} from './stage6Lessons';
 
 interface RawModule extends Omit<CurriculumModule, 'lessons'> {
   lesson?: LessonContent;
@@ -59,7 +70,7 @@ interface RawModule extends Omit<CurriculumModule, 'lessons'> {
 }
 
 interface RawStage {
-  number: 1 | 2 | 3 | 4 | 5;
+  number: 1 | 2 | 3 | 4 | 5 | 6;
   title: string;
   subtitle: string;
   modules: RawModule[];
@@ -85,7 +96,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 1,
         title: 'Lógica y Pseudocódigo',
         shortDescription:
-          'Curso completo de 8 lecciones: desde Entrada → Proceso → Salida y variables hasta ciclos, funciones y prueba de escritorio.',
+          'Módulo guiado de 8 lecciones: desde Entrada → Proceso → Salida y variables hasta ciclos, funciones y prueba de escritorio.',
         area: 'Código',
         durationMin: 101,
         levelLabel: 'Inicial',
@@ -100,7 +111,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 2,
         title: 'Fundamentos de Programación',
         shortDescription:
-          'Curso completo de 8 lecciones: sintaxis real, conversión de tipos, funciones con return, listas, diccionarios, scope y mini-proyecto.',
+          'Módulo guiado de 8 lecciones: sintaxis real, conversión de tipos, funciones con return, listas, diccionarios, scope y mini-proyecto.',
         area: 'Código',
         durationMin: 101,
         levelLabel: 'Inicial',
@@ -115,7 +126,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 3,
         title: 'Fundamentos de Bases de Datos (SQL básico)',
         shortDescription:
-          'Curso completo de 8 lecciones: tablas y llaves (PK/FK), SELECT/WHERE, ORDER BY/LIMIT, INSERT/UPDATE/DELETE, GROUP BY y JOINs.',
+          'Módulo guiado de 8 lecciones: tablas y llaves (PK/FK), SELECT/WHERE, ORDER BY/LIMIT, INSERT/UPDATE/DELETE, GROUP BY y JOINs.',
         area: 'Bases de Datos',
         durationMin: sumMinutes(MODULE_1_3_LESSONS),
         levelLabel: 'Inicial',
@@ -127,28 +138,28 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
     ],
     openReadings: {
       disclaimer:
-        'Contenido 100% original de KoraBase Atlas. Para complementar con lecturas y ejercicios públicos de licencia abierta:',
+        'Contenido original de KoraBase Atlas. Para complementar con lecturas y ejercicios públicos de licencia abierta:',
       references: [
         {
           title: 'CS50x — Introduction to Computer Science',
-          author: 'Harvard University',
+          author: 'CS50 Open Material',
           license: 'CC BY-NC-SA 4.0',
           url: 'https://cs50.harvard.edu/x/',
-          note: 'Pensamiento algorítmico, memoria y fundamentos de programación universitaria.',
+          note: 'Pensamiento algorítmico, memoria y fundamentos de programación.',
         },
         {
           title: 'Python Programming MOOC',
-          author: 'University of Helsinki',
+          author: 'MOOC.fi',
           license: 'CC BY-NC-SA 4.0',
           url: 'https://programming-24.mooc.fi/',
-          note: 'Cientos de ejercicios graduados de programación real desde cero.',
+          note: 'Cientos de ejercicios graduados de programación práctica desde cero.',
         },
         {
           title: 'OpenStax — Introduction to Python Programming',
-          author: 'Rice University / OpenStax',
+          author: 'OpenStax',
           license: 'CC BY 4.0',
           url: 'https://openstax.org/details/books/introduction-python-programming',
-          note: 'Libro universitario abierto y revisado por pares para practicar desde cero.',
+          note: 'Libro técnico abierto y revisado por pares para practicar desde cero.',
         },
         {
           title: 'Database Design (2nd Ed.)',
@@ -171,7 +182,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 1,
         title: 'Lenguajes y POO',
         shortDescription:
-          'Curso de 6 lecciones: tipos y memoria, clases y objetos, encapsulación, herencia/composición, try/catch con archivos y organización de proyectos.',
+          'Módulo guiado de 6 lecciones: tipos y memoria, clases y objetos, encapsulación, herencia/composición, try/catch con archivos y organización de proyectos.',
         area: 'Código',
         durationMin: sumMinutes(MODULE_2_1_LESSONS),
         levelLabel: 'Intermedio',
@@ -185,7 +196,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 2,
         title: 'Bases de Datos NoSQL',
         shortDescription:
-          'Curso de 5 lecciones: NoSQL vs SQL, documentos MongoDB, caché clave-valor Redis, modelado embebido/referenciado y consistencia eventual.',
+          'Módulo guiado de 5 lecciones: NoSQL vs SQL, documentos MongoDB, caché clave-valor Redis, modelado embebido/referenciado y consistencia eventual.',
         area: 'Bases de Datos',
         durationMin: sumMinutes(MODULE_2_2_LESSONS),
         levelLabel: 'Intermedio',
@@ -199,7 +210,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 3,
         title: 'Administración de Bases de Datos (DBA)',
         shortDescription:
-          'Curso de 5 lecciones: roles y mínimo privilegio, backups y restauración, índices, transacciones ACID y mantenimiento/migraciones.',
+          'Módulo guiado de 5 lecciones: roles y mínimo privilegio, backups y restauración, índices, transacciones ACID y mantenimiento/migraciones.',
         area: 'Bases de Datos',
         durationMin: sumMinutes(MODULE_2_3_LESSONS),
         levelLabel: 'Intermedio',
@@ -213,7 +224,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 4,
         title: 'Git y Terminal básica',
         shortDescription:
-          'Curso de 6 lecciones: terminal sin miedo, primer commit, ramas y merge, resolución de conflictos, Pull Requests y flujo limpio en equipo.',
+          'Módulo guiado de 6 lecciones: terminal sin miedo, primer commit, ramas y merge, resolución de conflictos, Pull Requests y flujo limpio en equipo.',
         area: 'Infraestructura',
         durationMin: sumMinutes(MODULE_2_4_LESSONS),
         levelLabel: 'Intermedio',
@@ -224,7 +235,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
     ],
     openReadings: {
       disclaimer:
-        'Lecturas abiertas y cursos universitarios públicos para profundizar en POO, administración de bases de datos y Git:',
+        'Lecturas abiertas y guías públicas para profundizar en POO, administración de bases de datos y Git:',
       references: [
         {
           title: 'Pro Git (2nd Edition)',
@@ -238,7 +249,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
           author: 'MIT CSAIL',
           license: 'CC BY-NC-SA 4.0',
           url: 'https://missing.csail.mit.edu/',
-          note: 'Curso abierto del MIT sobre terminal, Git, depuración y herramientas de ingeniería.',
+          note: 'Guía abierta del MIT sobre terminal, Git, depuración y herramientas de ingeniería.',
         },
         {
           title: 'PostgreSQL Official Documentation',
@@ -261,7 +272,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 1,
         title: 'Estructuras de Datos',
         shortDescription:
-          'Curso de 6 lecciones: pilas (LIFO), colas (FIFO), listas enlazadas, tablas hash, árboles básicos, grafos y noción de rendimiento Big-O.',
+          'Módulo guiado de 6 lecciones: pilas (LIFO), colas (FIFO), listas enlazadas, tablas hash, árboles básicos, grafos y noción de rendimiento Big-O.',
         area: 'Código',
         durationMin: sumMinutes(MODULE_3_1_LESSONS),
         levelLabel: 'Intermedio',
@@ -275,7 +286,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 2,
         title: 'Análisis y Diseño de Sistemas',
         shortDescription:
-          'Curso de 5 lecciones: requerimientos (RF/RNF), historias de usuario, diagramas de flujo y casos de uso, arquitectura en capas y elección de stack.',
+          'Módulo guiado de 5 lecciones: requerimientos (RF/RNF), historias de usuario, diagramas de flujo y casos de uso, arquitectura en capas y elección de stack.',
         area: 'Gestión y Calidad',
         durationMin: sumMinutes(MODULE_3_2_LESSONS),
         levelLabel: 'Intermedio',
@@ -289,7 +300,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 3,
         title: 'Desarrollo Frontend',
         shortDescription:
-          'Curso de 6 lecciones: HTML semántico y accesibilidad, Flexbox/Grid, JS/TS interactivo, estado y componentes, formularios y diseño responsive.',
+          'Módulo guiado de 6 lecciones: HTML semántico y accesibilidad, Flexbox/Grid, JS/TS interactivo, estado y componentes, formularios y diseño responsive.',
         area: 'Web',
         durationMin: sumMinutes(MODULE_3_3_LESSONS),
         levelLabel: 'Intermedio',
@@ -303,7 +314,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 4,
         title: 'Desarrollo Backend y APIs',
         shortDescription:
-          'Curso de 6 lecciones: cliente-servidor y HTTP, rutas REST, JSON y códigos de estado, autenticación, conexión a BD y manejo centralizado de errores.',
+          'Módulo guiado de 6 lecciones: cliente-servidor y HTTP, rutas REST, JSON y códigos de estado, autenticación, conexión a BD y manejo centralizado de errores.',
         area: 'Web',
         durationMin: sumMinutes(MODULE_3_4_LESSONS),
         levelLabel: 'Intermedio',
@@ -324,11 +335,11 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
           note: 'Explicación rigurosa y abierta de listas, pilas, tablas hash, árboles y grafos.',
         },
         {
-          title: 'Full Stack Open (University of Helsinki)',
-          author: 'University of Helsinki',
+          title: 'Full Stack Open',
+          author: 'Full Stack Open / MOOC.fi',
           license: 'CC BY-NC-SA 3.0',
           url: 'https://fullstackopen.com/es/',
-          note: 'Curso universitario gratuito en español sobre React, Node, TypeScript y APIs.',
+          note: 'Guía abierta gratuita en español sobre React, Node, TypeScript y APIs.',
         },
         {
           title: 'The Odin Project + MDN Web Docs',
@@ -351,7 +362,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 1,
         title: 'Ciencia de Datos y SQL Analítico',
         shortDescription:
-          'Curso de 5 lecciones: limpieza de datos, estadística sin tecnicismos, SQL analítico (CASE/CTEs), funciones de ventana y gráficas honestas.',
+          'Módulo guiado de 5 lecciones: limpieza de datos, estadística sin tecnicismos, SQL analítico (CASE/CTEs), funciones de ventana y gráficas honestas.',
         area: 'Bases de Datos',
         durationMin: sumMinutes(MODULE_4_1_LESSONS),
         levelLabel: 'Avanzado',
@@ -365,7 +376,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 2,
         title: 'Redes y Telecomunicaciones',
         shortDescription:
-          'Curso de 6 lecciones: direcciones IP y LAN, DNS, puertos y sockets, HTTPS/TLS, CORS explicado fácil y diagnóstico con ping, traceroute y curl.',
+          'Módulo guiado de 6 lecciones: direcciones IP y LAN, DNS, puertos y sockets, HTTPS/TLS, CORS explicado fácil y diagnóstico con ping, traceroute y curl.',
         area: 'Infraestructura',
         durationMin: sumMinutes(MODULE_4_2_LESSONS),
         levelLabel: 'Avanzado',
@@ -379,7 +390,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 3,
         title: 'Sistemas Operativos, Servidores y Docker',
         shortDescription:
-          'Curso de 6 lecciones: procesos/RAM y permisos, Bash/Linux, PowerShell/CMD, contenedores Docker, Dockerfile/docker-compose y proxies inversos.',
+          'Módulo guiado de 6 lecciones: procesos/RAM y permisos, Bash/Linux, PowerShell/CMD, contenedores Docker, Dockerfile/docker-compose y proxies inversos.',
         area: 'Infraestructura',
         durationMin: sumMinutes(MODULE_4_3_LESSONS),
         levelLabel: 'Avanzado',
@@ -393,7 +404,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 4,
         title: 'Cloud Computing y Seguridad (AppSec)',
         shortDescription:
-          'Curso de 5 lecciones: nube (IaaS/PaaS/SaaS), variables de entorno y claves, inyección SQL, XSS/validación y principio de mínimo privilegio.',
+          'Módulo guiado de 5 lecciones: nube (IaaS/PaaS/SaaS), variables de entorno y claves, inyección SQL, XSS/validación y principio de mínimo privilegio.',
         area: 'Infraestructura',
         durationMin: sumMinutes(MODULE_4_4_LESSONS),
         levelLabel: 'Avanzado',
@@ -404,7 +415,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
     ],
     openReadings: {
       disclaimer:
-        'Textos universitarios y estándares abiertos sobre redes, sistemas operativos, Docker y seguridad aplicativa:',
+        'Textos técnicos y estándares abiertos sobre redes, sistemas operativos, Docker y seguridad aplicativa:',
       references: [
         {
           title: 'Computer Networks: A Systems Approach',
@@ -441,7 +452,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 1,
         title: 'QA y Testing',
         shortDescription:
-          'Curso de 5 lecciones: casos de prueba y valores límite, reporte reproducible de bugs, pruebas unitarias AAA, integración/E2E y automatización CI.',
+          'Módulo guiado de 5 lecciones: casos de prueba y valores límite, reporte reproducible de bugs, pruebas unitarias AAA, integración/E2E y automatización CI.',
         area: 'Gestión y Calidad',
         durationMin: sumMinutes(MODULE_5_1_LESSONS),
         levelLabel: 'Producción',
@@ -455,7 +466,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 2,
         title: 'Gestión de Proyectos Informáticos',
         shortDescription:
-          'Curso de 5 lecciones: alcance y scope creep, estimación realista, tableros Kanban y WIP, Scrum sin burocracia y gestión de riesgos.',
+          'Módulo guiado de 5 lecciones: alcance y scope creep, estimación realista, tableros Kanban y WIP, Scrum sin burocracia y gestión de riesgos.',
         area: 'Gestión y Calidad',
         durationMin: sumMinutes(MODULE_5_2_LESSONS),
         levelLabel: 'Producción',
@@ -469,7 +480,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 3,
         title: 'Inteligencia de Negocios (BI)',
         shortDescription:
-          'Curso de 4 lecciones: KPIs efectivos, métricas de vanidad vs accionables, diseño de tableros legibles y correlación vs causalidad.',
+          'Módulo guiado de 4 lecciones: KPIs efectivos, métricas de vanidad vs accionables, diseño de tableros legibles y correlación vs causalidad.',
         area: 'Bases de Datos',
         durationMin: sumMinutes(MODULE_5_3_LESSONS),
         levelLabel: 'Producción',
@@ -483,7 +494,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 4,
         title: 'Comunicación e Investigación',
         shortDescription:
-          'Curso de 4 lecciones: buscar documentación oficial, escribir READMEs claros, decisiones cortas (ADRs) y presentaciones para audiencias no técnicas.',
+          'Módulo guiado de 4 lecciones: buscar documentación oficial, escribir READMEs claros, decisiones cortas (ADRs) y presentaciones para audiencias no técnicas.',
         area: 'Gestión y Calidad',
         durationMin: sumMinutes(MODULE_5_4_LESSONS),
         levelLabel: 'Producción',
@@ -497,7 +508,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         orderInStage: 5,
         title: 'Gestión de la Innovación',
         shortDescription:
-          'Curso de 4 lecciones: detectar problemas reales, validación rápida con prototipos, definir un MVP funcional e iterar con feedback real.',
+          'Módulo guiado de 4 lecciones: detectar problemas reales, validación rápida con prototipos, definir un MVP funcional e iterar con feedback real.',
         area: 'Gestión y Calidad',
         durationMin: sumMinutes(MODULE_5_5_LESSONS),
         levelLabel: 'Producción',
@@ -544,6 +555,109 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
           license: 'CC BY 3.0',
           url: 'https://aosabook.org/en/',
           note: 'Cómo están construidos sistemas reales open-source explicados por sus autores.',
+        },
+      ],
+    },
+  },
+  {
+    number: 6,
+    title: 'Ingeniería en Equipo, Relaciones Humanas y Vida Laboral',
+    subtitle:
+      'Desarrolla criterio humano y profesional: comunicación técnica sin ego, acuerdos de equipo sanos, autogestión sostenible, ética con IA y portafolio verificable.',
+    modules: [
+      {
+        id: 'etapa-6-comunicacion-feedback',
+        stageNumber: 6,
+        orderInStage: 1,
+        title: 'Comunicación Técnica y Feedback sin Ego',
+        shortDescription:
+          'Módulo guiado de 4 lecciones: cómo pedir ayuda con contexto limpio, Code Reviews constructivos, traducir riesgos técnicos a negocio y comunicación asíncrona efectiva.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_6_1_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['Code Review', 'Comunicación', '4 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_6_1_LESSONS,
+        openReadings: MODULE_6_1_OPEN_READINGS,
+      },
+      {
+        id: 'etapa-6-relaciones-equipo',
+        stageNumber: 6,
+        orderInStage: 2,
+        title: 'Relaciones Humanas y Trabajo en Equipo',
+        shortDescription:
+          'Módulo guiado de 4 lecciones: seguridad psicológica, desacuerdos técnicos con datos, negociar alcances contra el scope creep y reuniones útiles en remoto/híbrido.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_6_2_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['Trabajo en equipo', 'Acuerdos', '4 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_6_2_LESSONS,
+        openReadings: MODULE_6_2_OPEN_READINGS,
+      },
+      {
+        id: 'etapa-6-autogestion-bienestar',
+        stageNumber: 6,
+        orderInStage: 3,
+        title: 'Autogestión, Bloqueos y Bienestar Profesional',
+        shortDescription:
+          'Módulo guiado de 4 lecciones: protocolo de 30 minutos y patito de goma, frustración y síndrome del impostor, enfoque profundo y señales tempranas de desgaste laboral.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_6_3_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['Autogestión', 'Hábitos', '4 lecciones'],
+        hasFullInteractiveLesson: true,
+        moduleNotice: MODULE_6_3_WELLBEING_NOTICE,
+        lessons: MODULE_6_3_LESSONS,
+        openReadings: MODULE_6_3_OPEN_READINGS,
+      },
+      {
+        id: 'etapa-6-etica-empleabilidad',
+        stageNumber: 6,
+        orderInStage: 4,
+        title: 'Ética, Negocio y Empleabilidad Real',
+        shortDescription:
+          'Módulo guiado de 4 lecciones: cómo funciona una empresa de software, uso ético y seguro de la IA, CV honesto y portafolio verificable, y entrevistas con el Método STAR.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_6_4_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['Ética IA', 'Portafolio', 'STAR'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_6_4_LESSONS,
+        openReadings: MODULE_6_4_OPEN_READINGS,
+      },
+    ],
+    openReadings: {
+      disclaimer:
+        'Fuentes oficiales de ingeniería colaborativa, ética profesional, seguridad aplicativa y salud laboral (contenido estrictamente informativo):',
+      references: [
+        {
+          title: 'Google Engineering Practices — Code Review Guidelines',
+          author: 'Google Engineering Practices',
+          license: 'CC BY 3.0',
+          url: 'https://google.github.io/eng-practices/review/',
+          note: 'Estándar público sobre revisiones de código constructivas y comunicación técnica.',
+        },
+        {
+          title: 'The Scrum Guide & Atlassian Team Playbook',
+          author: 'Scrum.org · Atlassian',
+          license: 'CC BY-SA 4.0 / Público',
+          url: 'https://scrumguides.org/',
+          note: 'Marcos y dinámicas prácticas para acuerdos de equipo, dailies y entregas.',
+        },
+        {
+          title: 'ACM Code of Ethics & OWASP Top Ten',
+          author: 'ACM · OWASP Foundation',
+          license: 'Público / CC BY-SA 4.0',
+          url: 'https://www.acm.org/code-of-ethics',
+          note: 'Ética profesional en computación, privacidad de datos y verificación de seguridad.',
+        },
+        {
+          title: 'Organización Mundial de la Salud (OMS / WHO)',
+          author: 'OMS / WHO',
+          license: 'Información pública oficial',
+          url: 'https://www.who.int/es',
+          note: 'Referencia pública internacional sobre salud laboral y desgaste ocupacional.',
         },
       ],
     },

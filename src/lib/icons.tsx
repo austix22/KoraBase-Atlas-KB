@@ -9,12 +9,14 @@ import {
   ArrowUpRight as RawArrowUpRight,
   BookOpen as RawBookOpen,
   Box as RawBox,
+  Briefcase as RawBriefcase,
   Bug as RawBug,
   Calculator as RawCalculator,
   Check as RawCheck,
   CheckCircle2 as RawCheckCircle2,
   ChevronDown as RawChevronDown,
   ChevronRight as RawChevronRight,
+  ClipboardCheck as RawClipboardCheck,
   Clock as RawClock,
   Code2 as RawCode2,
   Compass as RawCompass,
@@ -23,6 +25,7 @@ import {
   Database as RawDatabase,
   Download as RawDownload,
   ExternalLink as RawExternalLink,
+  Eye as RawEye,
   FileText as RawFileText,
   FlaskConical as RawFlaskConical,
   FolderOpen as RawFolderOpen,
@@ -39,6 +42,7 @@ import {
   Link2 as RawLink2,
   ListTree as RawListTree,
   Maximize2 as RawMaximize2,
+  MessageSquare as RawMessageSquare,
   Minimize2 as RawMinimize2,
   Monitor as RawMonitor,
   Moon as RawMoon,
@@ -148,12 +152,14 @@ export const ArrowUp = makeStickerIcon(RawArrowUp, 'ArrowUp');
 export const ArrowUpRight = makeStickerIcon(RawArrowUpRight, 'ArrowUpRight');
 export const BookOpen = makeStickerIcon(RawBookOpen, 'BookOpen');
 export const Box = makeStickerIcon(RawBox, 'Box');
+export const Briefcase = makeStickerIcon(RawBriefcase, 'Briefcase');
 export const Bug = makeStickerIcon(RawBug, 'Bug');
 export const Calculator = makeStickerIcon(RawCalculator, 'Calculator');
 export const Check = makeStickerIcon(RawCheck, 'Check');
 export const CheckCircle2 = makeStickerIcon(RawCheckCircle2, 'CheckCircle2');
 export const ChevronDown = makeStickerIcon(RawChevronDown, 'ChevronDown');
 export const ChevronRight = makeStickerIcon(RawChevronRight, 'ChevronRight');
+export const ClipboardCheck = makeStickerIcon(RawClipboardCheck, 'ClipboardCheck');
 export const Clock = makeStickerIcon(RawClock, 'Clock');
 export const Code2 = makeStickerIcon(RawCode2, 'Code2');
 export const Compass = makeStickerIcon(RawCompass, 'Compass');
@@ -162,6 +168,7 @@ export const Cpu = makeStickerIcon(RawCpu, 'Cpu');
 export const Database = makeStickerIcon(RawDatabase, 'Database');
 export const Download = makeStickerIcon(RawDownload, 'Download');
 export const ExternalLink = makeStickerIcon(RawExternalLink, 'ExternalLink');
+export const Eye = makeStickerIcon(RawEye, 'Eye');
 export const FileText = makeStickerIcon(RawFileText, 'FileText');
 export const FlaskConical = makeStickerIcon(RawFlaskConical, 'FlaskConical');
 export const FolderOpen = makeStickerIcon(RawFolderOpen, 'FolderOpen');
@@ -178,6 +185,7 @@ export const Lightbulb = makeStickerIcon(RawLightbulb, 'Lightbulb');
 export const Link2 = makeStickerIcon(RawLink2, 'Link2');
 export const ListTree = makeStickerIcon(RawListTree, 'ListTree');
 export const Maximize2 = makeStickerIcon(RawMaximize2, 'Maximize2');
+export const MessageSquare = makeStickerIcon(RawMessageSquare, 'MessageSquare');
 export const Minimize2 = makeStickerIcon(RawMinimize2, 'Minimize2');
 export const Monitor = makeStickerIcon(RawMonitor, 'Monitor');
 export const Moon = makeStickerIcon(RawMoon, 'Moon');

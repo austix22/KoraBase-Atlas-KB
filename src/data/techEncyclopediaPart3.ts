@@ -561,7 +561,7 @@ npx cap sync && npx cap open android`,
     whenToUse:
       'Apps móviles con diseño visual muy consistente entre iOS y Android, animaciones fluidas y un solo equipo móvil.',
     whenNotToUse:
-      'Sitios web públicos donde SEO, selección de texto estándar y carga inicial mínima son indispensables.',
+      'Sitios web públicos donde SEO, selección de texto estándar y carga inicial mínima son prioridad técnica.',
     stepsLabel: 'Arranque, widget inmutable y gestión de estado',
     practicalSteps: [
       'Divide pantallas grandes en widgets pequeños y usa `const` siempre que sea posible para ahorrar reconstrucciones.',

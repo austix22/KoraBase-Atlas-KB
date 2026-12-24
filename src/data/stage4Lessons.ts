@@ -361,6 +361,18 @@ export const MODULE_4_2_LESSONS: LessonUnit[] = [
     proTitle: 'Caché DNS en varias capas',
     proBody: 'El navegador, tu sistema operativo, tu router y tu proveedor ISP cachean respuestas DNS; por eso las pruebas en incógnito a veces siguen viendo la IP previa.',
     proExample: 'dig +short korabase.dev A',
+    embeddedSimulator: {
+      id: 'netsec',
+      preset: 'packet-dns',
+      caption:
+        'Lanza un paquete a https://tienda.ejemplo.com/productos y luego activa "DNS caído" para observar cómo falla en la Estación 1 sin tocar el resto del servidor.',
+    },
+    officialSources: [
+      {
+        label: 'MDN Web Docs — ¿Qué es un nombre de dominio y DNS?',
+        url: 'https://developer.mozilla.org/es/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm42-l3-puertos-sockets',
@@ -413,6 +425,18 @@ export const MODULE_4_2_LESSONS: LessonUnit[] = [
     proTitle: 'TCP vs UDP en una línea',
     proBody: 'TCP garantiza que todos los paquetes lleguen completos y en orden (web, APIs, SQL); UDP prioriza velocidad sobre pérdida ocasional (videollamadas, juegos).',
     proExample: 'lsof -i :3000',
+    embeddedSimulator: {
+      id: 'netsec',
+      preset: 'packet-firewall',
+      caption:
+        'Compara un paquete hacia el puerto 443 (permitido) frente al puerto 22 (bloqueado por el firewall en la Estación 3).',
+    },
+    officialSources: [
+      {
+        label: 'MDN Web Docs — Protocolo HTTP y puertos estándar',
+        url: 'https://developer.mozilla.org/es/docs/Web/HTTP',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm42-l4-http-https-certificados',
@@ -465,6 +489,18 @@ export const MODULE_4_2_LESSONS: LessonUnit[] = [
     proTitle: 'Cifrado en tránsito vs en reposo',
     proBody: 'HTTPS protege los datos mientras viajan por la red (en tránsito); cifrar el disco y backups protege los datos guardados (en reposo).',
     proExample: 'curl -I https://example.com  # Verifica cabeceras TLS',
+    embeddedSimulator: {
+      id: 'netsec',
+      preset: 'packet-https',
+      caption:
+        'Lanza el paquete e inspecciona la Estación 2 (TCP / TLS) para revisar cómo se verifica el certificado HTTPS antes de pasar al firewall.',
+    },
+    officialSources: [
+      {
+        label: 'MDN Web Docs — Seguridad en la Web y TLS',
+        url: 'https://developer.mozilla.org/es/docs/Web/Security',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm42-l5-cors-explicado-facil',
@@ -770,6 +806,18 @@ export const MODULE_4_3_LESSONS: LessonUnit[] = [
     proTitle: 'Imagen vs Contenedor',
     proBody: 'Igual que Clase vs Objeto en POO: de una sola imagen (`node:22-alpine`) puedes lanzar muchos contenedores aislados.',
     proExample: 'docker run --rm -p 3000:3000 -v datos:/data mi-app:1.0',
+    embeddedSimulator: {
+      id: 'netsec',
+      preset: 'packet-docker',
+      caption:
+        'Prueba el viaje completo hasta la Estación 5 (Contenedor Docker en puerto interno 3000) y activa "Contenedor apagado" para diagnosticar un 502 Bad Gateway.',
+    },
+    officialSources: [
+      {
+        label: 'Docker Official Documentation',
+        url: 'https://docs.docker.com/',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm43-l5-dockerfile-compose',
@@ -874,6 +922,22 @@ export const MODULE_4_3_LESSONS: LessonUnit[] = [
     proTitle: 'Cero downtime al actualizar',
     proBody: 'Un proxy inverso puede verificar `/api/salud` (healthcheck) antes de dirigir tráfico al contenedor nuevo.',
     proExample: 'api.korabase.dev {\n  reverse_proxy backend:3000\n}',
+    embeddedSimulator: {
+      id: 'netsec',
+      preset: 'packet-proxy',
+      caption:
+        'Inspecciona las Estaciones 4 (Nginx) y 5 (Docker) para ver cómo el proxy recibe HTTPS en :443 y reenvía tráfico internamente hacia :3000.',
+    },
+    officialSources: [
+      {
+        label: 'NGINX Documentation — Reverse Proxy',
+        url: 'https://nginx.org/en/docs/',
+      },
+      {
+        label: 'Docker Official Documentation',
+        url: 'https://docs.docker.com/',
+      },
+    ],
   }),
 ];
 
@@ -980,6 +1044,18 @@ export const MODULE_4_4_LESSONS: LessonUnit[] = [
     proTitle: 'Si filtraste una clave, borrar el commit no basta',
     proBody: 'Los bots escanean repositorios públicos en segundos. Si subiste un secreto por accidente, róta/revoca la clave inmediatamente en el proveedor.',
     proExample: '# .env.example\nDATABASE_URL="postgres://usuario:clave@localhost:5432/app"',
+    embeddedSimulator: {
+      id: 'netsec',
+      preset: 'appsec-secrets',
+      caption:
+        'Completa el reto 3 de la Caja de Seguridad: mueve .env a .gitignore, lee la clave desde process.env y rota la credencial expuesta.',
+    },
+    officialSources: [
+      {
+        label: 'OWASP Top 10 — Sitio oficial',
+        url: 'https://owasp.org/www-project-top-ten/',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm44-l3-inyeccion-sql',
@@ -1031,6 +1107,18 @@ export const MODULE_4_4_LESSONS: LessonUnit[] = [
     proTitle: '¿Y si el nombre de columna es dinámico?',
     proBody: 'Los parámetros no sirven para nombres de columna en `ORDER BY`. Valida siempre contra una lista blanca (`["precio", "fecha"].includes(col)`).',
     proExample: 'const col = ["precio", "nombre"].includes(orden) ? orden : "nombre";',
+    embeddedSimulator: {
+      id: 'netsec',
+      preset: 'appsec-sqli',
+      caption:
+        'Prueba el payload \' OR \'1\'=\'1 en el formulario vulnerable, observa la consulta concatenada en vivo y aplica el parche con Prepared Statements.',
+    },
+    officialSources: [
+      {
+        label: 'OWASP Top 10 — Injection (Sitio oficial)',
+        url: 'https://owasp.org/www-project-top-ten/',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm44-l4-xss-validacion',
@@ -1081,6 +1169,18 @@ export const MODULE_4_4_LESSONS: LessonUnit[] = [
     proTitle: 'Cookies `HttpOnly` como cinturón de seguridad',
     proBody: 'Marcar las cookies de sesión como `HttpOnly` impide que `document.cookie` pueda leerlas incluso si ocurriera un fallo XSS.',
     proExample: 'Content-Security-Policy: default-src \'self\'',
+    embeddedSimulator: {
+      id: 'netsec',
+      preset: 'appsec-xss',
+      caption:
+        'Prueba un payload <script> en la caja de comentarios 100% simulada (sin ejecución real) y aplica el parche de salida escapada como texto plano.',
+    },
+    officialSources: [
+      {
+        label: 'OWASP Top 10 — Cross-Site Scripting (Sitio oficial)',
+        url: 'https://owasp.org/www-project-top-ten/',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm44-l5-minimo-privilegio',

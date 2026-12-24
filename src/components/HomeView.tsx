@@ -21,11 +21,16 @@ import {
 import { KoraBaseDbState, NavSection } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { useI18n } from '../lib/i18n';
+import { LabId } from './labs/labTypes';
+import { AtlasTab } from './AtlasView';
+import { StartHereDiagnostic } from './StartHereDiagnostic';
 
 interface HomeViewProps {
   dbState: KoraBaseDbState | null;
   completedLessonIds: Set<string>;
   onOpenModule: (moduleId: string, lessonId?: string, step?: number) => void;
+  onOpenLab: (labId: LabId) => void;
+  onOpenAtlasResource: (tab: AtlasTab, techGuideId?: string) => void;
   onNavigate: (section: NavSection, subTab?: string) => void;
   onOpenDbModal: () => void;
   onOpenFloatingDock?: () => void;
@@ -36,6 +41,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   dbState,
   completedLessonIds,
   onOpenModule,
+  onOpenLab,
+  onOpenAtlasResource,
   onNavigate,
   onOpenDbModal,
   playSound,
@@ -517,6 +524,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </motion.div>
       </section>
 
+      {/* Interactive "¿Por dónde empiezo?" 4-question offline diagnostic */}
+      <StartHereDiagnostic
+        onOpenModule={onOpenModule}
+        onOpenLab={onOpenLab}
+        onOpenAtlasResource={onOpenAtlasResource}
+        playSound={playSound}
+      />
+
       {/* Block "Continuar donde lo dejaste" — STRICTLY visible ONLY when .db is active */}
       {resumeInfo && (
         <motion.section
@@ -669,7 +684,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               type="button"
               onClick={() => {
                 playSound('click');
-                onNavigate('practicar', 'laboratorios');
+                onNavigate('simuladores');
               }}
               className="btn-tactile-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold transition-all whitespace-nowrap"
             >

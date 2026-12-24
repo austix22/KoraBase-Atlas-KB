@@ -80,7 +80,7 @@ export const CourseSyllabusPanel: React.FC<CourseSyllabusPanelProps> = ({
           <div className="space-y-1.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
               <Clock className="w-4 h-4" />
-              Programa completo del curso · Etapa {module.stageNumber}.{module.orderInStage}
+              Guía del módulo de autoestudio · Etapa {module.stageNumber}.{module.orderInStage}
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               {module.title}
@@ -93,10 +93,10 @@ export const CourseSyllabusPanel: React.FC<CourseSyllabusPanelProps> = ({
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
             <div className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0D1528] px-4 py-3 text-center min-w-[110px]">
               <div className="font-mono text-2xl font-extrabold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
-                {blueprint.estimatedHours} h
+                ~{blueprint.estimatedHours} h
               </div>
               <div className="text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">
-                Dominio real
+                Práctica estimada
               </div>
             </div>
             <div className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0D1528] px-4 py-3 text-center min-w-[120px]">
@@ -197,7 +197,7 @@ export const CourseSyllabusPanel: React.FC<CourseSyllabusPanelProps> = ({
         <div className="rounded-2xl border border-[#F5D0A9] dark:border-[#4A3520] bg-[#FFFBF5] dark:bg-[#1E1810] p-5 space-y-2.5">
           <h3 className="text-sm font-extrabold text-[#9A3412] dark:text-[#FDBA74] flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C]" />
-            Errores clásicos que evitarás en este curso
+            Errores clásicos que evitarás en este módulo
           </h3>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
             {blueprint.deepEngineeringContext.commonPitfalls.map((pitfall) => (
@@ -288,7 +288,7 @@ export const CourseSyllabusPanel: React.FC<CourseSyllabusPanelProps> = ({
             Práctica deliberada sin pistas · Rúbrica interactiva
           </div>
           <h3 className="mt-1 text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            Problemas y proyectos prácticos del curso ({blueprint.practiceProjects.length})
+            Problemas y proyectos prácticos del módulo ({blueprint.practiceProjects.length})
           </h3>
           <p className="mt-1 text-sm text-[#475569] dark:text-[#CBD5E1]">
             Resuelve estos proyectos en tu propio editor o terminal. Marca cada criterio de la rúbrica conforme lo compruebes con pruebas reales.
@@ -430,16 +430,16 @@ export const CourseSyllabusPanel: React.FC<CourseSyllabusPanelProps> = ({
       {/* Verified Open-License Bibliography for this Course */}
       <section className="surface-tactile atlas-card rounded-2xl p-6 sm:p-7 space-y-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0D9488] dark:text-[#5EEAD4]">
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0D9488] dark:text-[#5EEAD4]">
             <ShieldCheck className="w-4 h-4" />
             Referencias abiertas con atribución
           </div>
           <h3 className="text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
-            Cursos públicos, libros libres y documentación oficial recomendados
+            Documentación oficial, libros libres y referencias abiertas
           </h3>
           <p className="text-sm text-[#475569] dark:text-[#CBD5E1]">
-            Todo el material dentro de KoraBase Atlas es 100% original. Estos recursos externos son públicos y de licencia abierta para profundizar todavía más:
+            Todo el material dentro de KoraBase Atlas es original. Estos recursos externos de consulta abierta te permiten profundizar directamente en las fuentes originales:
           </p>
         </div>
 

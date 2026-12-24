@@ -304,6 +304,22 @@ export const MODULE_1_3_LESSONS: LessonUnit[] = [
     proBody:
       'Un correo electrónico puede cambiar; un `id` numérico o UUID no cambia nunca. Usa `id` como `PRIMARY KEY` y añade `UNIQUE` sobre `email`.',
     proExample: 'email TEXT NOT NULL UNIQUE',
+    embeddedSimulator: {
+      id: 'sql',
+      preset: 'inner-join',
+      caption:
+        'Explora las insignias PK y FK entre clientes y pedidos y pulsa "Ver cómo lo procesa la base de datos" para ver cómo se emparejan clientes.id con pedidos.cliente_id.',
+    },
+    officialSources: [
+      {
+        label: 'PostgreSQL Documentation — Constraints (Primary & Foreign Keys)',
+        url: 'https://www.postgresql.org/docs/current/ddl-constraints.html',
+      },
+      {
+        label: 'SQLite Official Documentation — Foreign Key Support',
+        url: 'https://www.sqlite.org/foreignkeys.html',
+      },
+    ],
   }),
 
   // Lección 4
@@ -381,6 +397,22 @@ export const MODULE_1_3_LESSONS: LessonUnit[] = [
     proBody:
       'Usa `WHERE nombre LIKE \'Café%\'` para buscar textos que comienzan por "Café" (`%` representa cero o más caracteres).',
     proExample: 'SELECT nombre FROM productos WHERE nombre LIKE \'Teclado%\';',
+    embeddedSimulator: {
+      id: 'sql',
+      preset: 'select-where',
+      caption:
+        'Prueba el Constructor Visual o la Consola SQL y anima el orden real (FROM → WHERE → SELECT) para ver cómo las filas descartadas se atenúan antes de proyectar columnas.',
+    },
+    officialSources: [
+      {
+        label: 'PostgreSQL Documentation — SELECT & WHERE',
+        url: 'https://www.postgresql.org/docs/current/sql-select.html',
+      },
+      {
+        label: 'SQLite Official Documentation — SELECT',
+        url: 'https://www.sqlite.org/lang_select.html',
+      },
+    ],
   }),
 
   // Lección 5
@@ -453,6 +485,22 @@ export const MODULE_1_3_LESSONS: LessonUnit[] = [
     proBody:
       'Para mostrar la página 2 de 10 resultados por página, usas `LIMIT 10 OFFSET 10` (siempre acompañado de un `ORDER BY` estable para que no salten filas).',
     proExample: 'SELECT id, titulo FROM lecciones ORDER BY id ASC LIMIT 10 OFFSET 10;',
+    embeddedSimulator: {
+      id: 'sql',
+      preset: 'order-limit',
+      caption:
+        'Experimenta ordenando pedidos por total DESC y recortando con LIMIT para comprobar que ORDER BY y LIMIT ocurren al final del procesamiento.',
+    },
+    officialSources: [
+      {
+        label: 'PostgreSQL Documentation — Sorting Rows (ORDER BY) & LIMIT',
+        url: 'https://www.postgresql.org/docs/current/queries-order.html',
+      },
+      {
+        label: 'SQLite Official Documentation — SELECT',
+        url: 'https://www.sqlite.org/lang_select.html',
+      },
+    ],
   }),
 
   // Lección 6
@@ -470,6 +518,57 @@ export const MODULE_1_3_LESSONS: LessonUnit[] = [
       'Un `UPDATE` o `DELETE` sin `WHERE` afecta absolutamente TODAS las filas de la tabla. Verifica siempre tu `WHERE`.',
     diagramCaption:
       'Activa la cláusula `WHERE id = ?` para comparar cuántas filas se ven afectadas al actualizar.',
+    predictionGate: {
+      question: 'En una tabla `pedidos` con 8 filas (solo 2 en estado `"Pendiente"`), ¿qué filas modifica esta consulta?',
+      codeLanguage: 'SQL',
+      codeLines: [
+        'UPDATE pedidos',
+        "SET estado = 'Revisado'",
+        "WHERE estado = 'Pendiente'",
+        '  AND total >= 100;',
+      ],
+      options: [
+        {
+          id: 'opt-both',
+          label: 'Solo los pedidos que sean Pendiente y además tengan total >= 100',
+          isCorrect: true,
+        },
+        {
+          id: 'opt-all-pending',
+          label: 'Todos los pedidos Pendiente aunque su total sea menor a 100',
+          isCorrect: false,
+          whyTrap:
+            'El operador `AND` exige que ambas condiciones se cumplan a la vez; solo `OR` permitiría que bastara una de ellas.',
+        },
+        {
+          id: 'opt-all-rows',
+          label: 'Las 8 filas de la tabla porque UPDATE siempre actualiza todo',
+          isCorrect: false,
+          whyTrap:
+            '`UPDATE` solo toca todas las filas cuando omites la cláusula `WHERE`; aquí el `WHERE` acota exactamente qué filas se modifican.',
+        },
+      ],
+      stepByStepTrace: [
+        '1. El motor inspecciona las filas de la tabla `pedidos`.',
+        '2. Evalúa el filtro `WHERE`: exige `estado = \'Pendiente\'` Y `total >= 100` simultáneamente.',
+        '3. Aplica `SET estado = \'Revisado\'` únicamente sobre las filas que pasaron ambas condiciones.',
+        '4. El resto de la tabla permanece intacto.',
+      ],
+      explanation:
+        'La cláusula `WHERE` actúa como red de seguridad: con `AND` solo se actualizan las filas que satisfacen todas las condiciones a la vez.',
+    },
+    commonMistake: {
+      title: 'Ejecutar UPDATE sin cláusula WHERE en una base de datos real',
+      language: 'SQL',
+      brokenCode:
+        "1 | -- Objetivo: cambiar solo el plan del cliente 4\n2 | UPDATE clientes\n3 | SET plan = 'Pro';   -- <-- falta WHERE id = 4",
+      symptomOutput:
+        'UPDATE 6\n-- Advertencia: ¡6 filas actualizadas en vez de 1!\n-- Todos los clientes de la tabla ahora tienen plan = "Pro".',
+      fixedCode:
+        "1 | -- 1) Verifica primero con SELECT:\n2 | SELECT id, nombre, plan FROM clientes WHERE id = 4;\n3 | -- 2) Actualiza solo esa fila:\n4 | UPDATE clientes SET plan = 'Pro' WHERE id = 4;",
+      whyItHappens:
+        'En SQL no existe "Ctrl+Z" automático fuera de una transacción. Omitir `WHERE` es sintácticamente válido, por lo que el motor sobrescribe toda la tabla sin pedir confirmación.',
+    },
     controlLabel: 'ID de fila objetivo',
     controlMin: 1,
     controlMax: 50,
@@ -696,5 +795,21 @@ export const MODULE_1_3_LESSONS: LessonUnit[] = [
     proBody:
       'Cuando ambas tablas tienen una columna `id`, escribir `u.id` y `p.id` elimina errores de "ambiguous column name" y hace la consulta mucho más legible.',
     proExample: 'SELECT u.nombre, p.total FROM usuarios u LEFT JOIN pedidos p ON p.usuario_id = u.id WHERE p.id IS NULL;',
+    embeddedSimulator: {
+      id: 'sql',
+      preset: 'left-join',
+      caption:
+        'Alterna entre INNER JOIN y LEFT JOIN y observa cómo Diego Castro (cliente sin pedidos) aparece con valores NULL cuando usas LEFT JOIN.',
+    },
+    officialSources: [
+      {
+        label: 'PostgreSQL Documentation — Table Expressions & Joins',
+        url: 'https://www.postgresql.org/docs/current/queries-table-expressions.html',
+      },
+      {
+        label: 'SQLite Official Documentation — SELECT & Joins',
+        url: 'https://www.sqlite.org/lang_select.html',
+      },
+    ],
   }),
 ];

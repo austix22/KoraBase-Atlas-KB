@@ -936,6 +936,22 @@ export const MODULE_2_4_LESSONS: LessonUnit[] = [
     proTitle: 'Revisa antes de confirmar con `git diff`',
     proBody: 'Ejecutar `git diff --staged` antes de tu commit te ayuda a atrapar `console.log` olvidados o claves accidentales.',
     proExample: 'git log --oneline -n 5',
+    embeddedSimulator: {
+      id: 'gitgraph',
+      preset: 'basic',
+      caption:
+        'Crea tu primer commit en main usando el botón "Nuevo Commit" o la mini terminal (`git commit -m "..."`) y haz clic en el nodo para inspeccionar su hash y archivos.',
+    },
+    officialSources: [
+      {
+        label: 'Pro Git Book (Español) — Fundamentos de Git',
+        url: 'https://git-scm.com/book/es/v2',
+      },
+      {
+        label: 'Git Official Reference Documentation',
+        url: 'https://git-scm.com/doc',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm24-l3-ramas-merge',
@@ -985,6 +1001,22 @@ export const MODULE_2_4_LESSONS: LessonUnit[] = [
     proTitle: 'Convención de nombres de ramas',
     proBody: 'Prefijos como `feat/`, `fix/` y `docs/` hacen evidente el objetivo de cada rama al instante.',
     proExample: 'git switch -c fix/contraste-texto',
+    embeddedSimulator: {
+      id: 'gitgraph',
+      preset: 'branch-merge',
+      caption:
+        'Crea la rama `feature/login`, muévete a ella y observa cómo se desplaza HEAD al cambiar de carril; luego regresa a `main` y ejecuta `git merge feature/login`.',
+    },
+    officialSources: [
+      {
+        label: 'Pro Git Book (Español) — Ramificaciones en Git',
+        url: 'https://git-scm.com/book/es/v2',
+      },
+      {
+        label: 'Git Official Documentation — git-branch & git-merge',
+        url: 'https://git-scm.com/doc',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm24-l4-conflictos-resolucion',
@@ -1035,6 +1067,22 @@ export const MODULE_2_4_LESSONS: LessonUnit[] = [
     proTitle: 'Cero miedo: `git merge --abort` siempre te salva',
     proBody: 'Si en cualquier momento te sientes perdido durante una fusión, `git merge --abort` deja todo exactamente como estaba antes.',
     proExample: 'git status  # muestra "both modified" en archivos pendientes',
+    embeddedSimulator: {
+      id: 'gitgraph',
+      preset: 'conflict',
+      caption:
+        'Escenario guiado listo: `main` y `feature/config` editaron la misma línea de `config.js`. Ejecuta el merge para abrir el panel visual de conflicto y resuélvelo sin perder cambios clave.',
+    },
+    officialSources: [
+      {
+        label: 'Pro Git Book (Español) — Procedimientos básicos para ramificar y fusionar',
+        url: 'https://git-scm.com/book/es/v2',
+      },
+      {
+        label: 'Git Official Documentation — git-merge',
+        url: 'https://git-scm.com/doc',
+      },
+    ],
   }),
   buildLessonUnit({
     id: 'm24-l5-remotos-pull-requests',
@@ -1134,5 +1182,21 @@ export const MODULE_2_4_LESSONS: LessonUnit[] = [
     proTitle: 'Revisiones de código constructivas',
     proBody: 'En un PR comenta sobre el código, nunca sobre la persona; sugiere alternativas concretas y distingue mejoras obligatorias de sugerencias.',
     proExample: 'git stash push -m "avance buscador" && git switch main',
+    embeddedSimulator: {
+      id: 'gitgraph',
+      preset: 'branch-merge',
+      caption:
+        'Practica el comando `git revert HEAD` (o pulsa "Revertir último") y observa en el grafo cómo Git añade un commit inverso limpio sin borrar commits anteriores.',
+    },
+    officialSources: [
+      {
+        label: 'Pro Git Book (Español) — Deshacer cosas y flujos en equipo',
+        url: 'https://git-scm.com/book/es/v2',
+      },
+      {
+        label: 'Git Official Documentation — git-revert',
+        url: 'https://git-scm.com/doc',
+      },
+    ],
   }),
 ];

@@ -1,0 +1,90 @@
+import React from 'react';
+import { EmbeddedSimulatorSpec } from '../types/atlas';
+import { SoundKind } from '../lib/sound';
+import { LabId } from './labs/labTypes';
+import { MemoryXrayLab } from './labs/MemoryXrayLab';
+import { SqlVisualLab } from './labs/SqlVisualLab';
+import { GitGraphLab } from './labs/GitGraphLab';
+import { HttpInspectorLab } from './labs/HttpInspectorLab';
+import { NetAppSecLab } from './labs/NetAppSecLab';
+
+interface EmbeddedLessonSimulatorProps {
+  spec: EmbeddedSimulatorSpec;
+  playSound: (kind: SoundKind) => void;
+  onOpenLab?: (labId: LabId) => void;
+  onMarkLabTried?: (labId: LabId) => void;
+}
+
+export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = ({
+  spec,
+  playSound,
+  onOpenLab,
+  onMarkLabTried,
+}) => {
+  if (spec.id === 'rayosx' || spec.id === 'memory-xray') {
+    return (
+      <MemoryXrayLab
+        embedded
+        initialPreset={spec.preset}
+        caption={spec.caption}
+        playSound={playSound}
+        onMarkTried={onMarkLabTried}
+        onOpenFullSimulator={onOpenLab ? () => onOpenLab('rayosx') : undefined}
+      />
+    );
+  }
+
+  if (spec.id === 'sql' || spec.id === 'sql-visual') {
+    return (
+      <SqlVisualLab
+        embedded
+        initialPreset={spec.preset}
+        caption={spec.caption}
+        playSound={playSound}
+        onMarkTried={onMarkLabTried}
+        onOpenFullSimulator={onOpenLab ? () => onOpenLab('sql') : undefined}
+      />
+    );
+  }
+
+  if (spec.id === 'gitgraph' || spec.id === 'git-graph') {
+    return (
+      <GitGraphLab
+        embedded
+        initialPreset={spec.preset}
+        caption={spec.caption}
+        playSound={playSound}
+        onMarkTried={onMarkLabTried}
+        onOpenFullSimulator={onOpenLab ? () => onOpenLab('gitgraph') : undefined}
+      />
+    );
+  }
+
+  if (spec.id === 'http' || spec.id === 'http-inspector') {
+    return (
+      <HttpInspectorLab
+        embedded
+        initialPreset={spec.preset}
+        caption={spec.caption}
+        playSound={playSound}
+        onMarkTried={onMarkLabTried}
+        onOpenFullSimulator={onOpenLab ? () => onOpenLab('http') : undefined}
+      />
+    );
+  }
+
+  if (spec.id === 'netsec' || spec.id === 'net-appsec') {
+    return (
+      <NetAppSecLab
+        embedded
+        initialPreset={spec.preset}
+        caption={spec.caption}
+        playSound={playSound}
+        onMarkTried={onMarkLabTried}
+        onOpenFullSimulator={onOpenLab ? () => onOpenLab('netsec') : undefined}
+      />
+    );
+  }
+
+  return null;
+};
