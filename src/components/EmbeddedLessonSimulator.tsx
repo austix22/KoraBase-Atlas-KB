@@ -7,6 +7,7 @@ import { SqlVisualLab } from './labs/SqlVisualLab';
 import { GitGraphLab } from './labs/GitGraphLab';
 import { HttpInspectorLab } from './labs/HttpInspectorLab';
 import { NetAppSecLab } from './labs/NetAppSecLab';
+import { NetTopologyCliLab } from './labs/NetTopologyCliLab';
 import { ProductionOpsBizLab } from './labs/ProductionOpsBizLab';
 
 interface EmbeddedLessonSimulatorProps {
@@ -83,6 +84,19 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         playSound={playSound}
         onMarkTried={onMarkLabTried}
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('netsec') : undefined}
+      />
+    );
+  }
+
+  if (spec.id === 'netcli' || spec.id === 'net-topology-cli') {
+    return (
+      <NetTopologyCliLab
+        embedded
+        initialPreset={spec.preset}
+        caption={spec.caption}
+        playSound={playSound}
+        onMarkTried={onMarkLabTried}
+        onOpenFullSimulator={onOpenLab ? () => onOpenLab('netcli') : undefined}
       />
     );
   }

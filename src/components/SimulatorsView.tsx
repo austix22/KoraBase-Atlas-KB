@@ -31,6 +31,7 @@ import { WorkplaceScenariosLab } from './labs/WorkplaceScenariosLab';
 import { MemoryXrayLab } from './labs/MemoryXrayLab';
 import { GitGraphLab } from './labs/GitGraphLab';
 import { NetAppSecLab } from './labs/NetAppSecLab';
+import { NetTopologyCliLab } from './labs/NetTopologyCliLab';
 import { ProductionOpsBizLab } from './labs/ProductionOpsBizLab';
 
 interface SimulatorsViewProps {
@@ -56,6 +57,7 @@ const LAB_ICONS: Record<LabId, React.ComponentType<{ className?: string }>> = {
   rayosx: Layers,
   gitgraph: GitBranch,
   netsec: ShieldCheck,
+  netcli: Globe,
   prodops: Server,
 };
 
@@ -120,6 +122,11 @@ const LAB_ACCENT_STYLES: Record<
     iconTile:
       'bg-[#DBEAFE] dark:bg-[#2563EB]/15 border-[#93C5FD] dark:border-[#3B82F6]/35 text-[#1D4ED8] dark:text-[#60A5FA]',
     stageText: 'text-[#1D4ED8] dark:text-[#60A5FA]',
+  },
+  netcli: {
+    iconTile:
+      'bg-[#E0F2FE] dark:bg-[#0284C7]/15 border-[#7DD3FC] dark:border-[#38BDF8]/35 text-[#0369A1] dark:text-[#38BDF8]',
+    stageText: 'text-[#0369A1] dark:text-[#38BDF8]',
   },
   prodops: {
     iconTile:
@@ -499,6 +506,13 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
               )}
               {selectedLabId === 'netsec' && (
                 <NetAppSecLab
+                  playSound={playSound}
+                  onOpenModule={onOpenModule}
+                  onMarkTried={onMarkLabTried}
+                />
+              )}
+              {selectedLabId === 'netcli' && (
+                <NetTopologyCliLab
                   playSound={playSound}
                   onOpenModule={onOpenModule}
                   onMarkTried={onMarkLabTried}

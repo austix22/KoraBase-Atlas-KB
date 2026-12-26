@@ -12,6 +12,7 @@ export type LabId =
   | 'rayosx'
   | 'gitgraph'
   | 'netsec'
+  | 'netcli'
   | 'prodops';
 
 export type LabDifficulty = 'Inicial' | 'Intermedio' | 'Avanzado';
@@ -165,6 +166,19 @@ export const LAB_CATALOG: LabCatalogItem[] = [
     difficulty: 'Intermedio',
     moduleId: 'etapa-4-cloud-seguridad',
     moduleLabel: '4.2–4.4 Redes, Docker y AppSec',
+  },
+  {
+    id: 'netcli',
+    shortLabel: 'Redes CLI y GRE',
+    title: 'Simulador de Redes Empresariales: CLI, VLANs, Routing y Túneles GRE',
+    subtitle: 'Configura interfaces, Inter-VLAN 802.1Q, rutas estáticas y túneles GRE en consola CLI + calculadora CIDR y visor de encapsulamiento.',
+    simulatesSummary:
+      'Simulador estilo laboratorio de redes empresariales (nivel Switching, Routing y Túneles): topología HQ ↔ Sucursal, consola CLI (show, no shutdown, intervlan, ip route, tunnel gre up, ping), laboratorio CIDR/Subnetting y visor GRE/IPsec/802.1Q.',
+    stageNumber: 4,
+    stageLabel: 'Etapa 4 · Infraestructura y Redes',
+    difficulty: 'Avanzado',
+    moduleId: 'etapa-4-redes-empresariales',
+    moduleLabel: '4.5 Switching, Routing y GRE',
   },
   {
     id: 'prodops',

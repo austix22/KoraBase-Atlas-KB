@@ -40,6 +40,7 @@ import {
   MODULE_4_3_LESSONS,
   MODULE_4_4_LESSONS,
 } from './stage4Lessons';
+import { MODULE_4_5_LESSONS } from './stage4NetworkLessons';
 import {
   MODULE_5_1_LESSONS,
   MODULE_5_2_LESSONS,
@@ -411,6 +412,20 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         tags: ['Cloud', 'OWASP', '5 lecciones'],
         hasFullInteractiveLesson: true,
         lessons: MODULE_4_4_LESSONS,
+      },
+      {
+        id: 'etapa-4-redes-empresariales',
+        stageNumber: 4,
+        orderInStage: 5,
+        title: 'Redes Empresariales: Switching, Routing, VLANs y Túneles GRE',
+        shortDescription:
+          'Módulo guiado de 8 lecciones: modelo OSI/ARP/MAC, Subnetting CIDR, VLANs y Trunks 802.1Q, Inter-VLAN y STP, enrutamiento estático/OSPF, DHCP/NAT/PAT, ACLs y túneles GRE/IPsec.',
+        area: 'Infraestructura',
+        durationMin: sumMinutes(MODULE_4_5_LESSONS),
+        levelLabel: 'Avanzado',
+        tags: ['VLANs/Routing', 'GRE/CIDR', '8 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_4_5_LESSONS,
       },
     ],
     openReadings: {
