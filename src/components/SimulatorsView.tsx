@@ -26,6 +26,7 @@ import { WebBuilderLab } from './labs/WebBuilderLab';
 import { TerminalGitLab } from './labs/TerminalGitLab';
 import { SqlVisualLab } from './labs/SqlVisualLab';
 import { HttpInspectorLab } from './labs/HttpInspectorLab';
+import { ApiConnectedLab } from './labs/ApiConnectedLab';
 import { DockerVisualLab } from './labs/DockerVisualLab';
 import { WorkplaceScenariosLab } from './labs/WorkplaceScenariosLab';
 import { MemoryXrayLab } from './labs/MemoryXrayLab';
@@ -52,6 +53,7 @@ const LAB_ICONS: Record<LabId, React.ComponentType<{ className?: string }>> = {
   terminal: Terminal,
   sql: Database,
   http: Globe,
+  apifullstack: Database,
   docker: Box,
   laboral: MessageSquare,
   rayosx: Layers,
@@ -97,6 +99,11 @@ const LAB_ACCENT_STYLES: Record<
     iconTile:
       'bg-[#DBEAFE] dark:bg-[#2563EB]/15 border-[#BFDBFE] dark:border-[#2563EB]/35 text-[#1D4ED8] dark:text-[#60A5FA]',
     stageText: 'text-[#1D4ED8] dark:text-[#60A5FA]',
+  },
+  apifullstack: {
+    iconTile:
+      'bg-[#CCFBF1] dark:bg-[#0D9488]/15 border-[#99F6E4] dark:border-[#0D9488]/35 text-[#0F766E] dark:text-[#2DD4BF]',
+    stageText: 'text-[#0F766E] dark:text-[#2DD4BF]',
   },
   docker: {
     iconTile:
@@ -471,6 +478,13 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
               )}
               {selectedLabId === 'http' && (
                 <HttpInspectorLab
+                  playSound={playSound}
+                  onOpenModule={onOpenModule}
+                  onMarkTried={onMarkLabTried}
+                />
+              )}
+              {selectedLabId === 'apifullstack' && (
+                <ApiConnectedLab
                   playSound={playSound}
                   onOpenModule={onOpenModule}
                   onMarkTried={onMarkLabTried}

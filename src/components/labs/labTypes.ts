@@ -7,6 +7,7 @@ export type LabId =
   | 'terminal'
   | 'sql'
   | 'http'
+  | 'apifullstack'
   | 'docker'
   | 'laboral'
   | 'rayosx'
@@ -140,6 +141,19 @@ export const LAB_CATALOG: LabCatalogItem[] = [
     difficulty: 'Intermedio',
     moduleId: 'etapa-3-backend-apis',
     moduleLabel: '3.4 Backend y APIs',
+  },
+  {
+    id: 'apifullstack',
+    shortLabel: 'Fetch + API + SQL',
+    title: 'Laboratorio Full-Stack: Frontend fetch() ↔ API REST ↔ PostgreSQL',
+    subtitle: 'Conecta una app real con fetch/async-await, prueba Token Bearer (401), JSON roto (400), caída BD (500) y mira el SQL parametrizado en vivo.',
+    simulatesSummary:
+      'Simula el ciclo completo de una app conectada: botones en Frontend → código fetch() real en JS → middleware Auth Bearer (401) → validación JSON (400) → consulta SQL parametrizada ($1, $2) en PostgreSQL y respuesta en vivo.',
+    stageNumber: 3,
+    stageLabel: 'Etapa 3 · Diseño y Web',
+    difficulty: 'Intermedio',
+    moduleId: 'etapa-3-backend-apis',
+    moduleLabel: '3.4 Backend, APIs y BD',
   },
   {
     id: 'docker',

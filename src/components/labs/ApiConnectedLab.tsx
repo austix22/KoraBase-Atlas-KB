@@ -7,9 +7,12 @@ import {
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
+  Code2,
+  Database,
   Plus,
   RefreshCw,
   ServerCrash,
+  ShieldCheck,
   Trash2,
 } from '../../lib/icons';
 import { LAB_BY_ID, LabCommonProps } from './labTypes';
@@ -30,6 +33,8 @@ interface HttpExchange {
   latencyMs: number;
   responseBody: string;
   spanishNote: string;
+  sqlQuery: string;
+  fetchSnippet: string;
 }
 
 const INITIAL_TASKS: TaskItem[] = [
@@ -42,12 +47,13 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
   onOpenModule,
   onMarkTried,
 }) => {
-  const labMeta = LAB_BY_ID.http;
+  const labMeta = LAB_BY_ID.apifullstack;
   const [tasks, setTasks] = useState<TaskItem[]>(INITIAL_TASKS);
   const [jsonDraft, setJsonDraft] = useState<string>(
     '{\n  "titulo": "Conectar PostgreSQL"\n}'
   );
   const [simulate500, setSimulate500] = useState<boolean>(false);
+  const [hasValidToken, setHasValidToken] = useState<boolean>(true);
   const [frontendAlert, setFrontendAlert] = useState<{
     tone: 'ok' | 'err';
     text: string;
@@ -56,10 +62,27 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
   const [exchange, setExchange] = useState<HttpExchange | null>(null);
   const [mobileCol, setMobileCol] = useState<'frontend' | 'canal' | 'backend'>('frontend');
 
+  const buildFetchCode = (
+    method: HttpExchange['method'],
+    path: string,
+    requestBody: string,
+    includeToken: boolean
+  ) => {
+    const authLine = includeToken
+      ? `    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9...',\n`
+      : `    // Sin header Authorization -> el backend responde 401\n`;
+    const bodyLine =
+      method === 'POST' || method === 'PUT'
+        ? `  body: JSON.stringify(${requestBody.replace(/\n\s*/g, ' ')}),\n`
+        : '';
+    return `const res = await fetch('https://api.miapp.dev${path}', {\n  method: '${method}',\n  headers: {\n    'Content-Type': 'application/json',\n${authLine}  },\n${bodyLine}});\nif (!res.ok) throw new Error(\`HTTP \${res.status}\`);\nconst data = await res.json();`;
+  };
+
   const triggerExchange = (
     method: HttpExchange['method'],
     path: string,
     requestBody: string,
+    sqlQuery: string,
     handler: () => {
       status: number;
       statusText: string;
@@ -68,15 +91,35 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
       alert: { tone: 'ok' | 'err'; text: string };
     }
   ) => {
-    onMarkTried('http');
+    onMarkTried('apifullstack');
     playSound('step');
     setPhase('request');
 
     const latencyMs = Math.floor(42 + Math.random() * 55);
+    const fetchSnippet = buildFetchCode(method, path, requestBody, hasValidToken);
 
     setTimeout(() => {
       let result: ReturnType<typeof handler>;
-      if (simulate500) {
+      let executedSql = sqlQuery;
+      if (!hasValidToken && method !== 'GET') {
+        executedSql = '-- Bloqueado en middleware auth antes de tocar PostgreSQL';
+        result = {
+          status: 401,
+          statusText: 'Unauthorized',
+          responseBody: JSON.stringify(
+            { error: 'Token Bearer ausente o expirado en header Authorization.' },
+            null,
+            2
+          ),
+          spanishNote:
+            '401 Unauthorized: el middleware de autenticación rechazó la petición ANTES de ejecutar SQL en la base de datos.',
+          alert: {
+            tone: 'err',
+            text: '401: Activa el Token Bearer para autorizar escrituras (POST/PUT/DELETE).',
+          },
+        };
+      } else if (simulate500) {
+        executedSql = '-- ERROR: connection refused (postgres:5432)';
         result = {
           status: 500,
           statusText: 'Internal Server Error',
@@ -86,7 +129,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
             2
           ),
           spanishNote:
-            '500 significa que la culpa es del servidor. El frontend atrapa el fallo y muestra un aviso amigable sin romperse.',
+            '500 significa que la culpa es del servidor. El frontend atrapa el fallo con try/catch y muestra un aviso amigable sin romperse.',
           alert: {
             tone: 'err',
             text: 'El servidor respondió 500. Intenta de nuevo en unos segundos.',
@@ -106,6 +149,8 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
         latencyMs,
         responseBody: result.responseBody,
         spanishNote: result.spanishNote,
+        sqlQuery: executedSql,
+        fetchSnippet,
       });
       setFrontendAlert(result.alert);
       setPhase('response');
@@ -114,17 +159,28 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
   };
 
   const handleGetTasks = () => {
-    triggerExchange('GET', '/api/tareas', '(sin cuerpo)', () => ({
-      status: 200,
-      statusText: 'OK',
-      responseBody: JSON.stringify(tasks, null, 2),
-      spanishNote: '200 OK: El servidor devolvió la lista actual de tareas en formato JSON.',
-      alert: { tone: 'ok', text: `Cargadas ${tasks.length} tareas desde el servidor.` },
-    }));
+    triggerExchange(
+      'GET',
+      '/api/tareas',
+      '(sin cuerpo)',
+      'SELECT id, titulo, hecha FROM tareas ORDER BY id ASC;',
+      () => ({
+        status: 200,
+        statusText: 'OK',
+        responseBody: JSON.stringify(tasks, null, 2),
+        spanishNote: '200 OK: El servidor consultó PostgreSQL y devolvió la lista en formato JSON.',
+        alert: { tone: 'ok', text: `Cargadas ${tasks.length} tareas desde el servidor.` },
+      })
+    );
   };
 
   const handleCreateTask = () => {
-    triggerExchange('POST', '/api/tareas', jsonDraft, () => {
+    triggerExchange(
+      'POST',
+      '/api/tareas',
+      jsonDraft,
+      'INSERT INTO tareas (titulo, hecha) VALUES ($1, false) RETURNING id, titulo, hecha;',
+      () => {
       try {
         const parsed = JSON.parse(jsonDraft) as { titulo?: unknown };
         if (typeof parsed.titulo !== 'string' || parsed.titulo.trim().length < 2) {
@@ -176,30 +232,42 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
 
   const handleToggleTask = (task: TaskItem) => {
     const body = JSON.stringify({ hecha: !task.hecha }, null, 2);
-    triggerExchange('PUT', `/api/tareas/${task.id}`, body, () => {
-      const updated = { ...task, hecha: !task.hecha };
-      setTasks((prev) => prev.map((t) => (t.id === task.id ? updated : t)));
-      return {
-        status: 200,
-        statusText: 'OK',
-        responseBody: JSON.stringify(updated, null, 2),
-        spanishNote: `200 OK: PUT actualizó el estado de la tarea #${task.id} en el servidor.`,
-        alert: { tone: 'ok', text: `Tarea #${task.id} actualizada.` },
-      };
-    });
+    triggerExchange(
+      'PUT',
+      `/api/tareas/${task.id}`,
+      body,
+      `UPDATE tareas SET hecha = $1 WHERE id = $2 RETURNING *; -- [$1=${!task.hecha}, $2=${task.id}]`,
+      () => {
+        const updated = { ...task, hecha: !task.hecha };
+        setTasks((prev) => prev.map((t) => (t.id === task.id ? updated : t)));
+        return {
+          status: 200,
+          statusText: 'OK',
+          responseBody: JSON.stringify(updated, null, 2),
+          spanishNote: `200 OK: PUT actualizó la fila #${task.id} en PostgreSQL con consulta parametrizada.`,
+          alert: { tone: 'ok', text: `Tarea #${task.id} actualizada.` },
+        };
+      }
+    );
   };
 
   const handleDeleteTask = (task: TaskItem) => {
-    triggerExchange('DELETE', `/api/tareas/${task.id}`, '(sin cuerpo)', () => {
-      setTasks((prev) => prev.filter((t) => t.id !== task.id));
-      return {
-        status: 200,
-        statusText: 'OK',
-        responseBody: JSON.stringify({ eliminada: true, id: task.id }, null, 2),
-        spanishNote: `200 OK: DELETE borró la tarea #${task.id} y confirmó el cambio al frontend.`,
-        alert: { tone: 'ok', text: `Tarea #${task.id} eliminada.` },
-      };
-    });
+    triggerExchange(
+      'DELETE',
+      `/api/tareas/${task.id}`,
+      '(sin cuerpo)',
+      `DELETE FROM tareas WHERE id = $1; -- [$1=${task.id}]`,
+      () => {
+        setTasks((prev) => prev.filter((t) => t.id !== task.id));
+        return {
+          status: 200,
+          statusText: 'OK',
+          responseBody: JSON.stringify({ eliminada: true, id: task.id }, null, 2),
+          spanishNote: `200 OK: DELETE eliminó la fila #${task.id} en la BD y confirmó al frontend.`,
+          alert: { tone: 'ok', text: `Tarea #${task.id} eliminada.` },
+        };
+      }
+    );
   };
 
   const statusColor = !exchange
@@ -222,25 +290,46 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
           </p>
         </div>
 
-        {/* Toggle 500 Server Crash */}
-        <button
-          type="button"
-          role="switch"
-          aria-checked={simulate500}
-          onClick={() => {
-            playSound('toggle');
-            onMarkTried('http');
-            setSimulate500((v) => !v);
-          }}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all self-start lg:self-auto whitespace-nowrap ${
-            simulate500
-              ? 'border-[#E489A4] bg-[#FFF3F6] dark:bg-[#3A1624] text-[#B55C76] dark:text-[#FFB8CC]'
-              : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
-          }`}
-        >
-          <ServerCrash className="w-4 h-4" />
-          Simular caída del servidor (500): {simulate500 ? 'ACTIVA' : 'OFF'}
-        </button>
+        {/* Auth Token (401) + Server Crash (500) Toggles */}
+        <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={hasValidToken}
+            onClick={() => {
+              playSound('toggle');
+              onMarkTried('apifullstack');
+              setHasValidToken((v) => !v);
+            }}
+            className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
+              hasValidToken
+                ? 'border-[#10B981]/50 bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
+                : 'border-[#F59E0B]/60 bg-[#FFFBEB] dark:bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FCD34D]'
+            }`}
+          >
+            <ShieldCheck className="w-4 h-4" />
+            Token Bearer: {hasValidToken ? 'VÁLIDO' : 'SIN TOKEN (401)'}
+          </button>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={simulate500}
+            onClick={() => {
+              playSound('toggle');
+              onMarkTried('apifullstack');
+              setSimulate500((v) => !v);
+            }}
+            className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
+              simulate500
+                ? 'border-[#E489A4] bg-[#FFF3F6] dark:bg-[#3A1624] text-[#B55C76] dark:text-[#FFB8CC]'
+                : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
+            }`}
+          >
+            <ServerCrash className="w-4 h-4" />
+            Caída BD (500): {simulate500 ? 'ACTIVA' : 'OFF'}
+          </button>
+        </div>
       </div>
 
       {/* Mobile column tabs */}
@@ -492,7 +581,7 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
             <textarea
               value={jsonDraft}
               onChange={(e) => {
-                onMarkTried('http');
+                onMarkTried('apifullstack');
                 setJsonDraft(e.target.value);
               }}
               spellCheck={false}
@@ -514,6 +603,34 @@ export const ApiConnectedLab: React.FC<LabCommonProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Live Full-Stack Mirror: Frontend fetch() + Parameterized SQL executed */}
+      {exchange && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="rounded-2xl bg-[#0B1120] border border-[#1E293B] p-4 space-y-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#38BDF8]">
+              <Code2 className="w-4 h-4" />
+              <span>Código Frontend real (JavaScript fetch + async/await)</span>
+            </div>
+            <pre className="font-mono text-xs leading-5 text-[#E2E8F0] overflow-x-auto whitespace-pre-wrap">
+              {exchange.fetchSnippet}
+            </pre>
+          </div>
+
+          <div className="rounded-2xl bg-[#0B1120] border border-[#1E293B] p-4 space-y-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#2DD4BF]">
+              <Database className="w-4 h-4" />
+              <span>Consulta SQL parametrizada ejecutada en PostgreSQL</span>
+            </div>
+            <pre className="font-mono text-xs leading-5 text-[#99F6E4] overflow-x-auto whitespace-pre-wrap">
+              {exchange.sqlQuery}
+            </pre>
+            <div className="text-[11px] text-[#94A3B8]">
+              Filas actuales en tabla <code className="font-mono">tareas</code>: <strong>{tasks.length}</strong> · Protegido contra SQL Injection usando parámetros <code className="font-mono">$1, $2</code>.
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="pt-2 border-t border-[#D6E4F5] dark:border-[#233252] flex items-center justify-end">
         <button
