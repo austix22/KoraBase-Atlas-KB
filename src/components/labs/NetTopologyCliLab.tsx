@@ -29,6 +29,8 @@ interface NetState {
   interVlanEnabled: boolean;
   greTunnelUp: boolean;
   staticRouteAdded: boolean;
+  ospfEnabled: boolean;
+  hsrpEnabled: boolean;
   aclBlocksTelnet: boolean;
   lastPingPath: string[];
   lastPingOk: boolean | null;
@@ -39,6 +41,8 @@ const INITIAL_NET_STATE: NetState = {
   interVlanEnabled: false,
   greTunnelUp: false,
   staticRouteAdded: false,
+  ospfEnabled: false,
+  hsrpEnabled: false,
   aclBlocksTelnet: false,
   lastPingPath: [],
   lastPingOk: null,
@@ -176,6 +180,10 @@ export const NetTopologyCliLab: React.FC<NetTopologyCliLabProps> = ({
         '  intervlan enable            -> Activar subinterfaces 802.1Q (.10 y .20)',
         '  tunnel gre up               -> Levantar interfaz Tunnel0 (GRE hacia R2)',
         '  ip route 192.168.50.0 255.255.255.0 10.255.0.2 -> Ruta hacia Sucursal B',
+        '  router ospf 1               -> Activar OSPFv2 Área 0 (vecindad con R2 vía GRE)',
+        '  show ip ospf neighbor       -> Ver vecinos OSPF en estado FULL',
+        '  standby 10                  -> Activar HSRP (gateway redundante Active/Standby)',
+        '  show etherchannel summary   -> Ver Port-channel1 LACP entre Switches',
         '  ping 192.168.20.10          -> Probar conectividad Inter-VLAN (PC-TI)',
         '  ping 192.168.50.10          -> Probar conectividad a Servidor-B vía GRE',
       ]);
@@ -275,6 +283,56 @@ export const NetTopologyCliLab: React.FC<NetTopologyCliLabProps> = ({
       appendLogs([
         `R1(config)# ${rawCmd}`,
         'Ruta estática instalada: 192.168.50.0/24 via 10.255.0.2 (Tunnel0).',
+      ]);
+      return;
+    }
+
+    if (cmd.startsWith('router ospf')) {
+      playSound?.('success');
+      setNet((prev) => ({ ...prev, ospfEnabled: true, staticRouteAdded: true }));
+      appendLogs([
+        `R1(config-router)# ${rawCmd}`,
+        'router-id 1.1.1.1 | network 10.255.0.0 0.0.0.3 area 0 | passive-interface g0/0.10',
+        net.greTunnelUp
+          ? '%OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Tunnel0 from LOADING to FULL, Loading Done.'
+          : 'OSPF activo en Área 0. Levanta Tunnel0 (`tunnel gre up`) para formar vecindad con R2.',
+      ]);
+      return;
+    }
+
+    if (cmd === 'show ip ospf neighbor' || cmd === 'sh ip ospf nei') {
+      playSound?.('click');
+      appendLogs(
+        net.ospfEnabled && net.greTunnelUp
+          ? [
+              `R1# ${rawCmd}`,
+              'Neighbor ID   Pri   State        Dead Time   Address      Interface',
+              '2.2.2.2         0   FULL/  -     00:00:34    10.255.0.2   Tunnel0',
+            ]
+          : [
+              `R1# ${rawCmd}`,
+              '(Sin vecinos OSPF todavía: ejecuta `tunnel gre up` y `router ospf 1`)',
+            ]
+      );
+      return;
+    }
+
+    if (cmd.startsWith('standby 10')) {
+      playSound?.('success');
+      setNet((prev) => ({ ...prev, hsrpEnabled: true }));
+      appendLogs([
+        `R1(config-if)# ${rawCmd}`,
+        'HSRP Grupo 10 activo: Virtual IP 192.168.10.1 | R1=Active (Pri 110, Preempt) | R1-Backup=Standby (Pri 100).',
+      ]);
+      return;
+    }
+
+    if (cmd.startsWith('show etherchannel') || cmd === 'sh eth sum') {
+      playSound?.('click');
+      appendLogs([
+        `SW1# ${rawCmd}`,
+        'Group  Port-channel  Protocol    Ports',
+        '1      Po1(SU)       LACP        Gi0/2(P)  Gi0/3(P)   [2 Gbps agregados sin bloqueo STP]',
       ]);
       return;
     }
@@ -663,6 +721,10 @@ export const NetTopologyCliLab: React.FC<NetTopologyCliLabProps> = ({
                 'ping 192.168.20.10',
                 'tunnel gre up',
                 'ip route 192.168.50.0 255.255.255.0 10.255.0.2',
+                'router ospf 1',
+                'show ip ospf neighbor',
+                'standby 10',
+                'show etherchannel summary',
                 'ping 192.168.50.10',
               ].map((quick) => (
                 <button
