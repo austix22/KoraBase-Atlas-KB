@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, Briefcase, CheckCircle2, Clock, ExternalLink, MessageSquare } from '../lib/icons';
+import { ArrowRight, BookOpen, Briefcase, CheckCircle2, Clock, Code2, ExternalLink, Layers, MessageSquare, Search } from '../lib/icons';
 import {
   ALL_MODULES,
   CURRICULUM_AREAS,
@@ -18,6 +18,26 @@ import { SoundKind } from '../lib/sound';
 import { useI18n } from '../lib/i18n';
 import { StudyPlansView } from './StudyPlansView';
 import { LAB_CATALOG, LabId } from './labs/labTypes';
+import { LANGUAGE_PROFILES } from '../data/atlasData';
+import { PRODUCTION_TECH_GUIDES, TECH_CATEGORIES, TECH_CATEGORY_MAP } from '../data/techEncyclopedia';
+import { TechCategoryId } from '../types/atlas';
+import { ActiveSkillCourse, SkillCourseStudio } from './SkillCourseStudio';
+
+const COMPLETED_SKILLS_STORAGE_KEY = 'korabase_completed_skills_v1';
+
+function loadCompletedSkills(): Set<string> {
+  try {
+    const raw = localStorage.getItem(COMPLETED_SKILLS_STORAGE_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return new Set(parsed.filter((item): item is string => typeof item === 'string'));
+    }
+  } catch {
+    // ignore malformed storage
+  }
+  return new Set();
+}
 
 interface RouteViewProps {
   dbState: KoraBaseDbState | null;
@@ -39,14 +59,84 @@ export const RouteView: React.FC<RouteViewProps> = ({
   const { t, getStageTitle, getModuleTitle } = useI18n();
   const [viewMode, setViewMode] = useState<'guiado' | 'planes' | 'explorar'>('guiado');
   const [selectedArea, setSelectedArea] = useState<CurriculumArea>('Todos');
+  const [exploreScope, setExploreScope] = useState<'modulos' | 'lenguajes' | 'herramientas'>('modulos');
+  const [exploreQuery, setExploreQuery] = useState('');
+  const [selectedTechCategory, setSelectedTechCategory] = useState<'all' | TechCategoryId>('all');
+  const [activeSkillCourse, setActiveSkillCourse] = useState<ActiveSkillCourse | null>(null);
+  const [completedSkillIds, setCompletedSkillIds] = useState<Set<string>>(() =>
+    loadCompletedSkills()
+  );
+
+  const handleToggleCompleteSkill = (skillId: string) => {
+    setCompletedSkillIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(skillId)) next.delete(skillId);
+      else next.add(skillId);
+      try {
+        localStorage.setItem(COMPLETED_SKILLS_STORAGE_KEY, JSON.stringify(Array.from(next)));
+      } catch {
+        // ignore storage quota errors
+      }
+      return next;
+    });
+  };
 
   const totalCurriculumHours = useMemo(() => getTotalCurriculumHours(), []);
   const totalProjectsCount = useMemo(() => getTotalPracticeProjectsCount(), []);
 
   const filteredModules = useMemo(() => {
-    if (selectedArea === 'Todos') return ALL_MODULES;
-    return ALL_MODULES.filter((m) => m.area === selectedArea);
-  }, [selectedArea]);
+    const q = exploreQuery.trim().toLowerCase();
+    return ALL_MODULES.filter((m) => {
+      if (selectedArea !== 'Todos' && m.area !== selectedArea) return false;
+      if (!q) return true;
+      return (
+        m.title.toLowerCase().includes(q) ||
+        m.shortDescription.toLowerCase().includes(q) ||
+        m.tags.some((tag) => tag.toLowerCase().includes(q))
+      );
+    });
+  }, [selectedArea, exploreQuery]);
+
+  const filteredLanguages = useMemo(() => {
+    const q = exploreQuery.trim().toLowerCase();
+    if (!q) return LANGUAGE_PROFILES;
+    return LANGUAGE_PROFILES.filter(
+      (lang) =>
+        lang.name.toLowerCase().includes(q) ||
+        lang.bestFor.toLowerCase().includes(q) ||
+        lang.paradigm.toLowerCase().includes(q) ||
+        lang.ecosystem.some((e) => e.toLowerCase().includes(q))
+    );
+  }, [exploreQuery]);
+
+  const filteredTechGuides = useMemo(() => {
+    const q = exploreQuery.trim().toLowerCase();
+    return PRODUCTION_TECH_GUIDES.filter((g) => {
+      if (selectedTechCategory !== 'all' && g.categoryId !== selectedTechCategory) return false;
+      if (!q) return true;
+      return (
+        g.name.toLowerCase().includes(q) ||
+        g.subtitle.toLowerCase().includes(q) ||
+        g.productionPurpose.toLowerCase().includes(q) ||
+        g.keywords.some((k) => k.toLowerCase().includes(q))
+      );
+    });
+  }, [selectedTechCategory, exploreQuery]);
+
+  if (activeSkillCourse) {
+    const activeSkillId = `${activeSkillCourse.kind}:${activeSkillCourse.item.id}`;
+    return (
+      <SkillCourseStudio
+        course={activeSkillCourse}
+        isCompleted={completedSkillIds.has(activeSkillId)}
+        onToggleComplete={handleToggleCompleteSkill}
+        onBack={() => setActiveSkillCourse(null)}
+        onOpenModule={onOpenModule}
+        onOpenLab={onOpenLab}
+        playSound={playSound}
+      />
+    );
+  }
 
   return (
     <div className="space-y-8 pb-16">
@@ -357,93 +447,288 @@ export const RouteView: React.FC<RouteViewProps> = ({
         />
       )}
 
-      {/* View 3: Explorar todo (filterable by area, 3-col desktop grid) */}
+      {/* View 3: Explorar todo (Módulos troncales + 14 Lenguajes + 103 Herramientas de Producción) */}
       {viewMode === 'explorar' && (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              {CURRICULUM_AREAS.map((area) => (
+          {/* Catalog Scope Switcher + Search */}
+          <div className="surface-tactile rounded-2xl p-4 sm:p-5 space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    { id: 'modulos' as const, label: `Módulos de Ingeniería (${ALL_MODULES.length})` },
+                    { id: 'lenguajes' as const, label: `Cursos por Lenguaje (${LANGUAGE_PROFILES.length})` },
+                    { id: 'herramientas' as const, label: `Herramientas y Producción (${PRODUCTION_TECH_GUIDES.length})` },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      playSound('toggle');
+                      setExploreScope(tab.id);
+                    }}
+                    className={`btn-tactile-soft px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border transition-all whitespace-nowrap ${
+                      exploreScope === tab.id
+                        ? 'atlas-pastel-active'
+                        : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative w-full lg:w-72">
+                <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={exploreQuery}
+                  onChange={(e) => setExploreQuery(e.target.value)}
+                  placeholder="Buscar Python, Postman, Firebase, GitHub..."
+                  aria-label="Buscar cursos, lenguajes o herramientas"
+                  className="w-full pl-10 pr-3.5 py-2 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-[#F8FBFF] dark:bg-[#0B1120] text-xs sm:text-sm text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B]"
+                />
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#475569] dark:text-[#CBD5E1]">
+              Entra a cualquier módulo troncal, lenguaje específico o herramienta real (Postman, Firebase, GitHub, Git, Docker, Rust, Spring, etc.) con retos interactivos de criterio, secuencia paso a paso, trampas de producción y práctica en tu PC.
+            </p>
+          </div>
+
+          {/* Sub-view A: 25 Core Engineering Modules */}
+          {exploreScope === 'modulos' && (
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {CURRICULUM_AREAS.map((area) => (
+                    <button
+                      key={area}
+                      type="button"
+                      onClick={() => {
+                        playSound('click');
+                        setSelectedArea(area);
+                      }}
+                      className={`btn-tactile-soft px-4 py-2 rounded-full text-sm font-bold border transition-all whitespace-nowrap ${
+                        selectedArea === area
+                          ? 'atlas-pastel-active'
+                          : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
+                      }`}
+                    >
+                      {area}
+                    </button>
+                  ))}
+                </div>
+                <span className="text-sm font-bold text-[#475569] dark:text-[#C5CEEA] tabular-nums">
+                  {filteredModules.length} {t.routeModulesAvailable}
+                  {dbState ? ' · .db' : ''}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredModules.map((mod) => {
+                  const { completed, total } = getModuleCompletion(
+                    mod,
+                    completedLessonIds
+                  );
+                  const isDone = completed >= total && total > 0;
+                  const lessonLabel = `${completed}/${total} ${t.lessonsLabel}`;
+
+                  const modHours = getModuleEstimatedHours(mod.id);
+                  const modWeeks = getModuleRecommendedWeeks(mod.id);
+
+                  return (
+                    <motion.button
+                      key={mod.id}
+                      type="button"
+                      whileHover={{ y: -3 }}
+                      onClick={() => {
+                        playSound('step');
+                        onOpenModule(mod.id, mod.lessons[0]?.id, 1);
+                      }}
+                      className="surface-tactile atlas-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 group"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
+                          <span>
+                            {t.routeStageOf} {mod.stageNumber} · {mod.area}
+                          </span>
+                          <span
+                            className={`font-mono tabular-nums ${
+                              isDone
+                                ? 'text-[#55967F] dark:text-[#9EE6CA]'
+                                : 'text-[#0284C7] dark:text-[#38BDF8]'
+                            }`}
+                          >
+                            {lessonLabel}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-2.5 text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0369A1] dark:group-hover:text-[#38BDF8] transition-colors">
+                          {mod.stageNumber}.{mod.orderInStage} {getModuleTitle(mod.id, mod.title)}
+                        </h3>
+
+                        <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#C5CEEA] line-clamp-2">
+                          {mod.shortDescription}
+                        </p>
+                      </div>
+
+                      <div className="pt-3.5 border-t border-[#D6E4F5] dark:border-[#233252] flex items-center justify-between gap-2 text-xs font-semibold text-[#475569] dark:text-[#C5CEEA]">
+                        <span className="leading-snug">{mod.tags.slice(0, 2).join(' · ')}</span>
+                        <span className="font-mono font-bold text-[#0F172A] dark:text-[#E2E8F0] tabular-nums shrink-0">
+                          {modHours} h · {modWeeks}
+                        </span>
+                      </div>
+                    </motion.button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Sub-view B: 14 Language-Specific Interactive Courses */}
+          {exploreScope === 'lenguajes' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredLanguages.map((lang) => {
+                const done = completedSkillIds.has(`language:${lang.id}`);
+                return (
+                  <motion.button
+                    key={lang.id}
+                    type="button"
+                    whileHover={{ y: -3 }}
+                    onClick={() => {
+                      playSound('step');
+                      setActiveSkillCourse({ kind: 'language', item: lang });
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="surface-tactile atlas-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 group"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Code2 className="w-3.5 h-3.5" />
+                          {lang.category}
+                        </span>
+                        {done ? (
+                          <span className="inline-flex items-center gap-1 text-[#047857] dark:text-[#6EE7B7]">
+                            <CheckCircle2 className="w-3.5 h-3.5" /> Completado
+                          </span>
+                        ) : (
+                          <span className="font-mono">Curva {lang.curve}</span>
+                        )}
+                      </div>
+                      <h3 className="mt-2.5 text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors">
+                        Aprende {lang.name}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1] line-clamp-2">
+                        {lang.bestFor}
+                      </p>
+                    </div>
+
+                    <div className="pt-3.5 border-t border-[#D6E4F5] dark:border-[#233252] flex items-center justify-between gap-2 text-xs font-bold">
+                      <span className="text-[#475569] dark:text-[#94A3B8] truncate">
+                        {lang.ecosystem.slice(0, 3).join(' · ')}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[#0284C7] dark:text-[#38BDF8] shrink-0">
+                        Entrar <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Sub-view C: 103 Production Tool & Framework Interactive Courses */}
+          {exploreScope === 'herramientas' && (
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
-                  key={area}
                   type="button"
                   onClick={() => {
                     playSound('click');
-                    setSelectedArea(area);
+                    setSelectedTechCategory('all');
                   }}
-                  className={`btn-tactile-soft px-4 py-2 rounded-full text-sm font-bold border transition-all whitespace-nowrap ${
-                    selectedArea === area
+                  className={`btn-tactile-soft px-3.5 py-1.5 rounded-full text-xs font-bold border ${
+                    selectedTechCategory === 'all'
                       ? 'atlas-pastel-active'
                       : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
                   }`}
                 >
-                  {area}
+                  Todas ({PRODUCTION_TECH_GUIDES.length})
                 </button>
-              ))}
+                {TECH_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      playSound('click');
+                      setSelectedTechCategory(cat.id);
+                    }}
+                    className={`btn-tactile-soft px-3.5 py-1.5 rounded-full text-xs font-bold border ${
+                      selectedTechCategory === cat.id
+                        ? 'atlas-pastel-active'
+                        : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
+                    }`}
+                  >
+                    {cat.shortLabel}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredTechGuides.map((guide) => {
+                  const done = completedSkillIds.has(`tech:${guide.id}`);
+                  const catLabel = TECH_CATEGORY_MAP[guide.categoryId]?.shortLabel ?? 'Producción';
+                  return (
+                    <motion.button
+                      key={guide.id}
+                      type="button"
+                      whileHover={{ y: -3 }}
+                      onClick={() => {
+                        playSound('step');
+                        setActiveSkillCourse({ kind: 'tech', item: guide });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="surface-tactile atlas-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 group"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#0D9488] dark:text-[#2DD4BF]">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Layers className="w-3.5 h-3.5" />
+                            {catLabel}
+                          </span>
+                          {done ? (
+                            <span className="inline-flex items-center gap-1 text-[#047857] dark:text-[#6EE7B7]">
+                              <CheckCircle2 className="w-3.5 h-3.5" /> Completado
+                            </span>
+                          ) : (
+                            <span className="font-mono text-[#0284C7] dark:text-[#38BDF8]">4 pasos</span>
+                          )}
+                        </div>
+                        <h3 className="mt-2 text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors">
+                          {guide.name}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1] line-clamp-2">
+                          {guide.subtitle}
+                        </p>
+                      </div>
+
+                      <div className="pt-3.5 border-t border-[#D6E4F5] dark:border-[#233252] flex items-center justify-between gap-2 text-xs font-bold">
+                        <span className="text-[#475569] dark:text-[#94A3B8] truncate">
+                          Criterio · Flujo · Código · PC
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[#0284C7] dark:text-[#38BDF8] shrink-0">
+                          Aprender <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </motion.button>
+                  );
+                })}
+              </div>
             </div>
-            <span className="text-sm font-bold text-[#475569] dark:text-[#C5CEEA] tabular-nums">
-              {filteredModules.length} {t.routeModulesAvailable}
-              {dbState ? ' · .db' : ''}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredModules.map((mod) => {
-              const { completed, total } = getModuleCompletion(
-                mod,
-                completedLessonIds
-              );
-              const isDone = completed >= total && total > 0;
-              const lessonLabel = `${completed}/${total} ${t.lessonsLabel}`;
-
-              const modHours = getModuleEstimatedHours(mod.id);
-              const modWeeks = getModuleRecommendedWeeks(mod.id);
-
-              return (
-                <motion.button
-                  key={mod.id}
-                  type="button"
-                  whileHover={{ y: -3 }}
-                  onClick={() => {
-                    playSound('step');
-                    onOpenModule(mod.id, mod.lessons[0]?.id, 1);
-                  }}
-                  className="surface-tactile atlas-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
-                      <span>
-                        {t.routeStageOf} {mod.stageNumber} · {mod.area}
-                      </span>
-                      <span
-                        className={`font-mono tabular-nums ${
-                          isDone
-                            ? 'text-[#55967F] dark:text-[#9EE6CA]'
-                            : 'text-[#0284C7] dark:text-[#38BDF8]'
-                        }`}
-                      >
-                        {lessonLabel}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-2.5 text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0369A1] dark:group-hover:text-[#38BDF8] transition-colors">
-                      {mod.stageNumber}.{mod.orderInStage} {getModuleTitle(mod.id, mod.title)}
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#C5CEEA] line-clamp-2">
-                      {mod.shortDescription}
-                    </p>
-                  </div>
-
-                  <div className="pt-3.5 border-t border-[#D6E4F5] dark:border-[#233252] flex items-center justify-between gap-2 text-xs font-semibold text-[#475569] dark:text-[#C5CEEA]">
-                    <span className="leading-snug">{mod.tags.slice(0, 2).join(' · ')}</span>
-                    <span className="font-mono font-bold text-[#0F172A] dark:text-[#E2E8F0] tabular-nums shrink-0">
-                      {modHours} h · {modWeeks}
-                    </span>
-                  </div>
-                </motion.button>
-              );
-            })}
-          </div>
+          )}
         </div>
       )}
     </div>

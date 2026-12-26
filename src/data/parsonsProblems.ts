@@ -1,3 +1,5 @@
+import { LessonUnit } from '../types/atlas';
+
 export interface ParsonsBlock {
   id: string;
   code: string;
@@ -132,6 +134,75 @@ export const PARSONS_PROBLEMS: Record<string, ParsonsProblemSpec> = {
   },
 };
 
-export function getParsonsProblemForLesson(lessonId: string): ParsonsProblemSpec | null {
-  return PARSONS_PROBLEMS[lessonId] ?? null;
+export function getParsonsProblemForLesson(lessonOrId: string | LessonUnit): ParsonsProblemSpec | null {
+  const id = typeof lessonOrId === 'string' ? lessonOrId : lessonOrId.id;
+  if (PARSONS_PROBLEMS[id]) {
+    return PARSONS_PROBLEMS[id];
+  }
+  if (typeof lessonOrId === 'string') {
+    return null;
+  }
+
+  // Smart universal generator so ALL 134 lessons have an active Parsons thinking exercise
+  const lesson = lessonOrId;
+  const templateChecklist = lesson.content.realCode.practicalTemplate?.usageChecklist;
+  if (templateChecklist && templateChecklist.length >= 3) {
+    return {
+      id: `auto-parsons-${lesson.id}`,
+      title: `Ordena la aplicación práctica: ${lesson.title}`,
+      prompt: 'Coloca estos pasos de aplicación real en el orden más efectivo para trabajar en equipo:',
+      contextBadge: 'Práctica profesional · Orden lógico',
+      correctOrder: [
+        { id: 'c0', code: `Contexto inicial: ${lesson.shortSummary.slice(0, 95)}` },
+        ...templateChecklist.slice(0, 3).map((item, idx) => ({
+          id: `c${idx + 1}`,
+          code: item,
+        })),
+      ],
+      explanation: lesson.content.analogy.takeaway,
+    };
+  }
+
+  const jsLines = lesson.content.realCode.snippets.javascript
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0 && !l.startsWith('//'));
+  const pyLines = lesson.content.realCode.snippets.python
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0 && !l.startsWith('#'));
+  const sourceLines = jsLines.length >= 3 ? jsLines : pyLines;
+
+  if (sourceLines.length >= 3) {
+    const picked = sourceLines.slice(0, 5);
+    return {
+      id: `auto-parsons-${lesson.id}`,
+      title: `Reconstruye el orden lógico: ${lesson.title}`,
+      prompt: 'Ordena estas instrucciones reales de arriba hacia abajo para que el flujo funcione sin errores:',
+      contextBadge: 'Lógica paso a paso',
+      correctOrder: picked.map((code, idx) => ({
+        id: `s${idx + 1}`,
+        code,
+      })),
+      explanation: lesson.content.analogy.takeaway,
+    };
+  }
+
+  const pseudoLines = lesson.content.realCode.pseudocodeLines
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0)
+    .slice(0, 5);
+  if (pseudoLines.length >= 3) {
+    return {
+      id: `auto-parsons-${lesson.id}`,
+      title: `Ordena el flujo lógico: ${lesson.title}`,
+      prompt: 'Coloca cada instrucción del algoritmo en el orden exacto de ejecución:',
+      contextBadge: 'Algoritmo · Pseudocódigo',
+      correctOrder: pseudoLines.map((code, idx) => ({
+        id: `p${idx + 1}`,
+        code,
+      })),
+      explanation: lesson.content.analogy.takeaway,
+    };
+  }
+
+  return null;
 }

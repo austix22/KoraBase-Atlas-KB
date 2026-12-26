@@ -188,8 +188,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
       ? JS_REAL_TEST_SUITES[activeLesson.id]
       : undefined;
   const parsonsProblem = useMemo(
-    () => getParsonsProblemForLesson(activeLesson.id),
-    [activeLesson.id]
+    () => getParsonsProblemForLesson(activeLesson),
+    [activeLesson]
   );
 
   const [level3Code, setLevel3Code] = useState(
