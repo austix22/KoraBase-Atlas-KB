@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
@@ -39,22 +39,52 @@ import {
 import { playUiSound, useUiSound } from './lib/sound';
 import { ALL_LESSONS, ALL_MODULES, findModuleById } from './data/curriculum';
 import { HomeView } from './components/HomeView';
-import { RouteView } from './components/RouteView';
-import { SimulatorsView } from './components/SimulatorsView';
-import { PracticeTab, PracticeView } from './components/PracticeView';
-import { AtlasTab, AtlasView } from './components/AtlasView';
-import { PortfolioView } from './components/PortfolioView';
-import { LessonStudio } from './components/LessonStudio';
-import { LocalDbModal } from './components/LocalDbModal';
-import { CommandPalette } from './components/CommandPalette';
+import type { PracticeTab } from './components/PracticeView';
+import type { AtlasTab } from './components/AtlasView';
 import { InteractiveDotGrid } from './components/InteractiveDotGrid';
-import { FloatingStudyDock } from './components/FloatingStudyDock';
 import { LabId } from './components/labs/labTypes';
 import { AppLocale, LOCALE_OPTIONS, useI18n } from './lib/i18n';
 import { StickerIcon } from './components/StickerIcon';
 import { KoraBaseLogo } from './components/KoraBaseLogo';
-import { LegalAboutModal } from './components/LegalAboutModal';
 import type { LucideProps } from 'lucide-react';
+
+// Code-split heavy views and modals so initial load stays fast on mobile
+const RouteView = lazy(() =>
+  import('./components/RouteView').then((m) => ({ default: m.RouteView }))
+);
+const SimulatorsView = lazy(() =>
+  import('./components/SimulatorsView').then((m) => ({ default: m.SimulatorsView }))
+);
+const PracticeView = lazy(() =>
+  import('./components/PracticeView').then((m) => ({ default: m.PracticeView }))
+);
+const AtlasView = lazy(() =>
+  import('./components/AtlasView').then((m) => ({ default: m.AtlasView }))
+);
+const PortfolioView = lazy(() =>
+  import('./components/PortfolioView').then((m) => ({ default: m.PortfolioView }))
+);
+const LessonStudio = lazy(() =>
+  import('./components/LessonStudio').then((m) => ({ default: m.LessonStudio }))
+);
+const LocalDbModal = lazy(() =>
+  import('./components/LocalDbModal').then((m) => ({ default: m.LocalDbModal }))
+);
+const CommandPalette = lazy(() =>
+  import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette }))
+);
+const FloatingStudyDock = lazy(() =>
+  import('./components/FloatingStudyDock').then((m) => ({ default: m.FloatingStudyDock }))
+);
+const LegalAboutModal = lazy(() =>
+  import('./components/LegalAboutModal').then((m) => ({ default: m.LegalAboutModal }))
+);
+
+const LazyViewFallback = (
+  <div className="surface-tactile rounded-2xl p-8 text-center text-sm font-bold text-[#475569] dark:text-[#CBD5E1] animate-pulse">
+    Cargando módulo interactivo...
+  </div>
+);
 
 const SIDEBAR_PREF_KEY = 'korabase_sidebar_expanded';
 const COMPLETED_LESSONS_STORAGE_KEY = 'korabase_completed_lessons_v1';
@@ -1283,6 +1313,7 @@ export default function App() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
             >
+              <Suspense fallback={LazyViewFallback}>
               {activeModule && activeLesson ? (
                 <LessonStudio
                   module={activeModule}
@@ -1378,6 +1409,7 @@ export default function App() {
                   onOpenGlobalSearch={() => setIsSearchOpen(true)}
                 />
               )}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>
@@ -1448,45 +1480,52 @@ export default function App() {
         })}
       </nav>
 
-      {/* Freely Draggable Floating Study Panel */}
-      <FloatingStudyDock
-        isOpen={isFloatingDockOpen}
-        onClose={() => setIsFloatingDockOpen(false)}
-        playSound={playSound}
-      />
+      {/* Lazy-Loaded Modals & Floating Study Panel */}
+      <Suspense fallback={null}>
+        {isFloatingDockOpen && (
+          <FloatingStudyDock
+            isOpen={isFloatingDockOpen}
+            onClose={() => setIsFloatingDockOpen(false)}
+            playSound={playSound}
+          />
+        )}
 
-      {/* Local .db Privacy & Storage Modal */}
-      <LocalDbModal
-        isOpen={isDbModalOpen}
-        onClose={() => setIsDbModalOpen(false)}
-        dbState={dbState}
-        linkedFileName={fileHandle?.name ?? null}
-        onActivateDb={handleActivateDb}
-        onImportDb={handleImportDb}
-        onDisableDb={handleDisableDb}
-        playSound={playSound}
-      />
+        {isDbModalOpen && (
+          <LocalDbModal
+            isOpen={isDbModalOpen}
+            onClose={() => setIsDbModalOpen(false)}
+            dbState={dbState}
+            linkedFileName={fileHandle?.name ?? null}
+            onActivateDb={handleActivateDb}
+            onImportDb={handleImportDb}
+            onDisableDb={handleDisableDb}
+            playSound={playSound}
+          />
+        )}
 
-      {/* Global Ctrl+K Command Palette */}
-      <CommandPalette
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-        onOpenModule={(modId, lessonId) => handleOpenModule(modId, lessonId, 1)}
-        onOpenChallenge={(modId) => handleOpenModule(modId, undefined, 4)}
-        onOpenLab={handleOpenLab}
-        onOpenTechGuide={(techId) => {
-          setPendingTechGuideId(techId);
-          handleNavigate('atlas', 'lenguajes');
-        }}
-        onOpenTemplate={handleOpenTemplate}
-        onNavigate={handleNavigate}
-      />
+        {isSearchOpen && (
+          <CommandPalette
+            isOpen={isSearchOpen}
+            onClose={() => setIsSearchOpen(false)}
+            onOpenModule={(modId, lessonId) => handleOpenModule(modId, lessonId, 1)}
+            onOpenChallenge={(modId) => handleOpenModule(modId, undefined, 4)}
+            onOpenLab={handleOpenLab}
+            onOpenTechGuide={(techId) => {
+              setPendingTechGuideId(techId);
+              handleNavigate('atlas', 'lenguajes');
+            }}
+            onOpenTemplate={handleOpenTemplate}
+            onNavigate={handleNavigate}
+          />
+        )}
 
-      {/* About & Legal Notice Modal */}
-      <LegalAboutModal
-        isOpen={isLegalModalOpen}
-        onClose={() => setIsLegalModalOpen(false)}
-      />
+        {isLegalModalOpen && (
+          <LegalAboutModal
+            isOpen={isLegalModalOpen}
+            onClose={() => setIsLegalModalOpen(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

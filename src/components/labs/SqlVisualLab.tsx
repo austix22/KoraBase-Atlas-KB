@@ -17,6 +17,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { LabCommonProps } from './labTypes';
+import { SqliteWasmConsole } from './SqliteWasmConsole';
 import {
   CLIENTES_COLUMNS,
   CLIENTES_DATA,
@@ -1856,6 +1857,8 @@ export const SqlVisualLab: React.FC<SqlVisualLabProps> = ({
           })}
         </div>
       </div>
+      {/* Real SQLite WebAssembly Free Console (DDL/DML/Window Functions) */}
+      {!embedded && <SqliteWasmConsole playSound={playSound} />}
     </div>
   );
 };

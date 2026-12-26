@@ -1,17 +1,38 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { EmbeddedSimulatorSpec } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { LabId } from './labs/labTypes';
-import { MemoryXrayLab } from './labs/MemoryXrayLab';
-import { SqlVisualLab } from './labs/SqlVisualLab';
-import { GitGraphLab } from './labs/GitGraphLab';
-import { HttpInspectorLab } from './labs/HttpInspectorLab';
-import { NetAppSecLab } from './labs/NetAppSecLab';
-import { NetTopologyCliLab } from './labs/NetTopologyCliLab';
-import { ProductionOpsBizLab } from './labs/ProductionOpsBizLab';
-import { BusinessFinanceLab } from './labs/BusinessFinanceLab';
-import { DockerVisualLab } from './labs/DockerVisualLab';
-import { WorkplaceScenariosLab } from './labs/WorkplaceScenariosLab';
+
+const MemoryXrayLab = lazy(() =>
+  import('./labs/MemoryXrayLab').then((m) => ({ default: m.MemoryXrayLab }))
+);
+const SqlVisualLab = lazy(() =>
+  import('./labs/SqlVisualLab').then((m) => ({ default: m.SqlVisualLab }))
+);
+const GitGraphLab = lazy(() =>
+  import('./labs/GitGraphLab').then((m) => ({ default: m.GitGraphLab }))
+);
+const HttpInspectorLab = lazy(() =>
+  import('./labs/HttpInspectorLab').then((m) => ({ default: m.HttpInspectorLab }))
+);
+const NetAppSecLab = lazy(() =>
+  import('./labs/NetAppSecLab').then((m) => ({ default: m.NetAppSecLab }))
+);
+const NetTopologyCliLab = lazy(() =>
+  import('./labs/NetTopologyCliLab').then((m) => ({ default: m.NetTopologyCliLab }))
+);
+const ProductionOpsBizLab = lazy(() =>
+  import('./labs/ProductionOpsBizLab').then((m) => ({ default: m.ProductionOpsBizLab }))
+);
+const BusinessFinanceLab = lazy(() =>
+  import('./labs/BusinessFinanceLab').then((m) => ({ default: m.BusinessFinanceLab }))
+);
+const DockerVisualLab = lazy(() =>
+  import('./labs/DockerVisualLab').then((m) => ({ default: m.DockerVisualLab }))
+);
+const WorkplaceScenariosLab = lazy(() =>
+  import('./labs/WorkplaceScenariosLab').then((m) => ({ default: m.WorkplaceScenariosLab }))
+);
 
 interface EmbeddedLessonSimulatorProps {
   spec: EmbeddedSimulatorSpec;
@@ -20,14 +41,22 @@ interface EmbeddedLessonSimulatorProps {
   onMarkLabTried?: (labId: LabId) => void;
 }
 
+const EmbeddedFallback = (
+  <div className="surface-tactile rounded-2xl p-6 text-center text-xs font-bold text-[#475569] dark:text-[#CBD5E1] animate-pulse">
+    Cargando laboratorio embebido...
+  </div>
+);
+
 export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = ({
   spec,
   playSound,
   onOpenLab,
   onMarkLabTried,
 }) => {
+  let content: React.ReactNode = null;
+
   if (spec.id === 'rayosx' || spec.id === 'memory-xray') {
-    return (
+    content = (
       <MemoryXrayLab
         embedded
         initialPreset={spec.preset}
@@ -37,10 +66,8 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('rayosx') : undefined}
       />
     );
-  }
-
-  if (spec.id === 'sql' || spec.id === 'sql-visual') {
-    return (
+  } else if (spec.id === 'sql' || spec.id === 'sql-visual') {
+    content = (
       <SqlVisualLab
         embedded
         initialPreset={spec.preset}
@@ -50,10 +77,8 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('sql') : undefined}
       />
     );
-  }
-
-  if (spec.id === 'gitgraph' || spec.id === 'git-graph') {
-    return (
+  } else if (spec.id === 'gitgraph' || spec.id === 'git-graph') {
+    content = (
       <GitGraphLab
         embedded
         initialPreset={spec.preset}
@@ -63,10 +88,8 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('gitgraph') : undefined}
       />
     );
-  }
-
-  if (spec.id === 'http' || spec.id === 'http-inspector') {
-    return (
+  } else if (spec.id === 'http' || spec.id === 'http-inspector') {
+    content = (
       <HttpInspectorLab
         embedded
         initialPreset={spec.preset}
@@ -76,10 +99,8 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('http') : undefined}
       />
     );
-  }
-
-  if (spec.id === 'netsec' || spec.id === 'net-appsec') {
-    return (
+  } else if (spec.id === 'netsec' || spec.id === 'net-appsec') {
+    content = (
       <NetAppSecLab
         embedded
         initialPreset={spec.preset}
@@ -89,10 +110,8 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('netsec') : undefined}
       />
     );
-  }
-
-  if (spec.id === 'netcli' || spec.id === 'net-topology-cli') {
-    return (
+  } else if (spec.id === 'netcli' || spec.id === 'net-topology-cli') {
+    content = (
       <NetTopologyCliLab
         embedded
         initialPreset={spec.preset}
@@ -102,10 +121,8 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('netcli') : undefined}
       />
     );
-  }
-
-  if (spec.id === 'prodops' || spec.id === 'production-ops-biz') {
-    return (
+  } else if (spec.id === 'prodops' || spec.id === 'production-ops-biz') {
+    content = (
       <ProductionOpsBizLab
         embedded
         initialPreset={spec.preset}
@@ -115,10 +132,8 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('prodops') : undefined}
       />
     );
-  }
-
-  if (spec.id === 'bizfin' || spec.id === 'business-finance') {
-    return (
+  } else if (spec.id === 'bizfin' || spec.id === 'business-finance') {
+    content = (
       <BusinessFinanceLab
         embedded
         initialPreset={spec.preset}
@@ -128,20 +143,16 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('bizfin') : undefined}
       />
     );
-  }
-
-  if (spec.id === 'docker') {
-    return (
+  } else if (spec.id === 'docker') {
+    content = (
       <DockerVisualLab
         playSound={playSound}
         onOpenModule={() => {}}
         onMarkTried={onMarkLabTried ?? (() => {})}
       />
     );
-  }
-
-  if (spec.id === 'laboral') {
-    return (
+  } else if (spec.id === 'laboral') {
+    content = (
       <WorkplaceScenariosLab
         playSound={playSound}
         onOpenModule={() => {}}
@@ -150,5 +161,6 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
     );
   }
 
-  return null;
+  if (!content) return null;
+  return <Suspense fallback={EmbeddedFallback}>{content}</Suspense>;
 };

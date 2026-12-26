@@ -46,6 +46,11 @@ import {
   resolveRealProblem,
 } from '../data/primmHelpers';
 import { JsRunResult, runJsInSandbox } from '../lib/jsSandboxRunner';
+import {
+  PythonRunResult,
+  isPyodideLoaded,
+  runPythonInBrowser,
+} from '../lib/pyodideRunner';
 import { JS_REAL_TEST_SUITES } from '../data/jsRealTestSuites';
 import { getParsonsProblemForLesson } from '../data/parsonsProblems';
 import { ParsonsProblemCard } from './ParsonsProblemCard';
@@ -201,7 +206,9 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
     LessonUnit['content']['challenge']['level3']['validate']
   > | null>(null);
   const [jsSandboxResult, setJsSandboxResult] = useState<JsRunResult | null>(null);
+  const [pySandboxResult, setPySandboxResult] = useState<PythonRunResult | null>(null);
   const [isRunningSandbox, setIsRunningSandbox] = useState(false);
+  const [isLoadingPyodide, setIsLoadingPyodide] = useState(false);
 
   const [solvedLevels, setSolvedLevels] = useState<Record<1 | 2 | 3, boolean>>({
     1: false,
@@ -231,6 +238,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
     setVisibleHints(0);
     setLevel3Validation(null);
     setJsSandboxResult(null);
+    setPySandboxResult(null);
     setSolvedLevels({ 1: false, 2: false, 3: false });
     setShowProTip(false);
     setStudioTab('lecciones');
@@ -247,6 +255,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
     );
     setLevel3Validation(null);
     setJsSandboxResult(null);
+    setPySandboxResult(null);
     setRunResult(null);
   }, [preferredLanguage, activeLesson.id]);
 
@@ -319,6 +328,17 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
     const result = await runJsInSandbox(level3Code);
     setIsRunningSandbox(false);
     setJsSandboxResult(result);
+    playSound(result.ok ? 'success' : 'error');
+  };
+
+  const handleRunPythonSandbox = async () => {
+    const firstLoad = !isPyodideLoaded();
+    if (firstLoad) setIsLoadingPyodide(true);
+    setIsRunningSandbox(true);
+    const result = await runPythonInBrowser(level3Code);
+    setIsRunningSandbox(false);
+    setIsLoadingPyodide(false);
+    setPySandboxResult(result);
     playSound(result.ok ? 'success' : 'error');
   };
 
@@ -3009,6 +3029,12 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                             {realJsSuite ? 'Tests reales · Web Worker' : 'Sandbox JS real'}
                           </span>
                         )}
+                        {!practicalTemplate && preferredLanguage === 'python' && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#E0F2FE] dark:bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#7DD3FC] border border-[#BAE6FD] dark:border-[#0EA5E9]/30">
+                            <Cpu className="w-3 h-3" />
+                            Python real (Pyodide WASM)
+                          </span>
+                        )}
                         <span className="font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
                           {practicalTemplate
                             ? 'Plantilla / Texto'
@@ -3057,6 +3083,20 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                           >
                             <Play className="w-3.5 h-3.5" />
                             Probar consola JS
+                          </button>
+                        )}
+
+                        {!practicalTemplate && preferredLanguage === 'python' && (
+                          <button
+                            type="button"
+                            disabled={isRunningSandbox}
+                            onClick={handleRunPythonSandbox}
+                            className="btn-tactile-soft inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#7DD3FC] dark:border-[#38BDF8]/40 bg-[#F0F9FF] dark:bg-[#10233E] text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] disabled:opacity-60"
+                          >
+                            <Play className="w-3.5 h-3.5" />
+                            {isLoadingPyodide
+                              ? 'Cargando Python WASM...'
+                              : 'Ejecutar Python real'}
                           </button>
                         )}
 
@@ -3121,6 +3161,48 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                             {jsSandboxResult.errorHint && (
                               <div className="font-sans text-[11px] text-[#E2E8F0]">
                                 💡 {jsSandboxResult.errorHint}
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {pySandboxResult && (
+                      <div className="rounded-xl bg-[#0B1120] border border-[#1E293B] p-4 font-mono text-xs space-y-2">
+                        <div className="flex items-center justify-between text-[#94A3B8]">
+                          <span className="inline-flex items-center gap-1.5 font-bold text-[#38BDF8]">
+                            <Terminal className="w-3.5 h-3.5" />
+                            Consola Python Real (Pyodide WASM)
+                          </span>
+                          <span className="tabular-nums">{pySandboxResult.durationMs} ms</span>
+                        </div>
+                        {pySandboxResult.stdout.length === 0 && pySandboxResult.ok && (
+                          <div className="text-[#94A3B8]">
+                            (Ejecutado sin errores · usa print(...) para ver salida)
+                          </div>
+                        )}
+                        {pySandboxResult.stdout.map((line, i) => (
+                          <div key={i} className="text-[#E2E8F0]">
+                            &gt; {line}
+                          </div>
+                        ))}
+                        {pySandboxResult.stderr.map((line, i) => (
+                          <div key={`e-${i}`} className="text-[#FCD34D]">
+                            [stderr] {line}
+                          </div>
+                        ))}
+                        {pySandboxResult.errorTitle && (
+                          <div className="rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-3 space-y-1">
+                            <div className="font-bold text-[#FDA4AF]">
+                              {pySandboxResult.errorTitle}
+                            </div>
+                            {pySandboxResult.errorMessage && (
+                              <div className="text-[#FECDD3]">{pySandboxResult.errorMessage}</div>
+                            )}
+                            {pySandboxResult.errorHint && (
+                              <div className="font-sans text-[11px] text-[#E2E8F0]">
+                                💡 {pySandboxResult.errorHint}
                               </div>
                             )}
                           </div>

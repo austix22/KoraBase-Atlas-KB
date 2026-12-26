@@ -1,0 +1,26 @@
+{
+  "name": "KoraBase Atlas — Ingeniería de Software",
+  "short_name": "KoraBase Atlas",
+  "description": "Plataforma gratuita y offline-first para aprender programación, redes, producción, IA, finanzas y trabajo en equipo con simuladores interactivos.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EBEEF5",
+  "theme_color": "#0284C7",
+  "icons": [
+    {
+      "src": "./korabase-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

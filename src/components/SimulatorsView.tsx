@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -21,21 +21,57 @@ import {
 import { KoraBaseDbState } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { LAB_BY_ID, LAB_CATALOG, LabDifficulty, LabId } from './labs/labTypes';
-import { FlowSequenceLab } from './labs/FlowSequenceLab';
-import { MemorySandboxLab } from './labs/MemorySandboxLab';
-import { WebBuilderLab } from './labs/WebBuilderLab';
-import { TerminalGitLab } from './labs/TerminalGitLab';
-import { SqlVisualLab } from './labs/SqlVisualLab';
-import { HttpInspectorLab } from './labs/HttpInspectorLab';
-import { ApiConnectedLab } from './labs/ApiConnectedLab';
-import { DockerVisualLab } from './labs/DockerVisualLab';
-import { WorkplaceScenariosLab } from './labs/WorkplaceScenariosLab';
-import { MemoryXrayLab } from './labs/MemoryXrayLab';
-import { GitGraphLab } from './labs/GitGraphLab';
-import { NetAppSecLab } from './labs/NetAppSecLab';
-import { NetTopologyCliLab } from './labs/NetTopologyCliLab';
-import { ProductionOpsBizLab } from './labs/ProductionOpsBizLab';
-import { BusinessFinanceLab } from './labs/BusinessFinanceLab';
+const FlowSequenceLab = lazy(() =>
+  import('./labs/FlowSequenceLab').then((m) => ({ default: m.FlowSequenceLab }))
+);
+const MemorySandboxLab = lazy(() =>
+  import('./labs/MemorySandboxLab').then((m) => ({ default: m.MemorySandboxLab }))
+);
+const WebBuilderLab = lazy(() =>
+  import('./labs/WebBuilderLab').then((m) => ({ default: m.WebBuilderLab }))
+);
+const TerminalGitLab = lazy(() =>
+  import('./labs/TerminalGitLab').then((m) => ({ default: m.TerminalGitLab }))
+);
+const SqlVisualLab = lazy(() =>
+  import('./labs/SqlVisualLab').then((m) => ({ default: m.SqlVisualLab }))
+);
+const HttpInspectorLab = lazy(() =>
+  import('./labs/HttpInspectorLab').then((m) => ({ default: m.HttpInspectorLab }))
+);
+const ApiConnectedLab = lazy(() =>
+  import('./labs/ApiConnectedLab').then((m) => ({ default: m.ApiConnectedLab }))
+);
+const DockerVisualLab = lazy(() =>
+  import('./labs/DockerVisualLab').then((m) => ({ default: m.DockerVisualLab }))
+);
+const WorkplaceScenariosLab = lazy(() =>
+  import('./labs/WorkplaceScenariosLab').then((m) => ({ default: m.WorkplaceScenariosLab }))
+);
+const MemoryXrayLab = lazy(() =>
+  import('./labs/MemoryXrayLab').then((m) => ({ default: m.MemoryXrayLab }))
+);
+const GitGraphLab = lazy(() =>
+  import('./labs/GitGraphLab').then((m) => ({ default: m.GitGraphLab }))
+);
+const NetAppSecLab = lazy(() =>
+  import('./labs/NetAppSecLab').then((m) => ({ default: m.NetAppSecLab }))
+);
+const NetTopologyCliLab = lazy(() =>
+  import('./labs/NetTopologyCliLab').then((m) => ({ default: m.NetTopologyCliLab }))
+);
+const ProductionOpsBizLab = lazy(() =>
+  import('./labs/ProductionOpsBizLab').then((m) => ({ default: m.ProductionOpsBizLab }))
+);
+const BusinessFinanceLab = lazy(() =>
+  import('./labs/BusinessFinanceLab').then((m) => ({ default: m.BusinessFinanceLab }))
+);
+
+const LabLoadingFallback = (
+  <div className="surface-tactile rounded-2xl p-8 text-center text-sm font-bold text-[#475569] dark:text-[#CBD5E1] animate-pulse">
+    Cargando simulador interactivo...
+  </div>
+);
 
 interface SimulatorsViewProps {
   dbState: KoraBaseDbState | null;
@@ -449,6 +485,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
             >
+              <Suspense fallback={LabLoadingFallback}>
               {selectedLabId === 'flujo' && (
                 <FlowSequenceLab
                   playSound={playSound}
@@ -554,6 +591,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
                   onMarkTried={onMarkLabTried}
                 />
               )}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </div>
