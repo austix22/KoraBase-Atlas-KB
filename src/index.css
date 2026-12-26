@@ -13,13 +13,13 @@
   --font-weight-bold: 750;
   --font-weight-extrabold: 820;
 
-  /* Comfortable typographic floor — zero tiny/micro text anywhere */
-  --text-xs: 0.875rem;
-  --text-xs--line-height: 1.45;
-  --text-sm: 0.9375rem;
-  --text-sm--line-height: 1.52;
-  --text-base: 1rem;
-  --text-base--line-height: 1.62;
+  /* Generous, effortless typographic floor — zero tiny/micro text anywhere */
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.58;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
 
   /* Crisp Sky & Cobalt Accent System */
   --color-cos-accent-mid: #0EA5E9;
@@ -104,6 +104,28 @@
 
   code, pre, kbd {
     font-family: var(--font-mono);
+  }
+
+  pre,
+  textarea {
+    font-size: max(0.9375rem, 15px);
+    line-height: 1.6;
+  }
+
+  /* Hard readability floor: eliminate microscopic 9px–13px arbitrary Tailwind sizes everywhere */
+  [class*="text-[9px]"],
+  [class*="text-[10px]"],
+  [class*="text-[11px]"],
+  [class*="text-[12px]"],
+  [class*="text-[12.5px]"] {
+    font-size: 0.9rem !important;
+    line-height: 1.48 !important;
+  }
+
+  [class*="text-[13px]"],
+  [class*="text-[13.5px]"] {
+    font-size: 0.95rem !important;
+    line-height: 1.52 !important;
   }
 
   button:focus-visible,
