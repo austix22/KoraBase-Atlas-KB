@@ -683,8 +683,8 @@ export function parseAndExecuteSql(rawSql: string): SqlParseResult | SqlParseErr
     if (rawOnLeft && rawOnRight) {
       const leftCheck = normalizeColumnRef(rawOnLeft, fromTable, joinTable, aliasMap);
       const rightCheck = normalizeColumnRef(rawOnRight, fromTable, joinTable, aliasMap);
-      if (!leftCheck.ok) return leftCheck;
-      if (!rightCheck.ok) return rightCheck;
+      if ('error' in leftCheck) return { ok: false, error: leftCheck.error };
+      if ('error' in rightCheck) return { ok: false, error: rightCheck.error };
       const pair = [leftCheck.col.qualified, rightCheck.col.qualified].sort();
       if (pair[0] !== 'clientes.id' || pair[1] !== 'pedidos.cliente_id') {
         return {
@@ -723,7 +723,7 @@ export function parseAndExecuteSql(rawSql: string): SqlParseResult | SqlParseErr
         };
       }
       const colRes = normalizeColumnRef(aliasMatch[1], fromTable, joinTable, aliasMap);
-      if (!colRes.ok) return colRes;
+      if ('error' in colRes) return { ok: false, error: colRes.error };
       const defaultLabel =
         joinType !== 'NONE' && colRes.col.name === 'id'
           ? `${colRes.col.table}.id`
@@ -747,7 +747,7 @@ export function parseAndExecuteSql(rawSql: string): SqlParseResult | SqlParseErr
       const nullMatch = expr.match(/^([a-zA-Z0-9_.]+)\s+IS\s+(NOT\s+)?NULL$/i);
       if (nullMatch) {
         const colRes = normalizeColumnRef(nullMatch[1], fromTable, joinTable, aliasMap);
-        if (!colRes.ok) return colRes;
+        if ('error' in colRes) return { ok: false, error: colRes.error };
         whereConditions.push({
           column: colRes.col.qualified,
           operator: nullMatch[2] ? 'IS NOT NULL' : 'IS NULL',
@@ -767,7 +767,7 @@ export function parseAndExecuteSql(rawSql: string): SqlParseResult | SqlParseErr
         };
       }
       const colRes = normalizeColumnRef(compMatch[1], fromTable, joinTable, aliasMap);
-      if (!colRes.ok) return colRes;
+      if ('error' in colRes) return { ok: false, error: colRes.error };
       const rawOp = compMatch[2] === '<>' ? '!=' : (compMatch[2] as SqlOperator);
       const val = compMatch[4] ?? compMatch[5] ?? compMatch[6] ?? '';
       whereConditions.push({
@@ -783,7 +783,7 @@ export function parseAndExecuteSql(rawSql: string): SqlParseResult | SqlParseErr
   let orderBy: { column: string; direction: 'ASC' | 'DESC' } | null = null;
   if (rawOrderCol) {
     const colRes = normalizeColumnRef(rawOrderCol, fromTable, joinTable, aliasMap);
-    if (!colRes.ok) return colRes;
+    if ('error' in colRes) return { ok: false, error: colRes.error };
     orderBy = {
       column: colRes.col.qualified,
       direction: rawOrderDir && rawOrderDir.toUpperCase() === 'DESC' ? 'DESC' : 'ASC',

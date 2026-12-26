@@ -11,7 +11,7 @@ interface KoraBaseLogoProps {
 export const KoraBaseLogo: React.FC<KoraBaseLogoProps> = ({ className = 'w-9 h-9' }) => {
   return (
     <img
-      src="/korabase-logo.png"
+      src={`${import.meta.env.BASE_URL}korabase-logo.png`}
       alt="KoraBase Atlas"
       draggable={false}
       className={`object-contain select-none shrink-0 ${className}`}

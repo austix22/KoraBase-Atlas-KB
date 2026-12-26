@@ -1,45 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/korabase-logo.png" />
-    <title>KoraBase Atlas — Software Engineering from Zero to Production</title>
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./korabase-logo.png" />
+    <title>KoraBase Atlas — Ingeniería de Software de Cero a Producción</title>
     <meta
       name="description"
-      content="Free, offline-first platform to learn software engineering from zero to production with pseudocode, real code, interactive labs, curated ES/EN videos, and local progress."
+      content="Plataforma gratuita y offline-first para aprender ingeniería de software, producción y trabajo en equipo con código real, simuladores interactivos y casos prácticos."
     />
-    <meta property="og:title" content="KoraBase Atlas — Software Engineering from Zero to Production" />
+    <meta property="og:title" content="KoraBase Atlas — Ingeniería de Software de Cero a Producción" />
     <meta
       property="og:description"
-      content="Learn logic, real code, databases, web, infrastructure, and architecture with zero accounts or mandatory servers."
+      content="Aprende lógica, código real, bases de datos, web, infraestructura, producción y gestión en equipo sin cuentas ni servidores obligatorios."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
       (function () {
         try {
-          var supported = ['en', 'es', 'pt', 'fr', 'ja'];
+          var supported = ['es', 'en', 'pt', 'fr', 'ja'];
           var saved = localStorage.getItem('korabase_lang');
-          var detected = 'en';
+          var detected = 'es';
           if (saved && supported.indexOf(saved) !== -1) {
             detected = saved;
-          } else {
-            var langs = (navigator.languages && navigator.languages.length
-              ? navigator.languages
-              : [navigator.language || 'en']);
-            for (var i = 0; i < langs.length; i++) {
-              var code = String(langs[i] || '').toLowerCase().slice(0, 2);
-              if (supported.indexOf(code) !== -1) {
-                detected = code;
-                break;
-              }
-            }
           }
           document.documentElement.lang = detected;
         } catch (e) {
-          document.documentElement.lang = 'en';
+          document.documentElement.lang = 'es';
         }
       })();
     </script>

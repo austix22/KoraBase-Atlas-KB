@@ -54,6 +54,11 @@ export const MODULE_5_1_LESSONS: LessonUnit[] = [
     proTitle: 'Arreglar un bug siempre viene con un test',
     proBody: 'Cada bug hallado en producción merece un caso de prueba nuevo (regresión) para garantizar que jamás vuelva a aparecer.',
     proExample: 'test("envío gratis exactamente en $50", () => expect(costoEnvio(50)).toBe(0));',
+    embeddedSimulator: {
+      id: 'prodops',
+      preset: 'incident',
+      caption: 'Entrena un incidente real en producción: inspecciona logs, mitiga el impacto y documenta un postmortem preventivo.',
+    },
   }),
   buildLessonUnit({
     id: 'm51-l2-reportar-bugs',

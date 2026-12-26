@@ -58,6 +58,7 @@ import {
   RotateCcw as RawRotateCcw,
   Search as RawSearch,
   Send as RawSend,
+  Server as RawServer,
   ServerCrash as RawServerCrash,
   ShieldCheck as RawShieldCheck,
   SkipForward as RawSkipForward,
@@ -201,6 +202,7 @@ export const RefreshCw = makeStickerIcon(RawRefreshCw, 'RefreshCw');
 export const RotateCcw = makeStickerIcon(RawRotateCcw, 'RotateCcw');
 export const Search = makeStickerIcon(RawSearch, 'Search');
 export const Send = makeStickerIcon(RawSend, 'Send');
+export const Server = makeStickerIcon(RawServer, 'Server');
 export const ServerCrash = makeStickerIcon(RawServerCrash, 'ServerCrash');
 export const ShieldCheck = makeStickerIcon(RawShieldCheck, 'ShieldCheck');
 export const SkipForward = makeStickerIcon(RawSkipForward, 'SkipForward');

@@ -45,6 +45,10 @@ import {
   resolvePredictionGate,
   resolveRealProblem,
 } from '../data/primmHelpers';
+import { JsRunResult, runJsInSandbox } from '../lib/jsSandboxRunner';
+import { JS_REAL_TEST_SUITES } from '../data/jsRealTestSuites';
+import { getParsonsProblemForLesson } from '../data/parsonsProblems';
+import { ParsonsProblemCard } from './ParsonsProblemCard';
 
 interface LessonStudioProps {
   module: CurriculumModule;
@@ -179,13 +183,25 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   const [selectedFixId, setSelectedFixId] = useState<string | null>(null);
   const [level2Status, setLevel2Status] = useState<'idle' | 'ok' | 'fail'>('idle');
 
+  const realJsSuite =
+    !practicalTemplate && preferredLanguage === 'javascript'
+      ? JS_REAL_TEST_SUITES[activeLesson.id]
+      : undefined;
+  const parsonsProblem = useMemo(
+    () => getParsonsProblemForLesson(activeLesson.id),
+    [activeLesson.id]
+  );
+
   const [level3Code, setLevel3Code] = useState(
-    lessonContent.challenge.level3.starterByLang[preferredLanguage]
+    realJsSuite?.starterCode ??
+      lessonContent.challenge.level3.starterByLang[preferredLanguage]
   );
   const [visibleHints, setVisibleHints] = useState(0);
   const [level3Validation, setLevel3Validation] = useState<ReturnType<
     LessonUnit['content']['challenge']['level3']['validate']
   > | null>(null);
+  const [jsSandboxResult, setJsSandboxResult] = useState<JsRunResult | null>(null);
+  const [isRunningSandbox, setIsRunningSandbox] = useState(false);
 
   const [solvedLevels, setSolvedLevels] = useState<Record<1 | 2 | 3, boolean>>({
     1: false,
@@ -207,9 +223,14 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
     setSelectedBugLine(null);
     setSelectedFixId(null);
     setLevel2Status('idle');
-    setLevel3Code(lessonContent.challenge.level3.starterByLang[preferredLanguage]);
+    setLevel3Code(
+      (!lessonContent.realCode.practicalTemplate && preferredLanguage === 'javascript'
+        ? JS_REAL_TEST_SUITES[activeLesson.id]?.starterCode
+        : undefined) ?? lessonContent.challenge.level3.starterByLang[preferredLanguage]
+    );
     setVisibleHints(0);
     setLevel3Validation(null);
+    setJsSandboxResult(null);
     setSolvedLevels({ 1: false, 2: false, 3: false });
     setShowProTip(false);
     setStudioTab('lecciones');
@@ -217,8 +238,15 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
   // Sync starter code when user switches preferred language
   useEffect(() => {
-    setLevel3Code(lessonContent.challenge.level3.starterByLang[preferredLanguage]);
+    const suite =
+      !lessonContent.realCode.practicalTemplate && preferredLanguage === 'javascript'
+        ? JS_REAL_TEST_SUITES[activeLesson.id]
+        : undefined;
+    setLevel3Code(
+      suite?.starterCode ?? lessonContent.challenge.level3.starterByLang[preferredLanguage]
+    );
     setLevel3Validation(null);
+    setJsSandboxResult(null);
     setRunResult(null);
   }, [preferredLanguage, activeLesson.id]);
 
@@ -286,7 +314,57 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
     }
   };
 
-  const handleVerifyLevel3 = () => {
+  const handleRunJsSandboxFree = async () => {
+    setIsRunningSandbox(true);
+    const result = await runJsInSandbox(level3Code);
+    setIsRunningSandbox(false);
+    setJsSandboxResult(result);
+    playSound(result.ok ? 'success' : 'error');
+  };
+
+  const handleVerifyLevel3 = async () => {
+    if (realJsSuite) {
+      setIsRunningSandbox(true);
+      const result = await runJsInSandbox(level3Code, realJsSuite.tests);
+      setIsRunningSandbox(false);
+      setJsSandboxResult(result);
+
+      if (result.errorTitle && !result.testResults) {
+        setLevel3Validation({
+          passed: false,
+          message: `${result.errorTitle}: ${result.errorMessage ?? ''}`,
+          checks: realJsSuite.tests.map((tc) => ({ label: tc.label, ok: false })),
+        });
+        playSound('error');
+        return;
+      }
+
+      const checks = (result.testResults ?? []).map((tr) => ({
+        label: tr.passed
+          ? `${tr.label} ✓ (devolvió ${tr.actualDisplay})`
+          : `${tr.label} — esperado ${tr.expectedDisplay}, obtuvo ${tr.error ? tr.error : tr.actualDisplay}`,
+        ok: tr.passed,
+      }));
+      const passedCount = checks.filter((c) => c.ok).length;
+      const passed = result.ok && checks.length > 0;
+      setLevel3Validation({
+        passed,
+        message: passed
+          ? `¡Todos los casos reales pasaron (${passedCount}/${checks.length}) en ${result.durationMs} ms!`
+          : `Pasaron ${passedCount}/${checks.length} casos de prueba. Revisa los casos borde fallidos.`,
+        checks,
+      });
+
+      if (passed) {
+        setSolvedLevels((prev) => ({ ...prev, 3: true }));
+        onSolveChallengeLevel(activeLesson.id, 3, preferredLanguage);
+        playSound('success');
+      } else {
+        playSound('error');
+      }
+      return;
+    }
+
     const res = lessonContent.challenge.level3.validate(level3Code, preferredLanguage);
     setLevel3Validation(res);
     if (res.passed) {
@@ -2920,25 +2998,35 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 {/* Level 3 */}
                 {challengeLevel === 3 && (
                   <div className="surface-tactile rounded-2xl p-6 space-y-4">
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
                       <p className="text-sm font-medium text-[#0F172A] dark:text-[#F1F5F9]">
-                        {lessonContent.challenge.level3.prompt}
+                        {realJsSuite ? realJsSuite.description : lessonContent.challenge.level3.prompt}
                       </p>
-                      <span className="font-mono text-xs text-[#475569] dark:text-[#94A3B8] shrink-0">
-                        {practicalTemplate
-                          ? 'Plantilla / Texto'
-                          : LANG_OPTIONS.find((l) => l.id === preferredLanguage)?.label}
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {!practicalTemplate && preferredLanguage === 'javascript' && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7] border border-[#A7F3D0] dark:border-[#10B981]/30">
+                            <Cpu className="w-3 h-3" />
+                            {realJsSuite ? 'Tests reales · Web Worker' : 'Sandbox JS real'}
+                          </span>
+                        )}
+                        <span className="font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
+                          {practicalTemplate
+                            ? 'Plantilla / Texto'
+                            : LANG_OPTIONS.find((l) => l.id === preferredLanguage)?.label}
+                        </span>
+                      </div>
                     </div>
 
                     <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
-                      Casos borde recomendados: comprueba cómo reacciona tu solución ante valores límite como <code className="font-mono">0</code>, listas vacías, nulos o texto inesperado.
+                      {realJsSuite
+                        ? `Tu código JavaScript se ejecuta de forma real en un Web Worker aislado contra ${realJsSuite.tests.length} casos de prueba (normales y casos borde).`
+                        : 'Casos borde recomendados: comprueba cómo reacciona tu solución ante valores límite como 0, listas vacías, nulos o texto inesperado.'}
                     </p>
 
                     <textarea
                       value={level3Code}
                       onChange={(e) => setLevel3Code(e.target.value)}
-                      rows={6}
+                      rows={7}
                       spellCheck={false}
                       aria-label="Editor de código del Nivel 3"
                       className="w-full rounded-xl bg-[#0B1120] border border-[#1E293B] p-4 font-mono text-[13px] leading-6 text-[#F1F5F9] focus:outline-none"
@@ -2948,12 +3036,29 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       <div className="flex flex-wrap items-center gap-2.5">
                         <button
                           type="button"
+                          disabled={isRunningSandbox}
                           onClick={handleVerifyLevel3}
-                          className="btn-tactile-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold transition-all"
+                          className="btn-tactile-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold transition-all disabled:opacity-60"
                         >
                           <Code2 className="w-4 h-4" />
-                          Comprobar Nivel 3
+                          {isRunningSandbox
+                            ? 'Ejecutando...'
+                            : realJsSuite
+                              ? 'Ejecutar y correr tests'
+                              : 'Comprobar Nivel 3'}
                         </button>
+
+                        {!practicalTemplate && preferredLanguage === 'javascript' && (
+                          <button
+                            type="button"
+                            disabled={isRunningSandbox}
+                            onClick={handleRunJsSandboxFree}
+                            className="btn-tactile-soft inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#7DD3FC] dark:border-[#38BDF8]/40 bg-[#F0F9FF] dark:bg-[#10233E] text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] disabled:opacity-60"
+                          >
+                            <Play className="w-3.5 h-3.5" />
+                            Probar consola JS
+                          </button>
+                        )}
 
                         {visibleHints < lessonContent.challenge.level3.hints.length && (
                           <button
@@ -2974,15 +3079,54 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                         type="button"
                         onClick={() => {
                           setLevel3Code(
-                            lessonContent.challenge.level3.starterByLang[preferredLanguage]
+                            realJsSuite?.starterCode ??
+                              lessonContent.challenge.level3.starterByLang[preferredLanguage]
                           );
                           setLevel3Validation(null);
+                          setJsSandboxResult(null);
                         }}
                         className="text-xs text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                       >
                         Reiniciar plantilla
                       </button>
                     </div>
+
+                    {jsSandboxResult && (jsSandboxResult.logs.length > 0 || jsSandboxResult.errorTitle || jsSandboxResult.returnPreview !== undefined) && (
+                      <div className="rounded-xl bg-[#0B1120] border border-[#1E293B] p-4 font-mono text-xs space-y-2">
+                        <div className="flex items-center justify-between text-[#94A3B8]">
+                          <span className="inline-flex items-center gap-1.5 font-bold text-[#38BDF8]">
+                            <Terminal className="w-3.5 h-3.5" />
+                            Consola Sandbox JS
+                          </span>
+                          <span className="tabular-nums">{jsSandboxResult.durationMs} ms</span>
+                        </div>
+                        {jsSandboxResult.logs.map((line, i) => (
+                          <div key={i} className="text-[#E2E8F0]">
+                            &gt; {line}
+                          </div>
+                        ))}
+                        {jsSandboxResult.returnPreview !== undefined && (
+                          <div className="text-[#6EE7B7]">
+                            ← return {jsSandboxResult.returnPreview}
+                          </div>
+                        )}
+                        {jsSandboxResult.errorTitle && (
+                          <div className="rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-3 space-y-1">
+                            <div className="font-bold text-[#FDA4AF]">
+                              {jsSandboxResult.errorTitle}
+                            </div>
+                            {jsSandboxResult.errorMessage && (
+                              <div className="text-[#FECDD3]">{jsSandboxResult.errorMessage}</div>
+                            )}
+                            {jsSandboxResult.errorHint && (
+                              <div className="font-sans text-[11px] text-[#E2E8F0]">
+                                💡 {jsSandboxResult.errorHint}
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     {visibleHints > 0 && (
                       <div className="space-y-2">
@@ -3037,6 +3181,11 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       </div>
                     )}
                   </div>
+                )}
+
+                {/* Optional Parsons Problem (reordering logic/steps to build mental models) */}
+                {parsonsProblem && (
+                  <ParsonsProblemCard problem={parsonsProblem} playSound={playSound} />
                 )}
 
                 {/* Optional "Dato pro" expandable block */}

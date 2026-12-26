@@ -24,6 +24,8 @@ import {
   CodeLanguage,
   KoraBaseDbState,
   NavSection,
+  RepasoSrsRow,
+  RetoResueltoRow,
   UiPreferences,
 } from './types/atlas';
 import {
@@ -56,6 +58,9 @@ import type { LucideProps } from 'lucide-react';
 
 const SIDEBAR_PREF_KEY = 'korabase_sidebar_expanded';
 const COMPLETED_LESSONS_STORAGE_KEY = 'korabase_completed_lessons_v1';
+const TRIED_LABS_STORAGE_KEY = 'korabase_tried_labs_v1';
+const SOLVED_CHALLENGES_STORAGE_KEY = 'korabase_solved_challenges_v1';
+const SRS_REVIEWS_STORAGE_KEY = 'korabase_srs_reviews_v1';
 
 function loadLocalCompletedLessons(): Set<string> {
   try {
@@ -69,6 +74,44 @@ function loadLocalCompletedLessons(): Set<string> {
     // ignore malformed localStorage state
   }
   return new Set();
+}
+
+function loadLocalTriedLabs(): Set<LabId> {
+  try {
+    const raw = localStorage.getItem(TRIED_LABS_STORAGE_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return new Set(parsed.filter((item): item is LabId => typeof item === 'string'));
+    }
+  } catch {
+    // ignore malformed localStorage state
+  }
+  return new Set();
+}
+
+function loadLocalSolvedChallenges(): RetoResueltoRow[] {
+  try {
+    const raw = localStorage.getItem(SOLVED_CHALLENGES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed as RetoResueltoRow[];
+  } catch {
+    // ignore malformed localStorage state
+  }
+  return [];
+}
+
+function loadLocalSrsReviews(): RepasoSrsRow[] {
+  try {
+    const raw = localStorage.getItem(SRS_REVIEWS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed as RepasoSrsRow[];
+  } catch {
+    // ignore malformed localStorage state
+  }
+  return [];
 }
 
 export default function App() {
@@ -154,7 +197,15 @@ export default function App() {
   const [freeCompletedIds, setFreeCompletedIds] = useState<Set<string>>(() =>
     loadLocalCompletedLessons()
   );
-  const [freeTriedLabs, setFreeTriedLabs] = useState<Set<LabId>>(new Set());
+  const [freeTriedLabs, setFreeTriedLabs] = useState<Set<LabId>>(() =>
+    loadLocalTriedLabs()
+  );
+  const [freeSolvedChallenges, setFreeSolvedChallenges] = useState<RetoResueltoRow[]>(() =>
+    loadLocalSolvedChallenges()
+  );
+  const [, setFreeSrsReviews] = useState<RepasoSrsRow[]>(() =>
+    loadLocalSrsReviews()
+  );
 
   // Modals & Popovers
   const [isDbModalOpen, setIsDbModalOpen] = useState(false);
@@ -414,8 +465,24 @@ export default function App() {
     level: 1 | 2 | 3,
     lang: CodeLanguage
   ) => {
-    if (!dbState) return;
     const now = new Date().toISOString();
+    setFreeSolvedChallenges((prev) => {
+      const others = prev.filter(
+        (r) => !(r.reto_id === moduleId && r.nivel === level)
+      );
+      const next: RetoResueltoRow[] = [
+        ...others,
+        { reto_id: moduleId, nivel: level, lenguaje: lang, resuelto_en: now },
+      ];
+      try {
+        localStorage.setItem(SOLVED_CHALLENGES_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota errors
+      }
+      return next;
+    });
+
+    if (!dbState) return;
     commitDbUpdate((prev) => {
       const others = prev.retos_resueltos.filter(
         (r) => !(r.reto_id === moduleId && r.nivel === level)
@@ -434,9 +501,30 @@ export default function App() {
     cardId: string,
     rating: 'again' | 'good' | 'easy'
   ) => {
-    if (!dbState) return;
     const days = rating === 'again' ? 1 : rating === 'good' ? 4 : 9;
     const nextDate = new Date(Date.now() + days * 86400000).toISOString();
+    setFreeSrsReviews((prev) => {
+      const existing = prev.find((r) => r.tarjeta_id === cardId);
+      const others = prev.filter((r) => r.tarjeta_id !== cardId);
+      const next: RepasoSrsRow[] = [
+        ...others,
+        {
+          tarjeta_id: cardId,
+          facilidad: rating === 'easy' ? 2.7 : rating === 'good' ? 2.5 : 2.1,
+          intervalo_dias: days,
+          proximo_repaso: nextDate,
+          repeticiones: (existing?.repeticiones ?? 0) + 1,
+        },
+      ];
+      try {
+        localStorage.setItem(SRS_REVIEWS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota errors
+      }
+      return next;
+    });
+
+    if (!dbState) return;
     commitDbUpdate((prev) => {
       const existing = prev.repasos_srs.find((r) => r.tarjeta_id === cardId);
       const others = prev.repasos_srs.filter((r) => r.tarjeta_id !== cardId);
@@ -498,6 +586,11 @@ export default function App() {
         if (prev.has(labId)) return prev;
         const next = new Set(prev);
         next.add(labId);
+        try {
+          localStorage.setItem(TRIED_LABS_STORAGE_KEY, JSON.stringify(Array.from(next)));
+        } catch {
+          // ignore storage quota errors
+        }
         return next;
       });
 
@@ -1256,6 +1349,7 @@ export default function App() {
                   activeTab={practiceTab}
                   onTabChange={setPracticeTab}
                   dbState={dbState}
+                  solvedChallenges={dbState ? dbState.retos_resueltos : freeSolvedChallenges}
                   onOpenModuleChallenge={(modId) => handleOpenModule(modId, undefined, 4)}
                   onRecordSrsReview={handleRecordSrsReview}
                   onOpenSimulators={() => handleNavigate('simuladores')}

@@ -8,7 +8,7 @@ import {
 } from '../lib/icons';
 import { ALL_MODULES, CURRICULUM_STAGES } from '../data/curriculum';
 import { SRS_CARDS } from '../data/atlasData';
-import { KoraBaseDbState } from '../types/atlas';
+import { KoraBaseDbState, RetoResueltoRow } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { LAB_CATALOG } from './labs/labTypes';
 import { useI18n } from '../lib/i18n';
@@ -19,6 +19,7 @@ interface PracticeViewProps {
   activeTab: PracticeTab;
   onTabChange: (tab: PracticeTab) => void;
   dbState: KoraBaseDbState | null;
+  solvedChallenges?: RetoResueltoRow[];
   onOpenModuleChallenge: (moduleId: string) => void;
   onRecordSrsReview: (cardId: string, rating: 'again' | 'good' | 'easy') => void;
   onOpenSimulators: () => void;
@@ -30,6 +31,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   activeTab,
   onTabChange,
   dbState,
+  solvedChallenges,
   onOpenModuleChallenge,
   onRecordSrsReview,
   onOpenSimulators,
@@ -57,22 +59,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setSrsIdx((i) => (i + 1) % SRS_CARDS.length);
   };
 
-  // Compute solved micro-levels per module
+  // Compute solved micro-levels per module (works in both Modo Libre and .db mode)
   const solvedByModule = useMemo(() => {
     const counts = new Map<string, number>();
-    if (!dbState) return counts;
+    const rows = solvedChallenges ?? dbState?.retos_resueltos ?? [];
+    if (rows.length === 0) return counts;
     for (const mod of ALL_MODULES) {
       const lessonIds = new Set(mod.lessons.map((l) => l.id));
-      const matched = dbState.retos_resueltos.filter(
+      const matched = rows.filter(
         (r) => r.reto_id === mod.id || lessonIds.has(r.reto_id)
       );
       if (matched.length > 0) {
-        const maxPerLesson = Math.min(3, matched.length);
-        counts.set(mod.id, maxPerLesson);
+        const distinctLevels = new Set(matched.map((r) => r.nivel)).size;
+        counts.set(mod.id, Math.min(3, distinctLevels));
       }
     }
     return counts;
-  }, [dbState]);
+  }, [dbState, solvedChallenges]);
 
   const visibleStages = useMemo(() => {
     if (stageFilter === 'all') return CURRICULUM_STAGES;

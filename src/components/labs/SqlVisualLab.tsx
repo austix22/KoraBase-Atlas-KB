@@ -1220,7 +1220,7 @@ export const SqlVisualLab: React.FC<SqlVisualLabProps> = ({
                   Ejecutar consulta
                 </button>
 
-                {!execution.ok && (
+                {'error' in execution && (
                   <div className="flex-1 min-w-[240px] rounded-xl border border-[#FECDD3] dark:border-[#E11D48]/40 bg-[#FFF1F2] dark:bg-[#E11D48]/15 px-3.5 py-2 text-xs font-bold text-[#BE123C] dark:text-[#FDA4AF]">
                     {execution.error}
                   </div>

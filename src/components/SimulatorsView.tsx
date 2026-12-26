@@ -13,6 +13,7 @@ import {
   Globe,
   Layers,
   MessageSquare,
+  Server,
   ShieldCheck,
   Terminal,
 } from '../lib/icons';
@@ -30,6 +31,7 @@ import { WorkplaceScenariosLab } from './labs/WorkplaceScenariosLab';
 import { MemoryXrayLab } from './labs/MemoryXrayLab';
 import { GitGraphLab } from './labs/GitGraphLab';
 import { NetAppSecLab } from './labs/NetAppSecLab';
+import { ProductionOpsBizLab } from './labs/ProductionOpsBizLab';
 
 interface SimulatorsViewProps {
   dbState: KoraBaseDbState | null;
@@ -54,6 +56,7 @@ const LAB_ICONS: Record<LabId, React.ComponentType<{ className?: string }>> = {
   rayosx: Layers,
   gitgraph: GitBranch,
   netsec: ShieldCheck,
+  prodops: Server,
 };
 
 const LAB_ACCENT_STYLES: Record<
@@ -118,6 +121,11 @@ const LAB_ACCENT_STYLES: Record<
       'bg-[#DBEAFE] dark:bg-[#2563EB]/15 border-[#93C5FD] dark:border-[#3B82F6]/35 text-[#1D4ED8] dark:text-[#60A5FA]',
     stageText: 'text-[#1D4ED8] dark:text-[#60A5FA]',
   },
+  prodops: {
+    iconTile:
+      'bg-[#CCFBF1] dark:bg-[#0D9488]/15 border-[#5EEAD4] dark:border-[#14B8A6]/35 text-[#0F766E] dark:text-[#2DD4BF]',
+    stageText: 'text-[#0F766E] dark:text-[#2DD4BF]',
+  },
 };
 
 const DIFFICULTY_STYLES: Record<LabDifficulty, string> = {
@@ -140,7 +148,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
   playSound,
 }) => {
   const [selectedLabId, setSelectedLabId] = useState<LabId | null>(initialLabId ?? null);
-  const [stageFilter, setStageFilter] = useState<'all' | 1 | 2 | 3 | 4 | 6>('all');
+  const [stageFilter, setStageFilter] = useState<'all' | 1 | 2 | 3 | 4 | 5 | 6>('all');
 
   useEffect(() => {
     if (initialLabId) {
@@ -208,6 +216,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
                 { id: 2, label: 'Etapa 2 · Código y Git' },
                 { id: 3, label: 'Etapa 3 · Web y APIs' },
                 { id: 4, label: 'Etapa 4 · Infraestructura' },
+                { id: 5, label: 'Etapa 5 · Producción y Empresa' },
                 { id: 6, label: 'Etapa 6 · Equipo y Trabajo' },
               ] as const
             ).map((opt) => (
@@ -490,6 +499,13 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
               )}
               {selectedLabId === 'netsec' && (
                 <NetAppSecLab
+                  playSound={playSound}
+                  onOpenModule={onOpenModule}
+                  onMarkTried={onMarkLabTried}
+                />
+              )}
+              {selectedLabId === 'prodops' && (
+                <ProductionOpsBizLab
                   playSound={playSound}
                   onOpenModule={onOpenModule}
                   onMarkTried={onMarkLabTried}

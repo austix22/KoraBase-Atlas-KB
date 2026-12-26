@@ -7,6 +7,7 @@ import { SqlVisualLab } from './labs/SqlVisualLab';
 import { GitGraphLab } from './labs/GitGraphLab';
 import { HttpInspectorLab } from './labs/HttpInspectorLab';
 import { NetAppSecLab } from './labs/NetAppSecLab';
+import { ProductionOpsBizLab } from './labs/ProductionOpsBizLab';
 
 interface EmbeddedLessonSimulatorProps {
   spec: EmbeddedSimulatorSpec;
@@ -82,6 +83,19 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         playSound={playSound}
         onMarkTried={onMarkLabTried}
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('netsec') : undefined}
+      />
+    );
+  }
+
+  if (spec.id === 'prodops' || spec.id === 'production-ops-biz') {
+    return (
+      <ProductionOpsBizLab
+        embedded
+        initialPreset={spec.preset}
+        caption={spec.caption}
+        playSound={playSound}
+        onMarkTried={onMarkLabTried}
+        onOpenFullSimulator={onOpenLab ? () => onOpenLab('prodops') : undefined}
       />
     );
   }

@@ -31,6 +31,12 @@ export interface StructuredLessonSpec {
   controlDefault: number;
   controlUnit: string;
   threshold: number;
+  /**
+   * 'atMost' (default): ok when val <= threshold (e.g. latency, errors, risk).
+   * 'atLeast': ok when val >= threshold (e.g. test coverage, checklist items, quality score).
+   * If omitted and threshold === controlMax, automatically infers 'atLeast' to prevent inverted logic.
+   */
+  thresholdDirection?: 'atMost' | 'atLeast';
   toggleLabel?: string;
   toggleDefault?: boolean;
   pseudoActionOk: string;
@@ -73,10 +79,22 @@ export interface StructuredLessonSpec {
   officialSources?: OfficialSourceLink[];
 }
 
+function deterministicHash(str: string): number {
+  let h = 0;
+  for (let i = 0; i < str.length; i += 1) {
+    h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  }
+  return h;
+}
+
 export function buildLessonUnit(spec: StructuredLessonSpec): LessonUnit {
   const ctrlKey = spec.controlKey || 'valor';
   const varName = spec.pseudoVarName || ctrlKey;
   const hasToggle = Boolean(spec.toggleLabel);
+  const direction: 'atMost' | 'atLeast' =
+    spec.thresholdDirection ?? (spec.threshold >= spec.controlMax ? 'atLeast' : 'atMost');
+  const comparator = direction === 'atLeast' ? '>=' : '<=';
+  const thresholdConstName = direction === 'atLeast' ? 'UMBRAL_MINIMO' : 'UMBRAL_SEGURO';
 
   const controls: LessonContent['pseudocode']['controls'] = [
     {
@@ -119,18 +137,20 @@ export function buildLessonUnit(spec: StructuredLessonSpec): LessonUnit {
       evaluate: (values) => {
         const val = Number(values[ctrlKey] ?? spec.controlDefault);
         const flag = hasToggle ? Boolean(values.modoSeguro ?? spec.toggleDefault ?? true) : true;
-        const ok = val <= spec.threshold && flag;
+        const meetsThreshold =
+          direction === 'atLeast' ? val >= spec.threshold : val <= spec.threshold;
+        const ok = meetsThreshold && flag;
         const estado = ok ? spec.pseudoActionOk : spec.pseudoActionWarn;
 
         return {
           lines: [
             { num: 1, text: `DEFINIR ${varName} = ${val}${spec.controlUnit ? ` // ${spec.controlUnit}` : ''}`, active: true },
-            { num: 2, text: `UMBRAL_SEGURO = ${spec.threshold}`, active: true },
+            { num: 2, text: `${thresholdConstName} = ${spec.threshold}`, active: true },
             {
               num: 3,
               text: hasToggle
-                ? `SI ${varName} <= UMBRAL_SEGURO Y politicaActiva ENTONCES`
-                : `SI ${varName} <= UMBRAL_SEGURO ENTONCES`,
+                ? `SI ${varName} ${comparator} ${thresholdConstName} Y politicaActiva ENTONCES`
+                : `SI ${varName} ${comparator} ${thresholdConstName} ENTONCES`,
               active: true,
             },
             { num: 4, text: `    estado = "${spec.pseudoActionOk}"`, active: ok },
@@ -145,7 +165,7 @@ export function buildLessonUnit(spec: StructuredLessonSpec): LessonUnit {
               value: `${val}${spec.controlUnit ? ` ${spec.controlUnit}` : ''}`,
             },
             {
-              name: 'UMBRAL_SEGURO',
+              name: thresholdConstName,
               type: 'Constante',
               value: `${spec.threshold}${spec.controlUnit ? ` ${spec.controlUnit}` : ''}`,
             },
@@ -167,8 +187,8 @@ export function buildLessonUnit(spec: StructuredLessonSpec): LessonUnit {
           ],
           output: `Resultado: ${estado} (${val}${spec.controlUnit ? ` ${spec.controlUnit}` : ''})`,
           branchSummary: ok
-            ? `Dentro del rango saludable (${val} <= ${spec.threshold}): ${spec.pseudoActionOk}.`
-            : `Fuera de umbral o política desactivada: ${spec.pseudoActionWarn}.`,
+            ? `Cumple el criterio (${val} ${comparator} ${spec.threshold}): ${spec.pseudoActionOk}.`
+            : `No cumple el umbral (${val} ${comparator} ${spec.threshold}) o política desactivada: ${spec.pseudoActionWarn}.`,
         };
       },
     },
@@ -178,7 +198,7 @@ export function buildLessonUnit(spec: StructuredLessonSpec): LessonUnit {
         : 'Compara la misma regla escrita en pseudocódigo en español frente a su implementación real en Python, JavaScript, Java y C#.',
       pseudocodeLines: [
         `DEFINIR ${varName} = ${spec.controlDefault}`,
-        `SI ${varName} <= ${spec.threshold} ENTONCES`,
+        `SI ${varName} ${comparator} ${spec.threshold} ENTONCES`,
         `    DEVOLVER "${spec.pseudoActionOk}"`,
         `SINO`,
         `    DEVOLVER "${spec.pseudoActionWarn}"`,
@@ -222,21 +242,36 @@ export function buildLessonUnit(spec: StructuredLessonSpec): LessonUnit {
         prompt: spec.level2Prompt,
         lines: spec.level2Lines,
         bugLine: spec.level2BugLine,
-        fixOptions: [
-          {
-            id: 'correct',
-            label: spec.level2CorrectLabel,
-            isCorrect: true,
-            feedback: spec.level2SuccessFeedback,
-          },
-          {
-            id: 'wrong',
-            label: spec.level2WrongLabel,
-            isCorrect: false,
-            feedback:
-              'Ese cambio no ataca la causa raíz del bug. Revisa la línea marcada con lupa.',
-          },
-        ],
+        fixOptions: (() => {
+          const baseOptions = [
+            {
+              id: 'correct',
+              label: spec.level2CorrectLabel,
+              isCorrect: true,
+              feedback: spec.level2SuccessFeedback,
+            },
+            {
+              id: 'wrong',
+              label: spec.level2WrongLabel,
+              isCorrect: false,
+              feedback:
+                'Ese cambio no ataca la causa raíz del bug. Revisa la línea marcada con lupa.',
+            },
+            {
+              id: 'ignore',
+              label: 'Omitir esta validación y dejar que el error aparezca solo en producción',
+              isCorrect: false,
+              feedback:
+                'Ignorar el fallo solo posterga el incidente y multiplica el costo de corregirlo después.',
+            },
+          ];
+          const shift = deterministicHash(spec.id) % baseOptions.length;
+          return [
+            baseOptions[shift % 3],
+            baseOptions[(shift + 1) % 3],
+            baseOptions[(shift + 2) % 3],
+          ];
+        })(),
       },
       level3: {
         prompt: spec.level3Prompt,

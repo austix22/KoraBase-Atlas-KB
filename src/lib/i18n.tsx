@@ -19,26 +19,16 @@ export const LOCALE_OPTIONS: Array<{
 const SUPPORTED_LOCALES: AppLocale[] = ['en', 'es', 'pt', 'fr', 'ja'];
 
 export function detectInitialLocale(): AppLocale {
-  if (typeof window === 'undefined') return 'en';
+  if (typeof window === 'undefined') return 'es';
   try {
     const saved = localStorage.getItem(LOCALE_STORAGE_KEY) as AppLocale | null;
     if (saved && SUPPORTED_LOCALES.includes(saved)) {
       return saved;
     }
-    const navLangs =
-      navigator.languages && navigator.languages.length > 0
-        ? navigator.languages
-        : [navigator.language || 'en'];
-    for (const raw of navLangs) {
-      const code = String(raw || '').toLowerCase().slice(0, 2) as AppLocale;
-      if (SUPPORTED_LOCALES.includes(code)) {
-        return code;
-      }
-    }
   } catch {
-    // Fallback to English primary default
+    // Fallback to Spanish primary default (matches curriculum content language)
   }
-  return 'en';
+  return 'es';
 }
 
 export interface UiDictionary {

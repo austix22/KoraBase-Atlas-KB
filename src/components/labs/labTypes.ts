@@ -11,7 +11,8 @@ export type LabId =
   | 'laboral'
   | 'rayosx'
   | 'gitgraph'
-  | 'netsec';
+  | 'netsec'
+  | 'prodops';
 
 export type LabDifficulty = 'Inicial' | 'Intermedio' | 'Avanzado';
 
@@ -164,6 +165,19 @@ export const LAB_CATALOG: LabCatalogItem[] = [
     difficulty: 'Intermedio',
     moduleId: 'etapa-4-cloud-seguridad',
     moduleLabel: '4.2–4.4 Redes, Docker y AppSec',
+  },
+  {
+    id: 'prodops',
+    shortLabel: 'Producción y Empresa',
+    title: 'Simulador de Incidentes en Producción, Sprint y Empresa',
+    subtitle: 'Diagnostica caídas reales con logs/métricas On-Call y dirige un sprint de 4 semanas equilibrando presupuesto, alcance, BI y equipo.',
+    simulatesSummary:
+      'Laboratorio dual de Etapa 5: (1) Incidente P1 en producción con logs filtrables, rollback seguro y postmortem sin culpas; (2) Gestión de Sprint B2B con presupuesto, scope creep, deuda técnica, BI y lanzamiento Go/No-Go.',
+    stageNumber: 5,
+    stageLabel: 'Etapa 5 · Calidad, Producción y Empresa',
+    difficulty: 'Intermedio',
+    moduleId: 'etapa-5-gestion-proyectos',
+    moduleLabel: '5.1–5.6 Calidad, Gestión y BI',
   },
   {
     id: 'laboral',
