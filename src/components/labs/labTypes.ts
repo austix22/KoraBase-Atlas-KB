@@ -14,7 +14,8 @@ export type LabId =
   | 'gitgraph'
   | 'netsec'
   | 'netcli'
-  | 'prodops';
+  | 'prodops'
+  | 'bizfin';
 
 export type LabDifficulty = 'Inicial' | 'Intermedio' | 'Avanzado';
 
@@ -206,6 +207,19 @@ export const LAB_CATALOG: LabCatalogItem[] = [
     difficulty: 'Intermedio',
     moduleId: 'etapa-5-gestion-proyectos',
     moduleLabel: '5.1–5.6 Calidad, Gestión y BI',
+  },
+  {
+    id: 'bizfin',
+    shortLabel: 'Finanzas y Cotizador',
+    title: 'Simulador de Finanzas de Empresa, SaaS (CAC/LTV) y Cotizador de Proyectos',
+    subtitle: 'Calcula en vivo margen bruto, punto de equilibrio, flujo de caja, LTV/CAC, Payback y cotizaciones freelance por hitos 40/30/30.',
+    simulatesSummary:
+      'Laboratorio dual de Administración y Empresa: (1) Unit Economics SaaS/Producto con 6 variables en tiempo real y diagnóstico financiero automático; (2) Cotizador profesional de proyectos con contingencia, impuestos y plan de cobro.',
+    stageNumber: 5,
+    stageLabel: 'Etapa 5 · Administración y Empresa',
+    difficulty: 'Inicial',
+    moduleId: 'etapa-5-administracion-finanzas',
+    moduleLabel: '5.7 Finanzas y 6.5 Cotizaciones',
   },
   {
     id: 'laboral',

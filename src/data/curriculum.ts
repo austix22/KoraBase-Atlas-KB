@@ -41,6 +41,9 @@ import {
   MODULE_4_4_LESSONS,
 } from './stage4Lessons';
 import { MODULE_4_5_LESSONS } from './stage4NetworkLessons';
+import { MODULE_3_5_LESSONS, MODULE_4_6_LESSONS } from './newTechModulesPart1';
+import { MODULE_4_7_LESSONS, MODULE_4_8_LESSONS } from './newTechModulesPart2';
+import { MODULE_5_7_LESSONS, MODULE_6_5_LESSONS } from './newBusinessModules';
 import {
   MODULE_5_1_LESSONS,
   MODULE_5_2_LESSONS,
@@ -323,6 +326,20 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         hasFullInteractiveLesson: true,
         lessons: MODULE_3_4_LESSONS,
       },
+      {
+        id: 'etapa-3-movil-multiplataforma',
+        stageNumber: 3,
+        orderInStage: 5,
+        title: 'Desarrollo Móvil y Multiplataforma',
+        shortDescription:
+          'Módulo guiado de 5 lecciones: Nativo vs Flutter/RN vs PWA, modo offline y red inestable, permisos y Keychain/Keystore, rendimiento 60 FPS y publicación en tiendas.',
+        area: 'Web',
+        durationMin: sumMinutes(MODULE_3_5_LESSONS),
+        levelLabel: 'Intermedio',
+        tags: ['Móvil', 'PWA/App', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_3_5_LESSONS,
+      },
     ],
     openReadings: {
       disclaimer:
@@ -426,6 +443,48 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         tags: ['VLAN/OSPF/GRE', 'IPv6/SDN', '14 lecciones'],
         hasFullInteractiveLesson: true,
         lessons: MODULE_4_5_LESSONS,
+      },
+      {
+        id: 'etapa-4-arquitectura-escala',
+        stageNumber: 4,
+        orderInStage: 6,
+        title: 'Arquitectura a Escala (System Design Real)',
+        shortDescription:
+          'Módulo guiado de 5 lecciones: escalado horizontal y Load Balancers, caché Redis/CDN con TTL, colas y workers con DLQ, Rate Limiting/idempotencia en pagos y Monolito Modular vs Microservicios.',
+        area: 'Infraestructura',
+        durationMin: sumMinutes(MODULE_4_6_LESSONS),
+        levelLabel: 'Avanzado',
+        tags: ['System Design', 'Redis/Colas', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_4_6_LESSONS,
+      },
+      {
+        id: 'etapa-4-devsecops',
+        stageNumber: 4,
+        orderInStage: 7,
+        title: 'Ciberseguridad Práctica y DevSecOps',
+        shortDescription:
+          'Módulo guiado de 5 lecciones: OAuth2/OIDC/Passkeys y cookies HttpOnly, gestión de secretos y supply chain, hardening Linux/Docker, IDOR/SSRF/CSRF y respuesta a incidentes de seguridad.',
+        area: 'Infraestructura',
+        durationMin: sumMinutes(MODULE_4_7_LESSONS),
+        levelLabel: 'Avanzado',
+        tags: ['DevSecOps', 'Auth/IDOR', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_4_7_LESSONS,
+      },
+      {
+        id: 'etapa-4-ia-aplicada',
+        stageNumber: 4,
+        orderInStage: 8,
+        title: 'Ingeniería de IA Aplicada (LLMs, RAG, Agentes y Costos)',
+        shortDescription:
+          'Módulo guiado de 5 lecciones: salidas JSON estructuradas, RAG con búsqueda híbrida y permisos, Function Calling/MCP con límites seguros, defensa contra Prompt Injection y Evals/control de tokens.',
+        area: 'Código',
+        durationMin: sumMinutes(MODULE_4_8_LESSONS),
+        levelLabel: 'Avanzado',
+        tags: ['LLMs/RAG', 'MCP/Evals', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_4_8_LESSONS,
       },
     ],
     openReadings: {
@@ -545,6 +604,20 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         hasFullInteractiveLesson: true,
         lessons: MODULE_5_6_LESSONS,
       },
+      {
+        id: 'etapa-5-administracion-finanzas',
+        stageNumber: 5,
+        orderInStage: 7,
+        title: 'Administración General y Finanzas de Producto / Empresa',
+        shortDescription:
+          'Módulo guiado de 5 lecciones: costos fijos/variables y punto de equilibrio, métricas MRR/Churn/CAC/LTV, presupuestos TI con ROI, estrategia de precios y operación con RACI, SOPs y OKRs.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_5_7_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['Finanzas', 'CAC/LTV/ROI', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_5_7_LESSONS,
+      },
     ],
     openReadings: {
       disclaimer:
@@ -640,6 +713,20 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         hasFullInteractiveLesson: true,
         lessons: MODULE_6_4_LESSONS,
         openReadings: MODULE_6_4_OPEN_READINGS,
+      },
+      {
+        id: 'etapa-6-freelance-liderazgo',
+        stageNumber: 6,
+        orderInStage: 5,
+        title: 'Freelance, Cotizaciones y Liderazgo Técnico (Tech Lead)',
+        shortDescription:
+          'Módulo guiado de 5 lecciones: levantamiento de requerimientos, cotizaciones y cobro por hitos (40/30/30), negociación con clientes exigentes, liderazgo técnico sin cuellos de botella y mentoría/plan de carrera.',
+        area: 'Gestión y Calidad',
+        durationMin: sumMinutes(MODULE_6_5_LESSONS),
+        levelLabel: 'Producción',
+        tags: ['Cotizaciones', 'Tech Lead', '5 lecciones'],
+        hasFullInteractiveLesson: true,
+        lessons: MODULE_6_5_LESSONS,
       },
     ],
     openReadings: {

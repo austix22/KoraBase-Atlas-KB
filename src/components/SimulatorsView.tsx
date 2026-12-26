@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Box,
+  Calculator,
   CheckCircle2,
   Code2,
   Cpu,
@@ -34,6 +35,7 @@ import { GitGraphLab } from './labs/GitGraphLab';
 import { NetAppSecLab } from './labs/NetAppSecLab';
 import { NetTopologyCliLab } from './labs/NetTopologyCliLab';
 import { ProductionOpsBizLab } from './labs/ProductionOpsBizLab';
+import { BusinessFinanceLab } from './labs/BusinessFinanceLab';
 
 interface SimulatorsViewProps {
   dbState: KoraBaseDbState | null;
@@ -61,6 +63,7 @@ const LAB_ICONS: Record<LabId, React.ComponentType<{ className?: string }>> = {
   netsec: ShieldCheck,
   netcli: Globe,
   prodops: Server,
+  bizfin: Calculator,
 };
 
 const LAB_ACCENT_STYLES: Record<
@@ -139,6 +142,11 @@ const LAB_ACCENT_STYLES: Record<
     iconTile:
       'bg-[#CCFBF1] dark:bg-[#0D9488]/15 border-[#5EEAD4] dark:border-[#14B8A6]/35 text-[#0F766E] dark:text-[#2DD4BF]',
     stageText: 'text-[#0F766E] dark:text-[#2DD4BF]',
+  },
+  bizfin: {
+    iconTile:
+      'bg-[#ECFDF5] dark:bg-[#10B981]/15 border-[#6EE7B7] dark:border-[#10B981]/35 text-[#047857] dark:text-[#6EE7B7]',
+    stageText: 'text-[#047857] dark:text-[#6EE7B7]',
   },
 };
 
@@ -534,6 +542,13 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
               )}
               {selectedLabId === 'prodops' && (
                 <ProductionOpsBizLab
+                  playSound={playSound}
+                  onOpenModule={onOpenModule}
+                  onMarkTried={onMarkLabTried}
+                />
+              )}
+              {selectedLabId === 'bizfin' && (
+                <BusinessFinanceLab
                   playSound={playSound}
                   onOpenModule={onOpenModule}
                   onMarkTried={onMarkLabTried}

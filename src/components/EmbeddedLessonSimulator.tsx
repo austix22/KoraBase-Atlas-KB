@@ -9,6 +9,9 @@ import { HttpInspectorLab } from './labs/HttpInspectorLab';
 import { NetAppSecLab } from './labs/NetAppSecLab';
 import { NetTopologyCliLab } from './labs/NetTopologyCliLab';
 import { ProductionOpsBizLab } from './labs/ProductionOpsBizLab';
+import { BusinessFinanceLab } from './labs/BusinessFinanceLab';
+import { DockerVisualLab } from './labs/DockerVisualLab';
+import { WorkplaceScenariosLab } from './labs/WorkplaceScenariosLab';
 
 interface EmbeddedLessonSimulatorProps {
   spec: EmbeddedSimulatorSpec;
@@ -110,6 +113,39 @@ export const EmbeddedLessonSimulator: React.FC<EmbeddedLessonSimulatorProps> = (
         playSound={playSound}
         onMarkTried={onMarkLabTried}
         onOpenFullSimulator={onOpenLab ? () => onOpenLab('prodops') : undefined}
+      />
+    );
+  }
+
+  if (spec.id === 'bizfin' || spec.id === 'business-finance') {
+    return (
+      <BusinessFinanceLab
+        embedded
+        initialPreset={spec.preset}
+        caption={spec.caption}
+        playSound={playSound}
+        onMarkTried={onMarkLabTried}
+        onOpenFullSimulator={onOpenLab ? () => onOpenLab('bizfin') : undefined}
+      />
+    );
+  }
+
+  if (spec.id === 'docker') {
+    return (
+      <DockerVisualLab
+        playSound={playSound}
+        onOpenModule={() => {}}
+        onMarkTried={onMarkLabTried ?? (() => {})}
+      />
+    );
+  }
+
+  if (spec.id === 'laboral') {
+    return (
+      <WorkplaceScenariosLab
+        playSound={playSound}
+        onOpenModule={() => {}}
+        onMarkTried={onMarkLabTried ?? (() => {})}
       />
     );
   }
