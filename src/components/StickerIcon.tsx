@@ -3,59 +3,48 @@ import type { LucideProps } from 'lucide-react';
 
 export interface StickerIconProps {
   icon: React.ComponentType<LucideProps>;
-  /** Main foreground icon stroke color */
+  /** Main accent color for the glossy 3D squircle tile */
   color: string;
-  /** Outer decal sticker border + pure white interior backing (defaults to pure white #FFFFFF) */
+  /** Legacy prop preserved for compatibility */
   stickerColor?: string;
-  /** Thickness of the rounded outer sticker stroke in SVG viewBox units (default 9.2) */
+  /** Legacy prop preserved for compatibility */
   stickerStrokeWidth?: number;
-  /** Foreground icon stroke width (default 2.25) */
+  /** Foreground icon stroke width (default 2.35) */
   strokeWidth?: number;
-  /** Size class applied to both stacked SVG layers (default "w-5 h-5") */
+  /** Size class applied to the icon (default "w-4 h-4") */
   sizeClass?: string;
   /** Extra classes on the wrapper */
   className?: string;
 }
 
 /**
- * True Double-Draw "Sticker / Outer Stroke / Decal" Icon
- * 1. Back layer: solid pure-white vinyl backing (fill + thick rounded outer white stroke + peel drop shadow)
- * 2. Front layer: crisp colored strokes ONLY (fill="none") so interior stays pure white and
- *    no inner geometry (compass needle, house door, book spine, clock hands) is ever obscured.
+ * Duolingo-inspired Glossy 3D Squircle Icon Badge.
+ * Replaces muddy flat stickers with crisp, vibrant colored 3D tiles,
+ * subtle top sheen, solid bottom lip, and clean white vector strokes.
  */
 export const StickerIcon: React.FC<StickerIconProps> = ({
   icon: Icon,
   color,
-  stickerColor = '#FFFFFF',
-  stickerStrokeWidth = 9.2,
-  strokeWidth = 2.25,
-  sizeClass = 'w-5 h-5',
+  strokeWidth = 2.35,
+  sizeClass = 'w-4 h-4',
   className = '',
 }) => {
   return (
     <span
-      className={`icon-sticker sticker-decal-wrap relative inline-flex items-center justify-center shrink-0 select-none ${className}`}
+      className={`kora-icon-3d relative inline-flex items-center justify-center shrink-0 select-none w-8 h-8 rounded-xl transition-transform duration-200 ${className}`}
+      style={{
+        background: `linear-gradient(180deg, ${color} 0%, ${color}E6 100%)`,
+        boxShadow: `inset 0 1.5px 0 rgba(255,255,255,0.42), 0 3px 0 rgba(15, 23, 42, 0.16), 0 6px 12px -6px ${color}88`,
+      }}
     >
-      {/* 1. BACK LAYER: Pure white interior backing + thick smooth rounded outer white border */}
       <Icon
         aria-hidden="true"
-        color={stickerColor}
-        fill={stickerColor}
-        strokeWidth={stickerStrokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={`sticker-icon-svg sticker-decal-back ${sizeClass} pointer-events-none`}
-      />
-
-      {/* 2. FRONT LAYER: Crisp colored vector strokes ONLY (interior stays pure white) */}
-      <Icon
-        aria-hidden="true"
-        color={color}
+        color="#FFFFFF"
         fill="none"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={`sticker-icon-svg sticker-decal-front ${sizeClass} relative z-10 pointer-events-none`}
+        className={`${sizeClass} relative z-10 pointer-events-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]`}
       />
     </span>
   );

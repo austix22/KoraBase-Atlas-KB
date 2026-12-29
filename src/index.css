@@ -420,6 +420,44 @@ select {
   animation: atlasCursorBlink 0.9s step-end infinite;
 }
 
+/* SVGator-inspired self-drawing loop & candy progress gloss animations */
+@keyframes koraSvgDraw {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.kora-svg-draw {
+  stroke-dasharray: 46 134;
+  animation: koraSvgDraw 2.6s linear infinite;
+}
+
+@keyframes koraShimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.kora-xp-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  animation: koraShimmer 2.4s ease-in-out infinite;
+}
+
+/* Hover bounce on Duolingo-style 3D squircle icons */
+button:hover .kora-icon-3d,
+a:hover .kora-icon-3d {
+  transform: translate3d(0, -1.5px, 0) scale(1.06);
+}
+
 /* Crisp Matte Sky-Blue Selection Container / Active Pill (zero translucent lilac) */
 .cos-soft-container,
 .atlas-pastel-active {
@@ -602,17 +640,17 @@ button:has(> .atlas-pastel-active) {
 }
 
 /* ============================================================================
-   MATTE SOFT-PLASTIC TACTILE SURFACES (.surface-tactile, .atlas-card, .atlas-card-lilac)
-   - Fine top rim light (inset 0 1px 0) + subtle soft bottom lift off canvas
+   DUOLINGO-GRADE TACTILE 3D CARDS & SURFACES (.surface-tactile, .atlas-card, .atlas-card-lilac)
+   - Crisp 2px borders + solid 4px tactile 3D bottom ledge + soft floating ambient shadow
    ============================================================================ */
 .surface-tactile,
 .atlas-card {
   background: #FFFFFF;
-  border: 1px solid rgba(203, 219, 240, 0.85);
+  border: 2px solid #D5E4F4;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 2px 0 rgba(148, 163, 184, 0.16),
-    0 10px 24px -12px rgba(15, 23, 42, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 0 #C4D9EE,
+    0 12px 26px -14px rgba(15, 23, 42, 0.14);
   transition:
     transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 210ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -628,21 +666,22 @@ button.atlas-card:hover,
 button.atlas-card:focus-visible,
 a.atlas-card:hover,
 a.atlas-card:focus-visible {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFF 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  border-color: #7DD3FC;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 2px 0 rgba(14, 165, 233, 0.18),
-    0 12px 26px -12px rgba(14, 165, 233, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 5px 0 #7DD3FC,
+    0 16px 30px -12px rgba(14, 165, 233, 0.22);
 }
 
 .dark .surface-tactile,
 .dark .atlas-card {
   background: #111A2E;
-  border: 1px solid rgba(38, 55, 90, 0.88);
+  border: 2px solid #243559;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 2px 0 rgba(2, 6, 20, 0.52),
-    0 12px 26px -12px rgba(2, 6, 20, 0.62);
+    0 4px 0 #070C18,
+    0 14px 28px -12px rgba(2, 6, 20, 0.65);
 }
 
 .dark button.surface-tactile:hover,
@@ -653,30 +692,31 @@ a.atlas-card:focus-visible {
 .dark button.atlas-card:focus-visible,
 .dark a.atlas-card:hover,
 .dark a.atlas-card:focus-visible {
-  background: linear-gradient(180deg, #142038 0%, #111A2E 100%);
+  background: linear-gradient(180deg, #16233E 0%, #111A2E 100%);
+  border-color: #38BDF8;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.11),
-    0 2px 0 rgba(2, 6, 20, 0.65),
-    0 14px 28px -12px rgba(56, 189, 248, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 5px 0 #091529,
+    0 16px 32px -12px rgba(56, 189, 248, 0.26);
 }
 
 /* Featured Tactile Card (Hero, SRS & Callouts) */
 .atlas-card-lilac {
   background: #FFFFFF;
-  border: 1px solid rgba(191, 217, 246, 0.92);
+  border: 2px solid #C2DCF5;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.88),
-    0 2px 0 rgba(14, 165, 233, 0.16),
-    0 12px 28px -14px rgba(14, 165, 233, 0.16);
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 5px 0 #B3D3F2,
+    0 16px 32px -14px rgba(14, 165, 233, 0.18);
 }
 
 .dark .atlas-card-lilac {
   background: #111A2E;
-  border: 1px solid rgba(46, 66, 107, 0.92);
+  border: 2px solid #2A406B;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 2px 0 rgba(2, 6, 20, 0.58),
-    0 14px 30px -14px rgba(2, 6, 20, 0.66);
+    0 5px 0 #060B16,
+    0 16px 34px -14px rgba(2, 6, 20, 0.72);
 }
 
 /* Subtle Sky-Blue scrollbars */

@@ -12,6 +12,7 @@ import {
   Search,
   Terminal,
 } from '../lib/icons';
+import { KoraMascot } from './KoraMascot';
 
 interface CodeTokenLine {
   text: string;
@@ -198,51 +199,92 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
       />
 
       <div className="relative z-10 px-5 sm:px-8 lg:px-10 pt-8 sm:pt-10 pb-8 sm:pb-10">
-        {/* Centered Headline + Clear Primary CTA */}
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 dark:bg-[#152544] border border-[#BAE6FD] dark:border-[#2B4C80] text-xs font-bold text-[#0369A1] dark:text-[#7DD3FC] shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#0EA5E9] animate-pulse" />
-            KoraBase Atlas · Academia Interactiva Gratuita
-          </div>
+        {/* Playful Duolingo-Grade Hero Row: Kora Animated Mascot + Kinetic Headline + Self-Drawing Loop */}
+        <div className="max-w-4xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
+          <div className="flex-1 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#152544] border-2 border-[#BAE6FD] dark:border-[#2B4C80] text-xs font-extrabold text-[#0369A1] dark:text-[#7DD3FC] shadow-[0_3px_0_#BAE6FD] dark:shadow-[0_3px_0_#0A1529]">
+              {/* Self-drawing SVG infinity micro-animation (SVGator style) */}
+              <svg width="26" height="14" viewBox="0 0 56 26" fill="none" aria-hidden="true">
+                <path
+                  d="M15 21 C7 21 4 15 4 13 C4 11 7 5 15 5 C24 5 32 21 41 21 C49 21 52 15 52 13 C52 11 49 5 41 5 C32 5 24 21 15 21 Z"
+                  stroke="#CBD5E1"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M15 21 C7 21 4 15 4 13 C4 11 7 5 15 5 C24 5 32 21 41 21 C49 21 52 15 52 13 C52 11 49 5 41 5 C32 5 24 21 15 21 Z"
+                  stroke="url(#koraInfGrad)"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  className="kora-svg-draw"
+                />
+                <defs>
+                  <linearGradient id="koraInfGrad" x1="0" y1="0" x2="56" y2="26" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#0EA5E9" />
+                    <stop offset="50%" stopColor="#6366F1" />
+                    <stop offset="100%" stopColor="#F59E0B" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span>KoraBase Atlas · Aprende jugando y programando</span>
+            </div>
 
-          <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#0F172A] dark:text-white">
-            Aprende a programar,{' '}
-            <span className="text-[#0EA5E9] dark:text-[#38BDF8]">practica real</span> y llega a producción.
-          </h1>
+            <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#0F172A] dark:text-white">
+              Aprende a programar,{' '}
+              <span className="text-[#0EA5E9] dark:text-[#38BDF8]">practica real</span> y llega a producción.
+            </h1>
 
-          <p className="mt-3.5 text-base sm:text-lg text-[#334155] dark:text-[#CBD5E1] max-w-2xl mx-auto leading-relaxed">
-            Ejecuta código real en Python, SQL y JavaScript directo en tu navegador, entrena en 15 simuladores y construye criterio profesional paso a paso.
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
-            <button
-              type="button"
-              onClick={onStartOrContinue}
-              className="btn-tactile-primary group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-extrabold text-base transition-all cursor-pointer"
-            >
-              <span>
-                {hasProgress && resumeLabel
-                  ? `Continuar: ${resumeLabel}`
-                  : 'Empezar Lección 1.1 gratis'}
-              </span>
-              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenRoute}
-              className="btn-tactile-soft inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white dark:bg-[#16233D] hover:bg-[#F0F9FF] dark:hover:bg-[#1C2E50] text-[#0F172A] dark:text-[#E0F2FE] font-bold text-sm sm:text-base border border-[#CBD5E1] dark:border-[#2B4370] hover:border-[#0EA5E9] transition-all cursor-pointer"
-            >
-              <Compass className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
-              Ver toda la ruta (6 etapas)
-            </button>
-          </div>
-
-          {hasProgress && (
-            <p className="mt-3 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
-              Tu progreso: {completedCount} de {totalLessons} lecciones completadas
+            <p className="mt-3.5 text-base sm:text-lg text-[#334155] dark:text-[#CBD5E1] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Ejecuta Python, SQL y JavaScript reales en tu navegador, entrena en 15 simuladores y sube de nivel con retos interactivos paso a paso.
             </p>
-          )}
+
+            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+              <button
+                type="button"
+                onClick={onStartOrContinue}
+                className="btn-tactile-primary group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-extrabold text-base transition-all cursor-pointer"
+              >
+                <span>
+                  {hasProgress && resumeLabel
+                    ? `Continuar: ${resumeLabel}`
+                    : 'Empezar Lección 1.1 gratis'}
+                </span>
+                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenRoute}
+                className="btn-tactile-soft inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white dark:bg-[#16233D] hover:bg-[#F0F9FF] dark:hover:bg-[#1C2E50] text-[#0F172A] dark:text-[#E0F2FE] font-extrabold text-sm sm:text-base border-2 border-[#C7DCF2] dark:border-[#2B4370] hover:border-[#0EA5E9] transition-all cursor-pointer"
+              >
+                <Compass className="w-4 h-4 text-[#6366F1] dark:text-[#A5B4FC]" />
+                Ver toda la ruta (6 etapas)
+              </button>
+            </div>
+
+            {hasProgress && (
+              <div className="mt-3.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF3C7] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#F59E0B]/35 text-xs font-extrabold text-[#B45309] dark:text-[#FDE68A]">
+                <span>⚡ {completedCount * 50} XP ganados</span>
+                <span>·</span>
+                <span>{completedCount}/{totalLessons} lecciones completadas</span>
+              </div>
+            )}
+          </div>
+
+          {/* Animated Floating Mascot Companion + Speech Bubble */}
+          <div className="flex flex-col items-center shrink-0">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.35 }}
+              className="relative"
+            >
+              <div className="mb-1 px-3.5 py-1.5 rounded-2xl bg-white dark:bg-[#16233D] border-2 border-[#BAE6FD] dark:border-[#2B4C80] shadow-[0_3px_0_#BAE6FD] dark:shadow-[0_3px_0_#0A1529] text-xs font-extrabold text-[#0369A1] dark:text-[#E0F2FE] text-center whitespace-nowrap">
+                {hasProgress ? '¡Sigamos subiendo de nivel! 🚀' : '¡Hola! Soy Kora, tu guía dev ✨'}
+              </div>
+              <KoraMascot mood={hasProgress ? 'excited' : 'happy'} size="lg" />
+            </motion.div>
+          </div>
         </div>
 
         {/* Authentic IDE Window Frame (Titlebar + Activity Bar + Folder Tree + Tabs + Breadcrumbs + Gutter + Terminal) */}

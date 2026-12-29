@@ -166,28 +166,28 @@ export default function App() {
       label: t.navRoute,
       subtitle: t.navRouteSub,
       icon: Compass,
-      color: '#2563EB',
+      color: '#6366F1',
     },
     {
       id: 'simuladores',
       label: t.navSimulators,
       subtitle: t.navSimulatorsSub,
       icon: FlaskConical,
-      color: '#0284C7',
+      color: '#F59E0B',
     },
     {
       id: 'practicar',
       label: t.navPractice,
       subtitle: t.navPracticeSub,
       icon: Terminal,
-      color: '#0D9488',
+      color: '#8B5CF6',
     },
     {
       id: 'atlas',
       label: t.navAtlas,
       subtitle: t.navAtlasSub,
       icon: BookOpen,
-      color: '#EA7A2E',
+      color: '#F43F5E',
     },
   ];
 

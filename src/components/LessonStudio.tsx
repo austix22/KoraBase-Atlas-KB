@@ -68,6 +68,8 @@ import { resolveSimpleGlossaryForLesson } from '../data/simpleGlossary';
 import { SimpleGlossaryBlock } from './SimpleGlossaryBlock';
 import { getLessonDeepGuide } from '../data/lessonDeepGuides';
 import { LessonDeepGuideCard } from './LessonDeepGuideCard';
+import { KoraMascot, KoraMood } from './KoraMascot';
+import { ConfettiBurst } from './ConfettiBurst';
 
 interface LessonStudioProps {
   module: CurriculumModule;
@@ -145,6 +147,13 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   const [step, setStep] = useState<number>(Math.min(4, Math.max(1, initialStep)));
   const [mobileIndexOpen, setMobileIndexOpen] = useState(false);
   const [studioTab, setStudioTab] = useState<'lecciones' | 'programa'>('lecciones');
+  const [celebration, setCelebration] = useState<{ key: number; label: string }>({
+    key: 0,
+    label: '',
+  });
+  const triggerCelebration = (label: string) => {
+    setCelebration((prev) => ({ key: prev.key + 1, label }));
+  };
   const courseBlueprint = useMemo(() => getCourseBlueprint(module.id), [module.id]);
 
   // PRIMM + Cognitive Load resolved blocks (100% offline, works on every lesson)
@@ -2067,6 +2076,66 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
         {/* Active Lesson Content Column */}
         <div className="flex-1 min-w-0 w-full">
+          <ConfettiBurst triggerKey={celebration.key} xpLabel={celebration.label} />
+
+          {/* Duolingo-style Gamified Kora Coach + Candy Progress Strip */}
+          {studioTab === 'lecciones' && (() => {
+            const koraMood: KoraMood = isCompleted
+              ? 'celebrating'
+              : step === 1
+                ? 'happy'
+                : step === 2
+                  ? 'thinking'
+                  : step === 3
+                    ? 'excited'
+                    : 'celebrating';
+            const koraCoachMsg = isCompleted
+              ? '¡Lección dominada! +50 XP sumados a tu ruta.'
+              : step === 1
+                ? 'Paso 1/4 · Entiende el concepto en palabras simples antes del código.'
+                : step === 2
+                  ? 'Paso 2/4 · Predice qué pasará y juega con los controles en vivo.'
+                  : step === 3
+                    ? 'Paso 3/4 · Compara código real y pruébalo directo en tu navegador.'
+                    : 'Paso 4/4 · ¡Último tramo! Resuelve la práctica y reclama tus +50 XP.';
+            const stepPct = isCompleted ? 100 : Math.round((step / 4) * 100);
+
+            return (
+              <div className="mb-5 surface-tactile rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center gap-3.5 bg-gradient-to-r from-[#F0F9FF] via-white to-[#EEF2FF] dark:from-[#0F1D38] dark:via-[#111A2E] dark:to-[#171A38]">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <KoraMascot mood={koraMood} size="sm" showOrbitals={false} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
+                        Guía Kora · Paso {step} de 4
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
+                          isCompleted
+                            ? 'bg-[#FEF3C7] dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#FDE68A] border-[#FDE68A] dark:border-[#F59E0B]/40'
+                            : 'bg-[#E0F2FE] dark:bg-[#0EA5E9]/20 text-[#0369A1] dark:text-[#7DD3FC] border-[#BAE6FD] dark:border-[#0EA5E9]/40'
+                        }`}
+                      >
+                        ⚡ {isCompleted ? '+50 XP ganados' : 'Meta: +50 XP'}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-sm font-bold text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
+                      {koraCoachMsg}
+                    </p>
+                    <div className="mt-2 h-2.5 w-full rounded-full bg-[#DCE9F7] dark:bg-[#1E2E4D] overflow-hidden border border-[#C6DCF2] dark:border-[#2A3F66]">
+                      <motion.div
+                        initial={false}
+                        animate={{ width: `${stepPct}%` }}
+                        transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+                        className="relative h-full rounded-full bg-gradient-to-r from-[#0EA5E9] via-[#6366F1] to-[#38BDF8] kora-xp-shimmer"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
           {/* Course View Switcher: Lesson vs Full Multi-Hour Syllabus & Projects */}
           {courseBlueprint && (
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -3616,6 +3685,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       onClick={() => {
                         onCompleteLesson(activeLesson.id);
                         playSound('complete');
+                        triggerCelebration('⚡ +50 XP · ¡Lección completada!');
                       }}
                       className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-extrabold transition-all whitespace-nowrap ${
                         isCompleted
