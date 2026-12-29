@@ -221,16 +221,16 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
           )}
         </div>
 
-        {/* Animated Educational IDE Workspace (Clean Slate-Blue Code Editor) */}
+        {/* Animated Educational IDE Workspace (Crisp Light in Light Mode, Sleek Slate in Dark Mode) */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mt-8 max-w-4xl mx-auto rounded-2xl border border-[#CBD5E1] dark:border-[#263B63] bg-[#0F172A] text-[#F1F5F9] shadow-xl shadow-slate-900/20 overflow-hidden"
+          className="mt-8 max-w-4xl mx-auto rounded-2xl border border-[#CBD5E1] dark:border-[#263B63] bg-white dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F1F5F9] shadow-lg shadow-sky-900/8 dark:shadow-slate-900/30 overflow-hidden"
         >
           <div className="grid grid-cols-1 md:grid-cols-12">
             {/* Explorer Sidebar */}
-            <aside className="md:col-span-4 lg:col-span-3 border-b md:border-b-0 md:border-r border-[#1E293B] bg-[#0B1120] p-3.5 flex flex-col justify-between">
+            <aside className="md:col-span-4 lg:col-span-3 border-b md:border-b-0 md:border-r border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B1120] p-3.5 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono uppercase tracking-wider text-[#64748B]">
                   <span>EXPLORADOR · APRENDE</span>
@@ -246,15 +246,15 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
                         onClick={() => handleSelectSlide(idx)}
                         className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left font-mono text-xs transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#172C4D] text-[#7DD3FC] border border-[#0EA5E9]/50'
-                            : 'text-[#94A3B8] hover:bg-[#131E33] hover:text-[#E2E8F0] border border-transparent'
+                            ? 'bg-[#E0F2FE] dark:bg-[#172C4D] text-[#0369A1] dark:text-[#7DD3FC] border border-[#7DD3FC] dark:border-[#0EA5E9]/50 font-bold'
+                            : 'text-[#475569] dark:text-[#94A3B8] hover:bg-[#EFF6FF] dark:hover:bg-[#131E33] hover:text-[#0F172A] dark:hover:text-[#E2E8F0] border border-transparent'
                         }`}
                       >
                         <span className="truncate">{item.fileName}</span>
                         {done || (active && typedChars >= fullChars) ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0EA5E9] dark:text-[#38BDF8] shrink-0" />
                         ) : active ? (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] dark:bg-[#38BDF8] animate-pulse shrink-0" />
                         ) : null}
                       </button>
                     );
@@ -262,32 +262,32 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
                 </div>
               </div>
 
-              <div className="hidden md:block mt-5 pt-3 border-t border-[#1E293B] px-2">
+              <div className="hidden md:block mt-5 pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] px-2">
                 <div className="text-[11px] font-mono text-[#64748B]">Entorno activo</div>
-                <div className="text-xs font-bold text-[#38BDF8] mt-0.5">{slide.stageTag}</div>
+                <div className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] mt-0.5">{slide.stageTag}</div>
               </div>
             </aside>
 
             {/* Editor Area */}
             <div className="md:col-span-8 lg:col-span-9 flex flex-col justify-between min-h-[268px]">
               {/* Tab Bar */}
-              <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-[#1E293B] bg-[#111C33]">
+              <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111C33]">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-t-md border-b-2 border-[#38BDF8] bg-[#172542] font-mono text-xs font-bold text-[#E0F2FE]">
-                    <Terminal className="w-3.5 h-3.5 text-[#38BDF8]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-t-md border-b-2 border-[#0EA5E9] dark:border-[#38BDF8] bg-white dark:bg-[#172542] font-mono text-xs font-bold text-[#0369A1] dark:text-[#E0F2FE]">
+                    <Terminal className="w-3.5 h-3.5 text-[#0EA5E9] dark:text-[#38BDF8]" />
                     {slide.tabLabel}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs text-[#94A3B8] tabular-nums">
+                  <span className="font-mono text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
                     {activeSlideIdx + 1}/{EDUCATIONAL_IDE_SLIDES.length} módulos · {Math.min(100, progressPct)}%
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsPlaying((p) => !p)}
                     aria-label={isPlaying ? 'Pausar animación' : 'Reanudar animación'}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1A2B4C] hover:bg-[#233963] border border-[#2D4778] text-xs font-bold text-[#BAE6FD] cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#1A2B4C] hover:bg-[#E0F2FE] dark:hover:bg-[#233963] border border-[#CBD5E1] dark:border-[#2D4778] text-xs font-bold text-[#0369A1] dark:text-[#BAE6FD] cursor-pointer"
                   >
                     {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
                     {isPlaying ? 'Pausar' : 'Animar'}
@@ -296,32 +296,32 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               </div>
 
               {/* Typewriter Code Lines */}
-              <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13.5px] leading-7 space-y-1 bg-[#0D1526] flex-1">
+              <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13.5px] leading-7 space-y-1 bg-[#FFFFFF] dark:bg-[#0D1526] flex-1">
                 {renderedLines.map((line, idx) => (
                   <div
                     key={`${slide.id}-${idx}`}
                     className={`flex items-center justify-between gap-3 px-2 rounded ${
-                      line.showCursor ? 'bg-[#172947]/80' : ''
+                      line.showCursor ? 'bg-[#E0F2FE]/65 dark:bg-[#172947]/80' : ''
                     }`}
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <span className="w-5 text-right text-[#475569] select-none shrink-0 tabular-nums">
+                      <span className="w-5 text-right text-[#94A3B8] dark:text-[#475569] select-none shrink-0 tabular-nums">
                         {idx + 1}
                       </span>
                       <span
                         className={`break-words ${
                           line.kind === 'comment'
-                            ? 'text-[#38BDF8]'
+                            ? 'text-[#0284C7] dark:text-[#38BDF8] font-semibold'
                             : line.kind === 'result'
-                              ? 'text-[#FDE68A]'
-                              : 'text-[#E2E8F0]'
+                              ? 'text-[#B45309] dark:text-[#FDE68A] font-semibold'
+                              : 'text-[#0F172A] dark:text-[#E2E8F0]'
                         }`}
                       >
                         {line.visibleText}
                         {line.showCursor && (
                           <span
                             aria-hidden="true"
-                            className="inline-block ml-0.5 font-extrabold text-[#38BDF8] atlas-cursor-blink"
+                            className="inline-block ml-0.5 font-extrabold text-[#0EA5E9] dark:text-[#38BDF8] atlas-cursor-blink"
                           >
                             |
                           </span>
@@ -330,7 +330,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
                     </div>
 
                     {line.badge && line.isComplete && (
-                      <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-[#7DD3FC] shrink-0">
+                      <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-[#0284C7] dark:text-[#7DD3FC] shrink-0">
                         {line.badge}
                       </span>
                     )}
@@ -339,7 +339,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               </div>
 
               {/* Subtle Runner Footer */}
-              <div className="px-4 py-2 border-t border-[#1E293B] bg-[#0B1120] flex items-center justify-between text-[11px] font-mono text-[#64748B]">
+              <div className="px-4 py-2 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B1120] flex items-center justify-between text-[11px] font-mono text-[#64748B]">
                 <span>{slide.footerStatus}</span>
                 <span>{slide.language}</span>
               </div>
