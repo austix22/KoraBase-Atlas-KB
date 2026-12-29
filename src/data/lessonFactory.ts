@@ -91,8 +91,7 @@ export function buildLessonUnit(spec: StructuredLessonSpec): LessonUnit {
   const ctrlKey = spec.controlKey || 'valor';
   const varName = spec.pseudoVarName || ctrlKey;
   const hasToggle = Boolean(spec.toggleLabel);
-  const direction: 'atMost' | 'atLeast' =
-    spec.thresholdDirection ?? (spec.threshold >= spec.controlMax ? 'atLeast' : 'atMost');
+  const direction: 'atMost' | 'atLeast' = spec.thresholdDirection ?? 'atMost';
   const comparator = direction === 'atLeast' ? '>=' : '<=';
   const thresholdConstName = direction === 'atLeast' ? 'UMBRAL_MINIMO' : 'UMBRAL_SEGURO';
 

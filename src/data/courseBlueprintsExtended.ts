@@ -1,0 +1,518 @@
+import { CourseBlueprint } from '../types/atlas';
+
+/**
+ * Complete CourseBlueprints for the 7 extended modules:
+ * 3.5 Mobile, 4.5 Enterprise Networks (CCNA 1-3), 4.6 System Design,
+ * 4.7 DevSecOps, 4.8 Applied AI, 5.7 Finance & Admin, 6.5 Freelance & Leadership.
+ */
+export const COURSE_BLUEPRINTS_EXTENDED: Record<string, CourseBlueprint> = {
+  'etapa-3-movil-multiplataforma': {
+    moduleId: 'etapa-3-movil-multiplataforma',
+    estimatedHours: 24,
+    recommendedWeeks: '2–3 semanas',
+    hoursBreakdown: { theory: 6, guidedPractice: 8, projectsAndLabs: 10 },
+    prerequisites: ['3.3 Desarrollo Frontend', '3.4 Desarrollo Backend y APIs'],
+    learningOutcomes: [
+      'Elegir con criterio entre PWA, React Native/Flutter y Nativo según equipo y hardware.',
+      'Implementar tolerancia a red inestable (`AbortController`, caché local y reintentos idempotentes).',
+      'Proteger tokens en Keychain/Keystore y optimizar listas largas a 60 FPS para publicación en tiendas.',
+    ],
+    deepEngineeringContext: {
+      whyItMatters:
+        'Más del 65% del tráfico real ocurre en móviles con red intermitente y gama media; una app pensada solo para Wi-Fi y MacBook falla en el mundo real.',
+      commonPitfalls: [
+        'Guardar claves privadas o JWT en texto plano dentro del APK/IPA.',
+        'Renderizar listas de 1,000 elementos dentro de un ScrollView simple.',
+      ],
+      industryStandard: 'Offline-first + almacenamiento cifrado (Keychain/Keystore) + staged rollout en TestFlight/Play Console.',
+    },
+    weeklyPlan: [
+      {
+        weekLabel: 'Semana 1',
+        focusTitle: 'Arquitectura móvil, red inestable y modo offline',
+        hoursTarget: 12,
+        objectives: ['Comparar PWA vs multiplataforma', 'Manejar timeouts con AbortController y caché local'],
+        practiceDeliverable: 'App PWA/Expo de notas con borrador persistente sin señal',
+      },
+      {
+        weekLabel: 'Semana 2',
+        focusTitle: 'Seguridad, 60 FPS y checklist de tiendas',
+        hoursTarget: 12,
+        objectives: ['Guardar sesiones en SecureStore/Keychain', 'Virtualizar listas y preparar build AAB/IPA'],
+        practiceDeliverable: 'Catálogo virtualizado con paginación y checklist completo de publicación',
+      },
+    ],
+    practiceProjects: [
+      {
+        id: 'proj-35-1',
+        level: 'Práctica guiada',
+        estimatedHours: '3 h',
+        title: 'Formulario móvil resiliente a cortes de señal',
+        scenario: 'Construye una pantalla móvil de registro de pedidos que guarde borrador local y cancele peticiones lentas a los 10s.',
+        requirements: ['Persistencia local del borrador', 'Timeout con AbortController', 'Botón reintentar sin duplicar'],
+        edgeCases: ['Modo avión activado', 'Doble tap rápido en Enviar'],
+        evaluationRubric: ['No pierde datos escritos al fallar la red', 'Maneja estado de carga y error claramente'],
+      },
+      {
+        id: 'proj-35-2',
+        level: 'Problema intermedio',
+        estimatedHours: '4 h',
+        title: 'Catálogo virtualizado con imágenes WebP y paginación',
+        scenario: 'Renderiza 500 productos en vista móvil manteniendo scroll suave y bajo consumo de datos.',
+        requirements: ['Lista virtualizada / paginada', 'Imágenes optimizadas', 'Skeleton de carga'],
+        edgeCases: ['Lista vacía', 'Error al cargar página 2'],
+        evaluationRubric: ['Sin congelamiento en dispositivo móvil simulado', 'Keys estables en cada fila'],
+      },
+    ],
+    openReferences: [
+      {
+        title: 'Android Developers — App Architecture Guide',
+        author: 'Google Android',
+        license: 'Documentación oficial',
+        type: 'Documentación oficial',
+        url: 'https://developer.android.com/topic/architecture',
+        note: 'Patrones oficiales de estado, persistencia Room y manejo de ciclo de vida.',
+      },
+      {
+        title: 'MDN Web Docs — Progressive Web Apps (PWAs)',
+        author: 'Mozilla Contributors',
+        license: 'CC BY-SA 2.5',
+        type: 'Documentación oficial',
+        url: 'https://developer.mozilla.org/es/docs/Web/Progressive_web_apps',
+        note: 'Estándar abierto para apps web instalables y offline.',
+      },
+    ],
+  },
+  'etapa-4-redes-empresariales': {
+    moduleId: 'etapa-4-redes-empresariales',
+    estimatedHours: 42,
+    recommendedWeeks: '4–5 semanas',
+    hoursBreakdown: { theory: 12, guidedPractice: 14, projectsAndLabs: 16 },
+    prerequisites: ['4.2 Redes y Telecomunicaciones'],
+    learningOutcomes: [
+      'Diseñar direccionamiento IPv4/VLSM e IPv6 sin desperdicio ni solapamientos.',
+      'Configurar VLANs, Trunks 802.1Q, Inter-VLAN, STP, EtherChannel (LACP) y HSRP.',
+      'Implementar rutas estáticas, OSPF Área 0, DHCP/NAT/PAT, ACLs, Túneles GRE/IPsec y automatización básica.',
+    ],
+    deepEngineeringContext: {
+      whyItMatters:
+        'Comprender Switching, Routing, VLANs y Túneles te permite diagnosticar redes corporativas, VPNs entre sucursales y conectividad híbrida cloud sin adivinar.',
+      commonPitfalls: [
+        'Olvidar la ruta de regreso en el router remoto o no ajustar MTU/MSS en túneles GRE/IPsec.',
+        'Crear una ACL con `deny` olvidando `permit ip any any` (implicit deny).',
+      ],
+      industryStandard: 'Segmentación por VLANs + OSPF/BGP + GRE over IPsec/WireGuard + NetDevOps declarativo.',
+    },
+    weeklyPlan: [
+      {
+        weekLabel: 'Semanas 1–2',
+        focusTitle: 'Capa 2, Subnetting CIDR, VLANs, Inter-VLAN y STP/LACP',
+        hoursTarget: 20,
+        objectives: ['Dominar VLSM /24 a /30', 'Configurar VLANs 10/20, Trunk 802.1Q, LACP y HSRP'],
+        practiceDeliverable: 'Plan de direccionamiento VLSM + topología HQ con Inter-VLAN operativo',
+      },
+      {
+        weekLabel: 'Semanas 3–4',
+        focusTitle: 'Routing Estático, OSPF, NAT/ACLs, Túneles GRE/IPsec y SDN',
+        hoursTarget: 22,
+        objectives: ['Enlazar HQ ↔ Sucursal con Túnel GRE + OSPF', 'Aplicar ACLs, NTP/Syslog y playbook Ansible'],
+        practiceDeliverable: 'Laboratorio completo HQ ↔ Sucursal con GRE, OSPF FULL y ACL verificada',
+      },
+    ],
+    practiceProjects: [
+      {
+        id: 'proj-45-1',
+        level: 'Práctica guiada',
+        estimatedHours: '4 h',
+        title: 'Diseño VLSM completo para oficina de 4 departamentos + enlace WAN',
+        scenario: 'Divide `192.168.10.0/24` para Ventas (50 hosts), TI (25 hosts), Invitados (12 hosts) y 2 enlaces `/30`.',
+        requirements: ['Tabla con Red, Máscara, Rango útil y Broadcast', 'Cero solapamiento entre subredes'],
+        edgeCases: ['Verificar que ningún host use red o broadcast'],
+        evaluationRubric: ['Cálculos validados con la calculadora CIDR del simulador'],
+      },
+      {
+        id: 'proj-45-2',
+        level: 'Problema intermedio',
+        estimatedHours: '6 h',
+        title: 'Interconexión HQ ↔ Sucursal por Túnel GRE + OSPF Área 0',
+        scenario: 'Levanta g0/0, Inter-VLAN, Tunnel0 GRE y OSPF Área 0 en el simulador CLI y documenta la configuración IOS.',
+        requirements: ['Ping exitoso Inter-VLAN y hacia 192.168.50.10', 'Ajuste de MTU/MSS documentado'],
+        edgeCases: ['Prevención de enrutamiento recursivo', 'Cifrado IPsec sobre GRE'],
+        evaluationRubric: ['3/3 misiones del simulador completadas y `show ip ospf neighbor` en FULL'],
+      },
+      {
+        id: 'proj-45-3',
+        level: 'Proyecto integrador',
+        estimatedHours: '6 h',
+        title: 'Auditoría de seguridad de red (ACLs, Port Security, NTP/Syslog)',
+        scenario: 'Redacta la política completa de endurecimiento para una red empresarial de 2 sucursales.',
+        requirements: ['ACL que bloquea Telnet (23) y permite tráfico válido', 'NTP + Syslog + SNMPv3'],
+        edgeCases: ['Verificar orden de reglas ACL antes del implicit deny'],
+        evaluationRubric: ['Documentación clara y verificable con comandos `show`'],
+      },
+    ],
+    openReferences: [
+      {
+        title: 'Computer Networks: A Systems Approach',
+        author: 'Larry L. Peterson & Bruce S. Davie',
+        license: 'CC BY 4.0',
+        type: 'Libro abierto',
+        url: 'https://book.systemsapproach.org/',
+        note: 'Fundamentos completos de Ethernet, IP, enrutamiento y protocolos de red.',
+      },
+      {
+        title: 'RFC 2784 — Generic Routing Encapsulation (GRE)',
+        author: 'IETF',
+        license: 'Estándar público IETF',
+        type: 'Documentación oficial',
+        url: 'https://datatracker.ietf.org/doc/html/rfc2784',
+        note: 'Especificación oficial del protocolo de encapsulamiento GRE.',
+      },
+    ],
+  },
+  'etapa-4-arquitectura-escala': {
+    moduleId: 'etapa-4-arquitectura-escala',
+    estimatedHours: 22,
+    recommendedWeeks: '2–3 semanas',
+    hoursBreakdown: { theory: 6, guidedPractice: 7, projectsAndLabs: 9 },
+    prerequisites: ['3.4 Desarrollo Backend y APIs', '4.3 Sistemas Operativos, Servidores y Docker'],
+    learningOutcomes: [
+      'Diseñar APIs stateless detrás de Load Balancers con healthchecks.',
+      'Aplicar caché Cache-Aside en Redis/CDN con TTL e invalidación limpia.',
+      'Desacoplar trabajos lentos con colas, DLQ, Rate Limiting (`429`) e idempotencia en pagos.',
+    ],
+    deepEngineeringContext: {
+      whyItMatters:
+        'Un sistema que funciona con 10 usuarios puede colapsar con 1,000 si guarda sesiones en RAM, envía correos síncronos en HTTP o permite cobros duplicados.',
+      commonPitfalls: [
+        'Partir un proyecto pequeño en 10 microservicios antes de tener equipo o tráfico.',
+        'Olvidar TTL en Redis o `Idempotency-Key` en endpoints de pago.',
+      ],
+      industryStandard: 'Monolito Modular stateless + Redis Cache-Aside + Colas con DLQ + Rate Limiting.',
+    },
+    weeklyPlan: [
+      {
+        weekLabel: 'Semana 1',
+        focusTitle: 'Escalado stateless, caché Redis y colas asíncronas',
+        hoursTarget: 11,
+        objectives: ['Externalizar sesiones y archivos', 'Implementar Cache-Aside con TTL y cola con reintentos'],
+        practiceDeliverable: 'Diagrama + prototipo de endpoint rápido (202 Accepted) con worker',
+      },
+      {
+        weekLabel: 'Semana 2',
+        focusTitle: 'Rate Limiting, Idempotencia y Monolito Modular',
+        hoursTarget: 11,
+        objectives: ['Proteger endpoints con 429 + Retry-After', 'Implementar Idempotency-Key en pagos'],
+        practiceDeliverable: 'ADR de arquitectura para escalar un e-commerce de 100 a 50,000 usuarios',
+      },
+    ],
+    practiceProjects: [
+      {
+        id: 'proj-46-1',
+        level: 'Práctica guiada',
+        estimatedHours: '4 h',
+        title: 'Endpoint de pagos idempotente + Rate Limiter',
+        scenario: 'Protege `POST /api/pagos` contra doble cobro por reintentos y abuso de tráfico.',
+        requirements: ['Validación de `Idempotency-Key` única', 'Respuesta `429` con `Retry-After`'],
+        edgeCases: ['2 peticiones idénticas simultáneas', 'Clave vacía'],
+        evaluationRubric: ['Segundo envío con misma clave devuelve el pago original sin cobrar doble'],
+      },
+      {
+        id: 'proj-46-2',
+        level: 'Proyecto integrador',
+        estimatedHours: '5 h',
+        title: 'Diseño de arquitectura para tienda con picos de tráfico (ADR)',
+        scenario: 'Documenta cómo escalar una app de 1 servidor a alta disponibilidad con caché y workers.',
+        requirements: ['Load Balancer + 2 nodos stateless', 'Redis con TTL', 'Cola + DLQ para correos'],
+        edgeCases: ['Caída de Redis (fallback a BD)', 'Trabajo fallido tras 3 intentos'],
+        evaluationRubric: ['Justifica Monolito Modular sin sobre-ingeniería'],
+      },
+    ],
+    openReferences: [
+      {
+        title: 'Google SRE Book — Reliability & Scaling',
+        author: 'Google',
+        license: 'CC BY-NC-ND 4.0',
+        type: 'Libro abierto',
+        url: 'https://sre.google/books/',
+        note: 'Prácticas reales de balanceo, sobrecarga y resiliencia en producción.',
+      },
+    ],
+  },
+  'etapa-4-devsecops': {
+    moduleId: 'etapa-4-devsecops',
+    estimatedHours: 22,
+    recommendedWeeks: '2–3 semanas',
+    hoursBreakdown: { theory: 6, guidedPractice: 7, projectsAndLabs: 9 },
+    prerequisites: ['4.3 Sistemas Operativos, Servidores y Docker', '4.4 Cloud Computing y Seguridad (AppSec)'],
+    learningOutcomes: [
+      'Implementar autenticación segura con cookies HttpOnly, Argon2id y Access Tokens cortos.',
+      'Cerrar brechas IDOR/BOLA, CSRF, SSRF y fugas de secretos en Git/CI.',
+      'Aplicar hardening Linux/Docker (UFW, SSH por llave, `USER node`) y protocolo NIST de incidentes.',
+    ],
+    deepEngineeringContext: {
+      whyItMatters:
+        'La mayoría de brechas reales en startups no son hackeos de película: son `.env` en Git, puertos de BD expuestos, falta de filtro `AND user_id = $2` (IDOR) o contraseñas mal hasheadas.',
+      commonPitfalls: [
+        'Creer que borrar `.env` en un nuevo commit limpia el secreto filtrado.',
+        'Validar autenticación (`requireAuth`) pero olvidar autorización por dueño del recurso.',
+      ],
+      industryStandard: 'OWASP ASVS + Cookies HttpOnly + Secret Scanning + Hardening de contenedores.',
+    },
+    weeklyPlan: [
+      {
+        weekLabel: 'Semana 1',
+        focusTitle: 'Auth moderna, secretos y hardening de servidores',
+        hoursTarget: 11,
+        objectives: ['Configurar cookies HttpOnly + Argon2id', 'Auditar Dockerfile non-root y firewall UFW'],
+        practiceDeliverable: 'Checklist DevSecOps aplicado a un repo real con `npm audit`',
+      },
+      {
+        weekLabel: 'Semana 2',
+        focusTitle: 'Cierre de IDOR/CSRF/SSRF y respuesta a incidentes',
+        hoursTarget: 11,
+        objectives: ['Blindar endpoints con autorización por propietario', 'Redactar runbook de contención de brecha'],
+        practiceDeliverable: 'Auditoría OWASP + Runbook de respuesta a incidentes',
+      },
+    ],
+    practiceProjects: [
+      {
+        id: 'proj-47-1',
+        level: 'Práctica guiada',
+        estimatedHours: '4 h',
+        title: 'Auditoría anti-IDOR y endurecimiento de Dockerfile',
+        scenario: 'Toma una API de facturas vulnerable y cierra IDOR, puertos expuestos y ejecución como `root`.',
+        requirements: ['Filtro `AND user_id = $2` en consultas', 'Dockerfile con `USER node`', 'Cookies HttpOnly'],
+        edgeCases: ['Usuario A intenta leer factura de Usuario B -> 403/404'],
+        evaluationRubric: ['0 credenciales en Git y pruebas de autorización en verde'],
+      },
+      {
+        id: 'proj-47-2',
+        level: 'Problema intermedio',
+        estimatedHours: '5 h',
+        title: 'Runbook de Respuesta a Incidentes de Seguridad',
+        scenario: 'Diseña el protocolo paso a paso ante filtración de una API key en producción.',
+        requirements: ['Contención (rotación inmediata)', 'Preservación de logs', 'Postmortem preventivo'],
+        edgeCases: ['Rotación sin tumbar clientes legítimos innecesariamente'],
+        evaluationRubric: ['Plan ejecutable en < 15 minutos por cualquier miembro del equipo'],
+      },
+    ],
+    openReferences: [
+      {
+        title: 'OWASP Cheat Sheet Series',
+        author: 'OWASP Foundation',
+        license: 'CC BY-SA 4.0',
+        type: 'Documentación oficial',
+        url: 'https://cheatsheetseries.owasp.org/',
+        note: 'Guías prácticas actualizadas de Auth, IDOR, CSRF, SSRF y Docker Security.',
+      },
+    ],
+  },
+  'etapa-4-ia-aplicada': {
+    moduleId: 'etapa-4-ia-aplicada',
+    estimatedHours: 24,
+    recommendedWeeks: '2–3 semanas',
+    hoursBreakdown: { theory: 6, guidedPractice: 8, projectsAndLabs: 10 },
+    prerequisites: ['3.4 Desarrollo Backend y APIs'],
+    learningOutcomes: [
+      'Integrar LLMs con salidas JSON tipadas (Zod/Pydantic) y fallbacks deterministas.',
+      'Construir pipelines RAG con chunking, búsqueda híbrida y filtros de permisos por usuario.',
+      'Diseñar Function Calling/MCP con límites seguros, defensa contra Prompt Injection y Evals medibles.',
+    ],
+    deepEngineeringContext: {
+      whyItMatters:
+        'Llevar IA a producción no es chatear en una web: exige salidas tipadas, permisos de datos en RAG, control estricto de costos/tokens y evaluación objetiva.',
+      commonPitfalls: [
+        'Confiar en el system prompt para hacer cumplir reglas de seguridad o permisos.',
+        'Desplegar cambios de prompt sin un dataset de Evals ni límite de tokens.',
+      ],
+      industryStandard: 'Structured Outputs + Hybrid RAG con Authz + Human-in-the-Loop + Evals automatizados.',
+    },
+    weeklyPlan: [
+      {
+        weekLabel: 'Semana 1',
+        focusTitle: 'Salidas JSON estructuradas y RAG con permisos',
+        hoursTarget: 12,
+        objectives: ['Validar respuestas LLM con JSON Schema', 'Implementar chunking y citas verificables'],
+        practiceDeliverable: 'Clasificador de tickets tipado + mini-RAG sobre documentación propia',
+      },
+      {
+        weekLabel: 'Semana 2',
+        focusTitle: 'Herramientas seguras, Prompt Injection y Evals',
+        hoursTarget: 12,
+        objectives: ['Acotar iteraciones de agentes', 'Crear suite de 20 Evals y medir costo por petición'],
+        practiceDeliverable: 'Script de Evals reproducible con reporte de precisión y costo estimado',
+      },
+    ],
+    practiceProjects: [
+      {
+        id: 'proj-48-1',
+        level: 'Práctica guiada',
+        estimatedHours: '4 h',
+        title: 'Clasificador de tickets con JSON Schema y fallback',
+        scenario: 'Construye un endpoint que clasifique urgencia y categoría devolviendo siempre JSON validado.',
+        requirements: ['Esquema Zod/Pydantic estricto', 'Temperatura <= 0.2', 'Fallback ante timeout'],
+        edgeCases: ['Texto vacío', 'Intento de prompt injection dentro del ticket'],
+        evaluationRubric: ['Nunca rompe `JSON.parse` y valida reglas de negocio en código'],
+      },
+      {
+        id: 'proj-48-2',
+        level: 'Proyecto integrador',
+        estimatedHours: '6 h',
+        title: 'Dataset de 20 Evals + Control de Costos y PII',
+        scenario: 'Crea un arnés de evaluación para medir precisión de un asistente antes y después de editar el prompt.',
+        requirements: ['20 casos reales (incluyendo 5 casos borde)', 'Cálculo de % de acierto y tokens', 'Redacción de PII'],
+        edgeCases: ['Pregunta fuera de contexto debe responder "No cuento con esa información"'],
+        evaluationRubric: ['Reporte reproducible en consola con tasa de acierto y costo por consulta'],
+      },
+    ],
+    openReferences: [
+      {
+        title: 'OWASP Top 10 for LLM Applications',
+        author: 'OWASP Foundation',
+        license: 'CC BY-SA 4.0',
+        type: 'Documentación oficial',
+        url: 'https://owasp.org/www-project-top-10-for-large-language-model-applications/',
+        note: 'Estándar abierto sobre riesgos reales (Prompt Injection, fugas PII y agencia excesiva).',
+      },
+    ],
+  },
+  'etapa-5-administracion-finanzas': {
+    moduleId: 'etapa-5-administracion-finanzas',
+    estimatedHours: 20,
+    recommendedWeeks: '2 semanas',
+    hoursBreakdown: { theory: 5, guidedPractice: 7, projectsAndLabs: 8 },
+    prerequisites: ['5.2 Gestión de Proyectos Informáticos', '5.3 Inteligencia de Negocios (BI)'],
+    learningOutcomes: [
+      'Calcular margen bruto, punto de equilibrio y flujo de caja neto de un producto de software.',
+      'Diagnosticar salud de negocio con MRR, Churn, CAC, LTV y Payback.',
+      'Justificar presupuestos técnicos con ROI y estructurar operación con RACI, SOPs y OKRs.',
+    ],
+    deepEngineeringContext: {
+      whyItMatters:
+        'Un ingeniero o fundador que entiende márgenes, flujo de caja y ROI toma decisiones técnicas mucho mejores y evita construir productos financieramente inviables.',
+      commonPitfalls: [
+        'Confundir facturación bruta con utilidad neta o ignorar costos variables de IA/cloud.',
+        'Escalar publicidad cuando `LTV / CAC < 3x` o el Churn es alto.',
+      ],
+      industryStandard: 'Unit Economics SaaS (`LTV/CAC >= 3x`) + Presupuesto basado en ROI + Matriz RACI/OKRs.',
+    },
+    weeklyPlan: [
+      {
+        weekLabel: 'Semana 1',
+        focusTitle: 'Costos, Margen, Punto de Equilibrio y Unit Economics',
+        hoursTarget: 10,
+        objectives: ['Modelar costos fijos vs variables', 'Simular escenarios de Churn, CAC y LTV'],
+        practiceDeliverable: 'Hoja financiera de un micro-SaaS con punto de equilibrio validado',
+      },
+      {
+        weekLabel: 'Semana 2',
+        focusTitle: 'ROI técnico, Pricing y Operación (RACI/SOP/OKR)',
+        hoursTarget: 10,
+        objectives: ['Redactar propuesta de inversión con ROI', 'Definir 3 planes de pricing y matriz RACI'],
+        practiceDeliverable: 'Caso de negocio ejecutivo + tablero trimestral de OKRs',
+      },
+    ],
+    practiceProjects: [
+      {
+        id: 'proj-57-1',
+        level: 'Práctica guiada',
+        estimatedHours: '4 h',
+        title: 'Modelo de Unit Economics y Punto de Equilibrio en el Simulador',
+        scenario: 'Rescata un SaaS en pérdidas ajustando precio, costo variable y churn hasta lograr flujo positivo y `LTV/CAC >= 3x`.',
+        requirements: ['Margen bruto >= 65%', 'Flujo neto positivo', 'Payback <= 12 meses'],
+        edgeCases: ['Aumento del 30% en costos cloud/IA'],
+        evaluationRubric: ['Escenario documentado con métricas antes/después'],
+      },
+      {
+        id: 'proj-57-2',
+        level: 'Proyecto integrador',
+        estimatedHours: '4 h',
+        title: 'Propuesta de Presupuesto Técnico con ROI + Matriz RACI',
+        scenario: 'Justifica ante dirección una automatización o migración y asigna responsables claros.',
+        requirements: ['Cálculo de ahorro mensual y Payback', 'Matriz RACI con 1 solo Accountable', '2 OKRs medibles'],
+        edgeCases: ['Costo de no hacer nada cuantificado'],
+        evaluationRubric: ['Documento claro de 1–2 páginas entendible por perfiles no técnicos'],
+      },
+    ],
+    openReferences: [
+      {
+        title: 'OpenStax — Principles of Finance',
+        author: 'OpenStax',
+        license: 'CC BY 4.0',
+        type: 'Libro abierto',
+        url: 'https://openstax.org/details/books/principles-finance',
+        note: 'Fundamentos abiertos de flujo de caja, costos, rentabilidad y evaluación de proyectos.',
+      },
+    ],
+  },
+  'etapa-6-freelance-liderazgo': {
+    moduleId: 'etapa-6-freelance-liderazgo',
+    estimatedHours: 20,
+    recommendedWeeks: '2 semanas',
+    hoursBreakdown: { theory: 5, guidedPractice: 7, projectsAndLabs: 8 },
+    prerequisites: ['6.1 Comunicación Técnica y Feedback sin Ego', '6.4 Ética, Negocio y Empleabilidad Real'],
+    learningOutcomes: [
+      'Traducir ideas vagas de clientes en documentos de alcance (`In-Scope` vs `Out-of-Scope`).',
+      'Cotizar proyectos sostenibles con contingencia (15%–25%) y cobro por hitos `40/30/30`.',
+      'Negociar objeciones con opciones A/B, liderar sin ser cuello de botella y mantener un Brag Document.',
+    ],
+    deepEngineeringContext: {
+      whyItMatters:
+        'Saber programar bien no basta para cobrar justo ni para liderar equipos; los acuerdos escritos, la negociación serena y la mentoría multiplican tu impacto profesional.',
+      commonPitfalls: [
+        'Trabajar sin anticipo ni lista de exclusiones ("Qué NO incluye").',
+        'Convertirse en Tech Lead y acaparar el código bloqueando revisiones del equipo.',
+      ],
+      industryStandard: 'Alcance escrito + Hitos 40/30/30 + Negociación por opciones + ADRs y Brag Document.',
+    },
+    weeklyPlan: [
+      {
+        weekLabel: 'Semana 1',
+        focusTitle: 'Alcance, Cotizaciones y Negociación con Clientes',
+        hoursTarget: 10,
+        objectives: ['Redactar propuesta In-Scope/Out-of-Scope', 'Calcular tarifa + buffer + hitos 40/30/30'],
+        practiceDeliverable: 'Propuesta comercial completa lista para enviar a un cliente real',
+      },
+      {
+        weekLabel: 'Semana 2',
+        focusTitle: 'Liderazgo Técnico (Tech Lead), Mentoría y Plan de Carrera',
+        hoursTarget: 10,
+        objectives: ['Practicar delegación con contexto', 'Crear tu Brag Document trimestral'],
+        practiceDeliverable: 'Checklist semanal de Tech Lead + Brag Document con 3 logros medibles',
+      },
+    ],
+    practiceProjects: [
+      {
+        id: 'proj-65-1',
+        level: 'Práctica guiada',
+        estimatedHours: '4 h',
+        title: 'Propuesta Comercial Real con Cotizador 40/30/30',
+        scenario: 'Prepara una propuesta completa para una PyME que pide sistema de reservas web.',
+        requirements: ['Sección In-Scope y Out-of-Scope', 'Contingencia >= 15%', 'Hitos 40/30/30 y límite de revisiones'],
+        edgeCases: ['Cláusula de pausa si el cliente retrasa insumos'],
+        evaluationRubric: ['Números consistentes con el Simulador Cotizador'],
+      },
+      {
+        id: 'proj-65-2',
+        level: 'Problema intermedio',
+        estimatedHours: '4 h',
+        title: 'Brag Document + Plan de Mentoría / ADR de Equipo',
+        scenario: 'Documenta tus logros técnicos con métricas antes/después y redacta una guía de onboarding de 1 página.',
+        requirements: ['3 logros en formato impacto', '1 ADR breve de 10–15 líneas'],
+        edgeCases: ['Incluir trabajo invisible valioso (docs, tests, desbloqueos)'],
+        evaluationRubric: ['Claro, verificable y útil para revisiones salariales o entrevistas STAR'],
+      },
+    ],
+    openReferences: [
+      {
+        title: 'Google Engineering Practices — Code Review & Engineering Docs',
+        author: 'Google',
+        license: 'CC BY 3.0',
+        type: 'Guía técnica',
+        url: 'https://google.github.io/eng-practices/',
+        note: 'Estándares públicos de liderazgo técnico, revisiones constructivas y documentación.',
+      },
+    ],
+  },
+};

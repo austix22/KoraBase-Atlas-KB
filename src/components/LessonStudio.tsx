@@ -50,10 +50,24 @@ import {
   PythonRunResult,
   isPyodideLoaded,
   runPythonInBrowser,
+  runPythonWithTests,
 } from '../lib/pyodideRunner';
+import {
+  SqlSuiteRunResult,
+  isSqliteLoaded,
+  runSqliteTestSuite,
+} from '../lib/sqliteWasmRunner';
 import { JS_REAL_TEST_SUITES } from '../data/jsRealTestSuites';
+import { PYTHON_REAL_TEST_SUITES } from '../data/pythonRealTestSuites';
+import { SQL_REAL_TEST_SUITES } from '../data/sqlRealTestSuites';
+import { APPLIED_CASE_SUITES } from '../data/appliedCaseSuites';
+import { AppliedCaseCard } from './AppliedCaseCard';
 import { getParsonsProblemForLesson } from '../data/parsonsProblems';
 import { ParsonsProblemCard } from './ParsonsProblemCard';
+import { resolveSimpleGlossaryForLesson } from '../data/simpleGlossary';
+import { SimpleGlossaryBlock } from './SimpleGlossaryBlock';
+import { getLessonDeepGuide } from '../data/lessonDeepGuides';
+import { LessonDeepGuideCard } from './LessonDeepGuideCard';
 
 interface LessonStudioProps {
   module: CurriculumModule;
@@ -156,6 +170,14 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
     () => resolveOfficialSources(activeLesson, module),
     [activeLesson, module]
   );
+  const simpleGlossaryTerms = useMemo(
+    () => resolveSimpleGlossaryForLesson(activeLesson, module),
+    [activeLesson, module]
+  );
+  const lessonDeepGuide = useMemo(
+    () => getLessonDeepGuide(activeLesson.id),
+    [activeLesson.id]
+  );
 
   // Interactive values shared across steps 1–3
   const defaultValues = useMemo(() => {
@@ -188,17 +210,29 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   const [selectedFixId, setSelectedFixId] = useState<string | null>(null);
   const [level2Status, setLevel2Status] = useState<'idle' | 'ok' | 'fail'>('idle');
 
+  const realSqlSuite = !practicalTemplate
+    ? SQL_REAL_TEST_SUITES[activeLesson.id]
+    : undefined;
   const realJsSuite =
-    !practicalTemplate && preferredLanguage === 'javascript'
+    !practicalTemplate && !realSqlSuite && preferredLanguage === 'javascript'
       ? JS_REAL_TEST_SUITES[activeLesson.id]
       : undefined;
+  const realPySuite =
+    !practicalTemplate && !realSqlSuite && preferredLanguage === 'python'
+      ? PYTHON_REAL_TEST_SUITES[activeLesson.id]
+      : undefined;
+  const appliedCaseSuite =
+    !realSqlSuite && !realJsSuite && !realPySuite
+      ? APPLIED_CASE_SUITES[activeLesson.id]
+      : undefined;
+  const activeRealSuite = realSqlSuite ?? realJsSuite ?? realPySuite;
   const parsonsProblem = useMemo(
     () => getParsonsProblemForLesson(activeLesson),
     [activeLesson]
   );
 
   const [level3Code, setLevel3Code] = useState(
-    realJsSuite?.starterCode ??
+    activeRealSuite?.starterCode ??
       lessonContent.challenge.level3.starterByLang[preferredLanguage]
   );
   const [visibleHints, setVisibleHints] = useState(0);
@@ -207,8 +241,10 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   > | null>(null);
   const [jsSandboxResult, setJsSandboxResult] = useState<JsRunResult | null>(null);
   const [pySandboxResult, setPySandboxResult] = useState<PythonRunResult | null>(null);
+  const [sqlSandboxResult, setSqlSandboxResult] = useState<SqlSuiteRunResult | null>(null);
   const [isRunningSandbox, setIsRunningSandbox] = useState(false);
   const [isLoadingPyodide, setIsLoadingPyodide] = useState(false);
+  const [isLoadingSqlite, setIsLoadingSqlite] = useState(false);
 
   const [solvedLevels, setSolvedLevels] = useState<Record<1 | 2 | 3, boolean>>({
     1: false,
@@ -231,14 +267,21 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
     setSelectedFixId(null);
     setLevel2Status('idle');
     setLevel3Code(
-      (!lessonContent.realCode.practicalTemplate && preferredLanguage === 'javascript'
-        ? JS_REAL_TEST_SUITES[activeLesson.id]?.starterCode
-        : undefined) ?? lessonContent.challenge.level3.starterByLang[preferredLanguage]
+      (!lessonContent.realCode.practicalTemplate
+        ? SQL_REAL_TEST_SUITES[activeLesson.id]?.starterCode
+        : undefined) ??
+        (!lessonContent.realCode.practicalTemplate && preferredLanguage === 'javascript'
+          ? JS_REAL_TEST_SUITES[activeLesson.id]?.starterCode
+          : !lessonContent.realCode.practicalTemplate && preferredLanguage === 'python'
+            ? PYTHON_REAL_TEST_SUITES[activeLesson.id]?.starterCode
+            : undefined) ??
+        lessonContent.challenge.level3.starterByLang[preferredLanguage]
     );
     setVisibleHints(0);
     setLevel3Validation(null);
     setJsSandboxResult(null);
     setPySandboxResult(null);
+    setSqlSandboxResult(null);
     setSolvedLevels({ 1: false, 2: false, 3: false });
     setShowProTip(false);
     setStudioTab('lecciones');
@@ -247,15 +290,21 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   // Sync starter code when user switches preferred language
   useEffect(() => {
     const suite =
-      !lessonContent.realCode.practicalTemplate && preferredLanguage === 'javascript'
+      (!lessonContent.realCode.practicalTemplate
+        ? SQL_REAL_TEST_SUITES[activeLesson.id]
+        : undefined) ??
+      (!lessonContent.realCode.practicalTemplate && preferredLanguage === 'javascript'
         ? JS_REAL_TEST_SUITES[activeLesson.id]
-        : undefined;
+        : !lessonContent.realCode.practicalTemplate && preferredLanguage === 'python'
+          ? PYTHON_REAL_TEST_SUITES[activeLesson.id]
+          : undefined);
     setLevel3Code(
       suite?.starterCode ?? lessonContent.challenge.level3.starterByLang[preferredLanguage]
     );
     setLevel3Validation(null);
     setJsSandboxResult(null);
     setPySandboxResult(null);
+    setSqlSandboxResult(null);
     setRunResult(null);
   }, [preferredLanguage, activeLesson.id]);
 
@@ -343,6 +392,55 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   };
 
   const handleVerifyLevel3 = async () => {
+    if (realSqlSuite) {
+      const firstLoad = !isSqliteLoaded();
+      if (firstLoad) setIsLoadingSqlite(true);
+      setIsRunningSandbox(true);
+      const result = await runSqliteTestSuite(
+        realSqlSuite.setupSql,
+        level3Code,
+        realSqlSuite.tests
+      );
+      setIsRunningSandbox(false);
+      setIsLoadingSqlite(false);
+      setSqlSandboxResult(result);
+
+      if (result.errorTitle && !result.testResults) {
+        setLevel3Validation({
+          passed: false,
+          message: `${result.errorTitle}: ${result.errorMessage ?? ''}`,
+          checks: realSqlSuite.tests.map((tc) => ({ label: tc.label, ok: false })),
+        });
+        playSound('error');
+        return;
+      }
+
+      const checks = (result.testResults ?? []).map((tr) => ({
+        label: tr.passed
+          ? `${tr.label} ✓ (devolvió ${tr.actualDisplay})`
+          : `${tr.label} — esperado ${tr.expectedDisplay}, obtuvo ${tr.error ? tr.error : tr.actualDisplay}`,
+        ok: tr.passed,
+      }));
+      const passedCount = checks.filter((c) => c.ok).length;
+      const passed = result.ok && checks.length > 0;
+      setLevel3Validation({
+        passed,
+        message: passed
+          ? `¡Todos los tests reales en SQLite WASM pasaron (${passedCount}/${checks.length}) en ${result.durationMs} ms!`
+          : `Pasaron ${passedCount}/${checks.length} tests SQL en SQLite WASM. Revisa los resultados esperados.`,
+        checks,
+      });
+
+      if (passed) {
+        setSolvedLevels((prev) => ({ ...prev, 3: true }));
+        onSolveChallengeLevel(activeLesson.id, 3, preferredLanguage);
+        playSound('success');
+      } else {
+        playSound('error');
+      }
+      return;
+    }
+
     if (realJsSuite) {
       setIsRunningSandbox(true);
       const result = await runJsInSandbox(level3Code, realJsSuite.tests);
@@ -385,15 +483,59 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
       return;
     }
 
-    const res = lessonContent.challenge.level3.validate(level3Code, preferredLanguage);
-    setLevel3Validation(res);
-    if (res.passed) {
-      setSolvedLevels((prev) => ({ ...prev, 3: true }));
-      onSolveChallengeLevel(activeLesson.id, 3, preferredLanguage);
-      playSound('success');
-    } else {
-      playSound('error');
+    if (realPySuite) {
+      const firstLoad = !isPyodideLoaded();
+      if (firstLoad) setIsLoadingPyodide(true);
+      setIsRunningSandbox(true);
+      const result = await runPythonWithTests(level3Code, realPySuite.tests);
+      setIsRunningSandbox(false);
+      setIsLoadingPyodide(false);
+      setPySandboxResult(result);
+
+      if (result.errorTitle && !result.testResults) {
+        setLevel3Validation({
+          passed: false,
+          message: `${result.errorTitle}: ${result.errorMessage ?? ''}`,
+          checks: realPySuite.tests.map((tc) => ({ label: tc.label, ok: false })),
+        });
+        playSound('error');
+        return;
+      }
+
+      const checks = (result.testResults ?? []).map((tr) => ({
+        label: tr.passed
+          ? `${tr.label} ✓ (devolvió ${tr.actualDisplay})`
+          : `${tr.label} — esperado ${tr.expectedDisplay}, obtuvo ${tr.error ? tr.error : tr.actualDisplay}`,
+        ok: tr.passed,
+      }));
+      const passedCount = checks.filter((c) => c.ok).length;
+      const passed = result.ok && checks.length > 0;
+      setLevel3Validation({
+        passed,
+        message: passed
+          ? `¡Todos los tests reales en Python pasaron (${passedCount}/${checks.length}) en ${result.durationMs} ms!`
+          : `Pasaron ${passedCount}/${checks.length} casos de prueba en Python. Revisa los casos fallidos.`,
+        checks,
+      });
+
+      if (passed) {
+        setSolvedLevels((prev) => ({ ...prev, 3: true }));
+        onSolveChallengeLevel(activeLesson.id, 3, preferredLanguage);
+        playSound('success');
+      } else {
+        playSound('error');
+      }
+      return;
     }
+
+    // No naive `.includes()` fallback: all 178 lessons use SQLite WASM, Pyodide, Web Worker JS, or Applied Cases.
+    setLevel3Validation({
+      passed: false,
+      message:
+        'Para ejecutar la suite de tests automatizados de esta lección, cambia el lenguaje a Python (Pyodide) o JavaScript (Web Worker).',
+      checks: [],
+    });
+    playSound('click');
   };
 
   // Interactive Mini-Diagrams for Step 1 (specialized across all 8 lessons of 1.1 + fallback)
@@ -2107,6 +2249,19 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   <PrimmRealProblemBanner problem={realProblem} />
                 </div>
 
+                {simpleGlossaryTerms.length > 0 && (
+                  <div
+                    className={activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''}
+                  >
+                    <SimpleGlossaryBlock
+                      key={`${activeLesson.id}-g1`}
+                      terms={simpleGlossaryTerms}
+                      contextHint="Si alguno de estos términos técnicos te suena nuevo, revísalo aquí en 10 segundos antes de ver el código:"
+                      onToggleSound={() => playSound('click')}
+                    />
+                  </div>
+                )}
+
                 <div
                   className={`atlas-card rounded-3xl p-6 sm:p-8 ${
                     activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''
@@ -2167,6 +2322,14 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     </div>
                   )}
                 </div>
+
+                {lessonDeepGuide && (
+                  <div
+                    className={activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''}
+                  >
+                    <LessonDeepGuideCard guide={lessonDeepGuide} />
+                  </div>
+                )}
 
                 <div
                   className={activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''}
@@ -2640,6 +2803,15 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       </div>
                     </div>
 
+                    {simpleGlossaryTerms.length > 0 && (
+                      <SimpleGlossaryBlock
+                        key={`${activeLesson.id}-g3`}
+                        terms={simpleGlossaryTerms}
+                        contextHint="Repaso rápido sin tecnicismos antes de leer y ejecutar este código:"
+                        onToggleSound={() => playSound('click')}
+                      />
+                    )}
+
                     {/* Mobile tabs */}
                     <div className="flex xl:hidden items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#111A2E] border border-[#D6E4F5] dark:border-[#233252]">
                       <button
@@ -3016,37 +3188,66 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 )}
 
                 {/* Level 3 */}
-                {challengeLevel === 3 && (
+                {challengeLevel === 3 && appliedCaseSuite && (
+                  <AppliedCaseCard
+                    spec={appliedCaseSuite}
+                    alreadySolved={solvedLevels[3]}
+                    onSolved={() => {
+                      setSolvedLevels((prev) => ({ ...prev, 3: true }));
+                      onSolveChallengeLevel(activeLesson.id, 3, preferredLanguage);
+                    }}
+                    playSound={playSound}
+                  />
+                )}
+
+                {challengeLevel === 3 && !appliedCaseSuite && (
                   <div className="surface-tactile rounded-2xl p-6 space-y-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <p className="text-sm font-medium text-[#0F172A] dark:text-[#F1F5F9]">
-                        {realJsSuite ? realJsSuite.description : lessonContent.challenge.level3.prompt}
+                        {activeRealSuite ? activeRealSuite.description : lessonContent.challenge.level3.prompt}
                       </p>
-                      <div className="flex items-center gap-2 shrink-0">
-                        {!practicalTemplate && preferredLanguage === 'javascript' && (
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        {realSqlSuite && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7] border border-[#A7F3D0] dark:border-[#10B981]/30">
+                            <Cpu className="w-3 h-3" />
+                            Tests reales · SQLite WASM
+                          </span>
+                        )}
+                        {!practicalTemplate && !realSqlSuite && preferredLanguage === 'javascript' && (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7] border border-[#A7F3D0] dark:border-[#10B981]/30">
                             <Cpu className="w-3 h-3" />
                             {realJsSuite ? 'Tests reales · Web Worker' : 'Sandbox JS real'}
                           </span>
                         )}
-                        {!practicalTemplate && preferredLanguage === 'python' && (
+                        {!practicalTemplate && !realSqlSuite && preferredLanguage === 'python' && (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#E0F2FE] dark:bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#7DD3FC] border border-[#BAE6FD] dark:border-[#0EA5E9]/30">
                             <Cpu className="w-3 h-3" />
-                            Python real (Pyodide WASM)
+                            {realPySuite ? 'Tests reales · Pyodide WASM' : 'Python real (Pyodide WASM)'}
+                          </span>
+                        )}
+                        {!activeRealSuite && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E0F2FE] dark:bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#7DD3FC] border border-[#BAE6FD] dark:border-[#0EA5E9]/30">
+                            Tests reales en Python / JS
                           </span>
                         )}
                         <span className="font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
-                          {practicalTemplate
-                            ? 'Plantilla / Texto'
-                            : LANG_OPTIONS.find((l) => l.id === preferredLanguage)?.label}
+                          {realSqlSuite
+                            ? 'SQL (SQLite)'
+                            : practicalTemplate
+                              ? 'Plantilla / Texto'
+                              : LANG_OPTIONS.find((l) => l.id === preferredLanguage)?.label}
                         </span>
                       </div>
                     </div>
 
                     <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
-                      {realJsSuite
-                        ? `Tu código JavaScript se ejecuta de forma real en un Web Worker aislado contra ${realJsSuite.tests.length} casos de prueba (normales y casos borde).`
-                        : 'Casos borde recomendados: comprueba cómo reacciona tu solución ante valores límite como 0, listas vacías, nulos o texto inesperado.'}
+                      {realSqlSuite
+                        ? `Tu SQL se ejecuta en una base SQLite WASM limpia en memoria (${realSqlSuite.schemaSummary}) contra ${realSqlSuite.tests.length} test(s) real(es).`
+                        : realJsSuite
+                          ? `Tu código JavaScript se ejecuta de forma real en un Web Worker aislado contra ${realJsSuite.tests.length} casos de prueba (normales y casos borde).`
+                          : realPySuite
+                            ? `Tu código Python se ejecuta de forma real en Pyodide (WebAssembly) contra ${realPySuite.tests.length} casos de prueba (normales y casos borde).`
+                            : 'Esta lección cuenta con suite de tests ejecutables reales en Python (Pyodide) y JavaScript (Web Worker). Cambia a Python o JavaScript para ejecutar y evaluar tu solución.'}
                     </p>
 
                     <textarea
@@ -3068,13 +3269,17 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                         >
                           <Code2 className="w-4 h-4" />
                           {isRunningSandbox
-                            ? 'Ejecutando...'
-                            : realJsSuite
+                            ? isLoadingSqlite
+                              ? 'Cargando SQLite WASM...'
+                              : isLoadingPyodide
+                                ? 'Cargando Python WASM...'
+                                : 'Ejecutando...'
+                            : activeRealSuite
                               ? 'Ejecutar y correr tests'
-                              : 'Comprobar Nivel 3'}
+                              : 'Cambiar a Python / JS para evaluar'}
                         </button>
 
-                        {!practicalTemplate && preferredLanguage === 'javascript' && (
+                        {!practicalTemplate && !realSqlSuite && preferredLanguage === 'javascript' && (
                           <button
                             type="button"
                             disabled={isRunningSandbox}
@@ -3086,7 +3291,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                           </button>
                         )}
 
-                        {!practicalTemplate && preferredLanguage === 'python' && (
+                        {!practicalTemplate && !realSqlSuite && preferredLanguage === 'python' && (
                           <button
                             type="button"
                             disabled={isRunningSandbox}
@@ -3119,11 +3324,13 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                         type="button"
                         onClick={() => {
                           setLevel3Code(
-                            realJsSuite?.starterCode ??
+                            activeRealSuite?.starterCode ??
                               lessonContent.challenge.level3.starterByLang[preferredLanguage]
                           );
                           setLevel3Validation(null);
                           setJsSandboxResult(null);
+                          setPySandboxResult(null);
+                          setSqlSandboxResult(null);
                         }}
                         className="text-xs text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                       >
@@ -3204,6 +3411,54 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                               <div className="font-sans text-[11px] text-[#E2E8F0]">
                                 💡 {pySandboxResult.errorHint}
                               </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {sqlSandboxResult && (sqlSandboxResult.previewTable || sqlSandboxResult.errorTitle) && (
+                      <div className="rounded-xl bg-[#0B1120] border border-[#1E293B] p-4 font-mono text-xs space-y-2">
+                        <div className="flex items-center justify-between text-[#94A3B8]">
+                          <span className="inline-flex items-center gap-1.5 font-bold text-[#34D399]">
+                            <Terminal className="w-3.5 h-3.5" />
+                            Resultado SQLite WASM
+                          </span>
+                          <span className="tabular-nums">{sqlSandboxResult.durationMs} ms</span>
+                        </div>
+                        {sqlSandboxResult.previewTable && (
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse text-[11px] text-[#E2E8F0]">
+                              <thead>
+                                <tr className="border-b border-[#334155] text-[#7DD3FC]">
+                                  {sqlSandboxResult.previewTable.columns.map((col, idx) => (
+                                    <th key={idx} className="py-1.5 pr-4 font-bold">
+                                      {col}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {sqlSandboxResult.previewTable.rows.slice(0, 8).map((row, rIdx) => (
+                                  <tr key={rIdx} className="border-b border-[#1E293B]">
+                                    {row.map((cell, cIdx) => (
+                                      <td key={cIdx} className="py-1 pr-4">
+                                        {cell === null ? 'NULL' : String(cell)}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+                        {sqlSandboxResult.errorTitle && (
+                          <div className="rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-3 space-y-1">
+                            <div className="font-bold text-[#FDA4AF]">
+                              {sqlSandboxResult.errorTitle}
+                            </div>
+                            {sqlSandboxResult.errorMessage && (
+                              <div className="text-[#FECDD3]">{sqlSandboxResult.errorMessage}</div>
                             )}
                           </div>
                         )}

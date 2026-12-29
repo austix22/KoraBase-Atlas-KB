@@ -8,6 +8,7 @@ import {
   getModuleCompletion,
 } from '../data/curriculum';
 import {
+  getCourseBlueprint,
   getModuleEstimatedHours,
   getModuleRecommendedWeeks,
   getTotalCurriculumHours,
@@ -58,6 +59,7 @@ export const RouteView: React.FC<RouteViewProps> = ({
 }) => {
   const { t, getStageTitle, getModuleTitle } = useI18n();
   const [viewMode, setViewMode] = useState<'guiado' | 'planes' | 'explorar'>('guiado');
+  const [trackFilter, setTrackFilter] = useState<'all' | 'core' | 'specialty'>('all');
   const [selectedArea, setSelectedArea] = useState<CurriculumArea>('Todos');
   const [exploreScope, setExploreScope] = useState<'modulos' | 'lenguajes' | 'herramientas'>('modulos');
   const [exploreQuery, setExploreQuery] = useState('');
@@ -83,6 +85,14 @@ export const RouteView: React.FC<RouteViewProps> = ({
 
   const totalCurriculumHours = useMemo(() => getTotalCurriculumHours(), []);
   const totalProjectsCount = useMemo(() => getTotalPracticeProjectsCount(), []);
+  const coreModulesCount = useMemo(
+    () => ALL_MODULES.filter((m) => m.track === 'core').length,
+    []
+  );
+  const specialtyModulesCount = useMemo(
+    () => ALL_MODULES.filter((m) => m.track === 'specialty').length,
+    []
+  );
 
   const filteredModules = useMemo(() => {
     const q = exploreQuery.trim().toLowerCase();
@@ -222,19 +232,67 @@ export const RouteView: React.FC<RouteViewProps> = ({
         </div>
       </div>
 
-      {/* View 1: Camino Guiado (5-stage vertical progression) */}
+      {/* View 1: Camino Guiado (6-stage vertical progression) */}
       {viewMode === 'guiado' && (
-        <div className="space-y-8">
+        <div className="space-y-6">
+          {/* Quick Track Filter: All | Core (Essential) | Specialties */}
+          <div className="surface-tactile rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { id: 'all' as const, label: `Todos los módulos (${ALL_MODULES.length})` },
+                  { id: 'core' as const, label: `Solo ruta esencial (Troncal · ${coreModulesCount})` },
+                  { id: 'specialty' as const, label: `Especialidades (${specialtyModulesCount})` },
+                ] as const
+              ).map((opt) => {
+                const active = trackFilter === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      playSound('toggle');
+                      setTrackFilter(opt.id);
+                    }}
+                    className={`btn-tactile-soft px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all whitespace-nowrap ${
+                      active
+                        ? 'atlas-pastel-active'
+                        : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+              {trackFilter === 'core'
+                ? 'Mostrando solo los módulos esenciales para ir de cero a producción sin abrumarte.'
+                : trackFilter === 'specialty'
+                  ? 'Mostrando especialidades opcionales para profundizar según tu perfil.'
+                  : 'Usa "Solo ruta esencial" si quieres enfocarte primero en lo troncal.'}
+            </p>
+          </div>
+
           {CURRICULUM_STAGES.map((stage, stageIdx) => {
-            const stageHoursTotal = stage.modules.reduce(
+            const visibleModules =
+              trackFilter === 'all'
+                ? stage.modules
+                : stage.modules.filter((m) => m.track === trackFilter);
+
+            if (visibleModules.length === 0) {
+              return null;
+            }
+
+            const stageHoursTotal = visibleModules.reduce(
               (acc, m) => acc + getModuleEstimatedHours(m.id),
               0
             );
-            const stageLessonsTotal = stage.modules.reduce(
+            const stageLessonsTotal = visibleModules.reduce(
               (acc, m) => acc + m.lessons.length,
               0
             );
-            const stageLessonsDone = stage.modules.reduce(
+            const stageLessonsDone = visibleModules.reduce(
               (acc, m) => acc + getModuleCompletion(m, completedLessonIds).completed,
               0
             );
@@ -242,9 +300,9 @@ export const RouteView: React.FC<RouteViewProps> = ({
               (stageLessonsDone / Math.max(1, stageLessonsTotal)) * 100
             );
 
-            // Balanced 3-column grid for 3-module (Stage 1) and 6-module (Stage 5) stages
+            // Balanced 3-column grid for 3-module (Stage 1) and 6-module stages
             const gridColsClass =
-              stage.modules.length % 3 === 0
+              visibleModules.length % 3 === 0
                 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
                 : 'grid-cols-1 md:grid-cols-2';
 
@@ -286,7 +344,7 @@ export const RouteView: React.FC<RouteViewProps> = ({
 
                 {/* Module grid */}
                 <div className={`mt-5 grid ${gridColsClass} gap-4`}>
-                  {stage.modules.map((mod) => {
+                  {visibleModules.map((mod) => {
                     const { completed, total } = getModuleCompletion(
                       mod,
                       completedLessonIds
@@ -297,6 +355,8 @@ export const RouteView: React.FC<RouteViewProps> = ({
 
                     const modHours = getModuleEstimatedHours(mod.id);
                     const modWeeks = getModuleRecommendedWeeks(mod.id);
+                    const modProjectsCount =
+                      getCourseBlueprint(mod.id)?.practiceProjects.length ?? 0;
 
                     return (
                       <motion.button
@@ -311,13 +371,24 @@ export const RouteView: React.FC<RouteViewProps> = ({
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
-                            <div className="flex items-baseline gap-2.5">
-                              <span className="font-mono text-sm font-extrabold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
+                            <div className="flex items-baseline gap-2.5 min-w-0">
+                              <span className="font-mono text-sm font-extrabold text-[#0284C7] dark:text-[#38BDF8] tabular-nums shrink-0">
                                 {stage.number}.{mod.orderInStage}
                               </span>
-                              <h3 className="text-base font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0369A1] dark:group-hover:text-[#38BDF8] transition-colors">
-                                {getModuleTitle(mod.id, mod.title)}
-                              </h3>
+                              <div className="min-w-0">
+                                <h3 className="text-base font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0369A1] dark:group-hover:text-[#38BDF8] transition-colors">
+                                  {getModuleTitle(mod.id, mod.title)}
+                                </h3>
+                                <span
+                                  className={`mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${
+                                    mod.track === 'core'
+                                      ? 'bg-[#E0F2FE]/80 dark:bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#7DD3FC] border-[#BAE6FD] dark:border-[#0EA5E9]/30'
+                                      : 'bg-[#F3E8FF]/80 dark:bg-[#A855F7]/15 text-[#7E22CE] dark:text-[#D8B4FE] border-[#E9D5FF] dark:border-[#A855F7]/30'
+                                  }`}
+                                >
+                                  {mod.track === 'core' ? 'Troncal' : 'Especialidad'}
+                                </span>
+                              </div>
                             </div>
                             {isDone ? (
                               <CheckCircle2 className="w-5 h-5 text-[#55967F] dark:text-[#9EE6CA] shrink-0 mt-0.5" />
@@ -356,7 +427,8 @@ export const RouteView: React.FC<RouteViewProps> = ({
                                   : 'text-[#0284C7] dark:text-[#38BDF8]'
                               }`}
                             >
-                              {lessonLabel} · 3 proy.
+                              {lessonLabel}
+                              {modProjectsCount > 0 ? ` · ${modProjectsCount} proy.` : ''}
                             </span>
                           </div>
                         </div>
@@ -551,8 +623,19 @@ export const RouteView: React.FC<RouteViewProps> = ({
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
-                          <span>
-                            {t.routeStageOf} {mod.stageNumber} · {mod.area}
+                          <span className="inline-flex flex-wrap items-center gap-1.5">
+                            <span>
+                              {t.routeStageOf} {mod.stageNumber} · {mod.area}
+                            </span>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${
+                                mod.track === 'core'
+                                  ? 'bg-[#E0F2FE]/80 dark:bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#7DD3FC] border-[#BAE6FD] dark:border-[#0EA5E9]/30'
+                                  : 'bg-[#F3E8FF]/80 dark:bg-[#A855F7]/15 text-[#7E22CE] dark:text-[#D8B4FE] border-[#E9D5FF] dark:border-[#A855F7]/30'
+                              }`}
+                            >
+                              {mod.track === 'core' ? 'Troncal' : 'Especialidad'}
+                            </span>
                           </span>
                           <span
                             className={`font-mono tabular-nums ${

@@ -20,6 +20,8 @@ import { SoundKind } from '../lib/sound';
 import { ParsonsProblemCard } from './ParsonsProblemCard';
 import { ParsonsProblemSpec } from '../data/parsonsProblems';
 import { LabId } from './labs/labTypes';
+import { resolveSimpleGlossaryForSkill } from '../data/simpleGlossary';
+import { SimpleGlossaryBlock } from './SimpleGlossaryBlock';
 
 export type ActiveSkillCourse =
   | { kind: 'tech'; item: ProductionTechGuide }
@@ -120,6 +122,14 @@ function buildParsonsForSkill(course: ActiveSkillCourse): ParsonsProblemSpec {
   };
 }
 
+function hashSkillId(input: string): number {
+  let h = 0;
+  for (let i = 0; i < input.length; i += 1) {
+    h = (h * 31 + input.charCodeAt(i)) >>> 0;
+  }
+  return h;
+}
+
 export const SkillCourseStudio: React.FC<SkillCourseStudioProps> = ({
   course,
   isCompleted,
@@ -130,22 +140,55 @@ export const SkillCourseStudio: React.FC<SkillCourseStudioProps> = ({
   playSound,
 }) => {
   const skillId = `${course.kind}:${course.item.id}`;
+  const skillHash = useMemo(() => hashSkillId(skillId), [skillId]);
+  // Balanced ~50/50 mix of affirmative ("yes") and negative ("no") scenarios across all 117 courses
+  const step1ExpectedAnswer: 'yes' | 'no' = skillHash % 2 === 0 ? 'yes' : 'no';
+
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [decisionPick, setDecisionPick] = useState<'yes' | 'no' | null>(null);
-  const [pitfallPick, setPitfallPick] = useState<'fix' | 'trap' | null>(null);
+  const [pitfallPickId, setPitfallPickId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [checkedTasks, setCheckedTasks] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     setStep(1);
     setDecisionPick(null);
-    setPitfallPick(null);
+    setPitfallPickId(null);
     setCopied(false);
     setCheckedTasks({});
   }, [skillId]);
 
+  const step3Options = useMemo(() => {
+    if (course.kind !== 'tech') return [];
+    const base = [
+      {
+        id: 'fix',
+        isCorrect: true,
+        label: course.item.howToAvoid,
+        feedback: `Correcto: esta práctica previene directamente el fallo típico de ${course.item.name} en producción.`,
+      },
+      {
+        id: 'trap-scale',
+        isCorrect: false,
+        label: `Aumentar el hardware del servidor y reintentar la operación con ${course.item.name} sin cambiar la configuración ni el patrón de uso.`,
+        feedback: `Subir CPU/RAM no corrige la causa raíz (${course.item.typicalPitfall}); solo pospone el incidente.`,
+      },
+      {
+        id: 'trap-ignore',
+        isCorrect: false,
+        label: `Silenciar las alertas o envolver el fallo en un try/catch vacío para que ${course.item.name} no detenga el despliegue.`,
+        feedback: `Ocultar el error empeora el diagnóstico: necesitas aplicar la corrección preventiva real.`,
+      },
+    ];
+    const shift = skillHash % base.length;
+    return [base[shift % 3], base[(shift + 1) % 3], base[(shift + 2) % 3]];
+  }, [course, skillHash]);
+
   const parsonsSpec = useMemo(() => buildParsonsForSkill(course), [course]);
   const recommendedLab = useMemo(() => inferRecommendedLab(course), [course]);
+  const simpleGlossaryTerms = useMemo(() => resolveSimpleGlossaryForSkill(course), [course]);
+  const isCorePlainLanguageGuide =
+    course.item.id === 'nodejs-express' || course.item.id === 'fastapi';
 
   const title = course.item.name;
   const badge =
@@ -259,6 +302,13 @@ export const SkillCourseStudio: React.FC<SkillCourseStudioProps> = ({
       {/* STEP 1: CRITERIO REAL (Cuándo sí vs Cuándo NO) */}
       {step === 1 && (
         <div className="space-y-5">
+          <SimpleGlossaryBlock
+            key={`${skillId}-s1`}
+            terms={simpleGlossaryTerms}
+            defaultOpen={isCorePlainLanguageGuide}
+            contextHint={`Términos base explicados en palabras simples antes de ver el código y la práctica de ${title}:`}
+            onToggleSound={() => playSound('click')}
+          />
           <div className="surface-tactile rounded-2xl p-5 sm:p-6 space-y-4">
             <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
               <Sparkles className="w-3.5 h-3.5" />
@@ -292,13 +342,18 @@ export const SkillCourseStudio: React.FC<SkillCourseStudioProps> = ({
             <div className="rounded-xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F5F9FF] dark:bg-[#0B1120] p-4 text-sm text-[#334155] dark:text-[#CBD5E1]">
               {course.kind === 'tech' ? (
                 <>
-                  <strong>Escenario propuesto:</strong> {course.item.whenNotToUse}
+                  <strong>Escenario propuesto:</strong>{' '}
+                  {step1ExpectedAnswer === 'yes' ? course.item.whenToUse : course.item.whenNotToUse}
                 </>
-              ) : (
+              ) : step1ExpectedAnswer === 'yes' ? (
                 <>
                   <strong>Escenario propuesto:</strong> Tu equipo necesita entregar un sistema enfocado en{' '}
                   <em>{course.item.bestFor}</em> aprovechando el ecosistema{' '}
                   <em>{course.item.ecosystem.slice(0, 2).join(' y ')}</em>.
+                </>
+              ) : (
+                <>
+                  <strong>Escenario propuesto:</strong> Tu equipo tiene 1 semana para lanzar un proyecto fuera del enfoque principal de {course.item.name} ({course.item.bestFor}), sin experiencia previa en su curva ({course.item.curve}) y ya domina otra pila adecuada para ese caso.
                 </>
               )}
             </div>
@@ -307,13 +362,13 @@ export const SkillCourseStudio: React.FC<SkillCourseStudioProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  const isRight = course.kind === 'language';
+                  const isRight = step1ExpectedAnswer === 'yes';
                   setDecisionPick('yes');
                   playSound(isRight ? 'success' : 'error');
                 }}
                 className={`rounded-xl border p-4 text-left text-sm font-bold transition-all ${
                   decisionPick === 'yes'
-                    ? course.kind === 'language'
+                    ? step1ExpectedAnswer === 'yes'
                       ? 'border-[#10B981] bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
                       : 'border-[#F43F5E] bg-[#FFF1F2] dark:bg-[#E11D48]/15 text-[#BE123C] dark:text-[#FDA4AF]'
                     : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#111A2E] hover:border-[#38BDF8]'
@@ -324,13 +379,13 @@ export const SkillCourseStudio: React.FC<SkillCourseStudioProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  const isRight = course.kind === 'tech';
+                  const isRight = step1ExpectedAnswer === 'no';
                   setDecisionPick('no');
                   playSound(isRight ? 'success' : 'error');
                 }}
                 className={`rounded-xl border p-4 text-left text-sm font-bold transition-all ${
                   decisionPick === 'no'
-                    ? course.kind === 'tech'
+                    ? step1ExpectedAnswer === 'no'
                       ? 'border-[#10B981] bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
                       : 'border-[#F43F5E] bg-[#FFF1F2] dark:bg-[#E11D48]/15 text-[#BE123C] dark:text-[#FDA4AF]'
                     : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#111A2E] hover:border-[#38BDF8]'
@@ -405,6 +460,12 @@ export const SkillCourseStudio: React.FC<SkillCourseStudioProps> = ({
       {/* STEP 3: REAL CODE + PRODUCTION PITFALL */}
       {step === 3 && (
         <div className="space-y-5">
+          <SimpleGlossaryBlock
+            key={`${skillId}-s3`}
+            terms={simpleGlossaryTerms}
+            contextHint={`Repaso rápido sin jerga antes de leer el código real de ${title}:`}
+            onToggleSound={() => playSound('click')}
+          />
           <div className="surface-tactile rounded-2xl p-5 sm:p-6 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
@@ -435,34 +496,29 @@ export const SkillCourseStudio: React.FC<SkillCourseStudioProps> = ({
                 Problema real detectado: {course.item.typicalPitfall}
               </p>
               <div className="space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPitfallPick('fix');
-                    playSound('success');
-                  }}
-                  className={`w-full text-left rounded-xl border p-4 text-xs sm:text-sm font-bold transition-all ${
-                    pitfallPick === 'fix'
-                      ? 'border-[#10B981] bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
-                      : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#111A2E] hover:border-[#38BDF8]'
-                  }`}
-                >
-                  {course.item.howToAvoid}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPitfallPick('trap');
-                    playSound('error');
-                  }}
-                  className={`w-full text-left rounded-xl border p-4 text-xs sm:text-sm font-bold transition-all ${
-                    pitfallPick === 'trap'
-                      ? 'border-[#F43F5E] bg-[#FFF1F2] dark:bg-[#E11D48]/15 text-[#BE123C] dark:text-[#FDA4AF]'
-                      : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#111A2E] hover:border-[#38BDF8]'
-                  }`}
-                >
-                  Dejar la configuración por defecto y esperar a ver si falla con usuarios reales
-                </button>
+                {step3Options.map((opt) => {
+                  const chosen = pitfallPickId === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        setPitfallPickId(opt.id);
+                        playSound(opt.isCorrect ? 'success' : 'error');
+                      }}
+                      className={`w-full text-left rounded-xl border p-4 text-xs sm:text-sm font-bold transition-all space-y-1.5 ${
+                        chosen && opt.isCorrect
+                          ? 'border-[#10B981] bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
+                          : chosen && !opt.isCorrect
+                            ? 'border-[#F43F5E] bg-[#FFF1F2] dark:bg-[#E11D48]/15 text-[#BE123C] dark:text-[#FDA4AF]'
+                            : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#111A2E] hover:border-[#38BDF8]'
+                      }`}
+                    >
+                      <div>{opt.label}</div>
+                      {chosen && <div className="text-xs font-normal opacity-90">{opt.feedback}</div>}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}

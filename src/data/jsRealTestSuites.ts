@@ -1,4 +1,5 @@
 import { JsTestCaseSpec } from '../lib/jsSandboxRunner';
+import { JS_REAL_TEST_SUITES_EXTRA } from './jsRealTestSuitesExtra';
 
 export interface LessonRealJsSuite {
   functionName: string;
@@ -8,10 +9,10 @@ export interface LessonRealJsSuite {
 }
 
 /**
- * 14 real executable JavaScript test suites (normal + edge cases) across Stages 1, 2, 3, and 5.
+ * 38 real executable JavaScript test suites (normal + edge cases) across Stages 1, 2, 3, and 5.
  * Evaluated inside the isolated Web Worker sandbox instead of naive substring matching.
  */
-export const JS_REAL_TEST_SUITES: Record<string, LessonRealJsSuite> = {
+const JS_REAL_TEST_SUITES_BASE: Record<string, LessonRealJsSuite> = {
   'm11-l1-algoritmo-eps': {
     functionName: 'calcularTotalPedido',
     description:
@@ -469,4 +470,9 @@ export const JS_REAL_TEST_SUITES: Record<string, LessonRealJsSuite> = {
       },
     ],
   },
+};
+
+export const JS_REAL_TEST_SUITES: Record<string, LessonRealJsSuite> = {
+  ...JS_REAL_TEST_SUITES_BASE,
+  ...JS_REAL_TEST_SUITES_EXTRA,
 };

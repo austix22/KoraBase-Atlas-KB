@@ -4,6 +4,28 @@
  * clicks "Ejecutar Python real" for the first time, then cached in memory.
  */
 
+export interface PythonTestCaseSpec {
+  id: string;
+  label: string;
+  isEdgeCase?: boolean;
+  /** Python expression evaluated after user code, e.g. `calcular_total_pedido(4, 3)` */
+  callExpr: string;
+  /** Expected JSON-serializable return value */
+  expected: unknown;
+  /** Optional numeric tolerance for floating point comparisons */
+  tolerance?: number;
+}
+
+export interface PythonTestCaseResult {
+  id: string;
+  label: string;
+  isEdgeCase?: boolean;
+  passed: boolean;
+  expectedDisplay: string;
+  actualDisplay: string;
+  error?: string;
+}
+
 export interface PythonRunResult {
   ok: boolean;
   stdout: string[];
@@ -12,6 +34,7 @@ export interface PythonRunResult {
   errorMessage?: string;
   errorHint?: string;
   durationMs: number;
+  testResults?: PythonTestCaseResult[];
 }
 
 interface PyodideInstance {
@@ -178,6 +201,154 @@ json.dumps({
       ok: true,
       stdout: stdoutLines,
       stderr: stderrLines,
+      durationMs: Math.round(performance.now() - start),
+    };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return {
+      ok: false,
+      stdout: [],
+      stderr: [],
+      errorTitle: 'Motor Python WASM no disponible',
+      errorMessage: msg,
+      errorHint: 'La primera carga de Python WASM necesita conexión a internet; después queda en caché.',
+      durationMs: Math.round(performance.now() - start),
+    };
+  }
+}
+
+export async function runPythonWithTests(
+  code: string,
+  tests: PythonTestCaseSpec[]
+): Promise<PythonRunResult> {
+  const start = performance.now();
+  try {
+    const pyodide = await getPyodide();
+    pyodide.globals.set('__korabase_user_code', code);
+    pyodide.globals.set('__korabase_tests_json', JSON.stringify(tests));
+
+    const harness = `
+import io, contextlib, traceback, json, math
+
+__kb_out = io.StringIO()
+__kb_err = io.StringIO()
+__kb_ns = {}
+__kb_compile_ok = True
+__kb_tb = ""
+
+def __kb_fmt(val):
+    if isinstance(val, str):
+        return val
+    try:
+        return json.dumps(val, ensure_ascii=False)
+    except Exception:
+        return repr(val)
+
+def __kb_eq(actual, expected, tol):
+    if isinstance(expected, bool) or isinstance(actual, bool):
+        return type(actual) is type(expected) and actual == expected
+    if isinstance(expected, (int, float)) and isinstance(actual, (int, float)):
+        if math.isnan(actual) and math.isnan(expected):
+            return True
+        eps = tol if tol is not None else 1e-6
+        return abs(actual - expected) <= eps
+    if isinstance(expected, list) and isinstance(actual, (list, tuple)):
+        if len(actual) != len(expected):
+            return False
+        return all(__kb_eq(a, b, tol) for a, b in zip(actual, expected))
+    if isinstance(expected, dict) and isinstance(actual, dict):
+        if set(actual.keys()) != set(expected.keys()):
+            return False
+        return all(__kb_eq(actual[k], expected[k], tol) for k in expected)
+    return actual == expected
+
+with contextlib.redirect_stdout(__kb_out), contextlib.redirect_stderr(__kb_err):
+    try:
+        exec(compile(__korabase_user_code, "<korabase.py>", "exec"), __kb_ns)
+    except Exception:
+        __kb_compile_ok = False
+        __kb_tb = traceback.format_exc()
+
+__kb_results = []
+__kb_all_passed = False
+
+if __kb_compile_ok:
+    __kb_tests = json.loads(__korabase_tests_json)
+    __kb_all_passed = True
+    for tc in __kb_tests:
+        with contextlib.redirect_stdout(__kb_out), contextlib.redirect_stderr(__kb_err):
+            try:
+                actual = eval(tc["callExpr"], __kb_ns)
+                tol = tc.get("tolerance", None)
+                passed = __kb_eq(actual, tc["expected"], tol)
+                if not passed:
+                    __kb_all_passed = False
+                __kb_results.append({
+                    "id": tc["id"],
+                    "label": tc["label"],
+                    "isEdgeCase": bool(tc.get("isEdgeCase", False)),
+                    "passed": bool(passed),
+                    "expectedDisplay": __kb_fmt(tc["expected"]),
+                    "actualDisplay": __kb_fmt(actual),
+                })
+            except Exception as ex:
+                __kb_all_passed = False
+                __kb_results.append({
+                    "id": tc["id"],
+                    "label": tc["label"],
+                    "isEdgeCase": bool(tc.get("isEdgeCase", False)),
+                    "passed": False,
+                    "expectedDisplay": __kb_fmt(tc["expected"]),
+                    "actualDisplay": "Error",
+                    "error": f"{type(ex).__name__}: {ex}",
+                })
+
+json.dumps({
+    "compileOk": __kb_compile_ok,
+    "allPassed": __kb_all_passed,
+    "stdout": __kb_out.getvalue(),
+    "stderr": __kb_err.getvalue(),
+    "tb": __kb_tb,
+    "testResults": __kb_results,
+}, ensure_ascii=False)
+`;
+
+    const rawJson = String(await pyodide.runPythonAsync(harness));
+    const parsed = JSON.parse(rawJson) as {
+      compileOk: boolean;
+      allPassed: boolean;
+      stdout: string;
+      stderr: string;
+      tb: string;
+      testResults: PythonTestCaseResult[];
+    };
+
+    const stdoutLines = parsed.stdout
+      ? parsed.stdout.replace(/\r\n/g, '\n').split('\n').filter((_, i, a) => !(i === a.length - 1 && a[i] === ''))
+      : [];
+    const stderrLines = parsed.stderr
+      ? parsed.stderr.replace(/\r\n/g, '\n').split('\n').filter(Boolean)
+      : [];
+
+    if (!parsed.compileOk) {
+      const explained = explainPythonError(parsed.tb);
+      const lastLine = parsed.tb.trim().split('\n').slice(-1)[0] || parsed.tb;
+      return {
+        ok: false,
+        stdout: stdoutLines,
+        stderr: stderrLines,
+        errorTitle: explained.title,
+        errorMessage: lastLine,
+        errorHint: explained.hint,
+        durationMs: Math.round(performance.now() - start),
+      };
+    }
+
+    return {
+      ok: parsed.allPassed,
+      stdout: stdoutLines,
+      stderr: stderrLines,
+      testResults: parsed.testResults,
       durationMs: Math.round(performance.now() - start),
     };
   } catch (err) {

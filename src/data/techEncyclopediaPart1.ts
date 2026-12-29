@@ -501,7 +501,8 @@ app.use(express.json());
 
 app.get('/api/salud', (_req, res) => res.json({ ok: true }));
 app.use((err: Error, _req: any, res: any, _next: any) => {
-  res.status(500).json({ error: 'Error interno', detalle: err.message });
+  console.error(err);
+  res.status(500).json({ error: 'Error interno del servidor' });
 });
 app.listen(process.env.PORT || 3000);`,
     typicalPitfall:

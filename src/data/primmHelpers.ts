@@ -10,6 +10,21 @@ import {
   PredictionGateOption,
   PredictionGateSpec,
 } from '../types/atlas';
+import { STAGE1_PRIMM_OVERRIDES } from './primmStage1Overrides';
+import { STAGE2_PRIMM_OVERRIDES } from './primmStage2Overrides';
+import { STAGE3_CORE_PRIMM_OVERRIDES } from './primmStage3CoreOverrides';
+import { CORE_REMAINDER_PRIMM_OVERRIDES } from './primmCoreRemainderOverrides';
+import { SPECIALTIES_TECH_PRIMM_OVERRIDES } from './primmSpecialtiesTechOverrides';
+import { SPECIALTIES_BUSINESS_PRIMM_OVERRIDES } from './primmSpecialtiesBusinessOverrides';
+
+const LESSON_PRIMM_OVERRIDES = {
+  ...STAGE1_PRIMM_OVERRIDES,
+  ...STAGE2_PRIMM_OVERRIDES,
+  ...STAGE3_CORE_PRIMM_OVERRIDES,
+  ...CORE_REMAINDER_PRIMM_OVERRIDES,
+  ...SPECIALTIES_TECH_PRIMM_OVERRIDES,
+  ...SPECIALTIES_BUSINESS_PRIMM_OVERRIDES,
+};
 
 function hashString(input: string): number {
   let h = 0;
@@ -49,6 +64,18 @@ export function resolvePredictionGate(
 ): PredictionGateSpec {
   if (lesson.predictionGate) {
     return lesson.predictionGate;
+  }
+
+  const bespokeGate = LESSON_PRIMM_OVERRIDES[lesson.id]?.predictionGate;
+  if (bespokeGate) {
+    const shift = hashString(lesson.id) % bespokeGate.options.length;
+    const rotated = bespokeGate.options.map(
+      (_, i) => bespokeGate.options[(i + shift) % bespokeGate.options.length]
+    );
+    return {
+      ...bespokeGate,
+      options: rotated,
+    };
   }
 
   if (lesson.predictBlock) {
@@ -261,6 +288,10 @@ export function resolveCommonMistakeBlock(
 ): LessonCommonMistakeBlock {
   if (lesson.commonMistake) {
     return lesson.commonMistake;
+  }
+  const bespokeMistake = LESSON_PRIMM_OVERRIDES[lesson.id]?.commonMistake;
+  if (bespokeMistake) {
+    return bespokeMistake;
   }
 
   const defaults: Record<string, number | boolean | string> = {};
@@ -574,6 +605,104 @@ const MODULE_LOCAL_BRIDGES: Record<string, LocalBridgeSpec> = {
     successCriterion:
       'Tu repositorio tiene al menos 1 PR documentado + 1 ADR legible, y puedes contar cada historia STAR en voz alta en menos de 2 minutos.',
   },
+  'etapa-3-movil-multiplataforma': {
+    id: 'bridge-m36',
+    title: 'Puente a tu PC · Tu primera app móvil multiplataforma en local',
+    goal: 'Levanta una pantalla con navegación y persistencia offline en tu dispositivo físico o emulador.',
+    toolHint: 'VS Code + Expo (React Native) o Flutter SDK + emulador/teléfono',
+    steps: [
+      'Crea un proyecto mínimo en local con `npx create-expo-app@latest mi-app-movil --template blank-typescript` (o `flutter create mi_app_movil`).',
+      'Agrega una lista con estado local y guarda los datos en almacenamiento persistente (`@react-native-async-storage/async-storage` o `shared_preferences`).',
+      'Ejecuta `npx expo start` (o `flutter run`), abre la app en tu teléfono con Expo Go o en un emulador y cierra/reabre la app para confirmar la persistencia.',
+      'Prueba modo avión en el dispositivo y verifica que la UI muestre un estado offline claro sin cerrarse ni quedarse cargando infinito.',
+    ],
+    successCriterion:
+      'La app corre en un dispositivo o emulador, conserva los datos al reiniciarse y maneja la falta de red sin crashear.',
+  },
+  'etapa-4-redes-empresariales': {
+    id: 'bridge-m45',
+    title: 'Puente a tu PC · Diagnóstico de red, subredes y rutas reales',
+    goal: 'Inspecciona interfaces, tabla de enrutamiento, DNS y saltos de red desde tu propia terminal.',
+    toolHint: 'Terminal (PowerShell / Bash) + ip/ipconfig + traceroute + Wireshark o Packet Tracer',
+    steps: [
+      'Lista tus interfaces y máscara CIDR en local con `ip addr` (Linux/macOS) o `ipconfig /all` (Windows) y calcula manualmente el ID de red y broadcast.',
+      'Consulta tu tabla de enrutamiento actual con `ip route` (o `route print`) e identifica cuál es tu default gateway (`0.0.0.0/0`).',
+      'Traza el camino hacia un destino público con `traceroute 1.1.1.1` (o `tracert 1.1.1.1`) y verifica resolución DNS con `nslookup` o `dig`.',
+      'Documenta en un archivo `red-local.md` tu topología lógica (PC → Router/NAT → ISP) y las diferencias entre IP privada RFC 1918 y tu IP pública.',
+    ],
+    successCriterion:
+      'Identificas tu máscara CIDR, tu puerta de enlace y al menos los primeros 3 saltos de enrutamiento real sin confundir capa 2 con capa 3.',
+  },
+  'etapa-4-arquitectura-escala': {
+    id: 'bridge-m46',
+    title: 'Puente a tu PC · Caché, cola de trabajos y prueba de carga local',
+    goal: 'Mide latencia real antes y después de añadir caché y procesa una tarea pesada de forma asíncrona.',
+    toolHint: 'Docker Compose + Redis + Node.js/Python + k6 o autocannon',
+    steps: [
+      'Levanta Redis en local con `docker run --rm -p 6379:6379 redis:7-alpine` y conéctalo a un endpoint de lectura que simule una consulta lenta (ej. 300 ms).',
+      'Implementa patrón Cache-Aside con TTL de 30 segundos y añade un header `X-Cache: HIT | MISS` para evidenciar el acierto.',
+      'Ejecuta una prueba de carga breve con `npx autocannon -c 20 -d 10 http://localhost:3000/catalogo` antes y después de activar caché, comparando latencia p95 y req/s.',
+      'Guarda las métricas comparativas (p50, p95, errores) en un archivo `docs/benchmark-cache.md` junto con un diagrama simple de la arquitectura.',
+    ],
+    successCriterion:
+      'Tu benchmark muestra caída medible de latencia p95 entre MISS y HIT, y el endpoint sigue respondiendo si Redis se detiene (fallback seguro).',
+  },
+  'etapa-4-devsecops': {
+    id: 'bridge-m47',
+    title: 'Puente a tu PC · Auditoría de dependencias, secretos y contenedor mínimo',
+    goal: 'Aplica controles de seguridad automatizados en local antes de subir código a producción.',
+    toolHint: 'Terminal + npm audit / pip-audit + Docker + GitHub Actions',
+    steps: [
+      'Ejecuta `npm audit` (o `pip-audit`) en uno de tus proyectos reales y documenta qué vulnerabilidades críticas/altas existen y cómo mitigarlas.',
+      'Escanea tu historial o carpeta actual para asegurar que no hay llaves ni archivos `.env` rastreados (`git ls-files | findstr .env` o `git grep -i "API_KEY"`).',
+      'Revisa un `Dockerfile` propio y asegúrate de usar imagen base mínima (`alpine`/`slim`), build multi-stage y un usuario no-root (`USER node` o similar).',
+      'Agrega un paso en `.github/workflows/ci.yml` que falle el pipeline si la auditoría encuentra vulnerabilidades críticas o si faltan pruebas.',
+    ],
+    successCriterion:
+      'Cero secretos en Git, contenedor ejecutándose sin usuario root y un check automático de seguridad listo en tu pipeline CI.',
+  },
+  'etapa-4-ia-aplicada': {
+    id: 'bridge-m48',
+    title: 'Puente a tu PC · Flujo RAG mínimo con evaluación de respuestas',
+    goal: 'Construye un prototipo reproducible que recupere fragmentos propios, cite fuentes y valide salidas estructuradas.',
+    toolHint: 'VS Code + Python o Node.js + Ollama (local) o API con JSON Schema',
+    steps: [
+      'Prepara una carpeta `docs-fuente/` con 3 archivos Markdown cortos (ej. políticas o preguntas frecuentes de tu proyecto) y divídelos en fragmentos (chunks) de ~300–500 palabras.',
+      'Implementa un script en local que busque los 2 fragmentos más relevantes para una pregunta (por similitud léxica o embeddings) y los inyecte en el prompt con instrucción estricta de citar la fuente.',
+      'Exige una salida JSON estructurada (`{ "respuesta": string, "fuente": string, "sinEvidencia": boolean }`) y valídala con Zod o Pydantic antes de mostrarla.',
+      'Crea un set de 5 preguntas de prueba (incluyendo 1 cuya respuesta NO esté en los documentos) y verifica que el sistema responda `sinEvidencia: true` en lugar de inventar.',
+    ],
+    successCriterion:
+      'Tu script devuelve JSON válido en 5/5 pruebas, cita el archivo exacto cuando existe evidencia y rechaza alucinar en la pregunta fuera de contexto.',
+  },
+  'etapa-5-administracion-finanzas': {
+    id: 'bridge-m55',
+    title: 'Puente a tu PC · Modelo financiero y punto de equilibrio de tu producto',
+    goal: 'Arma una hoja de cálculo real con costos fijos, costos variables, flujo de caja a 12 meses y punto de equilibrio.',
+    toolHint: 'LibreOffice Calc / Google Sheets / Excel + Plantillas del Atlas',
+    steps: [
+      'Crea una hoja de cálculo `finanzas-proyecto.xlsx` con 3 pestañas: Costos (fijos y variables), Ingresos (precio unitario y conversión estimada) y Flujo de Caja 12 meses.',
+      'Calcula el margen de contribución unitario (`precio - costo variable`) y el punto de equilibrio en unidades (`costos fijos / margen unitario`).',
+      'Modela 3 escenarios (conservador, base y optimista) variando el crecimiento mensual de clientes y observa en qué mes el saldo acumulado deja de ser negativo.',
+      'Exporta un resumen ejecutivo de 1 página en PDF o Markdown con tus 3 números clave: burn rate mensual, runway y punto de equilibrio.',
+    ],
+    successCriterion:
+      'Tu hoja recalcula automáticamente el punto de equilibrio al cambiar el precio o los costos fijos, sin valores escritos a mano en las fórmulas.',
+  },
+  'etapa-6-freelance-liderazgo': {
+    id: 'bridge-m65',
+    title: 'Puente a tu PC · Propuesta técnica, contrato de alcance y tarifa por hora',
+    goal: 'Prepara tu kit profesional reutilizable para cotizar, acotar alcance y cobrar proyectos sin trabajar a pérdida.',
+    toolHint: 'VS Code / Markdown / Google Docs + calculadora de tarifa',
+    steps: [
+      'Calcula tu tarifa hora objetivo en una hoja local considerando horas facturables reales (~100–120 h/mes), impuestos, vacaciones, equipo y margen de reserva.',
+      'Redacta un documento `propuesta-tipo.md` con 5 secciones: problema del cliente, entregables concretos, qué queda fuera de alcance, hitos de pago (ej. 40/30/30) y supuestos.',
+      'Agrega una cláusula breve de control de cambios ("cualquier cambio fuera de los entregables listados se cotiza en anexo aparte antes de implementarse").',
+      'Simula en voz alta una reunión de 5 minutos defendiendo tu presupuesto y explicando el valor del proyecto en términos de negocio, no solo de código.',
+    ],
+    successCriterion:
+      'Tienes una plantilla de propuesta con entregables verificables, límites claros de alcance y una tarifa calculada con respaldo numérico.',
+  },
 };
 
 const STAGE_FALLBACK_BRIDGES: Record<1 | 2 | 3 | 4 | 5 | 6, LocalBridgeSpec> = {
@@ -770,6 +899,34 @@ const OFFICIAL_SOURCES_BY_MODULE: Record<string, OfficialSourceLink[]> = {
   'etapa-6-etica-empleabilidad': [
     { label: 'ACM Code of Ethics and Professional Conduct', url: 'https://www.acm.org/code-of-ethics' },
     { label: 'OWASP Top Ten', url: 'https://owasp.org/www-project-top-ten/' },
+  ],
+  'etapa-3-movil-multiplataforma': [
+    { label: 'React Native Docs (Oficial)', url: 'https://reactnative.dev/docs/getting-started' },
+    { label: 'Flutter Docs (Oficial)', url: 'https://docs.flutter.dev/' },
+  ],
+  'etapa-4-redes-empresariales': [
+    { label: 'IETF RFC Editor (Estándares TCP/IP y Routing)', url: 'https://www.rfc-editor.org/' },
+    { label: 'Cloudflare Learning Center — Networking', url: 'https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/' },
+  ],
+  'etapa-4-arquitectura-escala': [
+    { label: 'Google SRE Book', url: 'https://sre.google/books/' },
+    { label: 'Redis Documentation (Oficial)', url: 'https://redis.io/docs/latest/' },
+  ],
+  'etapa-4-devsecops': [
+    { label: 'OWASP Top Ten', url: 'https://owasp.org/www-project-top-ten/' },
+    { label: 'NIST Secure Software Development Framework (SSDF)', url: 'https://csrc.nist.gov/projects/ssdf' },
+  ],
+  'etapa-4-ia-aplicada': [
+    { label: 'OWASP Top 10 for LLM Applications', url: 'https://owasp.org/www-project-top-10-for-large-language-model-applications/' },
+    { label: 'NIST AI Risk Management Framework', url: 'https://www.nist.gov/itl/ai-risk-management-framework' },
+  ],
+  'etapa-5-administracion-finanzas': [
+    { label: 'OpenStax — Principles of Finance (CC BY)', url: 'https://openstax.org/details/books/principles-finance' },
+    { label: 'OpenStax — Entrepreneurship (CC BY)', url: 'https://openstax.org/details/books/entrepreneurship' },
+  ],
+  'etapa-6-freelance-liderazgo': [
+    { label: 'Google Engineering Practices', url: 'https://google.github.io/eng-practices/' },
+    { label: 'OpenStax — Principles of Management (CC BY)', url: 'https://openstax.org/details/books/principles-management' },
   ],
 };
 

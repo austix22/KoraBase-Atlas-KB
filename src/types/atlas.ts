@@ -462,6 +462,8 @@ export interface StudyPlanPreset {
   phases: StudyPlanPhase[];
 }
 
+export type ModuleTrack = 'core' | 'specialty';
+
 export interface CurriculumModule {
   id: string;
   stageNumber: 1 | 2 | 3 | 4 | 5 | 6;
@@ -469,6 +471,7 @@ export interface CurriculumModule {
   title: string;
   shortDescription: string;
   area: Exclude<CurriculumArea, 'Todos'>;
+  track: ModuleTrack;
   durationMin: number;
   estimatedHours?: number;
   recommendedWeeks?: string;

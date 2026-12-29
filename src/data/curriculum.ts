@@ -102,6 +102,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 8 lecciones: desde Entrada → Proceso → Salida y variables hasta ciclos, funciones y prueba de escritorio.',
         area: 'Código',
+        track: 'core',
         durationMin: 101,
         levelLabel: 'Inicial',
         tags: ['Pseudocódigo', 'Lógica', '8 lecciones'],
@@ -117,6 +118,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 8 lecciones: sintaxis real, conversión de tipos, funciones con return, listas, diccionarios, scope y mini-proyecto.',
         area: 'Código',
+        track: 'core',
         durationMin: 101,
         levelLabel: 'Inicial',
         tags: ['Funciones', 'Listas', '8 lecciones'],
@@ -132,6 +134,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 8 lecciones: tablas y llaves (PK/FK), SELECT/WHERE, ORDER BY/LIMIT, INSERT/UPDATE/DELETE, GROUP BY y JOINs.',
         area: 'Bases de Datos',
+        track: 'core',
         durationMin: sumMinutes(MODULE_1_3_LESSONS),
         levelLabel: 'Inicial',
         tags: ['SQL', 'Tablas', '8 lecciones'],
@@ -188,6 +191,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 6 lecciones: tipos y memoria, clases y objetos, encapsulación, herencia/composición, try/catch con archivos y organización de proyectos.',
         area: 'Código',
+        track: 'core',
         durationMin: sumMinutes(MODULE_2_1_LESSONS),
         levelLabel: 'Intermedio',
         tags: ['POO', 'Clases', '6 lecciones'],
@@ -202,6 +206,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: NoSQL vs SQL, documentos MongoDB, caché clave-valor Redis, modelado embebido/referenciado y consistencia eventual.',
         area: 'Bases de Datos',
+        track: 'core',
         durationMin: sumMinutes(MODULE_2_2_LESSONS),
         levelLabel: 'Intermedio',
         tags: ['MongoDB', 'Redis', '5 lecciones'],
@@ -216,6 +221,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: roles y mínimo privilegio, backups y restauración, índices, transacciones ACID y mantenimiento/migraciones.',
         area: 'Bases de Datos',
+        track: 'core',
         durationMin: sumMinutes(MODULE_2_3_LESSONS),
         levelLabel: 'Intermedio',
         tags: ['Índices', 'ACID', '5 lecciones'],
@@ -230,6 +236,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 6 lecciones: terminal sin miedo, primer commit, ramas y merge, resolución de conflictos, Pull Requests y flujo limpio en equipo.',
         area: 'Infraestructura',
+        track: 'core',
         durationMin: sumMinutes(MODULE_2_4_LESSONS),
         levelLabel: 'Intermedio',
         tags: ['Git', 'Bash', '6 lecciones'],
@@ -278,6 +285,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 6 lecciones: pilas (LIFO), colas (FIFO), listas enlazadas, tablas hash, árboles básicos, grafos y noción de rendimiento Big-O.',
         area: 'Código',
+        track: 'core',
         durationMin: sumMinutes(MODULE_3_1_LESSONS),
         levelLabel: 'Intermedio',
         tags: ['Big-O', 'Hash/Grafos', '6 lecciones'],
@@ -292,6 +300,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: requerimientos (RF/RNF), historias de usuario, diagramas de flujo y casos de uso, arquitectura en capas y elección de stack.',
         area: 'Gestión y Calidad',
+        track: 'core',
         durationMin: sumMinutes(MODULE_3_2_LESSONS),
         levelLabel: 'Intermedio',
         tags: ['Arquitectura', 'Capas', '5 lecciones'],
@@ -306,6 +315,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 6 lecciones: HTML semántico y accesibilidad, Flexbox/Grid, JS/TS interactivo, estado y componentes, formularios y diseño responsive.',
         area: 'Web',
+        track: 'core',
         durationMin: sumMinutes(MODULE_3_3_LESSONS),
         levelLabel: 'Intermedio',
         tags: ['HTML/CSS', 'React', '6 lecciones'],
@@ -320,6 +330,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 6 lecciones: cliente-servidor y HTTP, rutas REST, JSON y códigos de estado, autenticación, conexión a BD y manejo centralizado de errores.',
         area: 'Web',
+        track: 'core',
         durationMin: sumMinutes(MODULE_3_4_LESSONS),
         levelLabel: 'Intermedio',
         tags: ['REST', 'HTTP', '6 lecciones'],
@@ -334,6 +345,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: Nativo vs Flutter/RN vs PWA, modo offline y red inestable, permisos y Keychain/Keystore, rendimiento 60 FPS y publicación en tiendas.',
         area: 'Web',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_3_5_LESSONS),
         levelLabel: 'Intermedio',
         tags: ['Móvil', 'PWA/App', '5 lecciones'],
@@ -382,6 +394,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: limpieza de datos, estadística sin tecnicismos, SQL analítico (CASE/CTEs), funciones de ventana y gráficas honestas.',
         area: 'Bases de Datos',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_4_1_LESSONS),
         levelLabel: 'Avanzado',
         tags: ['SQL Analítico', 'Datos', '5 lecciones'],
@@ -396,6 +409,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 6 lecciones: direcciones IP y LAN, DNS, puertos y sockets, HTTPS/TLS, CORS explicado fácil y diagnóstico con ping, traceroute y curl.',
         area: 'Infraestructura',
+        track: 'core',
         durationMin: sumMinutes(MODULE_4_2_LESSONS),
         levelLabel: 'Avanzado',
         tags: ['DNS/TLS', 'CORS/Red', '6 lecciones'],
@@ -410,6 +424,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 6 lecciones: procesos/RAM y permisos, Bash/Linux, PowerShell/CMD, contenedores Docker, Dockerfile/docker-compose y proxies inversos.',
         area: 'Infraestructura',
+        track: 'core',
         durationMin: sumMinutes(MODULE_4_3_LESSONS),
         levelLabel: 'Avanzado',
         tags: ['Linux', 'Docker', '6 lecciones'],
@@ -424,6 +439,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: nube (IaaS/PaaS/SaaS), variables de entorno y claves, inyección SQL, XSS/validación y principio de mínimo privilegio.',
         area: 'Infraestructura',
+        track: 'core',
         durationMin: sumMinutes(MODULE_4_4_LESSONS),
         levelLabel: 'Avanzado',
         tags: ['Cloud', 'OWASP', '5 lecciones'],
@@ -438,6 +454,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo completo de 14 lecciones (nivel CCNA 1–3): OSI/ARP/MAC, Subnetting CIDR, VLANs/802.1Q, Inter-VLAN/STP, Routing estático, DHCP/NAT/PAT, ACLs, Túneles GRE/IPsec, EtherChannel/HSRP, IPv6, WLAN, OSPF Área 0, QoS/Syslog/NTP y SDN/Ansible.',
         area: 'Infraestructura',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_4_5_LESSONS),
         levelLabel: 'Avanzado',
         tags: ['VLAN/OSPF/GRE', 'IPv6/SDN', '14 lecciones'],
@@ -452,6 +469,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: escalado horizontal y Load Balancers, caché Redis/CDN con TTL, colas y workers con DLQ, Rate Limiting/idempotencia en pagos y Monolito Modular vs Microservicios.',
         area: 'Infraestructura',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_4_6_LESSONS),
         levelLabel: 'Avanzado',
         tags: ['System Design', 'Redis/Colas', '5 lecciones'],
@@ -466,6 +484,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: OAuth2/OIDC/Passkeys y cookies HttpOnly, gestión de secretos y supply chain, hardening Linux/Docker, IDOR/SSRF/CSRF y respuesta a incidentes de seguridad.',
         area: 'Infraestructura',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_4_7_LESSONS),
         levelLabel: 'Avanzado',
         tags: ['DevSecOps', 'Auth/IDOR', '5 lecciones'],
@@ -480,6 +499,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: salidas JSON estructuradas, RAG con búsqueda híbrida y permisos, Function Calling/MCP con límites seguros, defensa contra Prompt Injection y Evals/control de tokens.',
         area: 'Código',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_4_8_LESSONS),
         levelLabel: 'Avanzado',
         tags: ['LLMs/RAG', 'MCP/Evals', '5 lecciones'],
@@ -528,6 +548,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: casos de prueba y valores límite, reporte reproducible de bugs, pruebas unitarias AAA, integración/E2E y automatización CI.',
         area: 'Gestión y Calidad',
+        track: 'core',
         durationMin: sumMinutes(MODULE_5_1_LESSONS),
         levelLabel: 'Producción',
         tags: ['Tests', 'CI', '5 lecciones'],
@@ -542,6 +563,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: alcance y scope creep, estimación realista, tableros Kanban y WIP, Scrum sin burocracia y gestión de riesgos.',
         area: 'Gestión y Calidad',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_5_2_LESSONS),
         levelLabel: 'Producción',
         tags: ['MVP', 'Kanban', '5 lecciones'],
@@ -556,6 +578,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 4 lecciones: KPIs efectivos, métricas de vanidad vs accionables, diseño de tableros legibles y correlación vs causalidad.',
         area: 'Bases de Datos',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_5_3_LESSONS),
         levelLabel: 'Producción',
         tags: ['KPIs', 'Tableros', '4 lecciones'],
@@ -570,6 +593,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 4 lecciones: buscar documentación oficial, escribir READMEs claros, decisiones cortas (ADRs) y presentaciones para audiencias no técnicas.',
         area: 'Gestión y Calidad',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_5_4_LESSONS),
         levelLabel: 'Producción',
         tags: ['README', 'ADRs', '4 lecciones'],
@@ -584,6 +608,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 4 lecciones: detectar problemas reales, validación rápida con prototipos, definir un MVP funcional e iterar con feedback real.',
         area: 'Gestión y Calidad',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_5_5_LESSONS),
         levelLabel: 'Producción',
         tags: ['Producto', 'Iteración', '4 lecciones'],
@@ -598,6 +623,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Guía en 5 pasos: idea y alcance MVP, arquitectura y modelo de datos, código/UI/API, auditoría QA/AppSec y despliegue con métricas y presentación.',
         area: 'Web',
+        track: 'core',
         durationMin: sumMinutes(MODULE_5_6_LESSONS),
         levelLabel: 'Producción',
         tags: ['Full-Stack', 'Deploy', '5 pasos'],
@@ -612,6 +638,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: costos fijos/variables y punto de equilibrio, métricas MRR/Churn/CAC/LTV, presupuestos TI con ROI, estrategia de precios y operación con RACI, SOPs y OKRs.',
         area: 'Gestión y Calidad',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_5_7_LESSONS),
         levelLabel: 'Producción',
         tags: ['Finanzas', 'CAC/LTV/ROI', '5 lecciones'],
@@ -661,6 +688,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 4 lecciones: cómo pedir ayuda con contexto limpio, Code Reviews constructivos, traducir riesgos técnicos a negocio y comunicación asíncrona efectiva.',
         area: 'Gestión y Calidad',
+        track: 'core',
         durationMin: sumMinutes(MODULE_6_1_LESSONS),
         levelLabel: 'Producción',
         tags: ['Code Review', 'Comunicación', '4 lecciones'],
@@ -676,6 +704,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 4 lecciones: seguridad psicológica, desacuerdos técnicos con datos, negociar alcances contra el scope creep y reuniones útiles en remoto/híbrido.',
         area: 'Gestión y Calidad',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_6_2_LESSONS),
         levelLabel: 'Producción',
         tags: ['Trabajo en equipo', 'Acuerdos', '4 lecciones'],
@@ -691,6 +720,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 4 lecciones: protocolo de 30 minutos y patito de goma, frustración y síndrome del impostor, enfoque profundo y señales tempranas de desgaste laboral.',
         area: 'Gestión y Calidad',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_6_3_LESSONS),
         levelLabel: 'Producción',
         tags: ['Autogestión', 'Hábitos', '4 lecciones'],
@@ -707,6 +737,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 4 lecciones: cómo funciona una empresa de software, uso ético y seguro de la IA, CV honesto y portafolio verificable, y entrevistas con el Método STAR.',
         area: 'Gestión y Calidad',
+        track: 'core',
         durationMin: sumMinutes(MODULE_6_4_LESSONS),
         levelLabel: 'Producción',
         tags: ['Ética IA', 'Portafolio', 'STAR'],
@@ -722,6 +753,7 @@ const RAW_CURRICULUM_STAGES: RawStage[] = [
         shortDescription:
           'Módulo guiado de 5 lecciones: levantamiento de requerimientos, cotizaciones y cobro por hitos (40/30/30), negociación con clientes exigentes, liderazgo técnico sin cuellos de botella y mentoría/plan de carrera.',
         area: 'Gestión y Calidad',
+        track: 'specialty',
         durationMin: sumMinutes(MODULE_6_5_LESSONS),
         levelLabel: 'Producción',
         tags: ['Cotizaciones', 'Tech Lead', '5 lecciones'],

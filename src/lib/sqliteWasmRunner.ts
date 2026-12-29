@@ -17,6 +17,37 @@ export interface SqliteRunResult {
   durationMs: number;
 }
 
+export interface SqlTestCaseSpec {
+  id: string;
+  label: string;
+  /** Optional SQL query run AFTER user SQL to verify table/index/state changes */
+  verifySql?: string;
+  /** Expected rows returned by user SQL (or by verifySql if set) */
+  expectedRows: Array<Array<string | number | null>>;
+  /** When true, row order is ignored during comparison */
+  ignoreRowOrder?: boolean;
+  /** Optional regex source checked against comment-stripped SQL */
+  requiredPattern?: string;
+}
+
+export interface SqlTestCaseResult {
+  id: string;
+  label: string;
+  passed: boolean;
+  expectedDisplay: string;
+  actualDisplay: string;
+  error?: string;
+}
+
+export interface SqlSuiteRunResult {
+  ok: boolean;
+  previewTable?: SqliteResultTable;
+  errorTitle?: string;
+  errorMessage?: string;
+  testResults?: SqlTestCaseResult[];
+  durationMs: number;
+}
+
 interface SqlJsDatabase {
   run: (sql: string) => void;
   exec: (sql: string) => Array<{ columns: string[]; values: Array<Array<string | number | null>> }>;
@@ -97,8 +128,11 @@ function loadSqlJsScript(): Promise<void> {
   });
 }
 
-async function getSqliteDb(): Promise<SqlJsDatabase> {
-  if (activeDb) return activeDb;
+export function isSqliteLoaded(): boolean {
+  return sqlStaticPromise !== null;
+}
+
+async function getSqlStatic(): Promise<SqlJsStatic> {
   if (!sqlStaticPromise) {
     sqlStaticPromise = (async () => {
       await loadSqlJsScript();
@@ -113,7 +147,12 @@ async function getSqliteDb(): Promise<SqlJsDatabase> {
       throw err;
     });
   }
-  const SQL = await sqlStaticPromise;
+  return sqlStaticPromise;
+}
+
+async function getSqliteDb(): Promise<SqlJsDatabase> {
+  if (activeDb) return activeDb;
+  const SQL = await getSqlStatic();
   const db = new SQL.Database();
   db.run(SEED_SQL);
   activeDb = db;
@@ -151,5 +190,194 @@ export async function runSqliteQuery(sql: string): Promise<SqliteRunResult> {
       error: err instanceof Error ? err.message : String(err),
       durationMs: Math.round(performance.now() - start),
     };
+  }
+}
+
+function stripSqlComments(sql: string): string {
+  return sql
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/--[^\n]*/g, ' ')
+    .trim();
+}
+
+function normalizeCell(val: string | number | null): string | number | null {
+  if (val === null || val === undefined) return null;
+  if (typeof val === 'number') return Math.round(val * 10000) / 10000;
+  return String(val).trim();
+}
+
+function rowsEqual(
+  actual: Array<Array<string | number | null>>,
+  expected: Array<Array<string | number | null>>,
+  ignoreRowOrder = false
+): boolean {
+  if (actual.length !== expected.length) return false;
+  const normA = actual.map((r) => r.map(normalizeCell));
+  const normE = expected.map((r) => r.map(normalizeCell));
+
+  const rowMatch = (a: Array<string | number | null>, e: Array<string | number | null>) => {
+    if (a.length !== e.length) return false;
+    for (let i = 0; i < e.length; i += 1) {
+      const av = a[i];
+      const ev = e[i];
+      if (typeof av === 'number' && typeof ev === 'number') {
+        if (Math.abs(av - ev) > 1e-3) return false;
+      } else if (av !== ev) {
+        return false;
+      }
+    }
+    return true;
+  };
+
+  if (!ignoreRowOrder) {
+    return normA.every((row, idx) => rowMatch(row, normE[idx]));
+  }
+
+  const used = new Set<number>();
+  for (const eRow of normE) {
+    let found = false;
+    for (let i = 0; i < normA.length; i += 1) {
+      if (!used.has(i) && rowMatch(normA[i], eRow)) {
+        used.add(i);
+        found = true;
+        break;
+      }
+    }
+    if (!found) return false;
+  }
+  return true;
+}
+
+function formatRowsPreview(rows: Array<Array<string | number | null>>): string {
+  if (rows.length === 0) return '0 filas []';
+  const sample = rows.slice(0, 4).map((r) => `[${r.map((c) => (c === null ? 'NULL' : JSON.stringify(c))).join(', ')}]`);
+  return `${rows.length} fila(s): ${sample.join(' · ')}${rows.length > 4 ? ' ...' : ''}`;
+}
+
+/**
+ * Executes a student's SQL against a clean in-memory SQLite WASM database seeded with `setupSql`
+ * and validates all test cases (SELECT rows or post-mutation verifySql).
+ */
+export async function runSqliteTestSuite(
+  setupSql: string,
+  userSql: string,
+  tests: SqlTestCaseSpec[]
+): Promise<SqlSuiteRunResult> {
+  const start = performance.now();
+  const stripped = stripSqlComments(userSql);
+  if (!stripped) {
+    return {
+      ok: false,
+      errorTitle: 'Consulta SQL vacía',
+      errorMessage:
+        'Tu editor está vacío o solo contiene comentarios (--). Escribe una sentencia SQL real para ejecutarla en SQLite.',
+      durationMs: Math.round(performance.now() - start),
+    };
+  }
+
+  let db: SqlJsDatabase | null = null;
+  try {
+    const SQL = await getSqlStatic();
+    db = new SQL.Database();
+    db.run('PRAGMA foreign_keys = ON;');
+    db.run(setupSql);
+
+    let userTables: SqliteResultTable[] = [];
+    try {
+      const raw = db.exec(userSql);
+      userTables = raw.map((r) => ({ columns: r.columns, rows: r.values }));
+    } catch (sqlErr) {
+      return {
+        ok: false,
+        errorTitle: 'Error de sintaxis o ejecución en SQLite',
+        errorMessage: sqlErr instanceof Error ? sqlErr.message : String(sqlErr),
+        durationMs: Math.round(performance.now() - start),
+      };
+    }
+
+    const lastUserTable = userTables[userTables.length - 1];
+    const testResults: SqlTestCaseResult[] = [];
+    let allPassed = true;
+
+    for (const tc of tests) {
+      if (tc.requiredPattern) {
+        const re = new RegExp(tc.requiredPattern, 'i');
+        if (!re.test(stripped)) {
+          allPassed = false;
+          testResults.push({
+            id: tc.id,
+            label: tc.label,
+            passed: false,
+            expectedDisplay: `Usar cláusula esperada (${tc.requiredPattern})`,
+            actualDisplay: 'No encontrada fuera de comentarios',
+            error: 'La consulta no incluye la cláusula SQL requerida por la lección.',
+          });
+          continue;
+        }
+      }
+
+      try {
+        let actualRows: Array<Array<string | number | null>> = [];
+        if (tc.verifySql) {
+          const vRes = db.exec(tc.verifySql);
+          actualRows = vRes[vRes.length - 1]?.values ?? [];
+        } else {
+          if (!lastUserTable) {
+            allPassed = false;
+            testResults.push({
+              id: tc.id,
+              label: tc.label,
+              passed: false,
+              expectedDisplay: formatRowsPreview(tc.expectedRows),
+              actualDisplay: 'Sin resultados (ningún SELECT ejecutado)',
+            });
+            continue;
+          }
+          actualRows = lastUserTable.rows;
+        }
+
+        const passed = rowsEqual(actualRows, tc.expectedRows, tc.ignoreRowOrder);
+        if (!passed) allPassed = false;
+        testResults.push({
+          id: tc.id,
+          label: tc.label,
+          passed,
+          expectedDisplay: formatRowsPreview(tc.expectedRows),
+          actualDisplay: formatRowsPreview(actualRows),
+        });
+      } catch (verifyErr) {
+        allPassed = false;
+        testResults.push({
+          id: tc.id,
+          label: tc.label,
+          passed: false,
+          expectedDisplay: formatRowsPreview(tc.expectedRows),
+          actualDisplay: 'Error al verificar',
+          error: verifyErr instanceof Error ? verifyErr.message : String(verifyErr),
+        });
+      }
+    }
+
+    return {
+      ok: allPassed && testResults.length > 0,
+      previewTable: lastUserTable,
+      testResults,
+      durationMs: Math.round(performance.now() - start),
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      errorTitle: 'Motor SQLite WASM no disponible',
+      errorMessage: err instanceof Error ? err.message : String(err),
+      durationMs: Math.round(performance.now() - start),
+    };
+  } finally {
+    if (db) {
+      try {
+        db.close();
+      } catch {
+        // ignore close error
+      }
+    }
   }
 }
