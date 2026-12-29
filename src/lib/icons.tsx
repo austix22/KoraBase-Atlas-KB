@@ -92,55 +92,27 @@ function makeStickerIcon(
   const Wrapped: React.FC<LucideProps> = ({
     className = 'w-4 h-4',
     color,
-    strokeWidth = 2.25,
+    strokeWidth = 2.15,
     size,
     style,
     'aria-label': ariaLabel,
     'aria-hidden': ariaHidden,
   }) => {
-    const hasExplicitPosition = /\b(absolute|fixed|sticky)\b/.test(className);
-    const positionClass = hasExplicitPosition ? '' : 'relative';
-    const hasSizeClass = /\b(w-|h-|size-)/.test(className);
-    const sizeStyle: React.CSSProperties | undefined =
-      size !== undefined
-        ? { width: size, height: size, ...style }
-        : !hasSizeClass
-          ? { width: 16, height: 16, ...style }
-          : style;
-
     return (
-      <span
+      <RawIcon
         aria-label={ariaLabel}
         aria-hidden={ariaLabel ? ariaHidden : (ariaHidden ?? true)}
-        data-explicit-color={color ? 'true' : undefined}
-        style={sizeStyle}
-        className={`icon-sticker sticker-decal-wrap inline-flex items-center justify-center shrink-0 select-none ${positionClass} ${className}`}
-      >
-        {/* 1. BACK LAYER: Pure white interior + thick smooth rounded white outer contour */}
-        <RawIcon
-          aria-hidden="true"
-          color="#FFFFFF"
-          fill="#FFFFFF"
-          strokeWidth={8.8}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="sticker-icon-svg sticker-decal-back w-full h-full pointer-events-none"
-        />
-
-        {/* 2. FRONT LAYER: Crisp colored strokes ONLY (interior stays pure white) */}
-        <RawIcon
-          aria-hidden="true"
-          color={color ?? 'currentColor'}
-          fill="none"
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="sticker-icon-svg sticker-decal-front w-full h-full relative z-10 pointer-events-none"
-        />
-      </span>
+        color={color ?? 'currentColor'}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        size={size}
+        style={style}
+        className={`shrink-0 ${className}`}
+      />
     );
   };
-  Wrapped.displayName = `Sticker${displayName}`;
+  Wrapped.displayName = displayName;
   return Wrapped;
 }
 

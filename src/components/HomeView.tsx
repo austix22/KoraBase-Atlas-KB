@@ -268,180 +268,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* Asymmetric Editorial Bento Grid */}
+      {/* Full-Width Modern Interactive Logic Demo (no duplicate old hero block, zero text clipping) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Hero editorial block (5 cols) with animated pastel lilac-sky surface */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24 }}
-          className="surface-tactile atlas-card-lilac lg:col-span-5 rounded-2xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden"
-        >
-          <div>
-            <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8]">
-              {t.homeEyebrow}
-            </div>
-
-            <h1 className="mt-3 text-3xl sm:text-[38px] leading-[1.1] font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-              {t.homeTitle}
-            </h1>
-
-            <p className="mt-4 text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
-              {t.homeDesc}
-            </p>
-
-            {/* Autonomous Animated Pastel SVG Logic Flow Strip */}
-            <div className="mt-6 rounded-2xl border border-[#CBD5E1] dark:border-[#263659] bg-white/95 dark:bg-[#0F172A]/95 p-4">
-              <div className="flex items-center justify-between text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] mb-2">
-                <span>{t.homeFlowTitle}</span>
-                <span className="font-mono text-[#0284C7] dark:text-[#38BDF8]">
-                  {formattedInput}
-                </span>
-              </div>
-              <svg
-                viewBox="0 0 360 54"
-                className="w-full h-auto"
-                role="img"
-                aria-label="Flujo animado Entrada, Proceso y Salida"
-              >
-                <defs>
-                  <linearGradient id="pastelFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#7DD3FC" />
-                    <stop offset="50%" stopColor="#0EA5E9" />
-                    <stop offset="100%" stopColor="#0D9488" />
-                  </linearGradient>
-                  <linearGradient id="pastelNodeFill" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#E0F2FE" />
-                    <stop offset="100%" stopColor="#BAE6FD" />
-                  </linearGradient>
-                </defs>
-                {/* Animated dashed connectors */}
-                <line
-                  x1="96"
-                  y1="27"
-                  x2="124"
-                  y2="27"
-                  stroke="url(#pastelFlowGrad)"
-                  strokeWidth="2.5"
-                  strokeDasharray="6 6"
-                  className="atlas-flow-dash"
-                />
-                <line
-                  x1="236"
-                  y1="27"
-                  x2="264"
-                  y2="27"
-                  stroke="url(#pastelFlowGrad)"
-                  strokeWidth="2.5"
-                  strokeDasharray="6 6"
-                  className="atlas-flow-dash"
-                />
-                {/* Nodes */}
-                <rect
-                  x="4"
-                  y="7"
-                  width="92"
-                  height="40"
-                  rx="11"
-                  className="fill-[#F0F9FF] dark:fill-[#16233D] stroke-[#7DD3FC]"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="50"
-                  y="32"
-                  textAnchor="middle"
-                  className="fill-[#0C4A6E] dark:fill-[#BAE6FD] text-[13.5px] font-bold"
-                >
-                  Entrada
-                </text>
-
-                <rect
-                  x="124"
-                  y="7"
-                  width="112"
-                  height="40"
-                  rx="11"
-                  fill="url(#pastelNodeFill)"
-                  stroke="#38BDF8"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="180"
-                  y="32"
-                  textAnchor="middle"
-                  className="fill-[#0C4A6E] text-[13.5px] font-extrabold"
-                >
-                  Regla lógica
-                </text>
-
-                <rect
-                  x="264"
-                  y="7"
-                  width="92"
-                  height="40"
-                  rx="11"
-                  className="fill-[#F0FDFA] dark:fill-[#102B38] stroke-[#14B8A6]"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="310"
-                  y="32"
-                  textAnchor="middle"
-                  className="fill-[#0F766E] dark:fill-[#99F6E4] text-[13.5px] font-bold"
-                >
-                  Salida
-                </text>
-              </svg>
-            </div>
-          </div>
-
-          <div className="mt-7 space-y-4">
-            {/* Primary Tactile Soft-3D CTA + Secondary Tactile Capsule */}
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  playSound('step');
-                  onOpenModule('etapa-1-logica-pseudocodigo', 'm11-l1-algoritmo-eps', 1);
-                }}
-                className="btn-tactile-primary inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-[15px] font-extrabold transition-all whitespace-nowrap"
-              >
-                {t.homeStartStage1}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              {!dbState && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSound('click');
-                    onOpenDbModal();
-                  }}
-                  className="btn-tactile-soft inline-flex items-center gap-2 px-4 py-3 rounded-full border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-bold text-[#1E293B] dark:text-[#BAE6FD] transition-colors whitespace-nowrap"
-                >
-                  <Database className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
-                  {t.enableDb}
-                </button>
-              )}
-            </div>
-
-            <div className="pt-4 border-t border-[#D6E4F5] dark:border-[#2E3861] flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-[#475569] dark:text-[#C5CEEA]">
-              <span>{t.homeStats}</span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Live Interactive Demo Focal Anchor (7 cols) */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.24, delay: 0.05 }}
-          className="surface-tactile atlas-card lg:col-span-7 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+          className="surface-tactile atlas-card lg:col-span-12 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
         >
           <div>
             <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
               <div>
-                <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8] mb-1">
+                  <span>Laboratorio rápido en vivo</span>
+                  <span>·</span>
+                  <span className="font-mono">{formattedInput}</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   {t.homeDemoTitle}
                 </h2>
                 <p className="text-sm font-medium text-[#475569] dark:text-[#C5CEEA] mt-1">
@@ -449,10 +292,25 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  playSound('toggle');
+              <div className="flex flex-wrap items-center gap-2">
+                {!dbState && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSound('click');
+                      onOpenDbModal();
+                    }}
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-xs font-bold text-[#1E293B] dark:text-[#BAE6FD] hover:border-[#0EA5E9] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <Database className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#38BDF8]" />
+                    {t.enableDb}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSound('toggle');
                   setLiveAutoPlay((v) => !v);
                 }}
                 className={`btn-tactile-soft inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-bold transition-all whitespace-nowrap ${
@@ -461,18 +319,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     : 'border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#16213B] text-[#475569] dark:text-[#C5CEEA]'
                 }`}
               >
-                {liveAutoPlay ? (
-                  <>
-                    <Pause className="w-3.5 h-3.5" />
-                    {t.homeAutoOn}
-                  </>
-                ) : (
-                  <>
-                    <Play className="w-3.5 h-3.5" />
-                    {t.homeAutoOff}
-                  </>
-                )}
-              </button>
+                  {liveAutoPlay ? (
+                    <>
+                      <Pause className="w-3.5 h-3.5" />
+                      {t.homeAutoOn}
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-3.5 h-3.5" />
+                      {t.homeAutoOff}
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
             {/* Scenario switcher with tactile pill */}

@@ -33,8 +33,8 @@ export const StickerIcon: React.FC<StickerIconProps> = ({
     <span
       className={`kora-icon-3d relative inline-flex items-center justify-center shrink-0 select-none w-8 h-8 rounded-xl transition-transform duration-200 ${className}`}
       style={{
-        background: `linear-gradient(180deg, ${color} 0%, ${color}E6 100%)`,
-        boxShadow: `inset 0 1.5px 0 rgba(255,255,255,0.42), 0 3px 0 rgba(15, 23, 42, 0.16), 0 6px 12px -6px ${color}88`,
+        background: `linear-gradient(135deg, ${color} 0%, ${color}DD 100%)`,
+        boxShadow: `0 4px 10px -4px ${color}77`,
       }}
     >
       <Icon

@@ -289,63 +289,45 @@ a[role="button"]:active {
     color 115ms ease;
 }
 
-/* Secondary / Tabs / Pills (.btn-tactile-soft & bordered tactile buttons) */
+/* Secondary / Tabs / Pills — Ultra-clean modern flat-elevated style (zero heavy 3D ledges) */
 .btn-tactile-soft,
 button:not(:disabled)[class*="border"] {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 2px 0 rgba(148, 163, 184, 0.28),
-    0 4px 10px -4px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .dark .btn-tactile-soft,
 .dark button:not(:disabled)[class*="border"] {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 2px 0 rgba(2, 6, 20, 0.56),
-    0 5px 12px -4px rgba(2, 6, 20, 0.48);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .btn-tactile-soft:hover,
 .btn-tactile-soft:focus-visible,
 button:not(:disabled)[class*="border"]:hover,
 button:not(:disabled)[class*="border"]:focus-visible {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 0 rgba(14, 165, 233, 0.24),
-    0 6px 14px -4px rgba(14, 165, 233, 0.16);
+  box-shadow: 0 4px 12px -4px rgba(14, 165, 233, 0.14);
 }
 
 .dark .btn-tactile-soft:hover,
 .dark .btn-tactile-soft:focus-visible,
 .dark button:not(:disabled)[class*="border"]:hover,
 .dark button:not(:disabled)[class*="border"]:focus-visible {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.11),
-    0 2px 0 rgba(2, 6, 20, 0.65),
-    0 7px 16px -4px rgba(56, 189, 248, 0.2);
+  box-shadow: 0 4px 14px -4px rgba(56, 189, 248, 0.18);
 }
 
 button:not(:disabled):active {
-  transform: translate3d(0, 1px, 0);
+  transform: scale(0.985);
 }
 
 .btn-tactile-soft:active,
 button:not(:disabled)[class*="border"]:active {
-  transform: translate3d(0, 2px, 0);
-  box-shadow:
-    inset 0 1px 2px rgba(15, 23, 42, 0.07),
-    0 0px 0 rgba(148, 163, 184, 0.26),
-    0 1px 3px rgba(15, 23, 42, 0.05);
+  transform: scale(0.985);
+  box-shadow: none;
 }
 
 .dark .btn-tactile-soft:active,
 .dark button:not(:disabled)[class*="border"]:active {
-  transform: translate3d(0, 2px, 0);
-  box-shadow:
-    inset 0 1px 3px rgba(0, 0, 0, 0.28),
-    0 0px 0 rgba(2, 6, 20, 0.65),
-    0 1px 3px rgba(0, 0, 0, 0.36);
+  transform: scale(0.985);
+  box-shadow: none;
 }
 
 input[type="text"],
@@ -458,27 +440,21 @@ a:hover .kora-icon-3d {
   transform: translate3d(0, -1.5px, 0) scale(1.06);
 }
 
-/* Crisp Matte Sky-Blue Selection Container / Active Pill (zero translucent lilac) */
+/* Crisp Matte Sky-Blue Selection Container / Active Pill */
 .cos-soft-container,
 .atlas-pastel-active {
-  background: linear-gradient(180deg, #E8F6FE 0%, #D9F0FD 100%);
-  color: #0C4A6E !important;
+  background: #E0F2FE;
+  color: #0369A1 !important;
   border: 1px solid #7DD3FC;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 0 rgba(2, 132, 199, 0.2),
-    0 4px 10px -6px rgba(14, 165, 233, 0.18);
+  box-shadow: none;
 }
 
 .dark .cos-soft-container,
 .dark .atlas-pastel-active {
-  background: linear-gradient(180deg, #173052 0%, #122642 100%);
+  background: rgba(14, 165, 233, 0.16);
   color: #E0F2FE !important;
-  border: 1px solid #2B6CB0;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 2px 0 rgba(2, 6, 20, 0.6),
-    0 6px 14px -6px rgba(14, 165, 233, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: none;
 }
 
 /* Guarantee crisp text contrast on buttons whose active pill is rendered as a child motion.span */
@@ -527,21 +503,15 @@ button:has(> .atlas-pastel-active) {
 }
 
 .sidebar-nav-active-aura {
-  background: linear-gradient(180deg, #E8F6FE 0%, #D9F0FD 100%);
+  background: #E0F2FE;
   border: 1px solid #7DD3FC;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 0 rgba(2, 132, 199, 0.2),
-    0 6px 14px -8px rgba(14, 165, 233, 0.18);
+  box-shadow: none;
 }
 
 .dark .sidebar-nav-active-aura {
-  background: linear-gradient(180deg, #173052 0%, #122642 100%);
-  border: 1px solid #2B6CB0;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 2px 0 rgba(2, 6, 20, 0.6),
-    0 8px 18px -10px rgba(14, 165, 233, 0.22);
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: none;
 }
 
 .sidebar-nav-sheen {
@@ -549,21 +519,16 @@ button:has(> .atlas-pastel-active) {
 }
 
 /* ============================================================================
-   PRIMARY TACTILE SOFT-3D BUTTON (.btn-tactile-primary & .atlas-pastel-cta)
-   - Soft vertical sky gradient (#38BDF8 -> #0EA5E9)
-   - Top rim light + physical 3px base (#0284C7) + soft ambient glow
-   - True 2px sink-on-press reducing base shadow to 1px
+   MODERN PRIMARY CTA BUTTON (.btn-tactile-primary & .atlas-pastel-cta)
+   - Clean crisp gradient + subtle diffused ambient glow (zero heavy bottom bar)
    ============================================================================ */
 .btn-tactile-primary,
 .atlas-pastel-cta {
   position: relative;
-  background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 100%);
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
   color: #FFFFFF !important;
-  border: 1px solid rgba(2, 132, 199, 0.28);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 3px 0 #0284C7,
-    0 6px 14px rgba(14, 165, 233, 0.22);
+  border: 1px solid rgba(2, 132, 199, 0.2);
+  box-shadow: 0 4px 14px -4px rgba(14, 165, 233, 0.42);
 }
 
 .btn-tactile-primary:hover,
@@ -571,51 +536,38 @@ button:has(> .atlas-pastel-active) {
 .atlas-pastel-cta:hover,
 .atlas-pastel-cta:focus-visible {
   outline: none;
-  background: linear-gradient(180deg, #4DC6FA 0%, #0EA5E9 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.52),
-    0 3px 0 #0284C7,
-    0 8px 18px rgba(14, 165, 233, 0.28);
+  background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 100%);
+  box-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.48);
+  transform: translateY(-1px);
 }
 
 .btn-tactile-primary:active,
 .atlas-pastel-cta:active {
-  transform: translate3d(0, 2px, 0);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 1px 0 #0284C7,
-    0 2px 6px rgba(14, 165, 233, 0.2);
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px -2px rgba(14, 165, 233, 0.35);
 }
 
 .dark .btn-tactile-primary,
 .dark .atlas-pastel-cta {
-  background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 100%);
+  background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 100%);
   color: #FFFFFF !important;
-  border: 1px solid rgba(56, 189, 248, 0.32);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 3px 0 #0369A1,
-    0 6px 16px rgba(14, 165, 233, 0.28);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: 0 4px 16px -4px rgba(56, 189, 248, 0.38);
 }
 
 .dark .btn-tactile-primary:hover,
 .dark .btn-tactile-primary:focus-visible,
 .dark .atlas-pastel-cta:hover,
 .dark .atlas-pastel-cta:focus-visible {
-  background: linear-gradient(180deg, #54C9FA 0%, #0EA5E9 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 3px 0 #0369A1,
-    0 8px 20px rgba(56, 189, 248, 0.32);
+  background: linear-gradient(135deg, #7DD3FC 0%, #38BDF8 100%);
+  box-shadow: 0 8px 22px -6px rgba(56, 189, 248, 0.46);
+  transform: translateY(-1px);
 }
 
 .dark .btn-tactile-primary:active,
 .dark .atlas-pastel-cta:active {
-  transform: translate3d(0, 2px, 0);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 1px 0 #0369A1,
-    0 2px 6px rgba(14, 165, 233, 0.24);
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px -2px rgba(56, 189, 248, 0.3);
 }
 
 /* Accent Ribbon & Progress Bar: Solid crisp Sky-Blue */
@@ -640,17 +592,14 @@ button:has(> .atlas-pastel-active) {
 }
 
 /* ============================================================================
-   DUOLINGO-GRADE TACTILE 3D CARDS & SURFACES (.surface-tactile, .atlas-card, .atlas-card-lilac)
-   - Crisp 2px borders + solid 4px tactile 3D bottom ledge + soft floating ambient shadow
+   ULTRA-CLEAN MODERN FLAT-ELEVATED SURFACES (.surface-tactile, .atlas-card, .atlas-card-lilac)
+   - Crisp 1px hairlines + soft diffused ambient lift (zero heavy bottom bar/ledge shadows)
    ============================================================================ */
 .surface-tactile,
 .atlas-card {
   background: #FFFFFF;
-  border: 2px solid #D5E4F4;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 4px 0 #C4D9EE,
-    0 12px 26px -14px rgba(15, 23, 42, 0.14);
+  border: 1px solid #E2EAF4;
+  box-shadow: 0 2px 12px -4px rgba(15, 23, 42, 0.05);
   transition:
     transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 210ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -666,22 +615,16 @@ button.atlas-card:hover,
 button.atlas-card:focus-visible,
 a.atlas-card:hover,
 a.atlas-card:focus-visible {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  background: #FFFFFF;
   border-color: #7DD3FC;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 5px 0 #7DD3FC,
-    0 16px 30px -12px rgba(14, 165, 233, 0.22);
+  box-shadow: 0 10px 26px -10px rgba(14, 165, 233, 0.16);
 }
 
 .dark .surface-tactile,
 .dark .atlas-card {
   background: #111A2E;
-  border: 2px solid #243559;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 4px 0 #070C18,
-    0 14px 28px -12px rgba(2, 6, 20, 0.65);
+  border: 1px solid #1E2D4A;
+  box-shadow: 0 4px 16px -6px rgba(2, 6, 20, 0.35);
 }
 
 .dark button.surface-tactile:hover,
@@ -692,31 +635,22 @@ a.atlas-card:focus-visible {
 .dark button.atlas-card:focus-visible,
 .dark a.atlas-card:hover,
 .dark a.atlas-card:focus-visible {
-  background: linear-gradient(180deg, #16233E 0%, #111A2E 100%);
-  border-color: #38BDF8;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 5px 0 #091529,
-    0 16px 32px -12px rgba(56, 189, 248, 0.26);
+  background: #15213B;
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 10px 28px -10px rgba(56, 189, 248, 0.18);
 }
 
-/* Featured Tactile Card (Hero, SRS & Callouts) */
+/* Featured Card (Hero, SRS & Callouts) */
 .atlas-card-lilac {
   background: #FFFFFF;
-  border: 2px solid #C2DCF5;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 5px 0 #B3D3F2,
-    0 16px 32px -14px rgba(14, 165, 233, 0.18);
+  border: 1px solid #DCE7F5;
+  box-shadow: 0 4px 20px -8px rgba(14, 165, 233, 0.1);
 }
 
 .dark .atlas-card-lilac {
   background: #111A2E;
-  border: 2px solid #2A406B;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 5px 0 #060B16,
-    0 16px 34px -14px rgba(2, 6, 20, 0.72);
+  border: 1px solid #223557;
+  box-shadow: 0 6px 24px -8px rgba(2, 6, 20, 0.45);
 }
 
 /* Subtle Sky-Blue scrollbars */

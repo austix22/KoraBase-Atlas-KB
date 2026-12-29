@@ -202,7 +202,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
         {/* Playful Duolingo-Grade Hero Row: Kora Animated Mascot + Kinetic Headline + Self-Drawing Loop */}
         <div className="max-w-4xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
           <div className="flex-1 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#152544] border-2 border-[#BAE6FD] dark:border-[#2B4C80] text-xs font-extrabold text-[#0369A1] dark:text-[#7DD3FC] shadow-[0_3px_0_#BAE6FD] dark:shadow-[0_3px_0_#0A1529]">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#152544] border border-[#BAE6FD] dark:border-[#2B4C80] text-xs font-extrabold text-[#0369A1] dark:text-[#7DD3FC]">
               {/* Self-drawing SVG infinity micro-animation (SVGator style) */}
               <svg width="26" height="14" viewBox="0 0 56 26" fill="none" aria-hidden="true">
                 <path
@@ -279,7 +279,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               transition={{ duration: 0.35 }}
               className="relative"
             >
-              <div className="mb-1 px-3.5 py-1.5 rounded-2xl bg-white dark:bg-[#16233D] border-2 border-[#BAE6FD] dark:border-[#2B4C80] shadow-[0_3px_0_#BAE6FD] dark:shadow-[0_3px_0_#0A1529] text-xs font-extrabold text-[#0369A1] dark:text-[#E0F2FE] text-center whitespace-nowrap">
+              <div className="mb-1 px-3.5 py-1.5 rounded-2xl bg-white dark:bg-[#16233D] border border-[#BAE6FD] dark:border-[#2B4C80] shadow-xs text-xs font-extrabold text-[#0369A1] dark:text-[#E0F2FE] text-center whitespace-nowrap">
                 {hasProgress ? '¡Sigamos subiendo de nivel! 🚀' : '¡Hola! Soy Kora, tu guía dev ✨'}
               </div>
               <KoraMascot mood={hasProgress ? 'excited' : 'happy'} size="lg" />
@@ -292,7 +292,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mt-8 max-w-4xl mx-auto rounded-2xl border-2 border-[#BBD6F2] dark:border-[#2B426B] bg-white dark:bg-[#0D1526] text-[#0F172A] dark:text-[#F1F5F9] shadow-xl shadow-sky-900/10 dark:shadow-black/40 overflow-hidden"
+          className="mt-8 max-w-4xl mx-auto rounded-2xl border border-[#CBD5E1] dark:border-[#263B63] bg-white dark:bg-[#0D1526] text-[#0F172A] dark:text-[#F1F5F9] shadow-lg shadow-slate-900/5 dark:shadow-black/30 overflow-hidden"
         >
           {/* 1. IDE Top Window Title Bar */}
           <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#E6EFF9] dark:bg-[#131F36] border-b border-[#C8DCF0] dark:border-[#223454]">
