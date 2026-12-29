@@ -1,84 +1,112 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Compass, Pause, Play, Terminal } from '../lib/icons';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronRight,
+  Compass,
+  FlaskConical,
+  GitBranch,
+  Pause,
+  Play,
+  Search,
+  Terminal,
+} from '../lib/icons';
 
-interface IdeLessonSlide {
-  id: string;
-  fileName: string;
-  tabLabel: string;
-  stageTag: string;
-  language: string;
-  footerStatus: string;
-  lines: Array<{
-    text: string;
-    kind: 'comment' | 'code' | 'result';
-    badge?: string;
-  }>;
+interface CodeTokenLine {
+  text: string;
+  kind: 'comment' | 'keyword' | 'code' | 'blank';
+  badge?: string;
 }
 
-const EDUCATIONAL_IDE_SLIDES: IdeLessonSlide[] = [
+interface IdeFileNode {
+  id: string;
+  folder: string;
+  fileName: string;
+  extBadge: string;
+  extColorClass: string;
+  stageTag: string;
+  language: string;
+  terminalCmd: string;
+  terminalOut: string;
+  lines: CodeTokenLine[];
+}
+
+const IDE_WORKSPACE_FILES: IdeFileNode[] = [
   {
     id: 'python',
-    fileName: '01-logica.py',
-    tabLabel: '01-logica.py',
+    folder: 'fundamentos',
+    fileName: 'algoritmo.py',
+    extBadge: 'PY',
+    extColorClass: 'bg-[#E0F2FE] text-[#0369A1] dark:bg-[#0EA5E9]/20 dark:text-[#7DD3FC]',
     stageTag: 'Etapa 1 · Python real',
-    language: 'Python (Pyodide)',
-    footerStatus: 'Ejecutando Python real en tu navegador...',
+    language: 'Python 3 (Pyodide)',
+    terminalCmd: '$ python fundamentos/algoritmo.py',
+    terminalOut: '✓ calcular_envio(65, False) => 0  |  4/4 tests pasados (11 ms)',
     lines: [
-      { text: '# Lección 1.1: Tu primer algoritmo real', kind: 'comment' },
-      { text: 'def calcular_envio(subtotal, es_vip):', kind: 'code' },
+      { text: '# Paso 1: piensa en Entrada -> Proceso -> Salida', kind: 'comment' },
+      { text: 'def calcular_envio(subtotal: float, es_vip: bool):', kind: 'keyword' },
       { text: '    if es_vip or subtotal >= 50:', kind: 'code' },
-      { text: '        return 0  # Envío gratis', kind: 'code', badge: '✓ 4/4 tests OK' },
-      { text: '    return 7.50', kind: 'code' },
-      { text: '>>> calcular_envio(65, False)  # Salida: 0', kind: 'result', badge: '✓ Verificado' },
+      { text: '        return 0  # Envío gratis', kind: 'code', badge: '✓ Caso normal' },
+      { text: '    return 7.50', kind: 'code', badge: '✓ Caso borde' },
+      { text: 'print(calcular_envio(65, False))', kind: 'keyword' },
     ],
   },
   {
     id: 'sql',
-    fileName: '02-consultas.sql',
-    tabLabel: '02-consultas.sql',
+    folder: 'datos',
+    fileName: 'ventas.sql',
+    extBadge: 'SQL',
+    extColorClass: 'bg-[#EEF2FF] text-[#4338CA] dark:bg-[#6366F1]/20 dark:text-[#C7D2FE]',
     stageTag: 'Etapa 1–4 · SQLite WASM',
-    language: 'SQL Real',
-    footerStatus: 'Consultando base SQLite en memoria...',
+    language: 'SQLite 3',
+    terminalCmd: '$ sqlite3 tienda.db < datos/ventas.sql',
+    terminalOut: '✓ 3 filas exactas: Hardware ($4,820) · Cursos ($3,190) · Libros ($940)',
     lines: [
-      { text: '-- Lección 1.3: Consultar ventas reales con SQL', kind: 'comment' },
-      { text: 'SELECT categoria, SUM(total) AS ingresos', kind: 'code' },
+      { text: '-- Paso 2: consulta datos reales sin hojas rotas', kind: 'comment' },
+      { text: 'SELECT categoria, SUM(total) AS ingresos', kind: 'keyword' },
       { text: 'FROM pedidos', kind: 'code' },
       { text: "WHERE estado = 'pagado'", kind: 'code' },
-      { text: 'GROUP BY categoria ORDER BY ingresos DESC;', kind: 'code', badge: '✓ 3 filas exactas' },
-      { text: '-> Hardware: $4,820 | Cursos: $3,190 | Libros: $940', kind: 'result', badge: '✓ SQLite OK' },
+      { text: 'GROUP BY categoria', kind: 'code' },
+      { text: 'ORDER BY ingresos DESC;', kind: 'keyword', badge: '✓ Índice OK' },
     ],
   },
   {
     id: 'api',
-    fileName: '03-api-rest.ts',
-    tabLabel: '03-api-rest.ts',
+    folder: 'backend',
+    fileName: 'pagos.ts',
+    extBadge: 'TS',
+    extColorClass: 'bg-[#F5F3FF] text-[#6D28D9] dark:bg-[#8B5CF6]/20 dark:text-[#DDD6FE]',
     stageTag: 'Etapa 3 · Backend & APIs',
     language: 'TypeScript',
-    footerStatus: 'Probando contrato HTTP + validación...',
+    terminalCmd: '$ curl -X POST /api/pagos -H "Idempotency-Key: k91"',
+    terminalOut: '✓ HTTP 201 Created · {"status":"aprobado"} · Sin doble cobro',
     lines: [
-      { text: '// Lección 3.4: Endpoint seguro con validación', kind: 'comment' },
-      { text: 'app.post("/api/pagos", requireAuth, (req, res) => {', kind: 'code' },
+      { text: '// Paso 3: protege tu API contra reintentos', kind: 'comment' },
+      { text: 'app.post("/api/pagos", requireAuth, (req, res) => {', kind: 'keyword' },
       { text: '  const key = req.header("Idempotency-Key");', kind: 'code' },
-      { text: '  if (!key) return res.status(400).json({ error: "Falta key" });', kind: 'code', badge: '✓ Sin doble cobro' },
+      { text: '  if (!key) return res.status(400).json({ err: "key" });', kind: 'code', badge: '✓ Validado' },
       { text: '  return res.status(201).json({ status: "aprobado" });', kind: 'code' },
-      { text: '}); // HTTP 201 Created · 42 ms', kind: 'result', badge: '✓ Contrato OK' },
+      { text: '});', kind: 'keyword' },
     ],
   },
   {
     id: 'prod',
-    fileName: '04-produccion.yml',
-    tabLabel: '04-produccion.yml',
-    stageTag: 'Etapa 4 · Docker & CI/CD',
-    language: 'DevOps',
-    footerStatus: 'Preparando despliegue limpio a producción...',
+    folder: 'despliegue',
+    fileName: 'ci-cd.yml',
+    extBadge: 'YML',
+    extColorClass: 'bg-[#FEF3C7] text-[#B45309] dark:bg-[#F59E0B]/20 dark:text-[#FDE68A]',
+    stageTag: 'Etapa 4 · Producción',
+    language: 'YAML · CI/CD',
+    terminalCmd: '$ korabase deploy --env=production --verify',
+    terminalOut: '✓ Build OK · Contenedor USER node · https://mi-app.dev (200 OK)',
     lines: [
-      { text: '# Lección 4.3: Pipeline seguro antes de publicar', kind: 'comment' },
-      { text: 'steps:', kind: 'code' },
-      { text: '  - run: npm ci && npm run test', kind: 'code', badge: '✓ 100% pass' },
-      { text: '  - run: docker build --target=prod .', kind: 'code', badge: '✓ USER node' },
-      { text: '  - deploy: https://mi-app.korabase.dev', kind: 'code' },
-      { text: '-> Saludable (200 OK) · Cero secretos filtrados', kind: 'result', badge: '✓ En vivo' },
+      { text: '# Paso 4: automatiza pruebas antes de publicar', kind: 'comment' },
+      { text: 'jobs:', kind: 'keyword' },
+      { text: '  publicar:', kind: 'code' },
+      { text: '    - run: npm ci && npm test', kind: 'code', badge: '✓ 100% pass' },
+      { text: '    - run: docker build --target=prod .', kind: 'code', badge: '✓ Seguro' },
+      { text: '    - deploy: https://mi-app.dev', kind: 'keyword' },
     ],
   },
 ];
@@ -100,15 +128,15 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
   onStartOrContinue,
   onOpenRoute,
 }) => {
-  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+  const [activeIdx, setActiveIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
   const [typedChars, setTypedChars] = useState(0);
 
-  const slide = EDUCATIONAL_IDE_SLIDES[activeSlideIdx];
-  const fullChars = slide.lines.reduce((acc, l) => acc + l.text.length, 0);
+  const file = IDE_WORKSPACE_FILES[activeIdx];
+  const fullChars = file.lines.reduce((acc, l) => acc + l.text.length, 0);
 
   useEffect(() => {
     if (!isPlaying) {
@@ -119,33 +147,33 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
     if (typedChars < fullChars) {
       const timer = window.setTimeout(() => {
         setTypedChars((prev) => prev + 1);
-      }, 24);
+      }, 22);
       return () => window.clearTimeout(timer);
     }
 
     const holdTimer = window.setTimeout(() => {
-      setActiveSlideIdx((prev) => (prev + 1) % EDUCATIONAL_IDE_SLIDES.length);
+      setActiveIdx((prev) => (prev + 1) % IDE_WORKSPACE_FILES.length);
       setTypedChars(0);
-    }, 2600);
+    }, 2800);
     return () => window.clearTimeout(holdTimer);
   }, [isPlaying, typedChars, fullChars]);
 
-  const handleSelectSlide = (idx: number) => {
-    setActiveSlideIdx(idx);
+  const handleSelectFile = (idx: number) => {
+    setActiveIdx(idx);
     setTypedChars(
-      isPlaying ? 0 : EDUCATIONAL_IDE_SLIDES[idx].lines.reduce((a, l) => a + l.text.length, 0)
+      isPlaying ? 0 : IDE_WORKSPACE_FILES[idx].lines.reduce((a, l) => a + l.text.length, 0)
     );
   };
 
   let remaining = typedChars;
   let cursorPlaced = false;
-  const renderedLines = slide.lines.map((line, idx) => {
+  const renderedLines = file.lines.map((line, idx) => {
     const len = line.text.length;
     const take = Math.max(0, Math.min(len, remaining));
     remaining -= take;
     const isComplete = take >= len;
     const isActiveLine =
-      !cursorPlaced && (take < len || (idx === slide.lines.length - 1 && isComplete));
+      !cursorPlaced && (take < len || (idx === file.lines.length - 1 && isComplete));
     if (isActiveLine) cursorPlaced = true;
     return {
       ...line,
@@ -155,29 +183,26 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
     };
   });
 
-  const progressPct = Math.round(
-    ((activeSlideIdx + typedChars / Math.max(1, fullChars)) / EDUCATIONAL_IDE_SLIDES.length) * 100
-  );
+  const isSlideFinished = typedChars >= fullChars;
 
   return (
-    <section className="surface-tactile atlas-card-lilac relative rounded-3xl overflow-hidden">
-      {/* Subtle sky-blue dot texture */}
+    <section className="relative rounded-3xl overflow-hidden border border-[#C7DCF2] dark:border-[#243659] bg-gradient-to-b from-[#F2F8FF] via-[#FFFFFF] to-[#EEF5FC] dark:from-[#0E172A] dark:via-[#101A30] dark:to-[#0C1425] shadow-md shadow-sky-900/5">
+      {/* Subtle architectural dot pattern for visual depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60 dark:opacity-45"
+        className="pointer-events-none absolute inset-0 opacity-50 dark:opacity-35"
         style={{
-          backgroundImage:
-            'radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.14), transparent 60%), radial-gradient(rgba(14, 165, 233, 0.14) 1px, transparent 1px)',
-          backgroundSize: '100% 100%, 24px 24px',
+          backgroundImage: 'radial-gradient(rgba(14, 165, 233, 0.2) 1px, transparent 1px)',
+          backgroundSize: '22px 22px',
         }}
       />
 
       <div className="relative z-10 px-5 sm:px-8 lg:px-10 pt-8 sm:pt-10 pb-8 sm:pb-10">
-        {/* Top Centered Brand Headline & Unmistakable Primary CTA */}
+        {/* Centered Headline + Clear Primary CTA */}
         <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#13294B] border border-[#7DD3FC] dark:border-[#2B6CB0] text-xs font-bold text-[#0369A1] dark:text-[#7DD3FC] tracking-wide">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 dark:bg-[#152544] border border-[#BAE6FD] dark:border-[#2B4C80] text-xs font-bold text-[#0369A1] dark:text-[#7DD3FC] shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#0EA5E9] animate-pulse" />
-            KoraBase Atlas · Academia Interactiva 100% Gratuita
+            KoraBase Atlas · Academia Interactiva Gratuita
           </div>
 
           <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#0F172A] dark:text-white">
@@ -186,10 +211,9 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
           </h1>
 
           <p className="mt-3.5 text-base sm:text-lg text-[#334155] dark:text-[#CBD5E1] max-w-2xl mx-auto leading-relaxed">
-            Sin leer muros de texto aburridos: ejecuta código real en Python, SQL y JavaScript en tu navegador, practica en 15 simuladores y construye criterio de ingeniería desde cero.
+            Ejecuta código real en Python, SQL y JavaScript directo en tu navegador, entrena en 15 simuladores y construye criterio profesional paso a paso.
           </p>
 
-          {/* Unmistakable Primary CTA + Secondary Clear Action */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
             <button
               type="button"
@@ -216,104 +240,168 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
 
           {hasProgress && (
             <p className="mt-3 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
-              Tu progreso guardado: {completedCount} de {totalLessons} lecciones completadas
+              Tu progreso: {completedCount} de {totalLessons} lecciones completadas
             </p>
           )}
         </div>
 
-        {/* Animated Educational IDE Workspace (Crisp Light in Light Mode, Sleek Slate in Dark Mode) */}
+        {/* Authentic IDE Window Frame (Titlebar + Activity Bar + Folder Tree + Tabs + Breadcrumbs + Gutter + Terminal) */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mt-8 max-w-4xl mx-auto rounded-2xl border border-[#CBD5E1] dark:border-[#263B63] bg-white dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F1F5F9] shadow-lg shadow-sky-900/8 dark:shadow-slate-900/30 overflow-hidden"
+          className="mt-8 max-w-4xl mx-auto rounded-2xl border-2 border-[#BBD6F2] dark:border-[#2B426B] bg-white dark:bg-[#0D1526] text-[#0F172A] dark:text-[#F1F5F9] shadow-xl shadow-sky-900/10 dark:shadow-black/40 overflow-hidden"
         >
-          <div className="grid grid-cols-1 md:grid-cols-12">
-            {/* Explorer Sidebar */}
-            <aside className="md:col-span-4 lg:col-span-3 border-b md:border-b-0 md:border-r border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B1120] p-3.5 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono uppercase tracking-wider text-[#64748B]">
-                  <span>EXPLORADOR · APRENDE</span>
+          {/* 1. IDE Top Window Title Bar */}
+          <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#E6EFF9] dark:bg-[#131F36] border-b border-[#C8DCF0] dark:border-[#223454]">
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-[#FB7185] border border-[#E11D48]/30" />
+              <span className="w-3 h-3 rounded-full bg-[#FBBF24] border border-[#D97706]/30" />
+              <span className="w-3 h-3 rounded-full bg-[#34D399] border border-[#059669]/30" />
+              <span className="ml-2 font-mono text-xs font-bold text-[#334155] dark:text-[#CBD5E1] hidden sm:inline">
+                mi-carrera-dev — KoraBase Studio
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/80 dark:bg-[#0D1526] border border-[#C8DCF0] dark:border-[#263B61] font-mono text-[11px] font-semibold text-[#0369A1] dark:text-[#7DD3FC]">
+                {file.stageTag}
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsPlaying((p) => !p)}
+                aria-label={isPlaying ? 'Pausar animación' : 'Reanudar animación'}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-[#1A2B4C] hover:bg-[#E0F2FE] dark:hover:bg-[#233963] border border-[#BFD7EE] dark:border-[#2D4778] text-xs font-bold text-[#0369A1] dark:text-[#BAE6FD] cursor-pointer"
+              >
+                {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                {isPlaying ? 'Pausar' : 'Animar'}
+              </button>
+            </div>
+          </div>
+
+          {/* 2. IDE Main Body: Activity Bar + Folder Tree + Editor */}
+          <div className="flex flex-col md:flex-row">
+            {/* Left Activity Bar (VS Code style) */}
+            <div
+              aria-hidden="true"
+              className="hidden md:flex flex-col items-center gap-4 w-11 py-3.5 bg-[#EDF4FC] dark:bg-[#0A1120] border-r border-[#D6E4F5] dark:border-[#1E2E4D] shrink-0"
+            >
+              <div className="w-full flex justify-center border-l-2 border-[#0EA5E9] py-1 text-[#0284C7] dark:text-[#38BDF8]">
+                <Terminal className="w-4 h-4" />
+              </div>
+              <Search className="w-4 h-4 text-[#94A3B8]" />
+              <GitBranch className="w-4 h-4 text-[#94A3B8]" />
+              <FlaskConical className="w-4 h-4 text-[#94A3B8]" />
+            </div>
+
+            {/* Explorer Folder Tree Sidebar */}
+            <aside className="md:w-56 lg:w-60 border-b md:border-b-0 md:border-r border-[#D6E4F5] dark:border-[#1E2E4D] bg-[#F5F9FE] dark:bg-[#0E1729] p-3 shrink-0">
+              <div className="px-1.5 pb-2 text-[11px] font-mono font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                EXPLORADOR
+              </div>
+
+              {/* Root Workspace Folder */}
+              <div className="font-mono text-xs">
+                <div className="flex items-center gap-1.5 px-1.5 py-1 font-extrabold text-[#0F172A] dark:text-[#E2E8F0]">
+                  <span className="text-[#0EA5E9]">▾</span>
+                  <span>MI-CARRERA-DEV</span>
                 </div>
-                <div className="space-y-1">
-                  {EDUCATIONAL_IDE_SLIDES.map((item, idx) => {
-                    const active = idx === activeSlideIdx;
-                    const done = idx < activeSlideIdx;
+
+                {/* Nested Folders & Clickable Files */}
+                <div className="mt-1 space-y-1.5 pl-2.5 border-l border-[#D6E4F5] dark:border-[#223454] ml-2">
+                  {IDE_WORKSPACE_FILES.map((item, idx) => {
+                    const active = idx === activeIdx;
+                    const done = idx < activeIdx;
                     return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => handleSelectSlide(idx)}
-                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left font-mono text-xs transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-[#E0F2FE] dark:bg-[#172C4D] text-[#0369A1] dark:text-[#7DD3FC] border border-[#7DD3FC] dark:border-[#0EA5E9]/50 font-bold'
-                            : 'text-[#475569] dark:text-[#94A3B8] hover:bg-[#EFF6FF] dark:hover:bg-[#131E33] hover:text-[#0F172A] dark:hover:text-[#E2E8F0] border border-transparent'
-                        }`}
-                      >
-                        <span className="truncate">{item.fileName}</span>
-                        {done || (active && typedChars >= fullChars) ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0EA5E9] dark:text-[#38BDF8] shrink-0" />
-                        ) : active ? (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] dark:bg-[#38BDF8] animate-pulse shrink-0" />
-                        ) : null}
-                      </button>
+                      <div key={item.id} className="space-y-0.5">
+                        <div className="flex items-center gap-1.5 px-1.5 py-0.5 text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
+                          <span>▾</span>
+                          <span>{item.folder}/</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectFile(idx)}
+                          className={`w-full flex items-center justify-between gap-2 pl-4 pr-2 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#DFF1FE] dark:bg-[#173056] text-[#0369A1] dark:text-[#E0F2FE] font-bold ring-1 ring-[#7DD3FC] dark:ring-[#38BDF8]/50'
+                              : 'text-[#334155] dark:text-[#CBD5E1] hover:bg-[#EAF3FC] dark:hover:bg-[#16233D]'
+                          }`}
+                        >
+                          <span className="flex items-center gap-1.5 min-w-0">
+                            <span
+                              className={`px-1 py-0.2 rounded text-[9px] font-extrabold shrink-0 ${item.extColorClass}`}
+                            >
+                              {item.extBadge}
+                            </span>
+                            <span className="truncate">{item.fileName}</span>
+                          </span>
+                          {done || (active && isSlideFinished) ? (
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0EA5E9] dark:text-[#38BDF8] shrink-0" />
+                          ) : active ? (
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] animate-pulse shrink-0" />
+                          ) : null}
+                        </button>
+                      </div>
                     );
                   })}
                 </div>
               </div>
-
-              <div className="hidden md:block mt-5 pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] px-2">
-                <div className="text-[11px] font-mono text-[#64748B]">Entorno activo</div>
-                <div className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] mt-0.5">{slide.stageTag}</div>
-              </div>
             </aside>
 
-            {/* Editor Area */}
-            <div className="md:col-span-8 lg:col-span-9 flex flex-col justify-between min-h-[268px]">
-              {/* Tab Bar */}
-              <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111C33]">
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-t-md border-b-2 border-[#0EA5E9] dark:border-[#38BDF8] bg-white dark:bg-[#172542] font-mono text-xs font-bold text-[#0369A1] dark:text-[#E0F2FE]">
-                    <Terminal className="w-3.5 h-3.5 text-[#0EA5E9] dark:text-[#38BDF8]" />
-                    {slide.tabLabel}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
-                    {activeSlideIdx + 1}/{EDUCATIONAL_IDE_SLIDES.length} módulos · {Math.min(100, progressPct)}%
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setIsPlaying((p) => !p)}
-                    aria-label={isPlaying ? 'Pausar animación' : 'Reanudar animación'}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#1A2B4C] hover:bg-[#E0F2FE] dark:hover:bg-[#233963] border border-[#CBD5E1] dark:border-[#2D4778] text-xs font-bold text-[#0369A1] dark:text-[#BAE6FD] cursor-pointer"
-                  >
-                    {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                    {isPlaying ? 'Pausar' : 'Animar'}
-                  </button>
-                </div>
+            {/* Right Code Editor + Breadcrumb + Terminal */}
+            <div className="flex-1 min-w-0 flex flex-col justify-between bg-white dark:bg-[#0B1221]">
+              {/* Open File Tabs Strip */}
+              <div className="flex items-center overflow-x-auto border-b border-[#D6E4F5] dark:border-[#1E2E4D] bg-[#EEF4FB] dark:bg-[#101A2F]">
+                {IDE_WORKSPACE_FILES.map((item, idx) => {
+                  const active = idx === activeIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleSelectFile(idx)}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs border-r border-[#D6E4F5] dark:border-[#1E2E4D] whitespace-nowrap transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-white dark:bg-[#0B1221] text-[#0369A1] dark:text-[#7DD3FC] font-bold border-t-2 border-t-[#0EA5E9]'
+                          : 'text-[#64748B] dark:text-[#94A3B8] hover:bg-[#F5F9FE] dark:hover:bg-[#15223C]'
+                      }`}
+                    >
+                      <span className={`px-1 rounded text-[9px] font-extrabold ${item.extColorClass}`}>
+                        {item.extBadge}
+                      </span>
+                      <span>{item.fileName}</span>
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Typewriter Code Lines */}
-              <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13.5px] leading-7 space-y-1 bg-[#FFFFFF] dark:bg-[#0D1526] flex-1">
+              {/* Breadcrumb Bar */}
+              <div className="flex items-center gap-1 px-4 py-1.5 border-b border-[#E8F0FA] dark:border-[#182540] bg-[#FAFDFE] dark:bg-[#0D1526] font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                <span>mi-carrera-dev</span>
+                <ChevronRight className="w-3 h-3" />
+                <span>{file.folder}</span>
+                <ChevronRight className="w-3 h-3" />
+                <span className="font-bold text-[#0F172A] dark:text-[#E2E8F0]">{file.fileName}</span>
+              </div>
+
+              {/* Code Lines with Numbered Gutter & Blinking | Cursor */}
+              <div className="flex-1 overflow-x-auto py-3 px-2 sm:px-3 font-mono text-xs sm:text-[13.5px] leading-7 bg-white dark:bg-[#0B1221]">
                 {renderedLines.map((line, idx) => (
                   <div
-                    key={`${slide.id}-${idx}`}
-                    className={`flex items-center justify-between gap-3 px-2 rounded ${
-                      line.showCursor ? 'bg-[#E0F2FE]/65 dark:bg-[#172947]/80' : ''
+                    key={`${file.id}-${idx}`}
+                    className={`flex items-center justify-between gap-4 px-2 rounded-md min-w-max ${
+                      line.showCursor ? 'bg-[#E8F5FE] dark:bg-[#15294A]' : ''
                     }`}
                   >
-                    <div className="flex items-start gap-3 min-w-0">
-                      <span className="w-5 text-right text-[#94A3B8] dark:text-[#475569] select-none shrink-0 tabular-nums">
+                    <div className="flex items-center gap-3">
+                      <span className="w-6 pr-2 text-right text-[#94A3B8] dark:text-[#475569] border-r border-[#E8F0FA] dark:border-[#1E2E4D] select-none tabular-nums">
                         {idx + 1}
                       </span>
                       <span
-                        className={`break-words ${
+                        className={`whitespace-pre ${
                           line.kind === 'comment'
-                            ? 'text-[#0284C7] dark:text-[#38BDF8] font-semibold'
-                            : line.kind === 'result'
-                              ? 'text-[#B45309] dark:text-[#FDE68A] font-semibold'
+                            ? 'text-[#0284C7] dark:text-[#38BDF8] italic'
+                            : line.kind === 'keyword'
+                              ? 'text-[#4F46E5] dark:text-[#A5B4FC] font-semibold'
                               : 'text-[#0F172A] dark:text-[#E2E8F0]'
                         }`}
                       >
@@ -330,7 +418,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
                     </div>
 
                     {line.badge && line.isComplete && (
-                      <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-[#0284C7] dark:text-[#7DD3FC] shrink-0">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#E0F2FE] dark:bg-[#0EA5E9]/20 text-[10px] font-bold text-[#0369A1] dark:text-[#7DD3FC] shrink-0">
                         {line.badge}
                       </span>
                     )}
@@ -338,23 +426,40 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
                 ))}
               </div>
 
-              {/* Subtle Runner Footer */}
-              <div className="px-4 py-2 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B1120] flex items-center justify-between text-[11px] font-mono text-[#64748B]">
-                <span>{slide.footerStatus}</span>
-                <span>{slide.language}</span>
+              {/* Integrated Output Terminal Strip */}
+              <div className="border-t border-[#D6E4F5] dark:border-[#1E2E4D] bg-[#F5F9FE] dark:bg-[#0E1729] px-4 py-2.5 font-mono text-xs">
+                <div className="flex items-center justify-between text-[10px] uppercase tracking-wider font-bold text-[#64748B] dark:text-[#94A3B8] mb-1">
+                  <span>TERMINAL · SALIDA EN VIVO</span>
+                  <span>{file.language}</span>
+                </div>
+                <div className="text-[#475569] dark:text-[#94A3B8] truncate">{file.terminalCmd}</div>
+                <div
+                  className={`mt-0.5 font-bold truncate transition-opacity duration-200 ${
+                    isSlideFinished
+                      ? 'text-[#0369A1] dark:text-[#7DD3FC] opacity-100'
+                      : 'text-[#94A3B8] opacity-60'
+                  }`}
+                >
+                  {isSlideFinished ? file.terminalOut : 'Ejecutando pruebas...'}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Bottom Sky-Blue Status Bar */}
-          <div className="px-4 py-2 bg-[#0EA5E9] text-white flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
-            <div className="flex items-center gap-3 font-mono">
-              <span>main · {slide.fileName}</span>
-              <span className="hidden sm:inline">·</span>
-              <span className="hidden sm:inline">Python + SQLite + JS reales en tu navegador</span>
+          {/* 3. IDE Bottom Status Bar */}
+          <div className="px-4 py-1.5 bg-[#0284C7] dark:bg-[#0369A1] text-white flex flex-wrap items-center justify-between gap-2 text-xs font-bold font-mono">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center gap-1">
+                <GitBranch className="w-3.5 h-3.5" />
+                main
+              </span>
+              <span>·</span>
+              <span>{file.folder}/{file.fileName}</span>
             </div>
-            <div className="font-mono">
-              178 lecciones · 15 simuladores · 117 mini-cursos
+            <div className="flex items-center gap-3">
+              <span>0 errores</span>
+              <span className="hidden sm:inline">·</span>
+              <span className="hidden sm:inline">178 lecciones · 15 simuladores</span>
             </div>
           </div>
         </motion.div>
