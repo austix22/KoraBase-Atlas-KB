@@ -158,16 +158,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 3 Unmistakable Entry Doors — Distinct Colors & Clear Clickable Buttons */}
       <section aria-label="Puertas de entrada rápidas" className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             ¿Cómo quieres empezar hoy?
           </h2>
-          <span className="text-xs font-bold text-[#475569] dark:text-[#8FB0A2]">
+          <span className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">
             Elige 1 de estas 3 puertas claras · todo es interactivo y gratuito
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Door 1: Guided Route (Emerald) */}
+          {/* Door 1: Guided Route (Sky Blue) */}
           <motion.button
             type="button"
             whileHover={{ y: -3 }}
@@ -175,26 +175,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
               playSound('step');
               onNavigate('ruta');
             }}
-            className="group text-left rounded-2xl p-6 border-2 border-[#10B981]/40 dark:border-[#10B981]/45 bg-white dark:bg-[#0D1914] hover:border-[#10B981] shadow-sm hover:shadow-lg hover:shadow-emerald-500/15 flex flex-col justify-between gap-5 transition-all cursor-pointer"
+            className="group text-left rounded-2xl p-6 border-2 border-[#0EA5E9]/35 dark:border-[#38BDF8]/40 bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] shadow-sm hover:shadow-lg hover:shadow-sky-500/15 flex flex-col justify-between gap-5 transition-all cursor-pointer"
           >
             <div>
-              <div className="w-11 h-11 rounded-xl bg-[#10B981]/15 border border-[#10B981]/35 flex items-center justify-center text-[#059669] dark:text-[#34D399]">
+              <div className="w-11 h-11 rounded-xl bg-[#E0F2FE] dark:bg-[#0EA5E9]/15 border border-[#7DD3FC] dark:border-[#38BDF8]/35 flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8]">
                 <Compass className="w-6 h-6" />
               </div>
               <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white">
                 Seguir la ruta paso a paso
               </h3>
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#B7CEC3] leading-relaxed">
+              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
                 Ideal si empiezas desde cero o quieres orden: 6 etapas claras con filtro de ruta esencial (Troncal).
               </p>
             </div>
-            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#10B981] group-hover:bg-[#34D399] text-[#03150E] font-extrabold text-sm transition-colors">
+            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#0EA5E9] group-hover:bg-[#0284C7] text-white font-extrabold text-sm transition-colors">
               <span>Abrir Ruta Guiada</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
           </motion.button>
 
-          {/* Door 2: Languages & Tools (Sky) */}
+          {/* Door 2: Languages & Tools (Indigo/Violet) */}
           <motion.button
             type="button"
             whileHover={{ y: -3 }}
@@ -202,20 +202,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
               playSound('step');
               onOpenAtlasResource('lenguajes');
             }}
-            className="group text-left rounded-2xl p-6 border-2 border-[#38BDF8]/40 dark:border-[#38BDF8]/45 bg-white dark:bg-[#0C161F] hover:border-[#38BDF8] shadow-sm hover:shadow-lg hover:shadow-sky-500/15 flex flex-col justify-between gap-5 transition-all cursor-pointer"
+            className="group text-left rounded-2xl p-6 border-2 border-[#6366F1]/35 dark:border-[#818CF8]/40 bg-white dark:bg-[#111A2E] hover:border-[#6366F1] shadow-sm hover:shadow-lg hover:shadow-indigo-500/15 flex flex-col justify-between gap-5 transition-all cursor-pointer"
           >
             <div>
-              <div className="w-11 h-11 rounded-xl bg-[#38BDF8]/15 border border-[#38BDF8]/35 flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8]">
+              <div className="w-11 h-11 rounded-xl bg-[#EEF2FF] dark:bg-[#6366F1]/15 border border-[#C7D2FE] dark:border-[#818CF8]/35 flex items-center justify-center text-[#4F46E5] dark:text-[#A5B4FC]">
                 <Code2 className="w-6 h-6" />
               </div>
               <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white">
                 Ir directo a un lenguaje o herramienta
               </h3>
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#B7C7D9] leading-relaxed">
+              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
                 Python, JavaScript, SQL, Git, Docker, FastAPI, Postman y 117 mini-cursos prácticos sin rodeos.
               </p>
             </div>
-            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#0EA5E9] group-hover:bg-[#38BDF8] text-[#03131E] font-extrabold text-sm transition-colors">
+            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#6366F1] group-hover:bg-[#4F46E5] text-white font-extrabold text-sm transition-colors">
               <span>Explorar Lenguajes y Tools</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
@@ -229,20 +229,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
               playSound('step');
               onNavigate('simuladores');
             }}
-            className="group text-left rounded-2xl p-6 border-2 border-[#F59E0B]/40 dark:border-[#F59E0B]/45 bg-white dark:bg-[#19150C] hover:border-[#F59E0B] shadow-sm hover:shadow-lg hover:shadow-amber-500/15 flex flex-col justify-between gap-5 transition-all cursor-pointer"
+            className="group text-left rounded-2xl p-6 border-2 border-[#F59E0B]/35 dark:border-[#FBBF24]/40 bg-white dark:bg-[#111A2E] hover:border-[#F59E0B] shadow-sm hover:shadow-lg hover:shadow-amber-500/15 flex flex-col justify-between gap-5 transition-all cursor-pointer"
           >
             <div>
-              <div className="w-11 h-11 rounded-xl bg-[#F59E0B]/15 border border-[#F59E0B]/35 flex items-center justify-center text-[#D97706] dark:text-[#FBBF24]">
+              <div className="w-11 h-11 rounded-xl bg-[#FEF3C7] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#FBBF24]/35 flex items-center justify-center text-[#D97706] dark:text-[#FBBF24]">
                 <FlaskConical className="w-6 h-6" />
               </div>
               <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white">
                 Abrir simuladores interactivos
               </h3>
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#D9CCA9] leading-relaxed">
+              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
                 15 laboratorios reales en tu navegador: SQLite, Terminal Git, Redes CCNA, HTTP, Docker y Finanzas.
               </p>
             </div>
-            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#F59E0B] group-hover:bg-[#FBBF24] text-[#1A1002] font-extrabold text-sm transition-colors">
+            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#F59E0B] group-hover:bg-[#D97706] text-[#1A1002] font-extrabold text-sm transition-colors">
               <span>Abrir 15 Simuladores</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>

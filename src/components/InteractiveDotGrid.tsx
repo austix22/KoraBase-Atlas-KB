@@ -59,9 +59,9 @@ export const InteractiveDotGrid: React.FC<InteractiveDotGridProps> = ({ theme })
       ctx.clearRect(0, 0, width, height);
 
       const isDark = theme === 'dark';
-      // KoraBase dark-emerald dot grid at rest + vivid emerald highlight near cursor
-      const baseColor = isDark ? [24, 92, 68] : [148, 163, 184];
-      const hoverColor = isDark ? [52, 211, 153] : [16, 185, 129];
+      // Clean neutral dots at rest; CosPalette Cyan/Lilac highlight ONLY near cursor hover
+      const baseColor = isDark ? [100, 116, 139] : [148, 163, 184];
+      const hoverColor = isDark ? [56, 189, 248] : [14, 165, 233];
 
       const px = pointerRef.current.x;
       const py = pointerRef.current.y;

@@ -37,51 +37,51 @@ interface StageVisualTheme {
 
 const STAGE_VISUAL_THEMES: Record<number, StageVisualTheme> = {
   1: {
-    accentHex: '#10B981',
-    borderTopClass: 'border-t-4 border-t-[#10B981]',
-    badgeClass: 'bg-[#10B981]/15 text-[#047857] dark:text-[#34D399] border-[#10B981]/35',
-    barClass: 'bg-[#10B981]',
-    ctaClass: 'bg-[#10B981]/15 group-hover:bg-[#10B981] text-[#047857] dark:text-[#6EE7B7] group-hover:text-[#03150E] border-[#10B981]/40',
-    codeTextClass: 'text-[#059669] dark:text-[#34D399]',
-  },
-  2: {
     accentHex: '#0EA5E9',
     borderTopClass: 'border-t-4 border-t-[#0EA5E9]',
-    badgeClass: 'bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#38BDF8] border-[#0EA5E9]/35',
+    badgeClass: 'bg-[#E0F2FE] dark:bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#38BDF8] border-[#7DD3FC] dark:border-[#0EA5E9]/35',
     barClass: 'bg-[#0EA5E9]',
-    ctaClass: 'bg-[#0EA5E9]/15 group-hover:bg-[#0EA5E9] text-[#0369A1] dark:text-[#7DD3FC] group-hover:text-[#03131E] border-[#0EA5E9]/40',
+    ctaClass: 'bg-[#E0F2FE] dark:bg-[#0EA5E9]/15 group-hover:bg-[#0EA5E9] text-[#0369A1] dark:text-[#7DD3FC] group-hover:text-white border-[#7DD3FC] dark:border-[#0EA5E9]/40',
     codeTextClass: 'text-[#0284C7] dark:text-[#38BDF8]',
+  },
+  2: {
+    accentHex: '#6366F1',
+    borderTopClass: 'border-t-4 border-t-[#6366F1]',
+    badgeClass: 'bg-[#EEF2FF] dark:bg-[#6366F1]/15 text-[#4338CA] dark:text-[#A5B4FC] border-[#C7D2FE] dark:border-[#6366F1]/35',
+    barClass: 'bg-[#6366F1]',
+    ctaClass: 'bg-[#EEF2FF] dark:bg-[#6366F1]/15 group-hover:bg-[#6366F1] text-[#4338CA] dark:text-[#C7D2FE] group-hover:text-white border-[#C7D2FE] dark:border-[#6366F1]/40',
+    codeTextClass: 'text-[#4F46E5] dark:text-[#A5B4FC]',
   },
   3: {
     accentHex: '#8B5CF6',
     borderTopClass: 'border-t-4 border-t-[#8B5CF6]',
-    badgeClass: 'bg-[#8B5CF6]/15 text-[#6D28D9] dark:text-[#C4B5FD] border-[#8B5CF6]/35',
+    badgeClass: 'bg-[#F5F3FF] dark:bg-[#8B5CF6]/15 text-[#6D28D9] dark:text-[#C4B5FD] border-[#DDD6FE] dark:border-[#8B5CF6]/35',
     barClass: 'bg-[#8B5CF6]',
-    ctaClass: 'bg-[#8B5CF6]/15 group-hover:bg-[#8B5CF6] text-[#6D28D9] dark:text-[#DDD6FE] group-hover:text-white border-[#8B5CF6]/40',
+    ctaClass: 'bg-[#F5F3FF] dark:bg-[#8B5CF6]/15 group-hover:bg-[#8B5CF6] text-[#6D28D9] dark:text-[#DDD6FE] group-hover:text-white border-[#DDD6FE] dark:border-[#8B5CF6]/40',
     codeTextClass: 'text-[#7C3AED] dark:text-[#C4B5FD]',
   },
   4: {
     accentHex: '#F59E0B',
     borderTopClass: 'border-t-4 border-t-[#F59E0B]',
-    badgeClass: 'bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24] border-[#F59E0B]/35',
+    badgeClass: 'bg-[#FEF3C7] dark:bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24] border-[#FDE68A] dark:border-[#F59E0B]/35',
     barClass: 'bg-[#F59E0B]',
-    ctaClass: 'bg-[#F59E0B]/15 group-hover:bg-[#F59E0B] text-[#B45309] dark:text-[#FDE68A] group-hover:text-[#1A1002] border-[#F59E0B]/40',
+    ctaClass: 'bg-[#FEF3C7] dark:bg-[#F59E0B]/15 group-hover:bg-[#F59E0B] text-[#B45309] dark:text-[#FDE68A] group-hover:text-[#1A1002] border-[#FDE68A] dark:border-[#F59E0B]/40',
     codeTextClass: 'text-[#D97706] dark:text-[#FBBF24]',
   },
   5: {
     accentHex: '#F43F5E',
     borderTopClass: 'border-t-4 border-t-[#F43F5E]',
-    badgeClass: 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FDA4AF] border-[#F43F5E]/35',
+    badgeClass: 'bg-[#FFE4E6] dark:bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FDA4AF] border-[#FECDD3] dark:border-[#F43F5E]/35',
     barClass: 'bg-[#F43F5E]',
-    ctaClass: 'bg-[#F43F5E]/15 group-hover:bg-[#F43F5E] text-[#BE123C] dark:text-[#FECDD3] group-hover:text-white border-[#F43F5E]/40',
+    ctaClass: 'bg-[#FFE4E6] dark:bg-[#F43F5E]/15 group-hover:bg-[#F43F5E] text-[#BE123C] dark:text-[#FECDD3] group-hover:text-white border-[#FECDD3] dark:border-[#F43F5E]/40',
     codeTextClass: 'text-[#E11D48] dark:text-[#FDA4AF]',
   },
   6: {
-    accentHex: '#14B8A6',
-    borderTopClass: 'border-t-4 border-t-[#14B8A6]',
-    badgeClass: 'bg-[#14B8A6]/15 text-[#0F766E] dark:text-[#5EEAD4] border-[#14B8A6]/35',
-    barClass: 'bg-[#14B8A6]',
-    ctaClass: 'bg-[#14B8A6]/15 group-hover:bg-[#14B8A6] text-[#0F766E] dark:text-[#99F6E4] group-hover:text-[#042F2E] border-[#14B8A6]/40',
+    accentHex: '#0D9488',
+    borderTopClass: 'border-t-4 border-t-[#0D9488]',
+    badgeClass: 'bg-[#CCFBF1] dark:bg-[#14B8A6]/15 text-[#0F766E] dark:text-[#5EEAD4] border-[#99F6E4] dark:border-[#14B8A6]/35',
+    barClass: 'bg-[#0D9488]',
+    ctaClass: 'bg-[#CCFBF1] dark:bg-[#14B8A6]/15 group-hover:bg-[#0D9488] text-[#0F766E] dark:text-[#99F6E4] group-hover:text-white border-[#99F6E4] dark:border-[#14B8A6]/40',
     codeTextClass: 'text-[#0D9488] dark:text-[#5EEAD4]',
   },
 };
@@ -376,7 +376,7 @@ export const RouteView: React.FC<RouteViewProps> = ({
                 transition={{ duration: 0.22, delay: stageIdx * 0.03 }}
                 className={`surface-tactile atlas-card rounded-2xl p-6 sm:p-7 ${stageTheme.borderTopClass}`}
               >
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-5 border-b border-[#D5E4DC] dark:border-[#1D3229]">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-5 border-b border-[#D6E4F5] dark:border-[#233252]">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${stageTheme.badgeClass}`}>
@@ -388,16 +388,16 @@ export const RouteView: React.FC<RouteViewProps> = ({
                     <h2 className="mt-1.5 text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                       {getStageTitle(stage.number, stage.title)}
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-[#334155] dark:text-[#B7CEC3]">
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                       {stage.subtitle}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-sm font-mono font-bold text-[#475569] dark:text-[#D1FAE5] tabular-nums">
+                    <span className="text-sm font-mono font-bold text-[#475569] dark:text-[#D5DDF4] tabular-nums">
                       {stageLessonsDone}/{stageLessonsTotal} {t.lessonsLabel}
                     </span>
-                    <div className="w-28 h-2.5 rounded-full bg-[#E2E8F0] dark:bg-[#172821] overflow-hidden">
+                    <div className="w-28 h-2.5 rounded-full bg-[#E2E8F0] dark:bg-[#232D54] overflow-hidden">
                       <div
                         className={`h-full transition-all duration-300 ${stageTheme.barClass}`}
                         style={{ width: `${progressPct}%` }}
@@ -431,7 +431,7 @@ export const RouteView: React.FC<RouteViewProps> = ({
                           playSound('step');
                           onOpenModule(mod.id, mod.lessons[0]?.id, 1);
                         }}
-                        className="text-left rounded-2xl border border-[#D5E4DC] dark:border-[#1E332A] bg-[#F7FBF9] dark:bg-[#0B1411] p-5 hover:border-[#10B981] dark:hover:border-[#34D399] hover:bg-white dark:hover:bg-[#101D18] flex flex-col justify-between gap-4 group shadow-xs cursor-pointer transition-all"
+                        className="text-left rounded-2xl border border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#0F172A] p-5 hover:border-[#0EA5E9] dark:hover:border-[#38BDF8] hover:bg-white dark:hover:bg-[#152042] flex flex-col justify-between gap-4 group shadow-xs cursor-pointer transition-all"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
@@ -446,8 +446,8 @@ export const RouteView: React.FC<RouteViewProps> = ({
                                 <span
                                   className={`mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
                                     mod.track === 'core'
-                                      ? 'bg-slate-100/90 dark:bg-white/5 text-slate-600 dark:text-[#9BB5A8] border-slate-200 dark:border-white/10'
-                                      : 'bg-slate-100/60 dark:bg-white/[0.03] text-slate-500 dark:text-[#7E9A8C] border-slate-200/80 dark:border-white/10'
+                                      ? 'bg-slate-100/90 dark:bg-white/5 text-slate-600 dark:text-[#CBD5E1] border-slate-200 dark:border-white/10'
+                                      : 'bg-slate-100/60 dark:bg-white/[0.03] text-slate-500 dark:text-[#94A3B8] border-slate-200/80 dark:border-white/10'
                                   }`}
                                 >
                                   {mod.track === 'core' ? 'Troncal' : 'Especialidad'}
@@ -455,28 +455,26 @@ export const RouteView: React.FC<RouteViewProps> = ({
                               </div>
                             </div>
                             {isDone && (
-                              <CheckCircle2 className="w-5 h-5 text-[#10B981] dark:text-[#34D399] shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-5 h-5 text-[#0EA5E9] dark:text-[#38BDF8] shrink-0 mt-0.5" />
                             )}
                           </div>
 
-                          <p className="mt-2.5 text-sm leading-relaxed text-[#475569] dark:text-[#B7CEC3] line-clamp-2">
+                          <p className="mt-2.5 text-sm leading-relaxed text-[#475569] dark:text-[#C5CEEA] line-clamp-2">
                             {mod.shortDescription}
                           </p>
                         </div>
 
                         <div className="space-y-3">
                           {(total > 1 || completed > 0) && (
-                            <div className="h-1.5 w-full rounded-full bg-[#E2E8F0] dark:bg-[#172821] overflow-hidden">
+                            <div className="h-1.5 w-full rounded-full bg-[#E2E8F0] dark:bg-[#232D54] overflow-hidden">
                               <div
-                                className={`h-full transition-all duration-300 ${
-                                  isDone ? 'bg-[#10B981]' : stageTheme.barClass
-                                }`}
+                                className={`h-full transition-all duration-300 ${stageTheme.barClass}`}
                                 style={{ width: `${modPct}%` }}
                               />
                             </div>
                           )}
 
-                          <div className="text-xs font-semibold text-[#475569] dark:text-[#9BB5A8] flex flex-wrap items-center justify-between gap-2">
+                          <div className="text-xs font-semibold text-[#475569] dark:text-[#C5CEEA] flex flex-wrap items-center justify-between gap-2">
                             <span className="font-mono font-bold tabular-nums">
                               {modHours} h · {modWeeks}
                             </span>

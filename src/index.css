@@ -21,27 +21,27 @@
   --text-base: 1.0625rem;
   --text-base--line-height: 1.65;
 
-  /* KoraBase Emerald Accent System */
-  --color-cos-accent-mid: #10B981;
-  --color-cos-accent-mid-dark: #34D399;
-  --color-cos-accent-deep: #059669;
-  --color-cos-accent-light: #34D399;
-  --color-cos-accent-secondary: #0D9488;
-  --color-cos-accent-secondary-dark: #14B8A6;
-  --color-cos-accent-glow: #6EE7B7;
-  --color-cos-soft-container: #D1FAE5;
+  /* Crisp Sky & Cobalt Accent System */
+  --color-cos-accent-mid: #0EA5E9;
+  --color-cos-accent-mid-dark: #38BDF8;
+  --color-cos-accent-deep: #0284C7;
+  --color-cos-accent-light: #38BDF8;
+  --color-cos-accent-secondary: #2563EB;
+  --color-cos-accent-secondary-dark: #3B82F6;
+  --color-cos-accent-glow: #7DD3FC;
+  --color-cos-soft-container: #E0F2FE;
 
-  --color-canvas-light: #EFF4F1;
+  --color-canvas-light: #EBEEF5;
   --color-surface-light: #FFFFFF;
-  --color-border-light: #D5E4DC;
+  --color-border-light: #DCE7F5;
   --color-ink-light: #0F172A;
   --color-muted-light: #475569;
 
-  --color-canvas-dark: #070C0A;
-  --color-surface-dark: #0D1613;
-  --color-border-dark: #1D3229;
-  --color-ink-dark: #ECFDF5;
-  --color-muted-dark: #B7CEC3;
+  --color-canvas-dark: #070B15;
+  --color-surface-dark: #111A2E;
+  --color-border-dark: #233252;
+  --color-ink-dark: #F1F5F9;
+  --color-muted-dark: #CBD5E1;
 }
 
 :root {
@@ -89,8 +89,8 @@
   }
 
   .dark body {
-    color: #ECFDF5;
-    background-color: #070C0A;
+    color: #F1F5F9;
+    background-color: #070B15;
     letter-spacing: 0.01em;
   }
 
@@ -388,13 +388,23 @@ select {
   }
 }
 
-/* Clean KoraBase canvas backdrop */
+/* Clean neutral canvas backdrop so matte tactile white cards pop cleanly */
 .atlas-canvas-bg {
-  background-color: #EFF4F1;
+  background-color: #EFF2F8;
 }
 
 .dark .atlas-canvas-bg {
-  background-color: #070C0A;
+  background-color: #0B1120;
+}
+
+.atlas-orb-lilac,
+.atlas-orb-sky {
+  display: none;
+}
+
+.atlas-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.4s linear infinite;
 }
 
 @keyframes atlasCursorBlink {
@@ -410,50 +420,40 @@ select {
   animation: atlasCursorBlink 0.9s step-end infinite;
 }
 
-.atlas-orb-lilac,
-.atlas-orb-sky {
-  display: none;
-}
-
-.atlas-flow-dash {
-  stroke-dasharray: 6 6;
-  animation: flowDash 1.4s linear infinite;
-}
-
-/* KoraBase Emerald Selection Container / Active Pill */
+/* Crisp Matte Sky-Blue Selection Container / Active Pill (zero translucent lilac) */
 .cos-soft-container,
 .atlas-pastel-active {
-  background: linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%);
-  color: #065F46 !important;
-  border: 1px solid #6EE7B7;
+  background: linear-gradient(180deg, #E8F6FE 0%, #D9F0FD 100%);
+  color: #0C4A6E !important;
+  border: 1px solid #7DD3FC;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 0 rgba(5, 150, 105, 0.2),
-    0 4px 10px -6px rgba(16, 185, 129, 0.18);
+    0 2px 0 rgba(2, 132, 199, 0.2),
+    0 4px 10px -6px rgba(14, 165, 233, 0.18);
 }
 
 .dark .cos-soft-container,
 .dark .atlas-pastel-active {
-  background: linear-gradient(180deg, #103325 0%, #0B251B 100%);
-  color: #D1FAE5 !important;
-  border: 1px solid #10B981;
+  background: linear-gradient(180deg, #173052 0%, #122642 100%);
+  color: #E0F2FE !important;
+  border: 1px solid #2B6CB0;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 2px 0 rgba(2, 12, 8, 0.65),
-    0 6px 14px -6px rgba(16, 185, 129, 0.26);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 0 rgba(2, 6, 20, 0.6),
+    0 6px 14px -6px rgba(14, 165, 233, 0.22);
 }
 
 /* Guarantee crisp text contrast on buttons whose active pill is rendered as a child motion.span */
 button:has(> .atlas-pastel-active) {
-  color: #065F46 !important;
+  color: #0C4A6E !important;
 }
 
 .dark button:has(> .atlas-pastel-active) {
-  color: #ECFDF5 !important;
+  color: #F0F9FF !important;
 }
 
 .dark button:has(> .atlas-pastel-active) span {
-  color: #ECFDF5;
+  color: #F0F9FF;
 }
 
 /* ============================================================================
@@ -489,21 +489,21 @@ button:has(> .atlas-pastel-active) {
 }
 
 .sidebar-nav-active-aura {
-  background: linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%);
-  border: 1px solid #6EE7B7;
+  background: linear-gradient(180deg, #E8F6FE 0%, #D9F0FD 100%);
+  border: 1px solid #7DD3FC;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 0 rgba(5, 150, 105, 0.2),
-    0 6px 14px -8px rgba(16, 185, 129, 0.18);
+    0 2px 0 rgba(2, 132, 199, 0.2),
+    0 6px 14px -8px rgba(14, 165, 233, 0.18);
 }
 
 .dark .sidebar-nav-active-aura {
-  background: linear-gradient(180deg, #103325 0%, #0B251B 100%);
-  border: 1px solid #10B981;
+  background: linear-gradient(180deg, #173052 0%, #122642 100%);
+  border: 1px solid #2B6CB0;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 2px 0 rgba(2, 12, 8, 0.65),
-    0 8px 18px -10px rgba(16, 185, 129, 0.26);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 0 rgba(2, 6, 20, 0.6),
+    0 8px 18px -10px rgba(14, 165, 233, 0.22);
 }
 
 .sidebar-nav-sheen {
@@ -519,13 +519,13 @@ button:has(> .atlas-pastel-active) {
 .btn-tactile-primary,
 .atlas-pastel-cta {
   position: relative;
-  background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
-  color: #03150E !important;
-  border: 1px solid rgba(5, 150, 105, 0.35);
+  background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 100%);
+  color: #FFFFFF !important;
+  border: 1px solid rgba(2, 132, 199, 0.28);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 3px 0 #059669,
-    0 6px 14px rgba(16, 185, 129, 0.24);
+    0 3px 0 #0284C7,
+    0 6px 14px rgba(14, 165, 233, 0.22);
 }
 
 .btn-tactile-primary:hover,
@@ -533,11 +533,11 @@ button:has(> .atlas-pastel-active) {
 .atlas-pastel-cta:hover,
 .atlas-pastel-cta:focus-visible {
   outline: none;
-  background: linear-gradient(180deg, #4ADE80 0%, #10B981 100%);
+  background: linear-gradient(180deg, #4DC6FA 0%, #0EA5E9 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.52),
-    0 3px 0 #059669,
-    0 8px 18px rgba(16, 185, 129, 0.32);
+    0 3px 0 #0284C7,
+    0 8px 18px rgba(14, 165, 233, 0.28);
 }
 
 .btn-tactile-primary:active,
@@ -545,30 +545,30 @@ button:has(> .atlas-pastel-active) {
   transform: translate3d(0, 2px, 0);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 1px 0 #059669,
-    0 2px 6px rgba(16, 185, 129, 0.22);
+    0 1px 0 #0284C7,
+    0 2px 6px rgba(14, 165, 233, 0.2);
 }
 
 .dark .btn-tactile-primary,
 .dark .atlas-pastel-cta {
-  background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
-  color: #03150E !important;
-  border: 1px solid rgba(110, 231, 183, 0.45);
+  background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 100%);
+  color: #FFFFFF !important;
+  border: 1px solid rgba(56, 189, 248, 0.32);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 3px 0 #047857,
-    0 6px 16px rgba(16, 185, 129, 0.32);
+    0 3px 0 #0369A1,
+    0 6px 16px rgba(14, 165, 233, 0.28);
 }
 
 .dark .btn-tactile-primary:hover,
 .dark .btn-tactile-primary:focus-visible,
 .dark .atlas-pastel-cta:hover,
 .dark .atlas-pastel-cta:focus-visible {
-  background: linear-gradient(180deg, #6EE7B7 0%, #10B981 100%);
+  background: linear-gradient(180deg, #54C9FA 0%, #0EA5E9 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 3px 0 #047857,
-    0 8px 20px rgba(52, 211, 153, 0.38);
+    0 3px 0 #0369A1,
+    0 8px 20px rgba(56, 189, 248, 0.32);
 }
 
 .dark .btn-tactile-primary:active,
@@ -576,17 +576,17 @@ button:has(> .atlas-pastel-active) {
   transform: translate3d(0, 2px, 0);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 1px 0 #047857,
-    0 2px 6px rgba(16, 185, 129, 0.24);
+    0 1px 0 #0369A1,
+    0 2px 6px rgba(14, 165, 233, 0.24);
 }
 
-/* Accent Ribbon & Progress Bar: KoraBase Emerald */
+/* Accent Ribbon & Progress Bar: Solid crisp Sky-Blue */
 .atlas-pastel-bar {
-  background: #10B981;
+  background: #0EA5E9;
 }
 
 .dark .atlas-pastel-bar {
-  background: #34D399;
+  background: #38BDF8;
 }
 
 .sidebar-nav-active-aura .atlas-pastel-bar,
@@ -598,7 +598,7 @@ button:has(> .atlas-pastel-active) {
 .atlas-card:focus-within .atlas-pastel-bar,
 .atlas-card-lilac:hover .atlas-pastel-bar,
 .atlas-card-lilac:focus-within .atlas-pastel-bar {
-  background: linear-gradient(90deg, #059669 0%, #10B981 52%, #34D399 100%);
+  background: linear-gradient(90deg, #0284C7 0%, #0EA5E9 52%, #38BDF8 100%);
 }
 
 /* ============================================================================
@@ -608,7 +608,7 @@ button:has(> .atlas-pastel-active) {
 .surface-tactile,
 .atlas-card {
   background: #FFFFFF;
-  border: 1px solid rgba(203, 224, 214, 0.9);
+  border: 1px solid rgba(203, 219, 240, 0.85);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.85),
     0 2px 0 rgba(148, 163, 184, 0.16),
@@ -628,21 +628,21 @@ button.atlas-card:hover,
 button.atlas-card:focus-visible,
 a.atlas-card:hover,
 a.atlas-card:focus-visible {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F2FBF7 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFF 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 2px 0 rgba(16, 185, 129, 0.18),
-    0 12px 26px -12px rgba(16, 185, 129, 0.18);
+    0 2px 0 rgba(14, 165, 233, 0.18),
+    0 12px 26px -12px rgba(14, 165, 233, 0.18);
 }
 
 .dark .surface-tactile,
 .dark .atlas-card {
-  background: #0D1613;
-  border: 1px solid rgba(30, 56, 45, 0.92);
+  background: #111A2E;
+  border: 1px solid rgba(38, 55, 90, 0.88);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 2px 0 rgba(2, 10, 7, 0.56),
-    0 12px 26px -12px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 0 rgba(2, 6, 20, 0.52),
+    0 12px 26px -12px rgba(2, 6, 20, 0.62);
 }
 
 .dark button.surface-tactile:hover,
@@ -653,33 +653,33 @@ a.atlas-card:focus-visible {
 .dark button.atlas-card:focus-visible,
 .dark a.atlas-card:hover,
 .dark a.atlas-card:focus-visible {
-  background: linear-gradient(180deg, #11201B 0%, #0D1613 100%);
+  background: linear-gradient(180deg, #142038 0%, #111A2E 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 2px 0 rgba(2, 10, 7, 0.65),
-    0 14px 28px -12px rgba(16, 185, 129, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 2px 0 rgba(2, 6, 20, 0.65),
+    0 14px 28px -12px rgba(56, 189, 248, 0.22);
 }
 
 /* Featured Tactile Card (Hero, SRS & Callouts) */
 .atlas-card-lilac {
   background: #FFFFFF;
-  border: 1px solid rgba(167, 243, 208, 0.85);
+  border: 1px solid rgba(191, 217, 246, 0.92);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.88),
-    0 2px 0 rgba(16, 185, 129, 0.16),
-    0 12px 28px -14px rgba(16, 185, 129, 0.16);
+    0 2px 0 rgba(14, 165, 233, 0.16),
+    0 12px 28px -14px rgba(14, 165, 233, 0.16);
 }
 
 .dark .atlas-card-lilac {
-  background: #0D1613;
-  border: 1px solid rgba(30, 62, 48, 0.92);
+  background: #111A2E;
+  border: 1px solid rgba(46, 66, 107, 0.92);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 2px 0 rgba(2, 10, 7, 0.6),
-    0 14px 30px -14px rgba(0, 0, 0, 0.68);
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 2px 0 rgba(2, 6, 20, 0.58),
+    0 14px 30px -14px rgba(2, 6, 20, 0.66);
 }
 
-/* Subtle Emerald scrollbars */
+/* Subtle Sky-Blue scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -688,7 +688,7 @@ a.atlas-card:focus-visible {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.34);
+  background: rgba(14, 165, 233, 0.34);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
