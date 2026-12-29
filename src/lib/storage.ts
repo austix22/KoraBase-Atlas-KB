@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS repasos_srs (
 export function loadUiPreferences(): UiPreferences {
   if (typeof window === 'undefined') {
     return {
-      theme: 'light',
+      theme: 'dark',
       sound_enabled: true,
       preferred_language: 'python',
       onboarding_seen: false,
@@ -63,7 +63,7 @@ export function loadUiPreferences(): UiPreferences {
   const validLangs: CodeLanguage[] = ['python', 'javascript', 'java', 'csharp'];
 
   return {
-    theme: rawTheme === 'dark' ? 'dark' : 'light',
+    theme: rawTheme === 'light' ? 'light' : 'dark',
     sound_enabled: rawSound === null ? true : rawSound === 'true',
     preferred_language: validLangs.includes(rawLang as CodeLanguage)
       ? (rawLang as CodeLanguage)

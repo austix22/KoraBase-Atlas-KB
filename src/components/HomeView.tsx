@@ -4,12 +4,15 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  Code2,
+  Compass,
   Database,
   FlaskConical,
   Pause,
   Play,
   Video,
 } from '../lib/icons';
+import { AtlasHeroIde } from './AtlasHeroIde';
 import { HOME_DEMO_SCENARIOS } from '../data/atlasData';
 import {
   ALL_LESSONS,
@@ -124,6 +127,129 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <div className="space-y-8 pb-16">
+      {/* KoraBase Dark-Emerald Hero + Animated Educational IDE with blinking | cursor */}
+      <AtlasHeroIde
+        hasProgress={completedLessonIds.size > 0 || Boolean(resumeInfo && resumeInfo.completedCount > 0)}
+        resumeLabel={
+          resumeInfo
+            ? resumeInfo.lesson.title
+            : completedLessonIds.size > 0
+              ? 'Tu siguiente lección'
+              : undefined
+        }
+        completedCount={
+          resumeInfo ? resumeInfo.completedCount : completedLessonIds.size
+        }
+        totalLessons={ALL_LESSONS.length}
+        onStartOrContinue={() => {
+          playSound('step');
+          if (resumeInfo) {
+            onOpenModule(resumeInfo.module.id, resumeInfo.lesson.id, resumeInfo.step);
+          } else {
+            onOpenModule('etapa-1-logica-pseudocodigo', 'm11-l1-algoritmo-eps', 1);
+          }
+        }}
+        onOpenRoute={() => {
+          playSound('click');
+          onNavigate('ruta');
+        }}
+      />
+
+      {/* 3 Unmistakable Entry Doors — Distinct Colors & Clear Clickable Buttons */}
+      <section aria-label="Puertas de entrada rápidas" className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
+            ¿Cómo quieres empezar hoy?
+          </h2>
+          <span className="text-xs font-bold text-[#475569] dark:text-[#8FB0A2]">
+            Elige 1 de estas 3 puertas claras · todo es interactivo y gratuito
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Door 1: Guided Route (Emerald) */}
+          <motion.button
+            type="button"
+            whileHover={{ y: -3 }}
+            onClick={() => {
+              playSound('step');
+              onNavigate('ruta');
+            }}
+            className="group text-left rounded-2xl p-6 border-2 border-[#10B981]/40 dark:border-[#10B981]/45 bg-white dark:bg-[#0D1914] hover:border-[#10B981] shadow-sm hover:shadow-lg hover:shadow-emerald-500/15 flex flex-col justify-between gap-5 transition-all cursor-pointer"
+          >
+            <div>
+              <div className="w-11 h-11 rounded-xl bg-[#10B981]/15 border border-[#10B981]/35 flex items-center justify-center text-[#059669] dark:text-[#34D399]">
+                <Compass className="w-6 h-6" />
+              </div>
+              <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white">
+                Seguir la ruta paso a paso
+              </h3>
+              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#B7CEC3] leading-relaxed">
+                Ideal si empiezas desde cero o quieres orden: 6 etapas claras con filtro de ruta esencial (Troncal).
+              </p>
+            </div>
+            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#10B981] group-hover:bg-[#34D399] text-[#03150E] font-extrabold text-sm transition-colors">
+              <span>Abrir Ruta Guiada</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </motion.button>
+
+          {/* Door 2: Languages & Tools (Sky) */}
+          <motion.button
+            type="button"
+            whileHover={{ y: -3 }}
+            onClick={() => {
+              playSound('step');
+              onOpenAtlasResource('lenguajes');
+            }}
+            className="group text-left rounded-2xl p-6 border-2 border-[#38BDF8]/40 dark:border-[#38BDF8]/45 bg-white dark:bg-[#0C161F] hover:border-[#38BDF8] shadow-sm hover:shadow-lg hover:shadow-sky-500/15 flex flex-col justify-between gap-5 transition-all cursor-pointer"
+          >
+            <div>
+              <div className="w-11 h-11 rounded-xl bg-[#38BDF8]/15 border border-[#38BDF8]/35 flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8]">
+                <Code2 className="w-6 h-6" />
+              </div>
+              <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white">
+                Ir directo a un lenguaje o herramienta
+              </h3>
+              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#B7C7D9] leading-relaxed">
+                Python, JavaScript, SQL, Git, Docker, FastAPI, Postman y 117 mini-cursos prácticos sin rodeos.
+              </p>
+            </div>
+            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#0EA5E9] group-hover:bg-[#38BDF8] text-[#03131E] font-extrabold text-sm transition-colors">
+              <span>Explorar Lenguajes y Tools</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </motion.button>
+
+          {/* Door 3: Interactive Simulators (Amber) */}
+          <motion.button
+            type="button"
+            whileHover={{ y: -3 }}
+            onClick={() => {
+              playSound('step');
+              onNavigate('simuladores');
+            }}
+            className="group text-left rounded-2xl p-6 border-2 border-[#F59E0B]/40 dark:border-[#F59E0B]/45 bg-white dark:bg-[#19150C] hover:border-[#F59E0B] shadow-sm hover:shadow-lg hover:shadow-amber-500/15 flex flex-col justify-between gap-5 transition-all cursor-pointer"
+          >
+            <div>
+              <div className="w-11 h-11 rounded-xl bg-[#F59E0B]/15 border border-[#F59E0B]/35 flex items-center justify-center text-[#D97706] dark:text-[#FBBF24]">
+                <FlaskConical className="w-6 h-6" />
+              </div>
+              <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white">
+                Abrir simuladores interactivos
+              </h3>
+              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#D9CCA9] leading-relaxed">
+                15 laboratorios reales en tu navegador: SQLite, Terminal Git, Redes CCNA, HTTP, Docker y Finanzas.
+              </p>
+            </div>
+            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#F59E0B] group-hover:bg-[#FBBF24] text-[#1A1002] font-extrabold text-sm transition-colors">
+              <span>Abrir 15 Simuladores</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </motion.button>
+        </div>
+      </section>
+
       {/* Asymmetric Editorial Bento Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Hero editorial block (5 cols) with animated pastel lilac-sky surface */}
