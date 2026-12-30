@@ -125,14 +125,14 @@ export const QuickPlayChallenge: React.FC<QuickPlayChallengeProps> = ({ playSoun
       setCombo(nextCombo);
       setSessionXp((prev) => prev + earned);
       awardXp(earned, { isQuickChallenge: true });
-      playSound('complete');
+      playSound(nextCombo >= 3 ? 'combo' : 'success');
       setConfetti((prev) => ({
         key: prev.key + 1,
         label: nextCombo >= 3 ? `🔥 Combo x${nextCombo} · +${earned} XP` : `⚡ +${earned} XP`,
       }));
     } else {
       setCombo(0);
-      playSound('click');
+      playSound('error');
     }
   };
 
@@ -220,6 +220,14 @@ export const QuickPlayChallenge: React.FC<QuickPlayChallengeProps> = ({ playSoun
                 type="button"
                 whileHover={!isAnswered ? { y: -2 } : undefined}
                 whileTap={!isAnswered ? { scale: 0.98 } : undefined}
+                animate={
+                  isPicked && !opt.correct
+                    ? { x: [0, -8, 8, -5, 5, 0] }
+                    : isPicked && opt.correct
+                      ? { scale: [1, 1.04, 1] }
+                      : undefined
+                }
+                transition={{ duration: 0.36 }}
                 disabled={isAnswered}
                 onClick={() => handleSelect(opt.id)}
                 className={`text-left rounded-xl border p-3.5 transition-all flex items-start gap-2.5 cursor-pointer disabled:cursor-default ${stateClasses}`}

@@ -14,6 +14,7 @@ import {
 } from '../lib/icons';
 import { AtlasHeroIde } from './AtlasHeroIde';
 import { QuickPlayChallenge } from './QuickPlayChallenge';
+import { InteractiveSpotlightCard } from './InteractiveSpotlightCard';
 import { HOME_DEMO_SCENARIOS } from '../data/atlasData';
 import {
   ALL_LESSONS,
@@ -171,15 +172,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Door 1: Guided Route (Sky Blue) */}
-          <motion.button
-            type="button"
-            whileHover={{ y: -4 }}
+          {/* Door 1: Guided Route (Sky Blue + Stripe 3D Spotlight) */}
+          <InteractiveSpotlightCard
+            glowColor="rgba(14, 165, 233, 0.2)"
             onClick={() => {
-              playSound('step');
+              playSound('pop');
               onNavigate('ruta');
             }}
-            className="group text-left rounded-2xl p-6 border border-[#C7DCF2] dark:border-[#263B63] border-t-4 border-t-[#0EA5E9] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] shadow-sm hover:shadow-xl hover:shadow-sky-500/12 flex flex-col justify-between gap-5 transition-all cursor-pointer"
+            className="group text-left rounded-2xl p-6 border border-[#C7DCF2] dark:border-[#263B63] border-t-4 border-t-[#0EA5E9] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] shadow-sm hover:shadow-xl hover:shadow-sky-500/12 transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -201,17 +201,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <span>Abrir Ruta Guiada</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
-          </motion.button>
+          </InteractiveSpotlightCard>
 
-          {/* Door 2: Languages & Tools (Indigo/Violet) */}
-          <motion.button
-            type="button"
-            whileHover={{ y: -4 }}
+          {/* Door 2: Languages & Tools (Indigo + Stripe 3D Spotlight) */}
+          <InteractiveSpotlightCard
+            glowColor="rgba(99, 102, 241, 0.2)"
             onClick={() => {
-              playSound('step');
+              playSound('pop');
               onOpenAtlasResource('lenguajes');
             }}
-            className="group text-left rounded-2xl p-6 border border-[#D4D8F7] dark:border-[#2C3366] border-t-4 border-t-[#6366F1] bg-white dark:bg-[#111A2E] hover:border-[#6366F1] shadow-sm hover:shadow-xl hover:shadow-indigo-500/12 flex flex-col justify-between gap-5 transition-all cursor-pointer"
+            className="group text-left rounded-2xl p-6 border border-[#D4D8F7] dark:border-[#2C3366] border-t-4 border-t-[#6366F1] bg-white dark:bg-[#111A2E] hover:border-[#6366F1] shadow-sm hover:shadow-xl hover:shadow-indigo-500/12 transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -233,17 +232,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <span>Explorar Lenguajes y Tools</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
-          </motion.button>
+          </InteractiveSpotlightCard>
 
-          {/* Door 3: Interactive Simulators (Amber) */}
-          <motion.button
-            type="button"
-            whileHover={{ y: -4 }}
+          {/* Door 3: Interactive Simulators (Amber + Stripe 3D Spotlight) */}
+          <InteractiveSpotlightCard
+            glowColor="rgba(245, 158, 11, 0.22)"
             onClick={() => {
-              playSound('step');
+              playSound('pop');
               onNavigate('simuladores');
             }}
-            className="group text-left rounded-2xl p-6 border border-[#F3DFA8] dark:border-[#523F18] border-t-4 border-t-[#F59E0B] bg-white dark:bg-[#111A2E] hover:border-[#F59E0B] shadow-sm hover:shadow-xl hover:shadow-amber-500/12 flex flex-col justify-between gap-5 transition-all cursor-pointer"
+            className="group text-left rounded-2xl p-6 border border-[#F3DFA8] dark:border-[#523F18] border-t-4 border-t-[#F59E0B] bg-white dark:bg-[#111A2E] hover:border-[#F59E0B] shadow-sm hover:shadow-xl hover:shadow-amber-500/12 transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -265,7 +263,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <span>Abrir 15 Simuladores</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
-          </motion.button>
+          </InteractiveSpotlightCard>
         </div>
       </section>
 
