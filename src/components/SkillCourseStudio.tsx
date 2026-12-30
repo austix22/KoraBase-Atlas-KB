@@ -22,6 +22,7 @@ import { ParsonsProblemSpec } from '../data/parsonsProblems';
 import { LabId } from './labs/labTypes';
 import { resolveSimpleGlossaryForSkill } from '../data/simpleGlossary';
 import { SimpleGlossaryBlock } from './SimpleGlossaryBlock';
+import { LessonVisualScene } from './LessonVisualScene';
 
 export type ActiveSkillCourse =
   | { kind: 'tech'; item: ProductionTechGuide }
@@ -302,6 +303,11 @@ export const SkillCourseStudio: React.FC<SkillCourseStudioProps> = ({
       {/* STEP 1: CRITERIO REAL (Cuándo sí vs Cuándo NO) */}
       {step === 1 && (
         <div className="space-y-5">
+          <LessonVisualScene
+            lessonId={course.item.id}
+            moduleId={course.kind === 'tech' ? course.item.categoryId : course.item.category}
+            lessonTitle={title}
+          />
           <SimpleGlossaryBlock
             key={`${skillId}-s1`}
             terms={simpleGlossaryTerms}
