@@ -238,7 +238,7 @@ export const RouteView: React.FC<RouteViewProps> = ({
           <div
             role="tablist"
             aria-label="Modo de vista de la ruta"
-            className="surface-tactile inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl sm:rounded-full"
+            className="surface-tactile inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl"
           >
             {(
               [
@@ -259,7 +259,7 @@ export const RouteView: React.FC<RouteViewProps> = ({
                     playSound('toggle');
                     setViewMode(tab.id);
                   }}
-                  className={`relative px-4 py-2 rounded-full text-sm font-bold transition-colors whitespace-nowrap ${
+                  className={`relative px-3.5 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap ${
                     active
                       ? 'text-[#0C4A6E]'
                       : 'text-[#334155] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
@@ -269,7 +269,7 @@ export const RouteView: React.FC<RouteViewProps> = ({
                     <motion.span
                       layoutId="routeViewTabBg"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="atlas-pastel-active absolute inset-0 rounded-full"
+                      className="atlas-pastel-active absolute inset-0 rounded-xl"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>

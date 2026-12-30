@@ -1015,7 +1015,7 @@ export default function App() {
               playSound('click');
               setIsSearchOpen(true);
             }}
-            className="btn-tactile-soft hidden md:flex flex-1 min-w-[280px] lg:min-w-[340px] max-w-lg h-10 px-4 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-medium text-[#334155] dark:text-[#D5DDF4] transition-colors items-center justify-between gap-2"
+            className="btn-tactile-soft hidden md:flex flex-1 min-w-0 max-w-md h-10 px-3.5 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-medium text-[#334155] dark:text-[#D5DDF4] transition-colors items-center justify-between gap-2 overflow-hidden"
           >
             <span className="flex items-center gap-2.5 min-w-0 truncate">
               <StickerIcon
@@ -1066,7 +1066,7 @@ export default function App() {
               <span className="text-[#0284C7] dark:text-[#38BDF8]" title="Experiencia total">
                 ⚡ {gamification.xp} XP
               </span>
-              <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-[#EEF2FF] dark:bg-[#6366F1]/20 text-[#4F46E5] dark:text-[#C7D2FE] text-[10px]">
+              <span className="hidden 2xl:inline-flex items-center px-2 py-0.5 rounded-full bg-[#EEF2FF] dark:bg-[#6366F1]/20 text-[#4F46E5] dark:text-[#C7D2FE] text-[10px]">
                 Nv.{levelInfo.level} {levelInfo.title}
               </span>
             </div>

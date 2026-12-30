@@ -434,10 +434,59 @@ select {
   animation: koraShimmer 2.4s ease-in-out infinite;
 }
 
-/* Hover bounce on Duolingo-style 3D squircle icons */
+/* Playful micro-animations for ALL icons across KoraBase Atlas */
+@keyframes koraWiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-10deg) scale(1.12);
+  }
+  65% {
+    transform: rotate(8deg) scale(1.1);
+  }
+}
+
 button:hover .kora-icon-3d,
 a:hover .kora-icon-3d {
-  transform: translate3d(0, -1.5px, 0) scale(1.06);
+  transform: translate3d(0, -1px, 0) scale(1.08) rotate(-5deg);
+}
+
+button:hover .kora-anim-nudge,
+a:hover .kora-anim-nudge {
+  transform: translateX(3px);
+}
+
+button:hover .kora-anim-wiggle,
+a:hover .kora-anim-wiggle {
+  animation: koraWiggle 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:hover .kora-anim-spin,
+a:hover .kora-anim-spin {
+  transform: rotate(-180deg);
+}
+
+button:hover .kora-anim-pop,
+a:hover .kora-anim-pop {
+  transform: scale(1.15);
+}
+
+button:hover .kora-anim-soft,
+a:hover .kora-anim-soft {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kora-anim-wiggle,
+  .kora-anim-nudge,
+  .kora-anim-spin,
+  .kora-anim-pop,
+  .kora-anim-soft,
+  .kora-icon-3d {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* Crisp Matte Sky-Blue Selection Container / Active Pill */

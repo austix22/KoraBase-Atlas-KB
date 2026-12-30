@@ -85,14 +85,50 @@ export type { LucideProps };
  *  1. Back layer: pure white solid backing + thick smooth rounded white outer border + peel drop shadow
  *  2. Front layer: crisp colored strokes ONLY (fill="none"), keeping the interior always pure white
  */
+const ARROW_ICONS = new Set([
+  'ArrowRight',
+  'ChevronRight',
+  'ArrowUpRight',
+  'Send',
+  'ExternalLink',
+]);
+
+const WIGGLE_ICONS = new Set([
+  'Sparkles',
+  'Lightbulb',
+  'FlaskConical',
+  'Compass',
+  'Bug',
+  'Cpu',
+  'Play',
+  'PlayCircle',
+  'BookOpen',
+  'Terminal',
+  'Code2',
+  'Database',
+]);
+
+const SPIN_ICONS = new Set(['RefreshCw', 'RotateCcw']);
+const POP_ICONS = new Set(['CheckCircle2', 'Check', 'ShieldCheck']);
+
 function makeStickerIcon(
   RawIcon: React.ComponentType<LucideProps>,
   displayName: string
 ): React.FC<LucideProps> {
+  const animClass = ARROW_ICONS.has(displayName)
+    ? 'kora-anim-nudge'
+    : WIGGLE_ICONS.has(displayName)
+      ? 'kora-anim-wiggle'
+      : SPIN_ICONS.has(displayName)
+        ? 'kora-anim-spin'
+        : POP_ICONS.has(displayName)
+          ? 'kora-anim-pop'
+          : 'kora-anim-soft';
+
   const Wrapped: React.FC<LucideProps> = ({
     className = 'w-4 h-4',
     color,
-    strokeWidth = 2.15,
+    strokeWidth = 2.2,
     size,
     style,
     'aria-label': ariaLabel,
@@ -108,7 +144,7 @@ function makeStickerIcon(
         strokeLinejoin="round"
         size={size}
         style={style}
-        className={`shrink-0 ${className}`}
+        className={`shrink-0 transition-transform duration-200 ${animClass} ${className}`}
       />
     );
   };
