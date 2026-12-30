@@ -124,10 +124,12 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   const { t, getModuleTitle } = useI18n();
   const localizedModuleTitle = getModuleTitle(module.id, module.title);
   const localizedSteps = [
-    { num: 1, short: t.lessonStep1 },
-    { num: 2, short: t.lessonStep2 },
-    { num: 3, short: t.lessonStep3 },
-    { num: 4, short: t.lessonStep4 },
+    { num: 1, short: '1. Verlo' },
+    { num: 2, short: '2. Idea' },
+    { num: 3, short: '3. Predice' },
+    { num: 4, short: '4. Lógica' },
+    { num: 5, short: '5. Código' },
+    { num: 6, short: '6. Reto' },
   ];
   const lessonContent = activeLesson.content;
   const hasMultipleLessons = module.lessons.length > 1;
@@ -146,7 +148,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
     (moduleDoneCount / Math.max(1, module.lessons.length)) * 100
   );
 
-  const [step, setStep] = useState<number>(Math.min(4, Math.max(1, initialStep)));
+  const [step, setStep] = useState<number>(Math.min(6, Math.max(1, initialStep)));
   const [mobileIndexOpen, setMobileIndexOpen] = useState(false);
   const [focusMode, setFocusMode] = useState(true);
   const [showDeepChapter, setShowDeepChapter] = useState(false);
@@ -268,7 +270,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
   // Reset local interactive state when switching to a different lesson
   useEffect(() => {
-    setStep(Math.min(4, Math.max(1, initialStep)));
+    setStep(Math.min(6, Math.max(1, initialStep)));
     setSimValues(defaultValues);
     setRunResult(null);
     setSimulateError(false);
@@ -322,10 +324,13 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   }, [preferredLanguage, activeLesson.id]);
 
   const goToStep = (next: number) => {
-    const bounded = Math.min(4, Math.max(1, next));
+    const bounded = Math.min(6, Math.max(1, next));
     setStep(bounded);
     onStepChange(activeLesson.id, bounded);
     playSound('step');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const pseudoEval = useMemo(
@@ -2101,32 +2106,36 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
           {studioTab === 'lecciones' && (() => {
             const koraMood: KoraMood = isCompleted
               ? 'celebrating'
-              : step === 1
+              : step <= 2
                 ? 'happy'
-                : step === 2
+                : step === 3
                   ? 'thinking'
-                  : step === 3
+                  : step <= 5
                     ? 'excited'
                     : 'celebrating';
             const koraCoachMsg = isCompleted
               ? '¡Lección dominada! +50 XP sumados a tu ruta.'
               : step === 1
-                ? 'Paso 1/4 · Entiende el concepto en palabras simples antes del código.'
+                ? 'Pantalla 1/6 · Toca la visualización interactiva para verlo en acción.'
                 : step === 2
-                  ? 'Paso 2/4 · Predice qué pasará y juega con los controles en vivo.'
+                  ? 'Pantalla 2/6 · Entiende la idea clave en tarjetas cortas (sin muros de texto).'
                   : step === 3
-                    ? 'Paso 3/4 · Compara código real y pruébalo directo en tu navegador.'
-                    : 'Paso 4/4 · ¡Último tramo! Resuelve la práctica y reclama tus +50 XP.';
-            const stepPct = isCompleted ? 100 : Math.round((step / 4) * 100);
+                    ? 'Pantalla 3/6 · Predice qué pasará antes de ejecutar.'
+                    : step === 4
+                      ? 'Pantalla 4/6 · Mueve los controles y mira cómo cambia la lógica.'
+                      : step === 5
+                        ? 'Pantalla 5/6 · Revisa el código real y evita el error clásico.'
+                        : 'Pantalla 6/6 · ¡Reto final! Resuelve la práctica y reclama +50 XP.';
+            const stepPct = isCompleted ? 100 : Math.round((step / 6) * 100);
 
             return (
-              <div className="mb-5 surface-tactile rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center gap-3.5 bg-gradient-to-r from-[#F0F9FF] via-white to-[#EEF2FF] dark:from-[#0F1D38] dark:via-[#111A2E] dark:to-[#171A38]">
+              <div className="mb-4 surface-tactile rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3 bg-gradient-to-r from-[#F0F9FF] via-white to-[#EEF2FF] dark:from-[#0F1D38] dark:via-[#111A2E] dark:to-[#171A38]">
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <KoraMascot mood={koraMood} size="sm" showOrbitals={false} />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
-                        Guía Kora · Paso {step} de 4
+                        Guía Kora · Pantalla {step} de 6
                       </span>
                       <span
                         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
@@ -2295,18 +2304,18 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             />
           ) : (
             <>
-          {/* Animated 4-step segmented stepper */}
+          {/* Animated 6-screen Brilliant/Duolingo segmented stepper */}
           <div
             role="tablist"
             aria-label={localizedModuleTitle}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] mb-8 shadow-xs"
+            className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 p-1.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] mb-6"
           >
             {localizedSteps.map((item) => {
               const active = step === item.num;
               const visited = step > item.num;
               const labelShort =
-                item.num === 3 && practicalTemplate && t.lessonStep3.includes('Código')
-                  ? '3. Plantilla'
+                item.num === 5 && practicalTemplate
+                  ? '5. Plantilla'
                   : item.short;
               return (
                 <button
@@ -2341,28 +2350,21 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
           {/* Step Content */}
           <AnimatePresence mode="wait">
+            {/* SCREEN 1: VISUAL-FIRST INTERACTIVE MODEL */}
             {step === 1 && (
               <motion.section
                 key={`${activeLesson.id}-step-1`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18 }}
-                className="w-full space-y-6"
+                initial={{ opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -14 }}
+                transition={{ duration: 0.2 }}
+                className="w-full space-y-5"
               >
-                {/* Visual-First Animated Explainer for EVERY lesson (178/178) */}
                 <LessonVisualScene
                   lessonId={activeLesson.id}
                   moduleId={module.id}
                   lessonTitle={activeLesson.title}
                 />
-
-                {/* 1-by-1 Interactive Micro-Flashcards (no walls of text) */}
-                {lessonDeepGuide && (
-                  <div className="w-full">
-                    <LessonDeepGuideCard guide={lessonDeepGuide} />
-                  </div>
-                )}
 
                 <div className="w-full">
                   <PrimmRealProblemBanner problem={realProblem} />
@@ -2373,17 +2375,35 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     <SimpleGlossaryBlock
                       key={`${activeLesson.id}-g1`}
                       terms={simpleGlossaryTerms}
-                      contextHint="Si alguno de estos términos técnicos te suena nuevo, revísalo aquí en 10 segundos antes de ver el código:"
+                      contextHint="Términos clave en palabras simples (opcional):"
                       onToggleSound={() => playSound('click')}
                     />
                   </div>
                 )}
+              </motion.section>
+            )}
 
-                <div className="atlas-card rounded-3xl p-6 sm:p-8 w-full">
-                  <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-2">
-                    Analogía visual y práctica interactiva
+            {/* SCREEN 2: BITE-SIZED 1-BY-1 IDEA CARDS & ANALOGY */}
+            {step === 2 && (
+              <motion.section
+                key={`${activeLesson.id}-step-2`}
+                initial={{ opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -14 }}
+                transition={{ duration: 0.2 }}
+                className="w-full space-y-5"
+              >
+                {lessonDeepGuide && (
+                  <div className="w-full">
+                    <LessonDeepGuideCard guide={lessonDeepGuide} />
                   </div>
-                  <h2 className="text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                )}
+
+                <div className="atlas-card rounded-2xl p-6 sm:p-7 w-full">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8] mb-2">
+                    Analogía cotidiana y diagrama
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                     {lessonContent.analogy.title}
                   </h2>
                   <p className="mt-3 text-base leading-[1.72] text-[#1E293B] dark:text-[#E2E8F0]">
@@ -2399,46 +2419,20 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       {lessonContent.analogy.takeaway}
                     </p>
                   </div>
-
-                  {courseBlueprint && (
-                    <details className="mt-5 pt-4 border-t border-[#DCE7F5] dark:border-[#233252] group">
-                      <summary className="cursor-pointer text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8] select-none list-none flex items-center justify-between gap-2">
-                        <span>Ver notas adicionales de industria y errores frecuentes</span>
-                        <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" />
-                      </summary>
-                      <div className="mt-4 space-y-4">
-                        <div>
-                          <p className="text-sm leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
-                            {courseBlueprint.deepEngineeringContext.whyItMatters}
-                          </p>
-                          <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
-                            <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Estándar profesional: </strong>
-                            {courseBlueprint.deepEngineeringContext.industryStandard}
-                          </p>
-                        </div>
-
-                        <div className="rounded-2xl border border-[#F3DFC1] dark:border-[#3D2E1D] bg-[#FFFBF5] dark:bg-[#1A150F] p-4 space-y-2">
-                          <div className="text-xs font-extrabold uppercase tracking-wide text-[#C2410C] dark:text-[#FDBA74] flex items-center gap-1.5">
-                            <AlertTriangle className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C]" />
-                            Errores frecuentes que debes vigilar al practicar
-                          </div>
-                          <ul className="space-y-1.5">
-                            {courseBlueprint.deepEngineeringContext.commonPitfalls.map((pit) => (
-                              <li
-                                key={pit}
-                                className="text-sm leading-relaxed text-[#334155] dark:text-[#E2E8F0] flex items-start gap-2"
-                              >
-                                <span className="text-[#EA580C] dark:text-[#FB923C] font-bold">•</span>
-                                <span>{pit}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    </details>
-                  )}
                 </div>
+              </motion.section>
+            )}
 
+            {/* SCREEN 3: INTERACTIVE PREDICTION CHECKPOINT */}
+            {step === 3 && (
+              <motion.section
+                key={`${activeLesson.id}-step-3`}
+                initial={{ opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -14 }}
+                transition={{ duration: 0.2 }}
+                className="w-full space-y-5"
+              >
                 <div className="w-full">
                   <PredictionGateCard
                     lessonId={activeLesson.id}
@@ -2455,45 +2449,22 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     onMarkLabTried={onMarkLabTried}
                   />
                 )}
-
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  {courseBlueprint && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSound('click');
-                        setStudioTab('programa');
-                      }}
-                      className="btn-tactile-soft inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-bold text-[#334155] dark:text-[#CBD5E1]"
-                    >
-                      <BookOpen className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
-                      Ver guía semanal y proyectos ({courseBlueprint.estimatedHours} h)
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => goToStep(2)}
-                    className="atlas-pastel-cta inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-extrabold whitespace-nowrap ml-auto"
-                  >
-                    Pasar a Lógica y Simulador
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
               </motion.section>
             )}
 
-            {step === 2 && (
+            {/* SCREEN 4: INTERACTIVE LOGIC & LIVE CONTROLS */}
+            {step === 4 && (
               <motion.section
-                key={`${activeLesson.id}-step-2`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18 }}
+                key={`${activeLesson.id}-step-4`}
+                initial={{ opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -14 }}
+                transition={{ duration: 0.2 }}
                 className="space-y-6"
               >
                 <div className="w-full">
                   <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1">
-                    Paso 2 de 4 · Pseudocódigo en español
+                    Pantalla 4 de 6 · Lógica paso a paso en vivo
                   </div>
                   <p className="text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
                     {lessonContent.pseudocode.intro}
@@ -2715,34 +2686,17 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   </div>
                 )}
 
-                <div className="flex items-center justify-between pt-2">
-                  <button
-                    type="button"
-                    onClick={() => goToStep(1)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                    Anterior
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => goToStep(3)}
-                    className="atlas-pastel-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-extrabold hover:brightness-[1.03] transition-all whitespace-nowrap"
-                  >
-                    {practicalTemplate ? 'Ir a plantilla práctica' : 'Saltar a código real'}
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
               </motion.section>
             )}
 
-            {step === 3 && (
+            {/* SCREEN 5: REAL CODE & COMMON MISTAKE */}
+            {step === 5 && (
               <motion.section
-                key={`${activeLesson.id}-step-3`}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.16 }}
+                key={`${activeLesson.id}-step-5`}
+                initial={{ opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -14 }}
+                transition={{ duration: 0.2 }}
                 className="space-y-6"
               >
                 {practicalTemplate ? (
@@ -3056,35 +3010,17 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 )}
 
                 <CommonMistakeCard block={commonMistake} />
-
-                <div className="flex items-center justify-between pt-2">
-                  <button
-                    type="button"
-                    onClick={() => goToStep(2)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                    Anterior
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => goToStep(4)}
-                    className="btn-tactile-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-extrabold transition-all whitespace-nowrap"
-                  >
-                    Ir al reto gradual
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
               </motion.section>
             )}
 
-            {step === 4 && (
+            {/* SCREEN 6: HANDS-ON FINAL CHALLENGE (+50 XP) */}
+            {step === 6 && (
               <motion.section
-                key={`${activeLesson.id}-step-4`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18 }}
+                key={`${activeLesson.id}-step-6`}
+                initial={{ opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -14 }}
+                transition={{ duration: 0.2 }}
                 className="w-full space-y-6"
               >
                 <div>
@@ -3709,7 +3645,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#D6E4F5] dark:border-[#233252]">
                   <button
                     type="button"
-                    onClick={() => goToStep(3)}
+                    onClick={() => goToStep(5)}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                   >
                     <ArrowLeft className="w-4 h-4" />
@@ -3774,11 +3710,70 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
               </motion.section>
             )}
           </AnimatePresence>
+
+          {/* Brilliant / Duolingo-style Sticky Bottom Action Bar (1 clear button to advance!) */}
+          <div className="sticky bottom-3 z-30 mt-6 rounded-2xl border border-[#CBD5E1] dark:border-[#263B63] bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md px-4 py-3 shadow-lg shadow-slate-900/8 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              disabled={step <= 1}
+              onClick={() => goToStep(step - 1)}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#CBD5E1] dark:border-[#263B63] bg-white dark:bg-[#111A2E] text-sm font-bold text-[#1E293B] dark:text-[#E2E8F0] disabled:opacity-40 cursor-pointer disabled:cursor-default"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">Anterior</span>
+            </button>
+
+            <div className="flex items-center gap-2">
+              {localizedSteps.map((s) => (
+                <button
+                  key={s.num}
+                  type="button"
+                  onClick={() => goToStep(s.num)}
+                  aria-label={`Ir a ${s.short}`}
+                  className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                    step === s.num
+                      ? 'w-7 bg-[#0EA5E9]'
+                      : step > s.num
+                        ? 'w-2.5 bg-[#10B981]'
+                        : 'w-2.5 bg-[#CBD5E1] dark:bg-[#334155]'
+                  }`}
+                />
+              ))}
+              <span className="ml-2 hidden md:inline font-mono text-xs font-extrabold text-[#334155] dark:text-[#CBD5E1]">
+                {step}/6
+              </span>
+            </div>
+
+            {step < 6 ? (
+              <button
+                type="button"
+                onClick={() => goToStep(step + 1)}
+                className="btn-tactile-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-extrabold cursor-pointer"
+              >
+                <span>Continuar</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  onCompleteLesson(activeLesson.id);
+                  awardXp(50);
+                  playSound('complete');
+                  triggerCelebration('⚡ +50 XP · ¡Lección completada!');
+                }}
+                className="btn-tactile-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>{isCompleted ? '¡Completada!' : 'Completar (+50 XP)'}</span>
+              </button>
+            )}
+          </div>
             </>
           )}
 
-          {/* Clean "Fuentes oficiales verificables" block at the end of every lesson */}
-          {officialSources.length > 0 && (
+          {/* Extra reference resources shown ONLY on Screen 6 so Screens 1–5 stay 100% distraction-free */}
+          {step === 6 && officialSources.length > 0 && (
             <section
               aria-label="Fuentes oficiales verificables"
               className="w-full mt-8 surface-tactile rounded-2xl p-5 space-y-3"
@@ -3809,15 +3804,17 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             </section>
           )}
 
-          {/* Discreet "Lecturas abiertas recomendadas" at the bottom of module 1.1 */}
-          {module.openReadings && (
+          {/* Discreet "Lecturas abiertas recomendadas" on Screen 6 */}
+          {step === 6 && module.openReadings && (
             <div className="w-full">{renderOpenReadings()}</div>
           )}
 
-          {/* Extra curated bilingual video resources (Spanish & English) for every module */}
-          <div className="w-full mt-8">
-            <ModuleVideoResourcesPanel moduleId={module.id} playSound={playSound} />
-          </div>
+          {/* Extra curated bilingual video resources on Screen 6 */}
+          {step === 6 && (
+            <div className="w-full mt-8">
+              <ModuleVideoResourcesPanel moduleId={module.id} playSound={playSound} />
+            </div>
+          )}
             </>
           )}
         </div>
