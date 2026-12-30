@@ -16,9 +16,9 @@
   /* Generous, effortless typographic floor — zero tiny/micro text anywhere */
   --text-xs: 0.9375rem;
   --text-xs--line-height: 1.5;
-  --text-sm: 1rem;
+  --text-sm: 1.03125rem;
   --text-sm--line-height: 1.58;
-  --text-base: 1.0625rem;
+  --text-base: 1.125rem;
   --text-base--line-height: 1.65;
 
   /* Crisp Sky & Cobalt Accent System */
@@ -112,21 +112,7 @@
     line-height: 1.6;
   }
 
-  /* Hard readability floor: eliminate microscopic 9px–13px arbitrary Tailwind sizes everywhere */
-  [class*="text-[9px]"],
-  [class*="text-[10px]"],
-  [class*="text-[11px]"],
-  [class*="text-[12px]"],
-  [class*="text-[12.5px]"] {
-    font-size: 0.9rem !important;
-    line-height: 1.48 !important;
-  }
-
-  [class*="text-[13px]"],
-  [class*="text-[13.5px]"] {
-    font-size: 0.95rem !important;
-    line-height: 1.52 !important;
-  }
+  /* Hard readability floor moved to unlayered rules below so it always wins over Tailwind utilities */
 
   button:focus-visible,
   a:focus-visible,
@@ -170,6 +156,45 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   GLOBAL LEGIBILITY & HIGH-CONTRAST INK FLOOR (ZERO TINY OR WASHED-OUT GRAY TEXT)
+   Placed outside @layer so it cleanly overrides micro utility sizes & pale grays.
+   ============================================================================ */
+[class*="text-[9px]"],
+[class*="text-[10px]"],
+[class*="text-[11px]"],
+[class*="text-[12px]"],
+[class*="text-[12.5px]"] {
+  font-size: 0.9375rem !important; /* 15px minimum */
+  line-height: 1.5 !important;
+}
+
+[class*="text-[13px]"],
+[class*="text-[13.5px]"] {
+  font-size: 0.98rem !important;
+  line-height: 1.55 !important;
+}
+
+/* Eliminate washed-out low-contrast grays in light mode */
+html:not(.dark) [class*="text-[#94A3B8]"],
+html:not(.dark) [class*="text-[#64748B]"],
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-slate-500 {
+  color: #334155 !important;
+}
+
+html:not(.dark) [class*="text-[#475569]"] {
+  color: #1E293B !important;
+}
+
+/* Eliminate dim low-contrast grays in dark mode */
+html.dark [class*="dark:text-[#94A3B8]"],
+html.dark [class*="dark:text-[#64748B]"],
+html.dark [class*="text-[#94A3B8]"],
+html.dark [class*="text-[#64748B]"] {
+  color: #CBD5E1 !important;
 }
 
 /* ============================================================================
