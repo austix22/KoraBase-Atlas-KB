@@ -19,11 +19,11 @@ const STAGE_BANNER_COLORS: Record<
   { bg: string; ring: string; nodeBg: string; pill: string; text: string }
 > = {
   1: {
-    bg: 'from-[#0EA5E9] to-[#0284C7]',
-    ring: 'ring-[#7DD3FC]',
-    nodeBg: 'bg-[#0EA5E9]',
-    pill: 'text-[#0284C7]',
-    text: 'text-[#0284C7] dark:text-[#38BDF8]',
+    bg: 'from-[#4F46E5] to-[#6366F1]',
+    ring: 'ring-[#C7D2FE]',
+    nodeBg: 'bg-[#4F46E5]',
+    pill: 'text-[#4338CA]',
+    text: 'text-[#4F46E5] dark:text-[#A5B4FC]',
   },
   2: {
     bg: 'from-[#6366F1] to-[#4F46E5]',

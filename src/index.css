@@ -2,9 +2,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Nunito Variable (SIL OFL) with exact 5 optical weights */
-  --font-sans: "Nunito", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Nunito", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Modern Geometric SaaS Display (Plus Jakarta Sans) + Crisp UI Body (Inter) */
+  --font-sans: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --font-weight-normal: 450;
@@ -51,23 +51,23 @@
   --cos-weight-bold: 750;
   --cos-weight-extrabold: 820;
 
-  --cos-accent-mid: #0EA5E9;
-  --cos-accent-deep: #0284C7;
-  --cos-accent-light: #38BDF8;
-  --cos-accent-secondary: #2563EB;
-  --cos-accent-glow: #7DD3FC;
-  --cos-soft-container: #E0F2FE;
-  --cos-horizontal-brush: linear-gradient(90deg, #0EA5E9 0%, #2563EB 50%, #38BDF8 100%);
+  --cos-accent-mid: #4F46E5;
+  --cos-accent-deep: #4338CA;
+  --cos-accent-light: #818CF8;
+  --cos-accent-secondary: #EC4899;
+  --cos-accent-glow: #A5B4FC;
+  --cos-soft-container: #EEF2FF;
+  --cos-horizontal-brush: linear-gradient(90deg, #4F46E5 0%, #6366F1 55%, #EC4899 100%);
 }
 
 .dark {
-  --cos-accent-mid: #38BDF8;
-  --cos-accent-deep: #0284C7;
-  --cos-accent-light: #7DD3FC;
-  --cos-accent-secondary: #3B82F6;
-  --cos-accent-glow: #38BDF8;
-  --cos-soft-container: #142744;
-  --cos-horizontal-brush: linear-gradient(90deg, #38BDF8 0%, #3B82F6 50%, #0EA5E9 100%);
+  --cos-accent-mid: #818CF8;
+  --cos-accent-deep: #6366F1;
+  --cos-accent-light: #A5B4FC;
+  --cos-accent-secondary: #F472B6;
+  --cos-accent-glow: #818CF8;
+  --cos-soft-container: #1E2452;
+  --cos-horizontal-brush: linear-gradient(90deg, #818CF8 0%, #A78BFA 55%, #F472B6 100%);
 }
 
 @layer base {
@@ -75,10 +75,14 @@
     font-family: var(--font-sans);
     font-size: 16px;
     font-weight: var(--cos-weight-regular);
-    font-variation-settings: "wght" 450;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 
   body {
