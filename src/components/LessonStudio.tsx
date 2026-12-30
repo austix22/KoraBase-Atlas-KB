@@ -70,6 +70,7 @@ import { getLessonDeepGuide } from '../data/lessonDeepGuides';
 import { LessonDeepGuideCard } from './LessonDeepGuideCard';
 import { KoraMascot, KoraMood } from './KoraMascot';
 import { ConfettiBurst } from './ConfettiBurst';
+import { awardXp } from '../lib/gamification';
 
 interface LessonStudioProps {
   module: CurriculumModule;
@@ -3684,6 +3685,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       type="button"
                       onClick={() => {
                         onCompleteLesson(activeLesson.id);
+                        awardXp(50);
                         playSound('complete');
                         triggerCelebration('⚡ +50 XP · ¡Lección completada!');
                       }}

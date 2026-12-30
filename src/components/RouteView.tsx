@@ -23,6 +23,7 @@ import { LANGUAGE_PROFILES } from '../data/atlasData';
 import { PRODUCTION_TECH_GUIDES, TECH_CATEGORIES, TECH_CATEGORY_MAP } from '../data/techEncyclopedia';
 import { TechCategoryId } from '../types/atlas';
 import { ActiveSkillCourse, SkillCourseStudio } from './SkillCourseStudio';
+import { DuolingoPathView } from './DuolingoPathView';
 
 const COMPLETED_SKILLS_STORAGE_KEY = 'korabase_completed_skills_v1';
 
@@ -118,7 +119,7 @@ export const RouteView: React.FC<RouteViewProps> = ({
   playSound,
 }) => {
   const { t, getStageTitle, getModuleTitle } = useI18n();
-  const [viewMode, setViewMode] = useState<'guiado' | 'planes' | 'explorar'>('guiado');
+  const [viewMode, setViewMode] = useState<'camino' | 'guiado' | 'planes' | 'explorar'>('camino');
   const [trackFilter, setTrackFilter] = useState<'all' | 'core' | 'specialty'>('all');
   const [selectedArea, setSelectedArea] = useState<CurriculumArea>('Todos');
   const [exploreScope, setExploreScope] = useState<'modulos' | 'lenguajes' | 'herramientas'>('modulos');
@@ -241,7 +242,8 @@ export const RouteView: React.FC<RouteViewProps> = ({
           >
             {(
               [
-                { id: 'guiado', label: t.routeGuided },
+                { id: 'camino', label: 'Camino visual' },
+                { id: 'guiado', label: 'Tarjetas' },
                 { id: 'planes', label: 'Planes y guías' },
                 { id: 'explorar', label: t.routeExplore },
               ] as const
@@ -292,8 +294,8 @@ export const RouteView: React.FC<RouteViewProps> = ({
         </div>
       </div>
 
-      {/* View 1: Camino Guiado (6-stage vertical progression) */}
-      {viewMode === 'guiado' && (
+      {/* View 0: Camino Visual Interactivo tipo Duolingo */}
+      {(viewMode === 'camino' || viewMode === 'guiado') && (
         <div className="space-y-6">
           {/* Quick Track Filter: All | Core (Essential) | Specialties */}
           <div className="surface-tactile rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -334,6 +336,15 @@ export const RouteView: React.FC<RouteViewProps> = ({
             </p>
           </div>
 
+          {viewMode === 'camino' ? (
+            <DuolingoPathView
+              trackFilter={trackFilter}
+              completedLessonIds={completedLessonIds}
+              onOpenModule={onOpenModule}
+              playSound={playSound}
+            />
+          ) : (
+            <>
           {CURRICULUM_STAGES.map((stage, stageIdx) => {
             const visibleModules =
               trackFilter === 'all'
@@ -573,6 +584,8 @@ export const RouteView: React.FC<RouteViewProps> = ({
               </motion.section>
             );
           })}
+            </>
+          )}
         </div>
       )}
 

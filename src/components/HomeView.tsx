@@ -13,6 +13,7 @@ import {
   Video,
 } from '../lib/icons';
 import { AtlasHeroIde } from './AtlasHeroIde';
+import { QuickPlayChallenge } from './QuickPlayChallenge';
 import { HOME_DEMO_SCENARIOS } from '../data/atlasData';
 import {
   ALL_LESSONS,
@@ -267,6 +268,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </motion.button>
         </div>
       </section>
+
+      {/* Duolingo-style Instant Interactive Quick Play Challenge (+25 XP right on Home) */}
+      <QuickPlayChallenge playSound={playSound} />
 
       {/* Full-Width Modern Interactive Logic Demo (no duplicate old hero block, zero text clipping) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">

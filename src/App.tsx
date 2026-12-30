@@ -46,6 +46,11 @@ import { LabId } from './components/labs/labTypes';
 import { AppLocale, LOCALE_OPTIONS, useI18n } from './lib/i18n';
 import { StickerIcon } from './components/StickerIcon';
 import { KoraBaseLogo } from './components/KoraBaseLogo';
+import {
+  GamificationState,
+  getLevelInfo,
+  loadGamificationState,
+} from './lib/gamification';
 import type { LucideProps } from 'lucide-react';
 
 // Code-split heavy views and modals so initial load stays fast on mobile
@@ -193,6 +198,17 @@ export default function App() {
 
   // UI Preferences persisted strictly in localStorage
   const [prefs, setPrefs] = useState<UiPreferences>(() => loadUiPreferences());
+
+  // Live Duolingo-style Gamification HUD (Streak, XP, Level)
+  const [gamification, setGamification] = useState<GamificationState>(() =>
+    loadGamificationState(loadLocalCompletedLessons().size)
+  );
+  useEffect(() => {
+    const sync = () => setGamification(loadGamificationState(loadLocalCompletedLessons().size));
+    window.addEventListener('korabase-gamification-updated', sync);
+    return () => window.removeEventListener('korabase-gamification-updated', sync);
+  }, []);
+  const levelInfo = useMemo(() => getLevelInfo(gamification.xp), [gamification.xp]);
 
   // Expandable desktop sidebar preference
   const [sidebarExpanded, setSidebarExpanded] = useState<boolean>(() => {
@@ -1019,6 +1035,23 @@ export default function App() {
                 sizeClass="w-4 h-4"
               />
             </button>
+
+            {/* Live Gamification HUD (Streak + XP + Level) */}
+            <div
+              title={`Nivel ${levelInfo.level} (${levelInfo.title}) · Meta hoy: ${gamification.dailyXp}/${gamification.dailyGoal} XP`}
+              className="hidden sm:inline-flex items-center gap-2 h-10 px-3 rounded-full border border-[#E2EAF4] dark:border-[#243659] bg-white dark:bg-[#131F36] text-xs font-extrabold font-mono tabular-nums"
+            >
+              <span className="text-[#EA580C] dark:text-[#FB923C]" title="Racha diaria">
+                🔥 {gamification.streakDays}
+              </span>
+              <span className="text-[#CBD5E1] dark:text-[#334155]">|</span>
+              <span className="text-[#0284C7] dark:text-[#38BDF8]" title="Experiencia total">
+                ⚡ {gamification.xp} XP
+              </span>
+              <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-[#EEF2FF] dark:bg-[#6366F1]/20 text-[#4F46E5] dark:text-[#C7D2FE] text-[10px]">
+                Nv.{levelInfo.level} {levelInfo.title}
+              </span>
+            </div>
 
             {/* Mobile-only Compact Language Capsule (2-letter code e.g. ES) */}
             <label
