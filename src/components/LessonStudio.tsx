@@ -70,6 +70,7 @@ import { getLessonDeepGuide } from '../data/lessonDeepGuides';
 import { LessonDeepGuideCard } from './LessonDeepGuideCard';
 import { KoraMascot, KoraMood } from './KoraMascot';
 import { ConfettiBurst } from './ConfettiBurst';
+import { LessonVisualScene } from './LessonVisualScene';
 import { awardXp } from '../lib/gamification';
 
 interface LessonStudioProps {
@@ -2349,16 +2350,26 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 transition={{ duration: 0.18 }}
                 className="w-full space-y-6"
               >
-                <div
-                  className="w-full"
-                >
+                {/* Visual-First Animated Explainer for EVERY lesson (178/178) */}
+                <LessonVisualScene
+                  lessonId={activeLesson.id}
+                  moduleId={module.id}
+                  lessonTitle={activeLesson.title}
+                />
+
+                {/* 1-by-1 Interactive Micro-Flashcards (no walls of text) */}
+                {lessonDeepGuide && (
+                  <div className="w-full">
+                    <LessonDeepGuideCard guide={lessonDeepGuide} />
+                  </div>
+                )}
+
+                <div className="w-full">
                   <PrimmRealProblemBanner problem={realProblem} />
                 </div>
 
                 {simpleGlossaryTerms.length > 0 && (
-                  <div
-                    className="w-full"
-                  >
+                  <div className="w-full">
                     <SimpleGlossaryBlock
                       key={`${activeLesson.id}-g1`}
                       terms={simpleGlossaryTerms}
@@ -2368,78 +2379,67 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   </div>
                 )}
 
-                <div
-                  className={`atlas-card rounded-3xl p-6 sm:p-8 ${
-                    'w-full'
-                  }`}
-                >
+                <div className="atlas-card rounded-3xl p-6 sm:p-8 w-full">
                   <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-2">
-                    2. Concepto mínimo y analogía concreta
+                    Analogía visual y práctica interactiva
                   </div>
                   <h2 className="text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                     {lessonContent.analogy.title}
                   </h2>
-                  <p className="mt-4 text-base leading-[1.78] text-[#1E293B] dark:text-[#E2E8F0]">
+                  <p className="mt-3 text-base leading-[1.72] text-[#1E293B] dark:text-[#E2E8F0]">
                     {lessonContent.analogy.everydayStory}
                   </p>
 
-                  <div className="mt-6">{renderAnalogyDiagram()}</div>
+                  <div className="mt-5">{renderAnalogyDiagram()}</div>
 
-                  <div className="mt-6 rounded-2xl border border-[#CBD5E1] dark:border-[#233252] bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] dark:from-[#122642] dark:to-[#10243E] p-4 flex items-start gap-3">
+                  <div className="mt-5 rounded-2xl border border-[#CBD5E1] dark:border-[#233252] bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] dark:from-[#122642] dark:to-[#10243E] p-4 flex items-start gap-3">
                     <Lightbulb className="w-5 h-5 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5" />
                     <p className="text-[15px] leading-relaxed text-[#0F172A] dark:text-[#F8FAFC]">
-                      <strong className="font-bold">Principio clave de ingeniería: </strong>
+                      <strong className="font-bold">Idea clave para recordar: </strong>
                       {lessonContent.analogy.takeaway}
                     </p>
                   </div>
 
                   {courseBlueprint && (
-                    <div className="mt-6 pt-6 border-t border-[#DCE7F5] dark:border-[#233252] space-y-4">
-                      <div>
-                        <h3 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                          Cómo se aplica en proyectos reales de producción
-                        </h3>
-                        <p className="mt-1.5 text-[15px] leading-[1.72] text-[#334155] dark:text-[#CBD5E1]">
-                          {courseBlueprint.deepEngineeringContext.whyItMatters}
-                        </p>
-                        <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
-                          <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Estándar profesional: </strong>
-                          {courseBlueprint.deepEngineeringContext.industryStandard}
-                        </p>
-                      </div>
-
-                      <div className="rounded-2xl border border-[#F3DFC1] dark:border-[#3D2E1D] bg-[#FFFBF5] dark:bg-[#1A150F] p-4 space-y-2">
-                        <div className="text-xs font-extrabold uppercase tracking-wide text-[#C2410C] dark:text-[#FDBA74] flex items-center gap-1.5">
-                          <AlertTriangle className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C]" />
-                          Errores frecuentes que debes vigilar al practicar
+                    <details className="mt-5 pt-4 border-t border-[#DCE7F5] dark:border-[#233252] group">
+                      <summary className="cursor-pointer text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8] select-none list-none flex items-center justify-between gap-2">
+                        <span>Ver notas adicionales de industria y errores frecuentes</span>
+                        <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" />
+                      </summary>
+                      <div className="mt-4 space-y-4">
+                        <div>
+                          <p className="text-sm leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
+                            {courseBlueprint.deepEngineeringContext.whyItMatters}
+                          </p>
+                          <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+                            <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Estándar profesional: </strong>
+                            {courseBlueprint.deepEngineeringContext.industryStandard}
+                          </p>
                         </div>
-                        <ul className="space-y-1.5">
-                          {courseBlueprint.deepEngineeringContext.commonPitfalls.map((pit) => (
-                            <li
-                              key={pit}
-                              className="text-sm leading-relaxed text-[#334155] dark:text-[#E2E8F0] flex items-start gap-2"
-                            >
-                              <span className="text-[#EA580C] dark:text-[#FB923C] font-bold">•</span>
-                              <span>{pit}</span>
-                            </li>
-                          ))}
-                        </ul>
+
+                        <div className="rounded-2xl border border-[#F3DFC1] dark:border-[#3D2E1D] bg-[#FFFBF5] dark:bg-[#1A150F] p-4 space-y-2">
+                          <div className="text-xs font-extrabold uppercase tracking-wide text-[#C2410C] dark:text-[#FDBA74] flex items-center gap-1.5">
+                            <AlertTriangle className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C]" />
+                            Errores frecuentes que debes vigilar al practicar
+                          </div>
+                          <ul className="space-y-1.5">
+                            {courseBlueprint.deepEngineeringContext.commonPitfalls.map((pit) => (
+                              <li
+                                key={pit}
+                                className="text-sm leading-relaxed text-[#334155] dark:text-[#E2E8F0] flex items-start gap-2"
+                              >
+                                <span className="text-[#EA580C] dark:text-[#FB923C] font-bold">•</span>
+                                <span>{pit}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
-                    </div>
+                    </details>
                   )}
                 </div>
 
-                {lessonDeepGuide && (
-                  <div
-                    className="w-full"
-                  >
-                    <LessonDeepGuideCard guide={lessonDeepGuide} />
-                  </div>
-                )}
-
-                <div
-                  className="w-full"
-                >
+                <div className="w-full">
                   <PredictionGateCard
                     lessonId={activeLesson.id}
                     gate={predictionGate}
