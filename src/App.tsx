@@ -695,27 +695,17 @@ export default function App() {
       {/* Living Interactive Lilac-Blue Dot Grid */}
       <InteractiveDotGrid theme={prefs.theme} />
 
-      {/* BRAND-NEW FIXED MIDNIGHT LILAC-BLUE STUDIO SIDEBAR (Desktop, auto-hidden in Lesson Focus Mode) */}
+      {/* REDESIGNED CLEAN LIGHT-MODE FLOATING STUDIO SIDEBAR (White + Soft Lilac/Blue, dark only in .dark mode) */}
       {!(activeModule && activeLesson) && (
         <motion.aside
           initial={false}
-          animate={{ width: sidebarOpen ? 256 : 82 }}
+          animate={{ width: sidebarOpen ? 260 : 84 }}
           transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-          className="hidden lg:flex lg:flex-col lg:shrink-0 lg:sticky lg:top-0 lg:h-screen z-30 bg-[#0F122B] text-white border-r border-[#232856] shadow-[8px_0_32px_-14px_rgba(15,18,43,0.45)] overflow-hidden relative"
+          className="hidden lg:flex lg:flex-col lg:shrink-0 lg:sticky lg:top-0 lg:h-screen z-30 bg-white/95 dark:bg-[#10132C]/95 backdrop-blur-xl text-[#14163A] dark:text-white border-r border-[#E4E1F7] dark:border-[#232854] shadow-[4px_0_24px_-16px_rgba(79,70,229,0.12)] overflow-hidden"
         >
-          {/* Ambient Lilac & Blue top glow inside dark sidebar */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-20 -left-16 w-56 h-56 rounded-full bg-[#7C3AED]/25 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-10 -right-16 w-48 h-48 rounded-full bg-[#2563EB]/20 blur-3xl"
-          />
-
           {/* Brand Header + Collapse Rail Toggle */}
           <div
-            className={`relative z-10 h-[72px] border-b border-white/10 flex items-center ${
+            className={`h-[72px] border-b border-[#ECEAF9] dark:border-[#232854] flex items-center ${
               sidebarOpen ? 'px-5 justify-between' : 'px-2 justify-center'
             }`}
           >
@@ -725,20 +715,20 @@ export default function App() {
                 playSound('click');
                 handleNavigate('inicio');
               }}
-              className="flex items-center gap-3 text-left whitespace-nowrap cursor-pointer"
+              className="flex items-center gap-3 text-left whitespace-nowrap cursor-pointer group"
               title="KoraBase Atlas · Inicio"
             >
-              <KoraBaseLogo className="w-9 h-9 shrink-0" />
+              <KoraBaseLogo className="w-9 h-9 shrink-0 transition-transform group-hover:scale-105" />
               {sidebarOpen && (
                 <div className="leading-tight">
                   <div
-                    className="text-[19px] font-bold tracking-tight text-white"
+                    className="text-[19px] font-bold tracking-tight text-[#14163A] dark:text-white"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     KoraBase
                   </div>
-                  <div className="text-[11px] font-semibold text-[#A78BFA]">
-                    Atlas · Estudio
+                  <div className="text-[11px] font-bold text-[#6366F1] dark:text-[#A78BFA]">
+                    Atlas · Academia
                   </div>
                 </div>
               )}
@@ -753,7 +743,7 @@ export default function App() {
                 }}
                 aria-label="Contraer barra lateral"
                 title="Modo compacto"
-                className="w-8 h-8 rounded-lg bg-white/8 hover:bg-white/15 border border-white/10 text-[#C4B5FD] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-xl bg-[#F5F4FF] dark:bg-white/8 hover:bg-[#EDE9FE] dark:hover:bg-white/15 border border-[#E4E1F7] dark:border-white/10 text-[#5B4FE8] dark:text-[#C4B5FD] flex items-center justify-center transition-colors cursor-pointer shrink-0"
               >
                 <PanelLeftClose className="w-4 h-4" />
               </button>
@@ -761,7 +751,7 @@ export default function App() {
           </div>
 
           {!sidebarOpen && (
-            <div className="relative z-10 pt-3 flex justify-center">
+            <div className="pt-3 flex justify-center">
               <button
                 type="button"
                 onClick={() => {
@@ -770,18 +760,18 @@ export default function App() {
                 }}
                 aria-label="Expandir barra lateral"
                 title="Expandir menú"
-                className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[#C4B5FD] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-[#F5F4FF] dark:bg-white/10 hover:bg-[#EDE9FE] dark:hover:bg-white/20 border border-[#DDD6FE] dark:border-white/15 text-[#5B4FE8] dark:text-[#C4B5FD] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <PanelLeftOpen className="w-4 h-4" />
               </button>
             </div>
           )}
 
-          {/* Primary Navigation Links */}
-          <nav aria-label="Navegación principal" className="relative z-10 flex-1 px-3 py-5 space-y-1.5">
+          {/* Primary Navigation — Clean Grouped Light Studio Rail */}
+          <nav aria-label="Navegación principal" className="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto">
             {sidebarOpen && (
-              <div className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#94A3B8]">
-                Aprender
+              <div className="px-3 pb-2 text-[11px] font-extrabold uppercase tracking-widest text-[#6366F1] dark:text-[#A5B4FC]">
+                Explorar
               </div>
             )}
             {navItems.map((item) => {
@@ -797,30 +787,49 @@ export default function App() {
                   }}
                   aria-current={active ? 'page' : undefined}
                   title={item.label}
-                  className={`group relative w-full flex items-center rounded-xl transition-all cursor-pointer ${
-                    sidebarOpen ? 'px-3.5 py-3 gap-3 justify-start' : 'py-3 justify-center'
+                  className={`group relative w-full flex items-center rounded-2xl transition-all cursor-pointer ${
+                    sidebarOpen ? 'px-3.5 py-2.5 gap-3 justify-start' : 'py-3 justify-center'
                   } ${
                     active
-                      ? 'text-white font-extrabold'
-                      : 'text-[#C7CBE8] hover:text-white hover:bg-white/6 font-semibold'
+                      ? 'text-[#3730A3] dark:text-white font-extrabold'
+                      : 'text-[#3D426B] dark:text-[#C7CBE8] hover:text-[#14163A] dark:hover:text-white hover:bg-[#F5F4FF] dark:hover:bg-white/6 font-semibold'
                   }`}
                 >
                   {active && (
                     <motion.span
-                      layoutId="midnightSidebarActivePill"
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#5B4FE8] to-[#7C3AED] shadow-[0_8px_22px_-6px_rgba(124,58,237,0.65)]"
+                      layoutId="studioLightSidebarPill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#EEF2FF] via-[#F3EEFF] to-[#EDE9FE] dark:from-[#2563EB]/30 dark:to-[#7C3AED]/30 border border-[#C7D2FE] dark:border-[#7C3AED]/50 shadow-[0_6px_18px_-10px_rgba(91,79,232,0.35)]"
+                    />
+                  )}
+                  {active && sidebarOpen && (
+                    <span
+                      aria-hidden="true"
+                      className="relative z-10 w-1 h-5 rounded-full bg-gradient-to-b from-[#2563EB] to-[#7C3AED] -ml-1 shrink-0"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-3 min-w-0">
-                    <StickerIcon
-                      icon={Icon}
-                      color={active ? '#FFFFFF' : item.color}
-                      strokeWidth={2.2}
-                      sizeClass="w-5 h-5"
-                    />
+                    <span
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                        active
+                          ? 'bg-white dark:bg-white/12 shadow-2xs'
+                          : 'bg-[#F7F6FF] dark:bg-white/5 group-hover:bg-white dark:group-hover:bg-white/10'
+                      }`}
+                    >
+                      <StickerIcon
+                        icon={Icon}
+                        color={active ? '#5B4FE8' : '#6366F1'}
+                        strokeWidth={2.2}
+                        sizeClass="w-4 h-4"
+                      />
+                    </span>
                     {sidebarOpen && (
-                      <span className="text-[15px] truncate">{item.label}</span>
+                      <span className="text-left min-w-0">
+                        <span className="block text-[15px] leading-tight truncate">{item.label}</span>
+                        <span className="block text-[11px] font-medium text-[#525885] dark:text-[#9CA8CF] truncate">
+                          {item.subtitle}
+                        </span>
+                      </span>
                     )}
                   </span>
                 </button>
@@ -828,12 +837,12 @@ export default function App() {
             })}
           </nav>
 
-          {/* Bottom Progress + Tools inside Midnight Sidebar */}
-          <div className="relative z-10 p-3 border-t border-white/10 space-y-2">
+          {/* Bottom Tools & Mini Level Card (100% Light Harmony) */}
+          <div className="p-3 border-t border-[#ECEAF9] dark:border-[#232854] space-y-2 bg-[#FAF9FF]/70 dark:bg-white/3">
             {sidebarOpen && (
-              <div className="rounded-xl bg-white/6 border border-white/10 px-3.5 py-2.5 flex items-center justify-between text-xs font-mono">
-                <span className="text-[#FDE68A] font-bold">🔥 {gamification.streakDays}d</span>
-                <span className="text-[#93C5FD] font-extrabold">⚡ {gamification.xp} XP</span>
+              <div className="rounded-2xl bg-gradient-to-r from-[#EEF2FF] to-[#F3EEFF] dark:from-[#1B1F4A] dark:to-[#23194D] border border-[#DDD6FE] dark:border-[#343A72] px-3.5 py-2.5 flex items-center justify-between text-xs font-mono">
+                <span className="text-[#EA580C] dark:text-[#FDE68A] font-extrabold">🔥 {gamification.streakDays}d</span>
+                <span className="text-[#4F46E5] dark:text-[#C4B5FD] font-extrabold">⚡ {gamification.xp} XP</span>
               </div>
             )}
 
@@ -845,18 +854,18 @@ export default function App() {
               }}
               title={t.navPortfolio}
               className={`w-full flex items-center rounded-xl border transition-colors cursor-pointer ${
-                sidebarOpen ? 'px-3.5 py-2.5 justify-between gap-2' : 'p-2.5 justify-center'
+                sidebarOpen ? 'px-3 py-2 justify-between gap-2' : 'p-2.5 justify-center'
               } ${
                 section === 'portafolio'
-                  ? 'bg-[#7C3AED]/30 border-[#A78BFA]/60 text-white'
-                  : 'bg-white/5 hover:bg-white/10 border-white/10 text-[#CBD5E1]'
+                  ? 'atlas-pastel-active font-bold'
+                  : 'bg-white dark:bg-white/5 hover:bg-[#F5F4FF] dark:hover:bg-white/10 border-[#E4E1F7] dark:border-white/10 text-[#3D426B] dark:text-[#CBD5E1]'
               }`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <Briefcase className="w-4 h-4 text-[#A78BFA] shrink-0" />
+                <Briefcase className="w-4 h-4 text-[#7C3AED] dark:text-[#A78BFA] shrink-0" />
                 {sidebarOpen && <span className="text-sm font-bold truncate">{t.navPortfolio}</span>}
               </span>
-              {sidebarOpen && <span className="font-mono text-xs text-[#93C5FD]">.md</span>}
+              {sidebarOpen && <span className="font-mono text-xs font-bold text-[#5B4FE8] dark:text-[#A78BFA]">.md</span>}
             </button>
 
             <button
@@ -867,21 +876,21 @@ export default function App() {
               }}
               title={t.floatingPanelShort}
               className={`w-full flex items-center rounded-xl border transition-colors cursor-pointer ${
-                sidebarOpen ? 'px-3.5 py-2.5 justify-between gap-2' : 'p-2.5 justify-center'
+                sidebarOpen ? 'px-3 py-2 justify-between gap-2' : 'p-2.5 justify-center'
               } ${
                 isFloatingDockOpen
-                  ? 'bg-[#2563EB]/30 border-[#60A5FA]/60 text-white'
-                  : 'bg-white/5 hover:bg-white/10 border-white/10 text-[#CBD5E1]'
+                  ? 'atlas-pastel-active font-bold'
+                  : 'bg-white dark:bg-white/5 hover:bg-[#F5F4FF] dark:hover:bg-white/10 border-[#E4E1F7] dark:border-white/10 text-[#3D426B] dark:text-[#CBD5E1]'
               }`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <StickyNote className="w-4 h-4 text-[#60A5FA] shrink-0" />
+                <StickyNote className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
                 {sidebarOpen && (
                   <span className="text-sm font-bold truncate">{t.floatingPanelShort}</span>
                 )}
               </span>
               {sidebarOpen && (
-                <span className="font-mono text-xs text-[#C4B5FD]">
+                <span className="font-mono text-xs font-bold text-[#5B4FE8] dark:text-[#C4B5FD]">
                   {isFloatingDockOpen ? 'ON' : 'OFF'}
                 </span>
               )}

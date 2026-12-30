@@ -317,20 +317,20 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               </div>
             </motion.div>
 
-            {/* Dark Midnight Contrast IDE Frame */}
+            {/* Crisp Light-Mode Studio IDE Frame (Dark only in .dark mode) */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="rounded-2xl border border-[#282E62] bg-[#0F122B] text-[#F4F5FF] shadow-[0_24px_56px_-18px_rgba(15,18,43,0.45)] overflow-hidden"
+              className="rounded-2xl border border-[#DDD6FE] dark:border-[#282E62] bg-white dark:bg-[#0F122B] text-[#14163A] dark:text-[#F4F5FF] shadow-[0_20px_48px_-18px_rgba(91,79,232,0.18)] dark:shadow-black/45 overflow-hidden"
             >
               {/* Title Bar */}
-              <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#15193B] border-b border-white/10">
+              <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#F5F4FF] dark:bg-[#15193B] border-b border-[#E6E4F8] dark:border-white/10">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#FB7185]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
-                  <span className="ml-2 font-mono text-xs font-bold text-[#C7CBE8] hidden sm:inline">
+                  <span className="ml-2 font-mono text-xs font-bold text-[#3D426B] dark:text-[#C7CBE8] hidden sm:inline">
                     mi-carrera-dev — Studio
                   </span>
                 </div>
@@ -339,7 +339,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
                   aria-label={isPlaying ? 'Pausar animación' : 'Reanudar animación'}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 text-xs font-bold text-[#DDD6FE] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-white/10 hover:bg-[#EDE9FE] dark:hover:bg-white/18 border border-[#DDD6FE] dark:border-white/15 text-xs font-bold text-[#5B4FE8] dark:text-[#DDD6FE] cursor-pointer"
                 >
                   {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
                   {isPlaying ? 'Pausar' : 'Animar'}
@@ -347,7 +347,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               </div>
 
               {/* File Tabs Strip */}
-              <div className="flex items-center overflow-x-auto border-b border-white/10 bg-[#121633]">
+              <div className="flex items-center overflow-x-auto border-b border-[#E6E4F8] dark:border-white/10 bg-[#FAF9FF] dark:bg-[#121633]">
                 {IDE_WORKSPACE_FILES.map((item, idx) => {
                   const active = idx === activeIdx;
                   return (
@@ -355,10 +355,10 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
                       key={item.id}
                       type="button"
                       onClick={() => handleSelectFile(idx)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs border-r border-white/10 whitespace-nowrap transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs border-r border-[#E6E4F8] dark:border-white/10 whitespace-nowrap transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#0F122B] text-[#C4B5FD] font-bold border-t-2 border-t-[#8B5CF6]'
-                          : 'text-[#94A3B8] hover:text-white hover:bg-white/5'
+                          ? 'bg-white dark:bg-[#0F122B] text-[#5B4FE8] dark:text-[#C4B5FD] font-bold border-t-2 border-t-[#7C3AED]'
+                          : 'text-[#525885] dark:text-[#94A3B8] hover:text-[#14163A] dark:hover:text-white hover:bg-[#F5F4FF] dark:hover:bg-white/5'
                       }`}
                     >
                       <span className={`px-1 rounded text-[9px] font-extrabold ${item.extColorClass}`}>
@@ -371,44 +371,46 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               </div>
 
               {/* Breadcrumb */}
-              <div className="flex items-center justify-between gap-2 px-4 py-1.5 border-b border-white/8 bg-[#0C0F24] font-mono text-[11px] text-[#94A3B8]">
+              <div className="flex items-center justify-between gap-2 px-4 py-1.5 border-b border-[#EFEFF9] dark:border-white/8 bg-[#FCFBFF] dark:bg-[#0C0F24] font-mono text-[11px] text-[#525885] dark:text-[#94A3B8]">
                 <div className="flex items-center gap-1 truncate">
                   <span>mi-carrera-dev</span>
                   <ChevronRight className="w-3 h-3" />
                   <span>{file.folder}</span>
                   <ChevronRight className="w-3 h-3" />
-                  <span className="font-bold text-white">{file.fileName}</span>
+                  <span className="font-bold text-[#14163A] dark:text-white">{file.fileName}</span>
                 </div>
-                <span className="text-[#93C5FD] shrink-0 hidden sm:inline">{file.stageTag}</span>
+                <span className="text-[#2563EB] dark:text-[#93C5FD] font-semibold shrink-0 hidden sm:inline">
+                  {file.stageTag}
+                </span>
               </div>
 
               {/* Code Lines */}
-              <div className="overflow-x-auto py-3.5 px-3 font-mono text-xs sm:text-[13px] leading-7 bg-[#0F122B]">
+              <div className="overflow-x-auto py-3.5 px-3 font-mono text-xs sm:text-[13px] leading-7 bg-white dark:bg-[#0F122B]">
                 {renderedLines.map((line, idx) => (
                   <div
                     key={`${file.id}-${idx}`}
                     className={`flex items-center justify-between gap-3 px-2 rounded-md min-w-max ${
-                      line.showCursor ? 'bg-[#7C3AED]/20' : ''
+                      line.showCursor ? 'bg-[#F3EEFF] dark:bg-[#7C3AED]/20' : ''
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-5 pr-2 text-right text-[#64748B] border-r border-white/10 select-none tabular-nums">
+                      <span className="w-5 pr-2 text-right text-[#94A3B8] dark:text-[#64748B] border-r border-[#EFEFF9] dark:border-white/10 select-none tabular-nums">
                         {idx + 1}
                       </span>
                       <span
                         className={`whitespace-pre ${
                           line.kind === 'comment'
-                            ? 'text-[#A78BFA] italic'
+                            ? 'text-[#7C3AED] dark:text-[#A78BFA] italic'
                             : line.kind === 'keyword'
-                              ? 'text-[#60A5FA] font-semibold'
-                              : 'text-[#F4F5FF]'
+                              ? 'text-[#2563EB] dark:text-[#60A5FA] font-semibold'
+                              : 'text-[#14163A] dark:text-[#F4F5FF]'
                         }`}
                       >
                         {line.visibleText}
                         {line.showCursor && (
                           <span
                             aria-hidden="true"
-                            className="inline-block ml-0.5 font-extrabold text-[#C084FC] atlas-cursor-blink"
+                            className="inline-block ml-0.5 font-extrabold text-[#7C3AED] dark:text-[#C084FC] atlas-cursor-blink"
                           >
                             |
                           </span>
@@ -417,7 +419,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
                     </div>
 
                     {line.badge && line.isComplete && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#10B981]/20 text-[10px] font-bold text-[#6EE7B7] shrink-0">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#ECFDF5] dark:bg-[#10B981]/20 text-[10px] font-bold text-[#047857] dark:text-[#6EE7B7] shrink-0">
                         {line.badge}
                       </span>
                     )}
@@ -426,18 +428,18 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               </div>
 
               {/* Live Output Terminal */}
-              <div className="border-t border-white/10 bg-[#0A0D20] px-4 py-3 font-mono text-xs">
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-wider font-bold text-[#94A3B8] mb-1">
+              <div className="border-t border-[#E6E4F8] dark:border-white/10 bg-[#F7F6FF] dark:bg-[#0A0D20] px-4 py-3 font-mono text-xs">
+                <div className="flex items-center justify-between text-[10px] uppercase tracking-wider font-bold text-[#525885] dark:text-[#94A3B8] mb-1">
                   <span className="inline-flex items-center gap-1.5">
-                    <Terminal className="w-3 h-3 text-[#A78BFA]" />
+                    <Terminal className="w-3 h-3 text-[#7C3AED] dark:text-[#A78BFA]" />
                     TERMINAL EN VIVO
                   </span>
                   <span>{file.language}</span>
                 </div>
-                <div className="text-[#CBD5E1] truncate">{file.terminalCmd}</div>
+                <div className="text-[#3D426B] dark:text-[#CBD5E1] truncate">{file.terminalCmd}</div>
                 <div
                   className={`mt-0.5 font-bold truncate transition-opacity duration-200 ${
-                    isSlideFinished ? 'text-[#34D399] opacity-100' : 'text-[#64748B] opacity-70'
+                    isSlideFinished ? 'text-[#059669] dark:text-[#34D399] opacity-100' : 'text-[#64748B] opacity-70'
                   }`}
                 >
                   {isSlideFinished ? file.terminalOut : 'Ejecutando pruebas...'}
