@@ -128,7 +128,7 @@ function makeStickerIcon(
   const Wrapped: React.FC<LucideProps> = ({
     className = 'w-4 h-4',
     color,
-    strokeWidth = 2.2,
+    strokeWidth = 1.85,
     size,
     style,
     'aria-label': ariaLabel,
