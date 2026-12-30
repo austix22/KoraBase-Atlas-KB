@@ -716,7 +716,8 @@ export default function App() {
       {/* Living Animated & Interactive Pastel Dot Grid + Drifting Ambient Orbs */}
       <InteractiveDotGrid theme={prefs.theme} />
 
-      {/* Expandable Desktop Left Sidebar */}
+      {/* Expandable Desktop Left Sidebar — automatically hidden inside active lessons for Duolingo Focus Mode */}
+      {!(activeModule && activeLesson) && (
       <motion.aside
         initial={false}
         animate={{ width: sidebarExpanded ? 280 : 84 }}
@@ -970,6 +971,7 @@ export default function App() {
           </button>
         </div>
       </motion.aside>
+      )}
 
       {/* Right Main Column */}
       <div className="relative z-10 flex-1 flex flex-col min-w-0">
@@ -989,6 +991,22 @@ export default function App() {
               KoraBase
             </span>
           </button>
+
+          {/* Desktop Brand + Exit Lesson button when in Focus Mode (sidebar hidden) */}
+          {activeModule && activeLesson && (
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click');
+                setActiveModuleId(null);
+                setActiveLessonId(null);
+              }}
+              className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] text-xs font-extrabold text-[#0F172A] dark:text-[#F8FAFC] transition-colors shrink-0 cursor-pointer"
+            >
+              <KoraBaseLogo className="w-6 h-6" />
+              <span>← Volver a la Ruta</span>
+            </button>
+          )}
 
           {/* Desktop Wide Search Capsule Trigger (Ctrl+K) */}
           <button
