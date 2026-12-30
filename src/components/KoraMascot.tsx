@@ -1,26 +1,25 @@
-import React, { useId } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 
-export type KoraMood = 'happy' | 'thinking' | 'excited' | 'celebrating' | 'waving';
+export type KoraMood = 'happy' | 'thinking' | 'excited' | 'celebrating';
 
 interface KoraMascotProps {
   mood?: KoraMood;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'md' | 'lg';
   showOrbitals?: boolean;
   className?: string;
 }
 
 const SIZE_MAP = {
-  sm: 56,
-  md: 92,
-  lg: 146,
-  xl: 184,
+  sm: 58,
+  md: 96,
+  lg: 148,
 } as const;
 
 /**
- * Kora 2.0 — Expressive 3D-shaded animated SVG robot companion for KoraBase Atlas.
- * Features hovering thruster glow, articulated waving arms, blinking tracking LED eyes,
- * glossy 3D porcelain-indigo chassis, pulsing antenna orb, and orbiting dev elements.
+ * Kora — Original animated SVG learning companion for KoraBase Atlas.
+ * Features smooth floating bob, reactive ground shadow, periodic blinking eyes,
+ * expressive face states, and orbiting code/3D-cube/sparkle micro-animations.
  */
 export const KoraMascot: React.FC<KoraMascotProps> = ({
   mood = 'happy',
@@ -28,49 +27,34 @@ export const KoraMascot: React.FC<KoraMascotProps> = ({
   showOrbitals = true,
   className = '',
 }) => {
-  const uid = useId().replace(/:/g, '');
   const px = SIZE_MAP[size];
 
-  const primary =
+  const accentPrimary =
     mood === 'celebrating'
       ? '#F59E0B'
       : mood === 'excited'
-        ? '#EC4899'
+        ? '#6366F1'
         : mood === 'thinking'
-          ? '#7C3AED'
-          : '#4F46E5';
+          ? '#8B5CF6'
+          : '#0EA5E9';
 
-  const secondary =
+  const accentSecondary =
     mood === 'celebrating'
       ? '#FDE68A'
       : mood === 'excited'
-        ? '#FBCFE8'
+        ? '#A5B4FC'
         : mood === 'thinking'
           ? '#DDD6FE'
-          : '#C7D2FE';
-
-  const eyeGlow =
-    mood === 'celebrating'
-      ? '#FBBF24'
-      : mood === 'excited'
-        ? '#F472B6'
-        : mood === 'thinking'
-          ? '#A78BFA'
-          : '#38BDF8';
-
-  const isWaving = mood === 'waving' || mood === 'excited' || mood === 'celebrating';
+          : '#7DD3FC';
 
   return (
-    <motion.div
-      whileHover={{ scale: 1.07, rotate: [0, -2, 2, 0] }}
-      whileTap={{ scale: 0.94 }}
-      transition={{ type: 'spring', stiffness: 360, damping: 18 }}
+    <div
       className={`relative inline-flex items-center justify-center select-none shrink-0 ${className}`}
       style={{ width: px, height: px }}
       aria-hidden="true"
     >
       <svg
-        viewBox="0 0 200 200"
+        viewBox="0 0 180 180"
         width={px}
         height={px}
         fill="none"
@@ -78,93 +62,62 @@ export const KoraMascot: React.FC<KoraMascotProps> = ({
         className="overflow-visible"
       >
         <defs>
-          {/* Soft 3D ceramic/porcelain radial gradient for Kora's head & torso */}
-          <radialGradient id={`kHead-${uid}`} cx="38%" cy="26%" r="72%">
+          <linearGradient id={`koraBody-${mood}-${size}`} x1="35" y1="25" x2="145" y2="145" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="62%" stopColor="#F5F7FF" />
-            <stop offset="100%" stopColor={secondary} />
-          </radialGradient>
-
-          <linearGradient id={`kTorso-${uid}`} x1="65" y1="118" x2="135" y2="165" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="55%" stopColor="#EEF2FF" />
-            <stop offset="100%" stopColor={secondary} />
+            <stop offset="55%" stopColor="#F0F9FF" />
+            <stop offset="100%" stopColor={accentSecondary} />
           </linearGradient>
-
-          <linearGradient id={`kVisor-${uid}`} x1="56" y1="54" x2="144" y2="108" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#13163B" />
-            <stop offset="55%" stopColor="#1E1B4B" />
-            <stop offset="100%" stopColor="#0F172A" />
+          <linearGradient id={`koraVisor-${mood}-${size}`} x1="50" y1="62" x2="130" y2="112" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#0F172A" />
+            <stop offset="100%" stopColor="#1E293B" />
           </linearGradient>
-
-          <linearGradient id={`kAccent-${uid}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={primary} />
-            <stop offset="100%" stopColor="#6366F1" />
+          <linearGradient id={`koraBadge-${mood}-${size}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor={accentPrimary} />
+            <stop offset="100%" stopColor="#0284C7" />
           </linearGradient>
-
-          <radialGradient id={`kJet-${uid}`} cx="50%" cy="30%" r="70%">
-            <stop offset="0%" stopColor={eyeGlow} stopOpacity="0.85" />
-            <stop offset="100%" stopColor={primary} stopOpacity="0" />
-          </radialGradient>
         </defs>
 
-        {/* Ambient pastel aura ring */}
+        {/* Soft tinted aura blob behind Kora */}
         <motion.circle
-          cx="100"
-          cy="100"
-          r="74"
-          fill={primary}
-          fillOpacity="0.09"
-          animate={{ scale: [0.97, 1.05, 0.97] }}
-          transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '100px 100px' }}
+          cx="90"
+          cy="90"
+          r="64"
+          fill={accentPrimary}
+          fillOpacity="0.11"
+          animate={{ scale: [1, 1.06, 1] }}
+          transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ transformOrigin: '90px 90px' }}
         />
 
-        {/* Delicate dashed orbital ring */}
-        {showOrbitals && (
-          <motion.circle
-            cx="100"
-            cy="100"
-            r="82"
-            stroke={primary}
-            strokeOpacity="0.24"
-            strokeWidth="1.6"
-            strokeDasharray="6 8"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-            style={{ transformOrigin: '100px 100px' }}
-          />
-        )}
-
-        {/* Reactive ground shadow */}
+        {/* Reactive ground shadow that shrinks as Kora floats up */}
         <motion.ellipse
-          cx="100"
-          cy="182"
+          cx="90"
+          cy="158"
           rx="36"
-          ry="7.5"
-          fill="#13163B"
-          fillOpacity="0.16"
-          animate={{ scaleX: [1, 0.8, 1], opacity: [0.18, 0.09, 0.18] }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '100px 182px' }}
+          ry="8"
+          fill="#0F172A"
+          fillOpacity="0.14"
+          animate={{ scaleX: [1, 0.82, 1], opacity: [0.16, 0.09, 0.16] }}
+          transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ transformOrigin: '90px 158px' }}
         />
 
-        {/* Orbiting playful dev badges */}
+        {/* Orbiting playful dev elements (</> bubble, isometric cube, sparkles) */}
         {showOrbitals && (
           <>
-            {/* Code pill </> */}
+            {/* Floating </> code bubble (top-left) */}
             <motion.g
-              animate={{ y: [-5, 5, -5], rotate: [-4, 4, -4] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-              style={{ transformOrigin: '26px 52px' }}
+              animate={{ y: [-4, 5, -4], rotate: [-4, 4, -4] }}
+              transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ transformOrigin: '28px 46px' }}
             >
-              <rect x="6" y="38" width="40" height="24" rx="10" fill="#13163B" />
+              <rect x="8" y="30" width="40" height="26" rx="11" fill="#0F172A" />
               <text
-                x="26"
-                y="54"
+                x="28"
+                y="47"
                 textAnchor="middle"
                 fill="#38BDF8"
-                fontSize="11.5"
+                fontSize="12"
                 fontWeight="800"
                 fontFamily="monospace"
               >
@@ -172,239 +125,145 @@ export const KoraMascot: React.FC<KoraMascotProps> = ({
               </text>
             </motion.g>
 
-            {/* Isometric coral/indigo gem */}
+            {/* Floating isometric mini-cube (top-right) */}
             <motion.g
-              animate={{ y: [4, -6, 4], rotate: [0, 10, 0] }}
-              transition={{ duration: 2.9, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-              style={{ transformOrigin: '172px 46px' }}
+              animate={{ y: [4, -5, 4], rotate: [0, 8, 0] }}
+              transition={{ duration: 3.1, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+              style={{ transformOrigin: '154px 44px' }}
             >
-              <polygon points="172,30 186,38 172,46 158,38" fill="#F472B6" />
-              <polygon points="158,38 172,46 172,62 158,54" fill="#4F46E5" />
-              <polygon points="186,38 172,46 172,62 186,54" fill="#EC4899" />
+              <polygon points="154,28 168,36 154,44 140,36" fill="#38BDF8" />
+              <polygon points="140,36 154,44 154,60 140,52" fill="#0284C7" />
+              <polygon points="168,36 154,44 154,60 168,52" fill="#6366F1" />
             </motion.g>
 
-            {/* Golden sparkle */}
+            {/* Twinkling 4-point sparkle (bottom-right) */}
             <motion.path
-              d="M174 128 L177 137 L186 140 L177 143 L174 152 L171 143 L162 140 L171 137 Z"
+              d="M154 114 L157 123 L166 126 L157 129 L154 138 L151 129 L142 126 L151 123 Z"
               fill="#F59E0B"
-              animate={{ scale: [0.7, 1.25, 0.7], rotate: [0, 24, 0] }}
-              transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
-              style={{ transformOrigin: '174px 140px' }}
+              animate={{ scale: [0.75, 1.2, 0.75], rotate: [0, 20, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ transformOrigin: '154px 126px' }}
             />
 
-            {/* Floating mint pulse dot */}
+            {/* Tiny glowing dot (bottom-left) */}
             <motion.circle
-              cx="22"
-              cy="134"
-              r="5.5"
-              fill="#10B981"
-              animate={{ y: [0, -8, 0], opacity: [0.65, 1, 0.65] }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
+              cx="24"
+              cy="122"
+              r="5"
+              fill="#8B5CF6"
+              animate={{ y: [0, -7, 0], opacity: [0.7, 1, 0.7] }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
             />
           </>
         )}
 
-        {/* Main Floating Robot Group */}
+        {/* Main Floating Character Group */}
         <motion.g
           animate={
             mood === 'celebrating'
-              ? { y: [0, -15, 0], rotate: [0, -5, 5, 0] }
-              : { y: [0, -9, 0], rotate: [-1.4, 1.4, -1.4] }
+              ? { y: [0, -14, 0], rotate: [0, -5, 5, 0] }
+              : { y: [0, -9, 0], rotate: [-1.5, 1.5, -1.5] }
           }
           transition={{
-            duration: mood === 'celebrating' ? 1.1 : 2.6,
+            duration: mood === 'celebrating' ? 1.2 : 2.8,
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          style={{ transformOrigin: '100px 104px' }}
+          style={{ transformOrigin: '90px 92px' }}
         >
-          {/* Hover Thruster Glow underneath Torso */}
-          <motion.ellipse
-            cx="100"
-            cy="163"
-            rx="16"
-            ry="10"
-            fill={`url(#kJet-${uid})`}
-            animate={{ scaleY: [0.85, 1.25, 0.85], opacity: [0.65, 1, 0.65] }}
-            transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ transformOrigin: '100px 158px' }}
-          />
-
-          {/* Compact Rounded Floating Torso */}
-          <path
-            d="M72 118 C72 114 128 114 128 118 L122 152 C120 158 112 162 100 162 C88 162 80 158 78 152 Z"
-            fill={`url(#kTorso-${uid})`}
-            stroke={primary}
-            strokeWidth="3.8"
-          />
-          {/* Chest Core Badge (pulsing power crystal) */}
-          <rect x="86" y="129" width="28" height="12" rx="6" fill="#13163B" />
-          <motion.rect
-            x="92"
-            y="132.5"
-            width="16"
-            height="5"
-            rx="2.5"
-            fill={eyeGlow}
-            animate={{ opacity: [0.6, 1, 0.6] }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-          />
-
-          {/* Left Articulated Floating Arm */}
-          <motion.g
-            animate={
-              isWaving
-                ? { rotate: [-12, 16, -12], y: [0, -3, 0] }
-                : { rotate: [-4, 4, -4] }
-            }
-            transition={{ duration: isWaving ? 0.9 : 2.6, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ transformOrigin: '66px 128px' }}
-          >
-            <rect
-              x="47"
-              y="120"
-              width="17"
-              height="29"
-              rx="8.5"
-              fill={`url(#kHead-${uid})`}
-              stroke={primary}
-              strokeWidth="3.5"
-              transform="rotate(18 55 134)"
-            />
-          </motion.g>
-
-          {/* Right Articulated Waving Arm */}
-          <motion.g
-            animate={
-              isWaving
-                ? { rotate: [-28, 22, -28], y: [-6, -2, -6] }
-                : { rotate: [4, -4, 4] }
-            }
-            transition={{ duration: isWaving ? 0.75 : 2.6, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ transformOrigin: '134px 126px' }}
-          >
-            <rect
-              x="136"
-              y="112"
-              width="17"
-              height="30"
-              rx="8.5"
-              fill={`url(#kHead-${uid})`}
-              stroke={primary}
-              strokeWidth="3.5"
-              transform={isWaving ? 'rotate(-36 144 127)' : 'rotate(-16 144 127)'}
-            />
-          </motion.g>
-
-          {/* Glowing Antenna Stem + Pulsing Energy Orb */}
-          <line x1="100" y1="24" x2="100" y2="39" stroke={primary} strokeWidth="4.8" strokeLinecap="round" />
+          {/* Antenna */}
+          <line x1="90" y1="34" x2="90" y2="48" stroke={accentPrimary} strokeWidth="5" strokeLinecap="round" />
           <motion.circle
-            cx="100"
-            cy="18"
-            r="8.5"
-            fill={`url(#kAccent-${uid})`}
-            animate={{ scale: [1, 1.24, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ transformOrigin: '100px 18px' }}
+            cx="90"
+            cy="27"
+            r="8"
+            fill={accentPrimary}
+            animate={{ scale: [1, 1.2, 1] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '90px 27px' }}
           />
-          <circle cx="97.2" cy="15.2" r="2.6" fill="#FFFFFF" fillOpacity="0.9" />
+          <circle cx="87.5" cy="24.5" r="2.5" fill="#FFFFFF" fillOpacity="0.85" />
 
-          {/* Side Acoustic Ear Pods */}
-          <rect x="37" y="64" width="13" height="30" rx="6.5" fill={`url(#kAccent-${uid})`} />
-          <rect x="150" y="64" width="13" height="30" rx="6.5" fill={`url(#kAccent-${uid})`} />
-          <circle cx="43.5" cy="79" r="2.5" fill="#FFFFFF" fillOpacity="0.8" />
-          <circle cx="156.5" cy="79" r="2.5" fill="#FFFFFF" fillOpacity="0.8" />
+          {/* Cute side ears / headphones */}
+          <rect x="33" y="76" width="12" height="32" rx="6" fill={accentPrimary} />
+          <rect x="135" y="76" width="12" height="32" rx="6" fill={accentPrimary} />
 
-          {/* 3D Glossy Helmet Head */}
+          {/* Main rounded squircle body with crisp border + 3D gloss */}
           <rect
-            x="47"
-            y="38"
-            width="106"
-            height="80"
+            x="42"
+            y="46"
+            width="96"
+            height="92"
             rx="34"
-            fill={`url(#kHead-${uid})`}
-            stroke={primary}
-            strokeWidth="4.2"
+            fill={`url(#koraBody-${mood}-${size})`}
+            stroke={accentPrimary}
+            strokeWidth="4.5"
           />
 
-          {/* Top Ceramic Gloss Highlight */}
+          {/* Top glossy reflection highlight */}
           <path
-            d="M70 48 C84 44, 116 44, 130 48"
+            d="M64 56 C76 52, 104 52, 116 56"
             stroke="#FFFFFF"
             strokeWidth="5"
             strokeLinecap="round"
-            strokeOpacity="0.95"
+            strokeOpacity="0.9"
           />
 
-          {/* Deep Indigo Glass Face Visor */}
+          {/* Dark glossy visor screen */}
           <rect
-            x="58"
-            y="54"
-            width="84"
-            height="52"
-            rx="20"
-            fill={`url(#kVisor-${uid})`}
-          />
-          {/* Subtle glass diagonal sheen */}
-          <path
-            d="M66 60 L82 60 L66 76 Z"
-            fill="#FFFFFF"
-            fillOpacity="0.1"
+            x="55"
+            y="66"
+            width="70"
+            height="48"
+            rx="18"
+            fill={`url(#koraVisor-${mood}-${size})`}
           />
 
-          {/* Expressive Blinking & Slightly Looking LED Eyes */}
+          {/* Expressive Eyes with periodic natural blink */}
           <motion.g
-            animate={{
-              scaleY: [1, 1, 1, 1, 0.08, 1],
-              x: mood === 'thinking' ? [0, 3, 3, 0] : [0, 1.5, -1.5, 0],
-            }}
-            transition={{
-              scaleY: { duration: 4, repeat: Infinity, times: [0, 0.84, 0.89, 0.93, 0.96, 1] },
-              x: { duration: 5.2, repeat: Infinity, ease: 'easeInOut' },
-            }}
-            style={{ transformOrigin: '100px 76px' }}
+            animate={{ scaleY: [1, 1, 1, 1, 0.08, 1] }}
+            transition={{ duration: 4.2, repeat: Infinity, times: [0, 0.82, 0.88, 0.92, 0.95, 1] }}
+            style={{ transformOrigin: '90px 86px' }}
           >
             {mood === 'celebrating' ? (
               <>
-                <path d="M73 79 Q81 69 89 79" stroke={eyeGlow} strokeWidth="4.8" strokeLinecap="round" fill="none" />
-                <path d="M111 79 Q119 69 127 79" stroke={eyeGlow} strokeWidth="4.8" strokeLinecap="round" fill="none" />
-              </>
-            ) : mood === 'excited' ? (
-              <>
-                <path d="M74 79 Q81 71 88 79" stroke={eyeGlow} strokeWidth="4.6" strokeLinecap="round" fill="none" />
-                <circle cx="119" cy="76" r="7" fill={eyeGlow} />
-                <circle cx="121.5" cy="73.5" r="2.4" fill="#FFFFFF" />
+                <path d="M68 88 Q74 79 80 88" stroke="#38BDF8" strokeWidth="4.5" strokeLinecap="round" fill="none" />
+                <path d="M100 88 Q106 79 112 88" stroke="#38BDF8" strokeWidth="4.5" strokeLinecap="round" fill="none" />
               </>
             ) : mood === 'thinking' ? (
               <>
-                <rect x="74" y="72" width="14" height="8" rx="4" fill={eyeGlow} />
-                <circle cx="119" cy="74" r="7.2" fill={eyeGlow} />
-                <circle cx="121.5" cy="71.5" r="2.4" fill="#FFFFFF" />
+                <circle cx="74" cy="86" r="6" fill="#A78BFA" />
+                <circle cx="106" cy="83" r="6.5" fill="#A78BFA" />
+                <circle cx="76" cy="84" r="2" fill="#FFFFFF" />
+                <circle cx="108" cy="81" r="2" fill="#FFFFFF" />
               </>
             ) : (
               <>
-                <rect x="74" y="68" width="13" height="16" rx="6.5" fill={eyeGlow} />
-                <rect x="113" y="68" width="13" height="16" rx="6.5" fill={eyeGlow} />
-                <circle cx="82.5" cy="72.5" r="2.6" fill="#FFFFFF" />
-                <circle cx="121.5" cy="72.5" r="2.6" fill="#FFFFFF" />
+                <circle cx="74" cy="86" r="6.5" fill="#38BDF8" />
+                <circle cx="106" cy="86" r="6.5" fill="#38BDF8" />
+                <circle cx="76" cy="83.5" r="2.2" fill="#FFFFFF" />
+                <circle cx="108" cy="83.5" r="2.2" fill="#FFFFFF" />
               </>
             )}
           </motion.g>
 
           {/* Expressive Mouth */}
           {mood === 'thinking' ? (
-            <line x1="92" y1="94" x2="108" y2="94" stroke="#C4B5FD" strokeWidth="3.6" strokeLinecap="round" />
+            <line x1="83" y1="101" x2="97" y2="101" stroke="#C4B5FD" strokeWidth="3.5" strokeLinecap="round" />
           ) : mood === 'celebrating' || mood === 'excited' ? (
-            <path d="M88 90 Q100 102 112 90" stroke="#FDE68A" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <path d="M79 97 Q90 109 101 97" stroke="#FDE68A" strokeWidth="4" strokeLinecap="round" fill="none" />
           ) : (
-            <path d="M90 91 Q100 99 110 91" stroke="#7DD3FC" strokeWidth="3.8" strokeLinecap="round" fill="none" />
+            <path d="M81 98 Q90 106 99 98" stroke="#7DD3FC" strokeWidth="3.8" strokeLinecap="round" fill="none" />
           )}
 
-          {/* Soft Coral Glowing Cheeks */}
-          <ellipse cx="69" cy="89" rx="5" ry="2.6" fill="#F472B6" fillOpacity="0.65" />
-          <ellipse cx="131" cy="89" rx="5" ry="2.6" fill="#F472B6" fillOpacity="0.65" />
+          {/* Rosy glowing cheeks */}
+          <ellipse cx="64" cy="98" rx="4.5" ry="2.5" fill="#FB7185" fillOpacity="0.65" />
+          <ellipse cx="116" cy="98" rx="4.5" ry="2.5" fill="#FB7185" fillOpacity="0.65" />
+
+          {/* Tiny chest status dot */}
+          <rect x="78" y="122" width="24" height="6" rx="3" fill={`url(#koraBadge-${mood}-${size})`} />
         </motion.g>
       </svg>
-    </motion.div>
+    </div>
   );
 };

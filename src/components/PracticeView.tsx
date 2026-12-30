@@ -84,70 +84,59 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   return (
     <div className="space-y-7 pb-16">
-      {/* Airy SaaS Hero Banner for Practice */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28 }}
-        className="relative overflow-hidden rounded-[26px] border border-[#E5E7F5] dark:border-[#242B52] bg-gradient-to-br from-white via-[#F9FAFF] to-[#EEF0FF] dark:from-[#10132A] dark:via-[#121633] dark:to-[#171C40] p-6 sm:p-8 shadow-[0_12px_34px_-16px_rgba(30,27,75,0.1)]"
-      >
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div className="max-w-[660px]">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F3FF] dark:bg-[#8B5CF6]/15 border border-[#DDD6FE] dark:border-[#8B5CF6]/35 text-xs font-extrabold uppercase tracking-wider text-[#6D28D9] dark:text-[#C4B5FD]">
-              Entrenamiento activo · Retos y SRS
-            </span>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#13163B] dark:text-white">
-              {t.practiceTitle}
-            </h1>
-            <p className="mt-2 text-base leading-relaxed text-[#47507A] dark:text-[#D6DCF2]">
-              {t.practiceDesc}
-            </p>
-          </div>
-
-          {/* 2 Focused Tactile Tabs: Retos graduales + Tarjetas SRS */}
-          <div
-            role="tablist"
-            aria-label={t.practiceTitle}
-            className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full bg-white/95 dark:bg-[#151A3B] border border-[#DCE0F4] dark:border-[#2B3466] self-start lg:self-auto max-w-full shadow-2xs"
-          >
-            {[
-              { id: 'retos' as const, label: t.practiceTabChallenges },
-              { id: 'srs' as const, label: t.practiceTabSrs },
-            ].map((tabItem) => {
-              const active = activeTab === tabItem.id;
-              return (
-                <button
-                  key={tabItem.id}
-                  role="tab"
-                  aria-selected={active}
-                  type="button"
-                  onClick={() => {
-                    playSound('toggle');
-                    onTabChange(tabItem.id);
-                  }}
-                  className={`relative px-4 py-2 rounded-full text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    active
-                      ? 'text-[#3730A3] dark:text-white'
-                      : 'text-[#47507A] dark:text-[#C5CEEA] hover:text-[#13163B] dark:hover:text-white'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="practiceMainTabBg"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full atlas-pastel-active"
-                    />
-                  )}
-                  <span className="relative z-10">{tabItem.label}</span>
-                </button>
-              );
-            })}
-          </div>
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="max-w-[640px]">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+            {t.practiceTitle}
+          </h1>
+          <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D6DCF2]">
+            {t.practiceDesc}
+          </p>
         </div>
-      </motion.div>
+
+        {/* 2 Focused Tactile Tabs: Retos graduales + Tarjetas SRS */}
+        <div
+          role="tablist"
+          aria-label={t.practiceTitle}
+          className="surface-tactile inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full self-start lg:self-auto max-w-full"
+        >
+          {[
+            { id: 'retos' as const, label: t.practiceTabChallenges },
+            { id: 'srs' as const, label: t.practiceTabSrs },
+          ].map((tabItem) => {
+            const active = activeTab === tabItem.id;
+            return (
+              <button
+                key={tabItem.id}
+                role="tab"
+                aria-selected={active}
+                type="button"
+                onClick={() => {
+                  playSound('toggle');
+                  onTabChange(tabItem.id);
+                }}
+                className={`relative px-4 py-2 rounded-full text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
+                  active
+                    ? 'text-[#0C4A6E] dark:text-[#F0F9FF]'
+                    : 'text-[#475569] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="practiceMainTabBg"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full atlas-pastel-active"
+                  />
+                )}
+                <span className="relative z-10">{tabItem.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {/* Quick shortcut banner to the dedicated Simulators section */}
-      <div className="rounded-2xl border border-[#E0E7FF] dark:border-[#2C356B] bg-[#F6F7FF]/95 dark:bg-[#141936]/90 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-2xl border border-[#BAE6FD] dark:border-[#233D63] bg-[#F0F9FF]/90 dark:bg-[#101E38]/90 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <span className="w-9 h-9 rounded-xl bg-white dark:bg-[#162848] border border-[#BAE6FD] dark:border-[#2B4874] text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
             <FlaskConical className="w-4 h-4" />

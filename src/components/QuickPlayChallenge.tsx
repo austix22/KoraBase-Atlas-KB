@@ -150,12 +150,12 @@ export const QuickPlayChallenge: React.FC<QuickPlayChallengeProps> = ({ playSoun
       <ConfettiBurst triggerKey={confetti.key} xpLabel={confetti.label} />
 
       {/* Top Interactive Gamification Bar */}
-      <div className="px-5 sm:px-6 py-4 border-b border-[#E5E7F5] dark:border-[#242B52] bg-gradient-to-r from-[#EEF2FF] via-white to-[#FFF1F2]/70 dark:from-[#161B3D] dark:via-[#13162E] dark:to-[#1F1638] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-5 sm:px-6 py-4 border-b border-[#E2EAF4] dark:border-[#1E2D4A] bg-gradient-to-r from-[#F0F9FF] via-white to-[#EEF2FF] dark:from-[#0F1C36] dark:via-[#111A2E] dark:to-[#181B3A] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <KoraMascot mood={mood} size="sm" showOrbitals={false} />
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#4F46E5] dark:text-[#A5B4FC]">
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
                 <Sparkles className="w-3.5 h-3.5" />
                 Reto Relámpago · Juega ahora
               </span>

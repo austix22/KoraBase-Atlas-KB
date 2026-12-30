@@ -59,9 +59,9 @@ export const InteractiveDotGrid: React.FC<InteractiveDotGridProps> = ({ theme })
       ctx.clearRect(0, 0, width, height);
 
       const isDark = theme === 'dark';
-      // Soft periwinkle-indigo dots at rest; Royal Indigo highlight near cursor
-      const baseColor = isDark ? [99, 102, 241] : [165, 180, 252];
-      const hoverColor = isDark ? [129, 140, 248] : [79, 70, 229];
+      // Clean neutral dots at rest; CosPalette Cyan/Lilac highlight ONLY near cursor hover
+      const baseColor = isDark ? [100, 116, 139] : [148, 163, 184];
+      const hoverColor = isDark ? [56, 189, 248] : [14, 165, 233];
 
       const px = pointerRef.current.x;
       const py = pointerRef.current.y;

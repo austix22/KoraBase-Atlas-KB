@@ -211,111 +211,88 @@ export const RouteView: React.FC<RouteViewProps> = ({
 
   return (
     <div className="space-y-8 pb-16">
-      {/* Airy SaaS Hero Banner for RouteView */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28 }}
-        className="relative overflow-hidden rounded-[26px] border border-[#E5E7F5] dark:border-[#242B52] bg-gradient-to-br from-white via-[#F9FAFF] to-[#EEF0FF] dark:from-[#10132A] dark:via-[#121633] dark:to-[#171C40] p-6 sm:p-8 shadow-[0_12px_34px_-16px_rgba(30,27,75,0.1)]"
-      >
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 w-full h-full opacity-70 dark:opacity-25"
-          viewBox="0 0 1100 220"
-          fill="none"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <path d="M -40 190 Q 320 50 740 140 T 1140 40" stroke="#C7D2FE" strokeWidth="1.5" strokeDasharray="5 7" />
-          <circle cx="980" cy="45" r="78" stroke="#DDD6FE" strokeWidth="1.5" strokeDasharray="4 6" />
-          <path d="M 860 28 A 12 12 0 0 0 884 28 Z" fill="#F472B6" opacity="0.7" />
-          <circle cx="1038" cy="176" r="6" fill="#FBBF24" opacity="0.8" />
-        </svg>
-
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div className="max-w-[660px]">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 dark:bg-[#191E42] border border-[#E0E7FF] dark:border-[#2E3668] text-xs font-extrabold uppercase tracking-wider text-[#4338CA] dark:text-[#A5B4FC]">
-              Mapa guiado · 6 etapas progresivas
+      {/* Header + 3-View Switcher (Guided / Study Plans & Guides / Explore All) */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="max-w-[640px]">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+            {t.routeTitle}
+          </h1>
+          <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
+            {t.routeDesc}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
+            <span>{CURRICULUM_STAGES.length} etapas prácticas</span>
+            <span aria-hidden="true" className="text-[#94A3B8]">·</span>
+            <span>{ALL_MODULES.length} módulos de autoestudio</span>
+            <span aria-hidden="true" className="text-[#94A3B8]">·</span>
+            <span>{LAB_CATALOG.length} laboratorios y {totalProjectsCount} proyectos</span>
+            <span aria-hidden="true" className="text-[#94A3B8]">·</span>
+            <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+              <Clock className="w-3.5 h-3.5" />
+              ~{totalCurriculumHours} h estimadas de práctica
             </span>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#13163B] dark:text-white">
-              {t.routeTitle}
-            </h1>
-            <p className="mt-2 text-base leading-relaxed text-[#47507A] dark:text-[#D5DDF4]">
-              {t.routeDesc}
-            </p>
-            <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-extrabold text-[#4F46E5] dark:text-[#A5B4FC]">
-              <span>{CURRICULUM_STAGES.length} etapas prácticas</span>
-              <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
-              <span>{ALL_MODULES.length} módulos</span>
-              <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
-              <span>{LAB_CATALOG.length} laboratorios y {totalProjectsCount} proyectos</span>
-              <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
-              <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[#EC4899] dark:text-[#F472B6]">
-                <Clock className="w-3.5 h-3.5" />
-                ~{totalCurriculumHours} h de práctica
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
-            <div
-              role="tablist"
-              aria-label="Modo de vista de la ruta"
-              className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-white/95 dark:bg-[#151A3B] border border-[#DCE0F4] dark:border-[#2B3466] shadow-2xs"
-            >
-              {(
-                [
-                  { id: 'camino', label: 'Camino visual' },
-                  { id: 'guiado', label: 'Tarjetas' },
-                  { id: 'planes', label: 'Planes y guías' },
-                  { id: 'explorar', label: t.routeExplore },
-                ] as const
-              ).map((tab) => {
-                const active = viewMode === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    role="tab"
-                    aria-selected={active}
-                    type="button"
-                    onClick={() => {
-                      playSound('toggle');
-                      setViewMode(tab.id);
-                    }}
-                    className={`relative px-3.5 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                      active
-                        ? 'text-[#3730A3] dark:text-white'
-                        : 'text-[#47507A] dark:text-[#C5CEEA] hover:text-[#13163B] dark:hover:text-white'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="routeViewTabBg"
-                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="atlas-pastel-active absolute inset-0 rounded-xl"
-                      />
-                    )}
-                    <span className="relative z-10">{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {onOpenPortfolio && (
-              <button
-                type="button"
-                onClick={() => {
-                  playSound('step');
-                  onOpenPortfolio();
-                }}
-                className="btn-tactile-soft inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#DCE0F4] dark:border-[#2B3466] bg-white dark:bg-[#151A3B] text-sm font-bold text-[#4F46E5] dark:text-[#A5B4FC] hover:border-[#6366F1] transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <Briefcase className="w-4 h-4" />
-                {t.navPortfolio}
-              </button>
-            )}
           </div>
         </div>
-      </motion.div>
+
+        <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+          <div
+            role="tablist"
+            aria-label="Modo de vista de la ruta"
+            className="surface-tactile inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl"
+          >
+            {(
+              [
+                { id: 'camino', label: 'Camino visual' },
+                { id: 'guiado', label: 'Tarjetas' },
+                { id: 'planes', label: 'Planes y guías' },
+                { id: 'explorar', label: t.routeExplore },
+              ] as const
+            ).map((tab) => {
+              const active = viewMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={active}
+                  type="button"
+                  onClick={() => {
+                    playSound('toggle');
+                    setViewMode(tab.id);
+                  }}
+                  className={`relative px-3.5 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap ${
+                    active
+                      ? 'text-[#0C4A6E]'
+                      : 'text-[#334155] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="routeViewTabBg"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="atlas-pastel-active absolute inset-0 rounded-xl"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {onOpenPortfolio && (
+            <button
+              type="button"
+              onClick={() => {
+                playSound('step');
+                onOpenPortfolio();
+              }}
+              className="btn-tactile-soft inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] hover:border-[#38BDF8] transition-colors whitespace-nowrap"
+            >
+              <Briefcase className="w-4 h-4" />
+              {t.navPortfolio}
+            </button>
+          )}
+        </div>
+      </div>
 
       {/* View 0: Camino Visual Interactivo tipo Duolingo */}
       {(viewMode === 'camino' || viewMode === 'guiado') && (

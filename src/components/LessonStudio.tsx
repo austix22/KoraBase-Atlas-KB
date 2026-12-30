@@ -2248,20 +2248,18 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             </div>
           )}
 
-          <div className="w-full mb-6 rounded-[24px] border border-[#E5E7F5] dark:border-[#242B52] bg-gradient-to-br from-white via-[#F9FAFF] to-[#EEF0FF] dark:from-[#10132A] dark:via-[#121633] dark:to-[#171C40] p-5 sm:p-7 shadow-[0_10px_28px_-14px_rgba(30,27,75,0.1)]">
+          <div className="w-full mb-6">
             {hasMultipleLessons && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 dark:bg-[#191E42] border border-[#E0E7FF] dark:border-[#2E3668] text-xs font-mono font-extrabold text-[#4338CA] dark:text-[#A5B4FC] mb-2.5 tabular-nums">
-                <span>Lección {activeLesson.order} de {module.lessons.length}</span>
-                <span>·</span>
-                <span>{localizedModuleTitle}</span>
+              <div className="text-sm font-mono font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1.5 tabular-nums">
+                {activeLesson.order}/{module.lessons.length} · {localizedModuleTitle}
               </div>
             )}
-            <h1 className="text-2xl sm:text-[34px] font-extrabold tracking-tight text-[#13163B] dark:text-white leading-tight">
+            <h1 className="text-3xl sm:text-[34px] font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
               {hasMultipleLessons
                 ? `${activeLesson.order}. ${activeLesson.title}`
                 : `${module.stageNumber}.${module.orderInStage} ${localizedModuleTitle}`}
             </h1>
-            <p className="mt-2.5 text-base leading-relaxed text-[#47507A] dark:text-[#D5DDF4]">
+            <p className="mt-2.5 text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
               {activeLesson.shortSummary}
             </p>
           </div>
@@ -2310,7 +2308,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
           <div
             role="tablist"
             aria-label={localizedModuleTitle}
-            className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-[#13162E] border border-[#DCE0F4] dark:border-[#242B52] shadow-2xs mb-6"
+            className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 p-1.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] mb-6"
           >
             {localizedSteps.map((item) => {
               const active = step === item.num;

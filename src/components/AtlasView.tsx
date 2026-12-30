@@ -335,20 +335,12 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
 
   return (
     <div className="space-y-8 pb-16">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28 }}
-        className="relative overflow-hidden rounded-[26px] border border-[#E5E7F5] dark:border-[#242B52] bg-gradient-to-br from-white via-[#F9FAFF] to-[#EEF0FF] dark:from-[#10132A] dark:via-[#121633] dark:to-[#171C40] p-6 sm:p-8 shadow-[0_12px_34px_-16px_rgba(30,27,75,0.1)] flex flex-col gap-4"
-      >
-        <div className="max-w-[740px]">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF1F2] dark:bg-[#EC4899]/15 border border-[#FECDD3] dark:border-[#EC4899]/35 text-xs font-extrabold uppercase tracking-wider text-[#BE123C] dark:text-[#FDA4AF]">
-            Biblioteca técnica · 117 mini-cursos y plantillas
-          </span>
-          <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#13163B] dark:text-white">
+      <div className="flex flex-col gap-4">
+        <div className="max-w-[700px]">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
             {t.atlasTitle}
           </h1>
-          <p className="mt-2 text-base leading-relaxed text-[#47507A] dark:text-[#D5DDF4]">
+          <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
             {t.atlasDesc}
           </p>
         </div>
@@ -357,7 +349,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
         <div
           role="tablist"
           aria-label={t.atlasTitle}
-          className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-white/95 dark:bg-[#151A3B] border border-[#DCE0F4] dark:border-[#2B3466] self-start max-w-full shadow-2xs"
+          className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-[#F5F9FF] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] self-start max-w-full shadow-xs"
         >
           {[
             { id: 'enciclopedia' as const, label: t.atlasTabEncyclopedia },
@@ -378,10 +370,10 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                   playSound('toggle');
                   onTabChange(tab.id);
                 }}
-                className={`relative px-3.5 sm:px-4 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative px-3.5 sm:px-4 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'text-[#3730A3] dark:text-white'
-                    : 'text-[#47507A] dark:text-[#C5CEEA] hover:text-[#13163B] dark:hover:text-white'
+                    ? 'text-[#0C4A6E] dark:text-[#F0F9FF]'
+                    : 'text-[#334155] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-white'
                 }`}
               >
                 {active && (
@@ -396,7 +388,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
             );
           })}
         </div>
-      </motion.div>
+      </div>
 
       {/* Tab 1: Enciclopedia con analogías */}
       {activeTab === 'enciclopedia' && (
