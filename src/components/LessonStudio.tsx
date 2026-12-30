@@ -147,6 +147,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
   const [step, setStep] = useState<number>(Math.min(4, Math.max(1, initialStep)));
   const [mobileIndexOpen, setMobileIndexOpen] = useState(false);
+  const [focusMode, setFocusMode] = useState(true);
+  const [showDeepChapter, setShowDeepChapter] = useState(false);
   const [studioTab, setStudioTab] = useState<'lecciones' | 'programa'>('lecciones');
   const [celebration, setCelebration] = useState<{ key: number; label: string }>({
     key: 0,
@@ -1901,11 +1903,26 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
           {isCompleted && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1 text-[#55967F] dark:text-[#9EE6CA] font-medium">
+              <span className="inline-flex items-center gap-1 text-[#059669] dark:text-[#34D399] font-bold">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Completada
               </span>
             </>
+          )}
+          {hasMultipleLessons && (
+            <button
+              type="button"
+              onClick={() => {
+                playSound('toggle');
+                setFocusMode((v) => !v);
+              }}
+              className="hidden lg:inline-flex items-center gap-1.5 ml-2 px-3 py-1 rounded-full border border-[#CBD5E1] dark:border-[#263B63] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] text-xs font-bold text-[#0F172A] dark:text-[#E2E8F0] transition-colors cursor-pointer"
+            >
+              <ListTree className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#38BDF8]" />
+              {focusMode
+                ? `Ver índice (${activeLesson.order}/${module.lessons.length})`
+                : 'Ocultar índice (Modo enfoque)'}
+            </button>
           )}
         </div>
       </div>
@@ -1973,16 +1990,16 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
         </div>
       )}
 
-      {/* Main layout: Optional Course Sidebar + Focused Lesson Workspace */}
+      {/* Main layout: Duolingo-style Centered Focus Mode by default (toggleable module sidebar) */}
       <div
         className={
-          hasMultipleLessons
+          hasMultipleLessons && !focusMode
             ? 'flex flex-col lg:flex-row items-start gap-7'
-            : 'max-w-[920px] mx-auto'
+            : 'max-w-[820px] mx-auto'
         }
       >
-        {/* Clean navigable course sidebar on desktop for multi-lesson modules */}
-        {hasMultipleLessons && (
+        {/* Clean navigable course sidebar on desktop when user exits Focus Mode */}
+        {hasMultipleLessons && !focusMode && (
           <aside
             aria-label={`Índice de lecciones de ${module.title}`}
             className="hidden lg:block lg:w-76 shrink-0 sticky top-20 atlas-card relative overflow-hidden rounded-2xl p-4"
@@ -2237,7 +2254,30 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             </p>
           </div>
 
-          {activeLesson.deepChapter ? (
+          {activeLesson.deepChapter && (
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2EAF4] dark:border-[#1E2D4A] bg-[#F8FAFC] dark:bg-[#0D1526] px-4 py-3">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#334155] dark:text-[#CBD5E1]">
+                <BookOpen className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0" />
+                <span>
+                  {showDeepChapter
+                    ? 'Viendo lectura extendida completa de este capítulo.'
+                    : 'Modo práctico rápido activado (tarjetas 1 a 1 + simulador).'}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  playSound('toggle');
+                  setShowDeepChapter((v) => !v);
+                }}
+                className="px-3.5 py-1.5 rounded-xl border border-[#BAE6FD] dark:border-[#24426D] bg-white dark:bg-[#111A2E] text-xs font-extrabold text-[#0369A1] dark:text-[#7DD3FC] hover:border-[#0EA5E9] transition-colors cursor-pointer"
+              >
+                {showDeepChapter ? 'Volver al modo interactivo' : 'Abrir lectura extendida opcional'}
+              </button>
+            </div>
+          )}
+
+          {activeLesson.deepChapter && showDeepChapter ? (
             <DeepChapterReader
               key={activeLesson.id}
               chapter={activeLesson.deepChapter}
