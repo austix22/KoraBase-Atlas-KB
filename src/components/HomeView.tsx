@@ -15,7 +15,6 @@ import {
 } from '../lib/icons';
 import { AtlasHeroIde } from './AtlasHeroIde';
 import { QuickPlayChallenge } from './QuickPlayChallenge';
-import { InteractiveSpotlightCard } from './InteractiveSpotlightCard';
 import { KoraMascot } from './KoraMascot';
 import { HOME_DEMO_SCENARIOS } from '../data/atlasData';
 import {
@@ -43,15 +42,6 @@ interface HomeViewProps {
   onOpenFloatingDock?: () => void;
   playSound: (kind: SoundKind) => void;
 }
-
-const STAGE_DOT_COLORS = [
-  '#4F46E5',
-  '#6366F1',
-  '#8B5CF6',
-  '#F59E0B',
-  '#EC4899',
-  '#10B981',
-];
 
 const FEATURED_LAB_CHIPS: Array<{ id: LabId; label: string }> = [
   { id: 'sql', label: 'SQLite WASM' },
@@ -193,151 +183,123 @@ export const HomeView: React.FC<HomeViewProps> = ({
         }}
       />
 
-      {/* BAND 2: Modern Interactive SaaS Bento Command Hub */}
-      <section aria-label="Ecosistema KoraBase Atlas" className="space-y-6">
-        <div className="text-center max-w-2xl mx-auto space-y-2.5">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#4F46E5]/15 border border-[#E0E7FF] dark:border-[#4F46E5]/35 text-xs font-extrabold uppercase tracking-wider text-[#4338CA] dark:text-[#A5B4FC]">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Todo tu aprendizaje en un ecosistema vivo</span>
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#13163B] dark:text-white">
-            Una arquitectura clara de cero a producción
-          </h2>
-          <p className="text-[15px] sm:text-base text-[#47507A] dark:text-[#C5CEEA] leading-relaxed">
-            Sigue las 6 etapas paso a paso, salta directo a un lenguaje o entrena en simuladores reales sin instalar nada.
-          </p>
+      {/* BAND 2: HIGH-CONTRAST MIDNIGHT BLUE-LILAC BENTO SECTION (Alternating Dark Band!) */}
+      <section
+        aria-label="Ecosistema KoraBase Atlas"
+        className="relative rounded-[30px] overflow-hidden bg-[#0F122B] text-white border border-[#282E62] p-6 sm:p-9 lg:p-10 shadow-[0_24px_60px_-20px_rgba(15,18,43,0.48)] space-y-7"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-20 w-96 h-96 rounded-full bg-[#7C3AED]/25 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-20 w-96 h-96 rounded-full bg-[#2563EB]/20 blur-3xl"
+        />
+
+        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-extrabold uppercase tracking-wider text-[#C4B5FD]">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Arquitectura completa · 6 etapas · 32 módulos</span>
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Tu mapa de cero a producción
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              playSound('click');
+              onNavigate('ruta');
+            }}
+            className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/18 border border-white/15 text-sm font-bold text-[#DDD6FE] transition-colors cursor-pointer"
+          >
+            <span>Ver Camino Visual</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
 
-        {/* Row 1 of Bento: 6-Stage Interactive Roadmap (7 cols) + Kora Progress Ring & Resume (5 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left 7 Cols: Interactive 6-Stage Live Curriculum Map */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.3 }}
-            className="lg:col-span-7 rounded-[26px] border border-[#E5E7F5] dark:border-[#242B52] bg-white dark:bg-[#13162E] p-6 sm:p-7 shadow-[0_12px_34px_-16px_rgba(30,27,75,0.1)] flex flex-col justify-between gap-5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#4F46E5] dark:text-[#A5B4FC]">
-                  Mapa completo · 32 módulos · 178 lecciones
-                </div>
-                <h3 className="mt-1 text-xl sm:text-2xl font-extrabold text-[#13163B] dark:text-white">
-                  6 Etapas Progresivas
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  playSound('click');
-                  onNavigate('ruta');
-                }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EEF2FF] dark:bg-[#4F46E5]/15 hover:bg-[#E0E7FF] text-xs font-extrabold text-[#4338CA] dark:text-[#A5B4FC] transition-colors cursor-pointer"
-              >
-                <span>Ver mapa visual</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+        {/* Row 1 of Dark Bento: 6-Stage Interactive Roadmap (7 cols) + Glowing Ring & Kora (5 cols) */}
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left 7 Cols: 6 Stages */}
+          <div className="lg:col-span-7 rounded-2xl border border-white/12 bg-white/5 backdrop-blur-sm p-5 sm:p-6 space-y-2.5">
+            {CURRICULUM_STAGES.map((stage, idx) => {
+              const stats = stage.modules.reduce(
+                (acc, mod) => {
+                  const c = getModuleCompletion(mod, completedLessonIds);
+                  return { completed: acc.completed + c.completed, total: acc.total + c.total };
+                },
+                { completed: 0, total: 0 }
+              );
+              const pct = Math.round((stats.completed / Math.max(1, stats.total)) * 100);
+              const dotColor = ['#3B82F6', '#6366F1', '#8B5CF6', '#A855F7', '#38BDF8', '#10B981'][idx % 6];
 
-            <div className="space-y-2.5">
-              {CURRICULUM_STAGES.map((stage, idx) => {
-                const stats = stage.modules.reduce(
-                  (acc, mod) => {
-                    const c = getModuleCompletion(mod, completedLessonIds);
-                    return { completed: acc.completed + c.completed, total: acc.total + c.total };
-                  },
-                  { completed: 0, total: 0 }
-                );
-                const pct = Math.round((stats.completed / Math.max(1, stats.total)) * 100);
-                const dotColor = STAGE_DOT_COLORS[idx % STAGE_DOT_COLORS.length];
-
-                return (
-                  <motion.button
-                    key={stage.number}
-                    type="button"
-                    whileHover={{ x: 4 }}
-                    onClick={() => {
-                      playSound('step');
-                      const firstMod = stage.modules[0];
-                      if (firstMod) {
-                        onOpenModule(firstMod.id, firstMod.lessons[0]?.id, 1);
-                      } else {
-                        onNavigate('ruta');
-                      }
-                    }}
-                    className="group w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-[#ECEEF9] dark:border-[#232A52] bg-[#FAFBFD] dark:bg-[#171C3B] hover:bg-white dark:hover:bg-[#1D234A] hover:border-[#C7D2FE] dark:hover:border-[#4F46E5]/50 transition-all text-left cursor-pointer"
-                  >
-                    <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <span
-                        className="w-8 h-8 rounded-xl flex items-center justify-center font-mono text-xs font-extrabold text-white shrink-0 shadow-xs"
-                        style={{ backgroundColor: dotColor }}
-                      >
-                        0{stage.number}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-sm font-extrabold text-[#13163B] dark:text-white truncate group-hover:text-[#4F46E5] dark:group-hover:text-[#A5B4FC] transition-colors">
-                          {getStageTitle(stage.number, stage.title)}
+              return (
+                <motion.button
+                  key={stage.number}
+                  type="button"
+                  whileHover={{ x: 4 }}
+                  onClick={() => {
+                    playSound('step');
+                    const firstMod = stage.modules[0];
+                    if (firstMod) {
+                      onOpenModule(firstMod.id, firstMod.lessons[0]?.id, 1);
+                    } else {
+                      onNavigate('ruta');
+                    }
+                  }}
+                  className="group w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-white/10 bg-[#15193B]/80 hover:bg-[#1C214D] hover:border-[#8B5CF6]/60 transition-all text-left cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <span
+                      className="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-extrabold text-white shrink-0"
+                      style={{ backgroundColor: dotColor }}
+                    >
+                      0{stage.number}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-bold text-white truncate group-hover:text-[#C4B5FD] transition-colors">
+                        {getStageTitle(stage.number, stage.title)}
+                      </div>
+                      <div className="mt-1 flex items-center gap-2">
+                        <div className="h-1.5 flex-1 max-w-[140px] rounded-full bg-white/12 overflow-hidden">
+                          <div
+                            className="h-full rounded-full transition-all duration-300"
+                            style={{ width: `${Math.max(pct, 5)}%`, backgroundColor: dotColor }}
+                          />
                         </div>
-                        <div className="mt-1 flex items-center gap-2">
-                          <div className="h-1.5 flex-1 max-w-[140px] rounded-full bg-[#E5E7F5] dark:bg-[#28305E] overflow-hidden">
-                            <div
-                              className="h-full rounded-full transition-all duration-300"
-                              style={{ width: `${Math.max(pct, 4)}%`, backgroundColor: dotColor }}
-                            />
-                          </div>
-                          <span className="font-mono text-[11px] font-bold text-[#47507A] dark:text-[#9CA8CF] tabular-nums">
-                            {stats.completed}/{stats.total} lecciones
-                          </span>
-                        </div>
+                        <span className="font-mono text-[11px] font-bold text-[#94A3B8] tabular-nums">
+                          {stats.completed}/{stats.total}
+                        </span>
                       </div>
                     </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#A78BFA] group-hover:translate-x-1 transition-transform shrink-0" />
+                </motion.button>
+              );
+            })}
+          </div>
 
-                    <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#4F46E5] dark:text-[#A5B4FC] shrink-0">
-                      <span className="hidden sm:inline">Abrir</span>
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </motion.button>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Right 5 Cols: Kora Personal Coach + Animated Progress Ring + Local .db */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.3, delay: 0.06 }}
-            className="lg:col-span-5 rounded-[26px] border border-[#DCE0F4] dark:border-[#2B3466] bg-gradient-to-br from-[#EEF2FF] via-white to-[#FFF1F2]/70 dark:from-[#161B3D] dark:via-[#13162E] dark:to-[#1F1638] p-6 sm:p-7 shadow-[0_12px_34px_-16px_rgba(79,70,229,0.16)] flex flex-col justify-between gap-6"
-          >
+          {/* Right 5 Cols: Glowing Lilac-Blue Progress Ring + Kora 2.0 + Local .db */}
+          <div className="lg:col-span-5 rounded-2xl border border-[#8B5CF6]/35 bg-gradient-to-br from-[#1B1F4A] via-[#15183B] to-[#23194D] p-6 flex flex-col justify-between gap-5">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#1E2452] border border-[#C7D2FE] dark:border-[#394485] text-[11px] font-extrabold text-[#4338CA] dark:text-[#A5B4FC]">
-                  Tu progreso en vivo
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#93C5FD]">
+                  Tu avance en vivo
                 </span>
-                <h3 className="mt-2.5 text-xl font-extrabold text-[#13163B] dark:text-white leading-snug">
-                  {completedCount > 0 ? '¡Vas por muy buen camino!' : 'Tu primera lección te espera'}
+                <h3 className="mt-1 text-xl font-extrabold text-white leading-snug">
+                  {completedCount > 0 ? '¡Sigue tu ritmo!' : 'Empieza hoy mismo'}
                 </h3>
-                <p className="mt-1 text-sm text-[#47507A] dark:text-[#C5CEEA]">
-                  {completedCount > 0
-                    ? `Siguiente paso: ${resumeInfo.lesson.title}`
-                    : 'Aprende Entrada → Proceso → Salida con una guía visual interactiva.'}
+                <p className="mt-1 text-sm text-[#C7CBE8]">
+                  {resumeInfo.lesson.title}
                 </p>
               </div>
 
-              {/* Animated SVG Radial Progress Ring */}
               <div className="relative w-24 h-24 shrink-0 flex items-center justify-center">
                 <svg className="w-24 h-24 -rotate-90" viewBox="0 0 92 92">
-                  <circle
-                    cx="46"
-                    cy="46"
-                    r="38"
-                    stroke="#E0E7FF"
-                    strokeWidth="8"
-                    fill="none"
-                    className="dark:stroke-[#232A58]"
-                  />
+                  <circle cx="46" cy="46" r="38" stroke="rgba(255,255,255,0.12)" strokeWidth="8" fill="none" />
                   <motion.circle
                     cx="46"
                     cy="46"
@@ -354,34 +316,24 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   />
                   <defs>
                     <linearGradient id="homeRingGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#4F46E5" />
-                      <stop offset="100%" stopColor="#EC4899" />
+                      <stop offset="0%" stopColor="#3B82F6" />
+                      <stop offset="100%" stopColor="#C084FC" />
                     </linearGradient>
                   </defs>
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="font-mono text-lg font-extrabold text-[#13163B] dark:text-white tabular-nums">
-                    {overallPct}%
-                  </span>
-                  <span className="text-[10px] font-bold text-[#47507A] dark:text-[#9CA8CF]">
-                    {completedCount}/{totalLessons}
-                  </span>
+                  <span className="font-mono text-lg font-extrabold text-white tabular-nums">{overallPct}%</span>
+                  <span className="text-[10px] font-bold text-[#93C5FD]">{completedCount}/{totalLessons}</span>
                 </div>
               </div>
             </div>
 
-            {/* Kora 2.0 Interactive Companion Spotlight */}
-            <div className="rounded-2xl bg-white/90 dark:bg-[#151A3B]/90 border border-[#E5E7F5] dark:border-[#2B3466] p-4 flex items-center gap-4">
+            <div className="rounded-xl bg-white/8 border border-white/12 p-3.5 flex items-center gap-3.5">
               <KoraMascot mood={completedCount > 0 ? 'celebrating' : 'waving'} size="md" showOrbitals={false} />
-              <div className="min-w-0 flex-1">
-                <div className="text-xs font-extrabold text-[#EC4899] dark:text-[#F472B6] uppercase tracking-wider">
-                  Kora · Guía paso a paso
-                </div>
-                <p className="mt-0.5 text-sm font-bold text-[#13163B] dark:text-white leading-snug">
-                  {resumeInfo.module.stageNumber}.{resumeInfo.module.orderInStage} · {resumeInfo.lesson.title}
-                </p>
-                <p className="mt-1 text-xs text-[#47507A] dark:text-[#C5CEEA]">
-                  100% práctico · Con pruebas reales en tu navegador
+              <div className="min-w-0">
+                <div className="text-xs font-extrabold text-[#C4B5FD]">Kora · Asistente</div>
+                <p className="mt-0.5 text-sm font-semibold text-white/95 leading-snug">
+                  Cada lección tiene visualizador, código comparado y tests reales.
                 </p>
               </div>
             </div>
@@ -405,52 +357,38 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   playSound('click');
                   onOpenDbModal();
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#DCE0F4] dark:border-[#2B3466] bg-white/85 dark:bg-[#151A3B] hover:border-[#4F46E5] text-xs font-bold text-[#333A5C] dark:text-[#D5DDF4] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 bg-white/8 hover:bg-white/15 text-xs font-bold text-[#DDD6FE] transition-colors cursor-pointer"
               >
-                <Database className="w-3.5 h-3.5 text-[#4F46E5] dark:text-[#A5B4FC]" />
+                <Database className="w-3.5 h-3.5 text-[#93C5FD]" />
                 <span>
-                  {dbState
-                    ? `Archivo local activo: ${dbState.archivo_nombre}`
-                    : 'Activar archivo .db local (sin cuentas)'}
+                  {dbState ? `Archivo local: ${dbState.archivo_nombre}` : 'Activar archivo .db local (sin cuentas)'}
                 </span>
               </button>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Row 2 of Bento: 3 Airy Floating Feature Cards with Direct Clickable Chips */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card 1: 15 Interactive Simulators (Amber) */}
-          <InteractiveSpotlightCard
-            glowColor="rgba(245, 158, 11, 0.16)"
-            className="rounded-[24px] p-6 sm:p-7 border border-[#E5E7F5] dark:border-[#242B52] bg-white dark:bg-[#13162E] shadow-[0_10px_28px_-14px_rgba(30,27,75,0.1)] flex flex-col justify-between gap-5"
-          >
+        {/* Row 2 inside Dark Bento: 3 Quick-Access Glass Tiles (Simulators · 117 Mini-Courses · Practice/Docs) */}
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="rounded-2xl border border-white/12 bg-white/6 p-5 flex flex-col justify-between gap-4">
             <div>
-              <div className="flex items-center justify-between gap-2">
-                <div className="w-12 h-12 rounded-2xl bg-[#FEF3C7] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#FBBF24]/35 flex items-center justify-center text-[#D97706] dark:text-[#FBBF24]">
-                  <FlaskConical className="w-6 h-6" />
-                </div>
-                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#FFFBEB] dark:bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FDE68A]">
-                  15 LABS
+              <div className="flex items-center justify-between">
+                <span className="w-10 h-10 rounded-xl bg-[#2563EB]/25 border border-[#60A5FA]/40 flex items-center justify-center text-[#93C5FD]">
+                  <FlaskConical className="w-5 h-5" />
                 </span>
+                <span className="font-mono text-xs font-extrabold text-[#93C5FD]">15 LABS</span>
               </div>
-              <h3 className="mt-4 text-xl font-extrabold text-[#13163B] dark:text-white">
-                Simuladores interactivos
-              </h3>
-              <p className="mt-1.5 text-sm text-[#47507A] dark:text-[#CBD5E1] leading-relaxed">
-                Practica sin romper nada en tu equipo. Toca cualquiera para abrirlo al instante:
-              </p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <h3 className="mt-3.5 text-lg font-extrabold text-white">Simuladores en vivo</h3>
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 {FEATURED_LAB_CHIPS.map((chip) => (
                   <button
                     key={chip.id}
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
+                    onClick={() => {
                       playSound('pop');
                       onOpenLab(chip.id);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-[#FFFBEB] dark:bg-[#F59E0B]/12 border border-[#FDE68A] dark:border-[#F59E0B]/30 text-xs font-bold text-[#B45309] dark:text-[#FDE68A] hover:bg-[#FEF3C7] transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#2563EB]/20 hover:bg-[#2563EB]/40 border border-[#60A5FA]/30 text-xs font-bold text-[#DBEAFE] transition-colors cursor-pointer"
                   >
                     {chip.label}
                   </button>
@@ -463,44 +401,32 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 playSound('click');
                 onNavigate('simuladores');
               }}
-              className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#FEF3C7] hover:bg-[#D97706] dark:bg-[#F59E0B]/15 dark:hover:bg-[#D97706] text-[#B45309] hover:text-white dark:text-[#FDE68A] font-extrabold text-sm transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#2563EB] text-white font-bold text-sm transition-colors cursor-pointer"
             >
               <span>Abrir los 15 Simuladores</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-          </InteractiveSpotlightCard>
+          </div>
 
-          {/* Card 2: 117 Languages & Tools Mini-Courses (Royal Indigo) */}
-          <InteractiveSpotlightCard
-            glowColor="rgba(79, 70, 229, 0.16)"
-            className="rounded-[24px] p-6 sm:p-7 border border-[#E5E7F5] dark:border-[#242B52] bg-white dark:bg-[#13162E] shadow-[0_10px_28px_-14px_rgba(30,27,75,0.1)] flex flex-col justify-between gap-5"
-          >
+          <div className="rounded-2xl border border-white/12 bg-white/6 p-5 flex flex-col justify-between gap-4">
             <div>
-              <div className="flex items-center justify-between gap-2">
-                <div className="w-12 h-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#6366F1]/15 border border-[#C7D2FE] dark:border-[#818CF8]/35 flex items-center justify-center text-[#4F46E5] dark:text-[#A5B4FC]">
-                  <Code2 className="w-6 h-6" />
-                </div>
-                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#6366F1]/10 text-[#4338CA] dark:text-[#C7D2FE]">
-                  117 GUÍAS
+              <div className="flex items-center justify-between">
+                <span className="w-10 h-10 rounded-xl bg-[#7C3AED]/25 border border-[#A78BFA]/40 flex items-center justify-center text-[#DDD6FE]">
+                  <Code2 className="w-5 h-5" />
                 </span>
+                <span className="font-mono text-xs font-extrabold text-[#C4B5FD]">117 GUÍAS</span>
               </div>
-              <h3 className="mt-4 text-xl font-extrabold text-[#13163B] dark:text-white">
-                Lenguajes y Herramientas
-              </h3>
-              <p className="mt-1.5 text-sm text-[#47507A] dark:text-[#CBD5E1] leading-relaxed">
-                Mini-cursos directos con analogías claras, escenarios reales y retos interactivos:
-              </p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <h3 className="mt-3.5 text-lg font-extrabold text-white">Lenguajes y Herramientas</h3>
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 {FEATURED_TECH_CHIPS.map((tech) => (
                   <button
                     key={tech}
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
+                    onClick={() => {
                       playSound('pop');
                       onOpenAtlasResource('lenguajes');
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-[#EEF2FF] dark:bg-[#6366F1]/12 border border-[#C7D2FE] dark:border-[#6366F1]/30 text-xs font-bold text-[#4338CA] dark:text-[#C7D2FE] hover:bg-[#E0E7FF] transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#7C3AED]/20 hover:bg-[#7C3AED]/40 border border-[#A78BFA]/30 text-xs font-bold text-[#EDE9FE] transition-colors cursor-pointer"
                   >
                     {tech}
                   </button>
@@ -513,44 +439,33 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 playSound('click');
                 onOpenAtlasResource('lenguajes');
               }}
-              className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white font-extrabold text-sm transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#7C3AED] text-white font-bold text-sm transition-colors cursor-pointer"
             >
               <span>Explorar Catálogo</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-          </InteractiveSpotlightCard>
+          </div>
 
-          {/* Card 3: Practice Arena, Videos & Templates (Coral Pink) */}
-          <InteractiveSpotlightCard
-            glowColor="rgba(236, 72, 153, 0.16)"
-            className="rounded-[24px] p-6 sm:p-7 border border-[#E5E7F5] dark:border-[#242B52] bg-white dark:bg-[#13162E] shadow-[0_10px_28px_-14px_rgba(30,27,75,0.1)] flex flex-col justify-between gap-5"
-          >
+          <div className="rounded-2xl border border-white/12 bg-white/6 p-5 flex flex-col justify-between gap-4">
             <div>
-              <div className="flex items-center justify-between gap-2">
-                <div className="w-12 h-12 rounded-2xl bg-[#FFF1F2] dark:bg-[#EC4899]/15 border border-[#FECDD3] dark:border-[#EC4899]/35 flex items-center justify-center text-[#E11D48] dark:text-[#FB7185]">
-                  <Terminal className="w-6 h-6" />
-                </div>
-                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#FFF1F2] dark:bg-[#EC4899]/10 text-[#BE123C] dark:text-[#FDA4AF]">
-                  PRÁCTICA
+              <div className="flex items-center justify-between">
+                <span className="w-10 h-10 rounded-xl bg-[#6366F1]/25 border border-[#818CF8]/40 flex items-center justify-center text-[#C7D2FE]">
+                  <Terminal className="w-5 h-5" />
                 </span>
+                <span className="font-mono text-xs font-extrabold text-[#C7D2FE]">PRÁCTICA</span>
               </div>
-              <h3 className="mt-4 text-xl font-extrabold text-[#13163B] dark:text-white">
-                Retos, SRS y Biblioteca
-              </h3>
-              <p className="mt-1.5 text-sm text-[#47507A] dark:text-[#CBD5E1] leading-relaxed">
-                Refuerza tu memoria con tarjetas SRS, plantillas reales de trabajo y videos seleccionados.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <h3 className="mt-3.5 text-lg font-extrabold text-white">Retos, SRS y Biblioteca</h3>
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   onClick={() => {
                     playSound('click');
                     onNavigate('practicar', 'srs');
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF1F2] dark:bg-[#EC4899]/12 border border-[#FECDD3] dark:border-[#EC4899]/30 text-xs font-bold text-[#BE123C] dark:text-[#FDA4AF] cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-[#E0E7FF] cursor-pointer"
                 >
                   <Compass className="w-3 h-3" />
-                  Repaso SRS
+                  SRS
                 </button>
                 <button
                   type="button"
@@ -558,7 +473,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     playSound('click');
                     onNavigate('atlas', 'videos');
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF1F2] dark:bg-[#EC4899]/12 border border-[#FECDD3] dark:border-[#EC4899]/30 text-xs font-bold text-[#BE123C] dark:text-[#FDA4AF] cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-[#E0E7FF] cursor-pointer"
                 >
                   <Video className="w-3 h-3" />
                   Videos
@@ -569,7 +484,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     playSound('click');
                     onNavigate('atlas', 'plantillas');
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF1F2] dark:bg-[#EC4899]/12 border border-[#FECDD3] dark:border-[#EC4899]/30 text-xs font-bold text-[#BE123C] dark:text-[#FDA4AF] cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-[#E0E7FF] cursor-pointer"
                 >
                   <BookOpen className="w-3 h-3" />
                   Plantillas
@@ -582,12 +497,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 playSound('click');
                 onNavigate('practicar', 'retos');
               }}
-              className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#FFF1F2] hover:bg-[#E11D48] dark:bg-[#EC4899]/15 dark:hover:bg-[#EC4899] text-[#BE123C] hover:text-white dark:text-[#FDA4AF] font-extrabold text-sm transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#5B4FE8] text-white font-bold text-sm transition-colors cursor-pointer"
             >
               <span>Entrar a Practicar</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-          </InteractiveSpotlightCard>
+          </div>
         </div>
       </section>
 

@@ -2,748 +2,266 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Modern Geometric SaaS Display (Plus Jakarta Sans) + Crisp UI Body (Inter) */
-  --font-sans: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Editorial Display Serif (Fraunces) + Geometric UI Sans (Plus Jakarta Sans) + Mono */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --font-weight-normal: 450;
-  --font-weight-medium: 550;
-  --font-weight-semibold: 650;
-  --font-weight-bold: 750;
-  --font-weight-extrabold: 820;
-
-  /* Generous, effortless typographic floor — zero tiny/micro text anywhere */
+  /* Generous, effortless typographic floor — zero tiny text anywhere */
   --text-xs: 0.9375rem;
   --text-xs--line-height: 1.5;
-  --text-sm: 1.03125rem;
+  --text-sm: 1.02rem;
   --text-sm--line-height: 1.58;
-  --text-base: 1.125rem;
+  --text-base: 1.09375rem;
   --text-base--line-height: 1.65;
 
-  /* Modern Royal Indigo, Deep Navy & Playful Coral/Amber SaaS Palette */
-  --color-cos-accent-mid: #4F46E5;
-  --color-cos-accent-mid-dark: #818CF8;
-  --color-cos-accent-deep: #4338CA;
-  --color-cos-accent-light: #818CF8;
-  --color-cos-accent-secondary: #EC4899;
-  --color-cos-accent-secondary-dark: #F472B6;
-  --color-cos-accent-glow: #A5B4FC;
-  --color-cos-soft-container: #EEF2FF;
-
-  --color-canvas-light: #F6F7FF;
-  --color-surface-light: #FFFFFF;
-  --color-border-light: #E5E7F5;
-  --color-ink-light: #13163B;
-  --color-muted-light: #3F446E;
-
-  --color-canvas-dark: #0A0C1D;
-  --color-surface-dark: #13162E;
-  --color-border-dark: #252A52;
-  --color-ink-dark: #F4F5FF;
-  --color-muted-dark: #C7CBE6;
+  /* Lilac & Electric Blue Editorial Studio Palette */
+  --color-lilac-50: #F7F6FF;
+  --color-lilac-100: #EDE9FE;
+  --color-lilac-200: #DDD6FE;
+  --color-lilac-500: #8B5CF6;
+  --color-lilac-600: #7C3AED;
+  --color-blue-500: #3B82F6;
+  --color-blue-600: #2563EB;
+  --color-indigo-600: #4F46E5;
+  --color-midnight-900: #0F122B;
+  --color-midnight-800: #171B3D;
 }
 
 :root {
-  --cos-weight-regular: 450;
-  --cos-weight-medium: 550;
-  --cos-weight-semibold: 650;
-  --cos-weight-bold: 750;
-  --cos-weight-extrabold: 820;
-
-  --cos-accent-mid: #4F46E5;
-  --cos-accent-deep: #4338CA;
-  --cos-accent-light: #818CF8;
-  --cos-accent-secondary: #EC4899;
-  --cos-accent-glow: #A5B4FC;
-  --cos-soft-container: #EEF2FF;
-  --cos-horizontal-brush: linear-gradient(90deg, #4F46E5 0%, #6366F1 55%, #EC4899 100%);
+  --kb-canvas: #F7F6FF;
+  --kb-surface: #FFFFFF;
+  --kb-border: #E4E1F7;
+  --kb-ink: #14163A;
+  --kb-muted: #454975;
+  --kb-blue: #2563EB;
+  --kb-indigo: #4F46E5;
+  --kb-lilac: #7C3AED;
+  --kb-lilac-soft: #EDE9FE;
+  --kb-midnight: #0F122B;
 }
 
 .dark {
-  --cos-accent-mid: #818CF8;
-  --cos-accent-deep: #6366F1;
-  --cos-accent-light: #A5B4FC;
-  --cos-accent-secondary: #F472B6;
-  --cos-accent-glow: #818CF8;
-  --cos-soft-container: #1E2452;
-  --cos-horizontal-brush: linear-gradient(90deg, #818CF8 0%, #A78BFA 55%, #F472B6 100%);
+  --kb-canvas: #0B0D21;
+  --kb-surface: #131632;
+  --kb-border: #252A54;
+  --kb-ink: #F4F5FF;
+  --kb-muted: #C2C7E8;
+  --kb-blue: #60A5FA;
+  --kb-indigo: #818CF8;
+  --kb-lilac: #A78BFA;
+  --kb-lilac-soft: #1E224A;
+  --kb-midnight: #090B1A;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     font-size: 16px;
-    font-weight: var(--cos-weight-regular);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4 {
+  body {
+    color: var(--kb-ink);
+    background-color: var(--kb-canvas);
+    line-height: 1.62;
+  }
+
+  h1, h2 {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
   }
 
-  body {
-    color: #13163B;
-    background-color: #F6F7FF;
-    font-weight: 450;
-    line-height: 1.62;
-  }
-
-  .dark body {
-    color: #F4F5FF;
-    background-color: #0A0C1D;
-    letter-spacing: 0.01em;
-  }
-
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    font-weight: 820;
-    font-variation-settings: "wght" 820;
+  h3, h4 {
+    font-family: var(--font-sans);
     letter-spacing: -0.02em;
-    text-wrap: balance;
   }
-
-  code, pre, kbd {
-    font-family: var(--font-mono);
-  }
-
-  pre,
-  textarea {
-    font-size: max(0.9375rem, 15px);
-    line-height: 1.6;
-  }
-
-  /* Hard readability floor moved to unlayered rules below so it always wins over Tailwind utilities */
 
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
-  textarea:focus-visible,
-  select:focus-visible {
-    outline: 2px solid #0EA5E9;
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2.5px solid #7C3AED;
     outline-offset: 2px;
   }
-
-  .dark button:focus-visible,
-  .dark a:focus-visible,
-  .dark input:focus-visible,
-  .dark textarea:focus-visible,
-  .dark select:focus-visible {
-    outline-color: #38BDF8;
-  }
 }
 
-/* Explicit optical weight utility sync for Nunito Variable */
-.font-normal {
-  font-weight: 450;
-  font-variation-settings: "wght" 450;
-}
-.font-medium {
-  font-weight: 550;
-  font-variation-settings: "wght" 550;
-}
-.font-semibold {
-  font-weight: 650;
-  font-variation-settings: "wght" 650;
-}
-.font-bold {
-  font-weight: 750;
-  font-variation-settings: "wght" 750;
-}
-.font-extrabold {
-  font-weight: 820;
-  font-variation-settings: "wght" 820;
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* ============================================================================
-   GLOBAL LEGIBILITY & HIGH-CONTRAST INK FLOOR (ZERO TINY OR WASHED-OUT GRAY TEXT)
-   Placed outside @layer so it cleanly overrides micro utility sizes & pale grays.
-   ============================================================================ */
-[class*="text-[9px]"],
-[class*="text-[10px]"],
-[class*="text-[11px]"],
-[class*="text-[12px]"],
-[class*="text-[12.5px]"] {
-  font-size: 0.9375rem !important; /* 15px minimum */
-  line-height: 1.5 !important;
-}
-
-[class*="text-[13px]"],
-[class*="text-[13.5px]"] {
-  font-size: 0.98rem !important;
-  line-height: 1.55 !important;
-}
-
-/* Eliminate washed-out low-contrast grays in light mode */
-html:not(.dark) [class*="text-[#94A3B8]"],
-html:not(.dark) [class*="text-[#64748B]"],
-html:not(.dark) .text-slate-400,
-html:not(.dark) .text-slate-500 {
-  color: #334155 !important;
-}
-
-html:not(.dark) [class*="text-[#475569]"] {
-  color: #1E293B !important;
-}
-
-/* Eliminate dim low-contrast grays in dark mode */
-html.dark [class*="dark:text-[#94A3B8]"],
-html.dark [class*="dark:text-[#64748B]"],
-html.dark [class*="text-[#94A3B8]"],
-html.dark [class*="text-[#64748B]"] {
-  color: #CBD5E1 !important;
-}
-
-/* ============================================================================
-   TRUE DOUBLE-DRAW STICKER / DECAL ICONS (.icon-sticker)
-   - Layer 1 (Back): pure white solid backing + crisp rounded white outer contour + tactile drop shadow
-   - Layer 2 (Front): vivid colored vector strokes ONLY (fill: none) so interior stays clean
-   ============================================================================ */
-.icon-sticker,
-.sticker-decal-wrap {
-  backface-visibility: hidden;
-  transform: translate3d(0, 0, 0);
-}
-
-.icon-sticker .sticker-decal-back,
-.sticker-decal-back {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  paint-order: stroke fill;
-  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.22)) drop-shadow(0 0.5px 0 rgba(15, 23, 42, 0.14));
-}
-
-.dark .icon-sticker .sticker-decal-back,
-.dark .sticker-decal-back {
-  filter: drop-shadow(0 2.5px 4.5px rgba(2, 6, 20, 0.72)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
-}
-
-.sticker-decal-front {
-  overflow: visible;
-}
-
-.sticker-decal-front * {
-  fill: none !important;
-}
-
-/* Guarantee vivid high-contrast colored strokes on pure white stickers inside gradient CTAs & dark surfaces */
-.btn-tactile-primary .sticker-decal-wrap:not([data-explicit-color="true"]),
-.atlas-pastel-cta .sticker-decal-wrap:not([data-explicit-color="true"]),
-[class*="bg-[#0F172A]"] .sticker-decal-wrap:not([data-explicit-color="true"]),
-[class*="bg-[#0B1120]"] .sticker-decal-wrap:not([data-explicit-color="true"]),
-[class*="bg-[#111A2E]"] .sticker-decal-wrap:not([data-explicit-color="true"]) {
-  color: #0284C7;
-}
-
-/* In dark mode, keep icons vivid on their pure white interior instead of inheriting pale white button text */
-.dark .sticker-decal-wrap:not([data-explicit-color="true"]) {
-  color: #0EA5E9;
-}
-
-.dark .sticker-decal-wrap[class*="dark:text-[#38BDF8]"],
-.dark .sticker-decal-wrap[class*="text-[#2563EB]"],
-.dark .sticker-decal-wrap[class*="text-[#0284C7]"] {
-  color: #0284C7;
-}
-
-.dark .sticker-decal-wrap[class*="dark:text-[#9EE6CA]"],
-.dark .sticker-decal-wrap[class*="text-[#55967F]"],
-.dark .sticker-decal-wrap[class*="text-[#498A73]"],
-.dark .sticker-decal-wrap[class*="text-[#0D9488]"] {
-  color: #0D9488;
-}
-
-.dark .sticker-decal-wrap[class*="dark:text-[#F5A4BC]"],
-.dark .sticker-decal-wrap[class*="dark:text-[#FFB8CC]"],
-.dark .sticker-decal-wrap[class*="text-[#F5A4BC]"] {
-  color: #E11D48;
-}
-
-.dark .sticker-decal-wrap[class*="dark:text-[#FAD29B]"],
-.dark .sticker-decal-wrap[class*="text-[#EA7A2E]"] {
-  color: #D97706;
-}
-
-/* Clean static border highlight on native inputs without rings or animated gradients */
-input[class*="border"]:focus-visible,
-textarea[class*="border"]:focus-visible {
-  outline: none;
-  border-color: #0EA5E9;
-}
-
-.dark input[class*="border"]:focus-visible,
-.dark textarea[class*="border"]:focus-visible {
-  outline: none;
-  border-color: #38BDF8;
-}
-
-label:has(> select) select:focus-visible {
-  outline: none;
-}
-
-/* ============================================================================
-   SOFT-3D TACTILE HARDWARE SYSTEM (COCOON / HANDHELD CONSOLE INSPIRED)
-   Reusable classes: .btn-tactile-primary, .btn-tactile-soft, .surface-tactile
-   - Synchronized transform + box-shadow timing (zero tearing or lag)
-   - Whole-pixel translate3d travel matching lip height 1:1 (zero subpixel jitter)
-   - Icons stay rigidly locked to the button surface as one solid physical cap
-   ============================================================================ */
-button:not(:disabled),
-a[role="button"] {
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  transition:
-    transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 210ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease;
-}
-
-button:not(:disabled):active,
-a[role="button"]:active {
-  transition:
-    transform 115ms cubic-bezier(0.25, 0.8, 0.25, 1),
-    box-shadow 115ms cubic-bezier(0.25, 0.8, 0.25, 1),
-    background-color 115ms ease,
-    border-color 115ms ease,
-    color 115ms ease;
-}
-
-/* Secondary / Tabs / Pills — Ultra-clean modern flat-elevated style (zero heavy 3D ledges) */
-.btn-tactile-soft,
-button:not(:disabled)[class*="border"] {
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-.dark .btn-tactile-soft,
-.dark button:not(:disabled)[class*="border"] {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-}
-
-.btn-tactile-soft:hover,
-.btn-tactile-soft:focus-visible,
-button:not(:disabled)[class*="border"]:hover,
-button:not(:disabled)[class*="border"]:focus-visible {
-  box-shadow: 0 4px 12px -4px rgba(14, 165, 233, 0.14);
-}
-
-.dark .btn-tactile-soft:hover,
-.dark .btn-tactile-soft:focus-visible,
-.dark button:not(:disabled)[class*="border"]:hover,
-.dark button:not(:disabled)[class*="border"]:focus-visible {
-  box-shadow: 0 4px 14px -4px rgba(56, 189, 248, 0.18);
-}
-
-button:not(:disabled):active {
-  transform: scale(0.985);
-}
-
-.btn-tactile-soft:active,
-button:not(:disabled)[class*="border"]:active {
-  transform: scale(0.985);
-  box-shadow: none;
-}
-
-.dark .btn-tactile-soft:active,
-.dark button:not(:disabled)[class*="border"]:active {
-  transform: scale(0.985);
-  box-shadow: none;
-}
-
-input[type="text"],
-input[type="number"],
-textarea,
-select {
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.045);
-}
-
-.dark input[type="text"],
-.dark input[type="number"],
-.dark textarea,
-.dark select {
-  box-shadow: inset 0 1px 3px rgba(2, 6, 20, 0.35);
-}
-
-[role="dialog"] > div:last-child {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 2px 0 rgba(148, 163, 184, 0.18),
-    0 24px 52px -16px rgba(15, 23, 42, 0.2);
-}
-
-.dark [role="dialog"] > div:last-child {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 2px 0 rgba(2, 6, 20, 0.65),
-    0 26px 56px -14px rgba(0, 0, 0, 0.72);
-}
-
-/* ============================================================================
-   CRISP SKY & COBALT ACCENT SYSTEM (#0EA5E9 + #2563EB + #38BDF8)
-   ============================================================================ */
-@keyframes flowDash {
-  0% {
-    stroke-dashoffset: 36;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* Airy Modern SaaS Canvas Backdrop */
+/* Editorial Lilac-Blue Canvas */
 .atlas-canvas-bg {
-  background-color: #F6F7FF;
+  background-color: #F7F6FF;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.08) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 48%),
+    radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.06) 0px, transparent 52%);
 }
 
 .dark .atlas-canvas-bg {
-  background-color: #0A0C1D;
+  background-color: #0B0D21;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.16) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(37, 99, 235, 0.14) 0px, transparent 48%);
 }
 
-.atlas-orb-lilac,
-.atlas-orb-sky {
-  display: none;
+/* Clean Floating Studio Surfaces */
+.surface-tactile,
+.atlas-card,
+.atlas-card-lilac {
+  background: #FFFFFF;
+  border: 1px solid #E4E1F7;
+  box-shadow: 0 10px 30px -16px rgba(20, 22, 58, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.atlas-flow-dash {
-  stroke-dasharray: 6 6;
-  animation: flowDash 1.4s linear infinite;
+.dark .surface-tactile,
+.dark .atlas-card,
+.dark .atlas-card-lilac {
+  background: #131632;
+  border: 1px solid #252A54;
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.45);
 }
 
-@keyframes atlasCursorBlink {
-  0%, 49% {
-    opacity: 1;
-  }
-  50%, 100% {
-    opacity: 0;
-  }
+.atlas-card-lilac {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F5F2FF 100%);
+  border-color: #DDD6FE;
 }
 
-.atlas-cursor-blink {
-  animation: atlasCursorBlink 0.9s step-end infinite;
+.dark .atlas-card-lilac {
+  background: linear-gradient(155deg, #161A3D 0%, #1C1842 100%);
+  border-color: #312B66;
 }
 
-/* SVGator-inspired self-drawing loop & candy progress gloss animations */
-@keyframes koraSvgDraw {
-  0% {
-    stroke-dashoffset: 180;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.kora-svg-draw {
-  stroke-dasharray: 46 134;
-  animation: koraSvgDraw 2.6s linear infinite;
-}
-
-@keyframes koraShimmer {
-  0% {
-    transform: translateX(-120%);
-  }
-  100% {
-    transform: translateX(220%);
-  }
-}
-
-.kora-xp-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
-  animation: koraShimmer 2.4s ease-in-out infinite;
-}
-
-/* Playful micro-animations for ALL icons across KoraBase Atlas */
-@keyframes koraWiggle {
-  0%, 100% {
-    transform: rotate(0deg) scale(1);
-  }
-  30% {
-    transform: rotate(-10deg) scale(1.12);
-  }
-  65% {
-    transform: rotate(8deg) scale(1.1);
-  }
-}
-
-button:hover .kora-icon-3d,
-a:hover .kora-icon-3d {
-  transform: translate3d(0, -1px, 0) scale(1.08) rotate(-5deg);
-}
-
-button:hover .kora-anim-nudge,
-a:hover .kora-anim-nudge {
-  transform: translateX(3px);
-}
-
-button:hover .kora-anim-wiggle,
-a:hover .kora-anim-wiggle {
-  animation: koraWiggle 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-button:hover .kora-anim-spin,
-a:hover .kora-anim-spin {
-  transform: rotate(-180deg);
-}
-
-button:hover .kora-anim-pop,
-a:hover .kora-anim-pop {
-  transform: scale(1.15);
-}
-
-button:hover .kora-anim-soft,
-a:hover .kora-anim-soft {
-  transform: scale(1.1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kora-anim-wiggle,
-  .kora-anim-nudge,
-  .kora-anim-spin,
-  .kora-anim-pop,
-  .kora-anim-soft,
-  .kora-icon-3d {
-    animation: none !important;
-    transform: none !important;
-  }
-}
-
-/* Royal Indigo Active Pill */
-.cos-soft-container,
-.atlas-pastel-active {
-  background: #EEF2FF;
-  color: #3730A3 !important;
-  border: 1px solid #C7D2FE;
-  box-shadow: none;
-}
-
-.dark .cos-soft-container,
-.dark .atlas-pastel-active {
-  background: rgba(99, 102, 241, 0.2);
-  color: #E0E7FF !important;
-  border: 1px solid rgba(129, 140, 248, 0.45);
-  box-shadow: none;
-}
-
-/* Guarantee crisp text contrast on buttons whose active pill is rendered as a child motion.span */
-button:has(> .atlas-pastel-active) {
-  color: #3730A3 !important;
-}
-
-.dark button:has(> .atlas-pastel-active) {
-  color: #EEF2FF !important;
-}
-
-.dark button:has(> .atlas-pastel-active) span {
-  color: #EEF2FF;
-}
-
-/* ============================================================================
-   CRISP MATTE SKY-BLUE FOCUS / HOVER / ACTIVE SPOTLIGHT FOR LEFT SIDEBAR NAV
-   ============================================================================ */
-.sidebar-nav-card {
-  position: relative;
-  border: 1px solid transparent;
-  transition:
-    transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 210ms cubic-bezier(0.22, 1, 0.36, 1),
-    background 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease;
-}
-
-.sidebar-nav-card:not([aria-current="page"]):hover,
-.sidebar-nav-card:not([aria-current="page"]):focus-visible {
-  background: #EDF6FD;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 2px 0 rgba(14, 165, 233, 0.15),
-    0 6px 14px -8px rgba(14, 165, 233, 0.18);
-}
-
-.dark .sidebar-nav-card:not([aria-current="page"]):hover,
-.dark .sidebar-nav-card:not([aria-current="page"]):focus-visible {
-  background: #152540;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 2px 0 rgba(2, 6, 20, 0.55),
-    0 8px 16px -8px rgba(14, 165, 233, 0.2);
-}
-
-.sidebar-nav-active-aura {
-  background: #EEF2FF;
-  border: 1px solid #C7D2FE;
-  box-shadow: none;
-}
-
-.dark .sidebar-nav-active-aura {
-  background: rgba(99, 102, 241, 0.2);
-  border: 1px solid rgba(129, 140, 248, 0.45);
-  box-shadow: none;
-}
-
-.sidebar-nav-sheen {
-  display: none;
-}
-
-/* ============================================================================
-   MODERN ROYAL INDIGO CTA BUTTON (.btn-tactile-primary & .atlas-pastel-cta)
-   ============================================================================ */
+/* Primary Electric Blue → Lilac CTA */
 .btn-tactile-primary,
 .atlas-pastel-cta {
-  position: relative;
-  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #5B4FE8 55%, #7C3AED 100%);
   color: #FFFFFF !important;
-  border: 1px solid rgba(79, 70, 229, 0.22);
-  box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 26px -10px rgba(91, 79, 232, 0.55);
+  transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
 .btn-tactile-primary:hover,
-.btn-tactile-primary:focus-visible,
-.atlas-pastel-cta:hover,
-.atlas-pastel-cta:focus-visible {
-  outline: none;
-  background: linear-gradient(135deg, #4338CA 0%, #4F46E5 100%);
-  box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.5);
-  transform: translateY(-1px);
+.atlas-pastel-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 32px -10px rgba(124, 58, 237, 0.62);
 }
 
 .btn-tactile-primary:active,
 .atlas-pastel-cta:active {
-  transform: scale(0.98);
-  box-shadow: 0 4px 10px -4px rgba(79, 70, 229, 0.36);
+  transform: translateY(0px) scale(0.98);
 }
 
-.dark .btn-tactile-primary,
-.dark .atlas-pastel-cta {
-  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
-  color: #FFFFFF !important;
-  border: 1px solid rgba(129, 140, 248, 0.35);
-  box-shadow: 0 8px 22px -6px rgba(99, 102, 241, 0.45);
+/* Active Lilac-Blue Pill */
+.atlas-pastel-active {
+  background: linear-gradient(135deg, #EDE9FE 0%, #DBEAFE 100%);
+  border: 1px solid #C4B5FD !important;
+  color: #3730A3 !important;
+  box-shadow: 0 4px 12px -6px rgba(91, 79, 232, 0.3);
 }
 
-.dark .btn-tactile-primary:hover,
-.dark .btn-tactile-primary:focus-visible,
-.dark .atlas-pastel-cta:hover,
-.dark .atlas-pastel-cta:focus-visible {
-  background: linear-gradient(135deg, #818CF8 0%, #6366F1 100%);
-  box-shadow: 0 12px 26px -6px rgba(129, 140, 248, 0.52);
+.dark .atlas-pastel-active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.28) 0%, rgba(37, 99, 235, 0.26) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.45) !important;
+  color: #EDE9FE !important;
+}
+
+/* Soft Interactive Control Button */
+.btn-tactile-soft {
+  transition: transform 0.15s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-tactile-soft:hover {
   transform: translateY(-1px);
+  box-shadow: 0 6px 16px -10px rgba(79, 70, 229, 0.24);
 }
 
-.dark .btn-tactile-primary:active,
-.dark .atlas-pastel-cta:active {
-  transform: scale(0.98);
-  box-shadow: 0 4px 10px -4px rgba(99, 102, 241, 0.32);
+.btn-tactile-soft:active {
+  transform: translateY(0px) scale(0.98);
 }
 
-/* Accent Ribbon & Progress Bar: Royal Indigo */
+/* Lilac → Blue Progress Fill Bar */
 .atlas-pastel-bar {
-  background: linear-gradient(90deg, #4F46E5 0%, #6366F1 100%);
-}
-
-.dark .atlas-pastel-bar {
-  background: linear-gradient(90deg, #818CF8 0%, #6366F1 100%);
-}
-
-.sidebar-nav-active-aura .atlas-pastel-bar,
-.sidebar-nav-card:hover .atlas-pastel-bar,
-.sidebar-nav-card:focus-visible .atlas-pastel-bar,
-.surface-tactile:hover .atlas-pastel-bar,
-.surface-tactile:focus-within .atlas-pastel-bar,
-.atlas-card:hover .atlas-pastel-bar,
-.atlas-card:focus-within .atlas-pastel-bar,
-.atlas-card-lilac:hover .atlas-pastel-bar,
-.atlas-card-lilac:focus-within .atlas-pastel-bar {
-  background: linear-gradient(90deg, #0284C7 0%, #0EA5E9 52%, #38BDF8 100%);
-}
-
-/* ============================================================================
-   AIRY MODERN SAAS SURFACES (.surface-tactile, .atlas-card, .atlas-card-lilac)
-   - Crisp white cards floating gently on soft periwinkle canvas
-   ============================================================================ */
-.surface-tactile,
-.atlas-card {
-  background: #FFFFFF;
-  border: 1px solid #E5E7F5;
-  box-shadow: 0 8px 26px -14px rgba(30, 27, 75, 0.08);
-  transition:
-    transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 210ms cubic-bezier(0.22, 1, 0.36, 1),
-    background 180ms ease,
-    border-color 180ms ease;
-}
-
-button.surface-tactile:hover,
-button.surface-tactile:focus-visible,
-a.surface-tactile:hover,
-a.surface-tactile:focus-visible,
-button.atlas-card:hover,
-button.atlas-card:focus-visible,
-a.atlas-card:hover,
-a.atlas-card:focus-visible {
-  background: #FFFFFF;
-  border-color: #A5B4FC;
-  box-shadow: 0 14px 32px -12px rgba(79, 70, 229, 0.16);
-}
-
-.dark .surface-tactile,
-.dark .atlas-card {
-  background: #13162E;
-  border: 1px solid #252A52;
-  box-shadow: 0 8px 24px -10px rgba(4, 5, 16, 0.45);
-}
-
-.dark button.surface-tactile:hover,
-.dark button.surface-tactile:focus-visible,
-.dark a.surface-tactile:hover,
-.dark a.surface-tactile:focus-visible,
-.dark button.atlas-card:hover,
-.dark button.atlas-card:focus-visible,
-.dark a.atlas-card:hover,
-.dark a.atlas-card:focus-visible {
-  background: #181C3A;
-  border-color: rgba(129, 140, 248, 0.55);
-  box-shadow: 0 14px 32px -12px rgba(99, 102, 241, 0.22);
-}
-
-/* Featured Card (Hero, SRS & Callouts) */
-.atlas-card-lilac {
-  background: #FFFFFF;
-  border: 1px solid #E0E3F6;
-  box-shadow: 0 12px 34px -16px rgba(79, 70, 229, 0.12);
-}
-
-.dark .atlas-card-lilac {
-  background: #13162E;
-  border: 1px solid #2A305E;
-  box-shadow: 0 12px 34px -14px rgba(4, 5, 16, 0.55);
-}
-
-/* Subtle Sky-Blue scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(14, 165, 233, 0.34);
+  background: linear-gradient(90deg, #2563EB 0%, #6366F1 50%, #8B5CF6 100%);
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(2, 132, 199, 0.62);
+
+/* Blinking IDE Cursor */
+@keyframes atlasCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.atlas-cursor-blink {
+  animation: atlasCursorBlink 0.9s steps(1, end) infinite;
+}
+
+/* Self-drawing SVG Infinity Line */
+@keyframes koraSvgDraw {
+  0% { stroke-dashoffset: 180; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.kora-svg-draw {
+  stroke-dasharray: 56 124;
+  animation: koraSvgDraw 2.4s linear infinite;
+}
+
+/* Micro-animations for Interactive Icons */
+@keyframes koraIconFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes koraIconWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+
+.kora-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+button:hover .kora-icon-wrap,
+a:hover .kora-icon-wrap,
+.group:hover .kora-icon-wrap {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+/* Global Legibility Floor — guarantees zero microscopic or washed-out gray text */
+p, li, td, th, label, span, button, a, input, select, textarea {
+  -webkit-font-smoothing: antialiased;
+}
+
+.text-\[10px\],
+.text-\[11px\] {
+  font-size: 0.8125rem !important;
+  line-height: 1.4 !important;
+}
+
+.text-xs {
+  font-size: 0.875rem !important;
+  line-height: 1.48 !important;
+}
+
+.text-sm {
+  font-size: 0.96875rem !important;
+  line-height: 1.56 !important;
+}
+
+/* High-contrast light mode ink enforcement */
+:not(.dark) .text-\[\#64748B\],
+:not(.dark) .text-\[\#94A3B8\],
+:not(.dark) .text-slate-400,
+:not(.dark) .text-slate-500 {
+  color: #3D426B !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

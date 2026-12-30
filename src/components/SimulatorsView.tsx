@@ -236,44 +236,41 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
 
   return (
     <div className="space-y-7 pb-16">
-      {/* Airy SaaS Hero Banner for Simulators */}
+      {/* High-Contrast Midnight Blue-Lilac Studio Hero for Simulators */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28 }}
-        className="relative overflow-hidden rounded-[26px] border border-[#E5E7F5] dark:border-[#242B52] bg-gradient-to-br from-white via-[#F9FAFF] to-[#EEF0FF] dark:from-[#10132A] dark:via-[#121633] dark:to-[#171C40] p-6 sm:p-8 shadow-[0_12px_34px_-16px_rgba(30,27,75,0.1)]"
+        className="relative overflow-hidden rounded-[28px] border border-[#282E62] bg-[#0F122B] text-white p-6 sm:p-9 shadow-[0_20px_50px_-18px_rgba(15,18,43,0.45)]"
       >
-        <svg
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 w-full h-full opacity-70 dark:opacity-25"
-          viewBox="0 0 1100 220"
-          fill="none"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <path d="M -30 40 Q 340 190 760 90 T 1140 175" stroke="#C7D2FE" strokeWidth="1.5" strokeDasharray="5 7" />
-          <circle cx="990" cy="175" r="76" stroke="#FDE68A" strokeWidth="1.6" strokeDasharray="5 6" />
-          <circle cx="920" cy="42" r="7" fill="#EC4899" opacity="0.55" />
-        </svg>
+          className="pointer-events-none absolute -top-20 right-10 w-72 h-72 rounded-full bg-[#7C3AED]/25 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-12 w-72 h-72 rounded-full bg-[#2563EB]/20 blur-3xl"
+        />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="max-w-[700px]">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF3C7] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#F59E0B]/35 text-xs font-extrabold uppercase tracking-wider text-[#B45309] dark:text-[#FDE68A]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-extrabold uppercase tracking-wider text-[#C4B5FD]">
               <FlaskConical className="w-3.5 h-3.5" />
-              <span>Laboratorios interactivos · 100% offline en tu navegador</span>
+              <span>15 Laboratorios Reales · Sin instalar nada</span>
             </div>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#13163B] dark:text-white">
+            <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
               Simuladores en vivo
             </h1>
-            <p className="mt-2 text-base leading-relaxed text-[#47507A] dark:text-[#D6DCF2]">
+            <p className="mt-2 text-base leading-relaxed text-[#C7CBE8]">
               Experimenta sin miedo a romper nada: ejecuta lógica paso a paso, consulta tablas SQL animadas, practica Git/Terminal, construye interfaces, prueba APIs HTTP, levanta contenedores Docker y entrena escenarios laborales reales en local.
             </p>
           </div>
 
-          <div className="self-start lg:self-auto rounded-2xl bg-white/95 dark:bg-[#151A3B] border border-[#DCE0F4] dark:border-[#2B3466] px-4 py-3 flex items-center gap-3 shrink-0 shadow-2xs">
-            <div className="text-xs font-bold text-[#47507A] dark:text-[#CBD5E1]">
+          <div className="self-start lg:self-auto rounded-2xl bg-white/10 border border-white/15 px-4 py-3 flex items-center gap-3 shrink-0 backdrop-blur-sm">
+            <div className="text-xs font-bold text-[#DDD6FE]">
               Simuladores probados
             </div>
-            <span className="font-mono text-base font-extrabold text-[#4F46E5] dark:text-[#A5B4FC] tabular-nums">
+            <span className="font-mono text-base font-extrabold text-[#93C5FD] tabular-nums">
               {triedLabIds.size}/{LAB_CATALOG.length}
               {dbState ? ' · .db' : ''}
             </span>

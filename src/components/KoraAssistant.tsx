@@ -132,7 +132,7 @@ export const KoraAssistant: React.FC<KoraAssistantProps> = ({
             className="pointer-events-auto w-[330px] sm:w-[368px] max-w-[calc(100vw-2rem)] rounded-[24px] border border-[#DCE0F4] dark:border-[#2C3466] bg-white/97 dark:bg-[#121631]/97 backdrop-blur-xl shadow-[0_24px_60px_-18px_rgba(30,27,75,0.28)] overflow-hidden"
           >
             {/* Header Strip */}
-            <div className="relative px-5 py-4 bg-gradient-to-r from-[#4F46E5] via-[#6366F1] to-[#EC4899] text-white flex items-center justify-between gap-3">
+            <div className="relative px-5 py-4 bg-gradient-to-r from-[#2563EB] via-[#5B4FE8] to-[#7C3AED] text-white flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-11 h-11 rounded-2xl bg-white/18 backdrop-blur-sm flex items-center justify-center shrink-0">
                   <KoraMascot mood="excited" size="sm" showOrbitals={false} />

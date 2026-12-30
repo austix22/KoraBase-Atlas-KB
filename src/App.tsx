@@ -10,6 +10,8 @@ import {
   Home,
   Languages,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   SlidersHorizontal,
   StickyNote,
@@ -162,35 +164,35 @@ export default function App() {
       label: t.navHome,
       subtitle: t.navHomeSub,
       icon: Home,
-      color: '#4F46E5',
+      color: '#60A5FA',
     },
     {
       id: 'ruta',
       label: t.navRoute,
       subtitle: t.navRouteSub,
       icon: Compass,
-      color: '#6366F1',
+      color: '#A78BFA',
     },
     {
       id: 'simuladores',
       label: t.navSimulators,
       subtitle: t.navSimulatorsSub,
       icon: FlaskConical,
-      color: '#F59E0B',
+      color: '#38BDF8',
     },
     {
       id: 'practicar',
       label: t.navPractice,
       subtitle: t.navPracticeSub,
       icon: Terminal,
-      color: '#8B5CF6',
+      color: '#C084FC',
     },
     {
       id: 'atlas',
       label: t.navAtlas,
       subtitle: t.navAtlasSub,
       icon: BookOpen,
-      color: '#EC4899',
+      color: '#818CF8',
     },
   ];
 
@@ -207,6 +209,9 @@ export default function App() {
     return () => window.removeEventListener('korabase-gamification-updated', sync);
   }, []);
   const levelInfo = useMemo(() => getLevelInfo(gamification.xp), [gamification.xp]);
+
+  // Collapsible Midnight Lilac-Blue Studio Sidebar
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
 
   // Freely movable floating study dock
   const [isFloatingDockOpen, setIsFloatingDockOpen] = useState(false);
@@ -686,16 +691,212 @@ export default function App() {
       : `section-${section}`;
 
   return (
-    <div className="relative min-h-screen atlas-canvas-bg text-[#13163B] dark:text-[#F8FAFC] flex flex-col transition-colors duration-200">
-      {/* Living Animated & Interactive Pastel Dot Grid + Drifting Ambient Orbs */}
+    <div className="relative min-h-screen atlas-canvas-bg text-[#14163A] dark:text-[#F4F5FF] flex flex-col lg:flex-row transition-colors duration-200">
+      {/* Living Interactive Lilac-Blue Dot Grid */}
       <InteractiveDotGrid theme={prefs.theme} />
 
-      {/* Full-Width Modern Top-Navbar SaaS Shell (QuickSpace-inspired, zero bulky left sidebar) */}
+      {/* BRAND-NEW FIXED MIDNIGHT LILAC-BLUE STUDIO SIDEBAR (Desktop, auto-hidden in Lesson Focus Mode) */}
+      {!(activeModule && activeLesson) && (
+        <motion.aside
+          initial={false}
+          animate={{ width: sidebarOpen ? 256 : 82 }}
+          transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+          className="hidden lg:flex lg:flex-col lg:shrink-0 lg:sticky lg:top-0 lg:h-screen z-30 bg-[#0F122B] text-white border-r border-[#232856] shadow-[8px_0_32px_-14px_rgba(15,18,43,0.45)] overflow-hidden relative"
+        >
+          {/* Ambient Lilac & Blue top glow inside dark sidebar */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -left-16 w-56 h-56 rounded-full bg-[#7C3AED]/25 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-10 -right-16 w-48 h-48 rounded-full bg-[#2563EB]/20 blur-3xl"
+          />
+
+          {/* Brand Header + Collapse Rail Toggle */}
+          <div
+            className={`relative z-10 h-[72px] border-b border-white/10 flex items-center ${
+              sidebarOpen ? 'px-5 justify-between' : 'px-2 justify-center'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click');
+                handleNavigate('inicio');
+              }}
+              className="flex items-center gap-3 text-left whitespace-nowrap cursor-pointer"
+              title="KoraBase Atlas · Inicio"
+            >
+              <KoraBaseLogo className="w-9 h-9 shrink-0" />
+              {sidebarOpen && (
+                <div className="leading-tight">
+                  <div
+                    className="text-[19px] font-bold tracking-tight text-white"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    KoraBase
+                  </div>
+                  <div className="text-[11px] font-semibold text-[#A78BFA]">
+                    Atlas · Estudio
+                  </div>
+                </div>
+              )}
+            </button>
+
+            {sidebarOpen && (
+              <button
+                type="button"
+                onClick={() => {
+                  playSound('toggle');
+                  setSidebarOpen(false);
+                }}
+                aria-label="Contraer barra lateral"
+                title="Modo compacto"
+                className="w-8 h-8 rounded-lg bg-white/8 hover:bg-white/15 border border-white/10 text-[#C4B5FD] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              >
+                <PanelLeftClose className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          {!sidebarOpen && (
+            <div className="relative z-10 pt-3 flex justify-center">
+              <button
+                type="button"
+                onClick={() => {
+                  playSound('toggle');
+                  setSidebarOpen(true);
+                }}
+                aria-label="Expandir barra lateral"
+                title="Expandir menú"
+                className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[#C4B5FD] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <PanelLeftOpen className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
+          {/* Primary Navigation Links */}
+          <nav aria-label="Navegación principal" className="relative z-10 flex-1 px-3 py-5 space-y-1.5">
+            {sidebarOpen && (
+              <div className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#94A3B8]">
+                Aprender
+              </div>
+            )}
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = section === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    playSound('click');
+                    handleNavigate(item.id);
+                  }}
+                  aria-current={active ? 'page' : undefined}
+                  title={item.label}
+                  className={`group relative w-full flex items-center rounded-xl transition-all cursor-pointer ${
+                    sidebarOpen ? 'px-3.5 py-3 gap-3 justify-start' : 'py-3 justify-center'
+                  } ${
+                    active
+                      ? 'text-white font-extrabold'
+                      : 'text-[#C7CBE8] hover:text-white hover:bg-white/6 font-semibold'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="midnightSidebarActivePill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#5B4FE8] to-[#7C3AED] shadow-[0_8px_22px_-6px_rgba(124,58,237,0.65)]"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-3 min-w-0">
+                    <StickerIcon
+                      icon={Icon}
+                      color={active ? '#FFFFFF' : item.color}
+                      strokeWidth={2.2}
+                      sizeClass="w-5 h-5"
+                    />
+                    {sidebarOpen && (
+                      <span className="text-[15px] truncate">{item.label}</span>
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Bottom Progress + Tools inside Midnight Sidebar */}
+          <div className="relative z-10 p-3 border-t border-white/10 space-y-2">
+            {sidebarOpen && (
+              <div className="rounded-xl bg-white/6 border border-white/10 px-3.5 py-2.5 flex items-center justify-between text-xs font-mono">
+                <span className="text-[#FDE68A] font-bold">🔥 {gamification.streakDays}d</span>
+                <span className="text-[#93C5FD] font-extrabold">⚡ {gamification.xp} XP</span>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click');
+                handleNavigate('portafolio');
+              }}
+              title={t.navPortfolio}
+              className={`w-full flex items-center rounded-xl border transition-colors cursor-pointer ${
+                sidebarOpen ? 'px-3.5 py-2.5 justify-between gap-2' : 'p-2.5 justify-center'
+              } ${
+                section === 'portafolio'
+                  ? 'bg-[#7C3AED]/30 border-[#A78BFA]/60 text-white'
+                  : 'bg-white/5 hover:bg-white/10 border-white/10 text-[#CBD5E1]'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Briefcase className="w-4 h-4 text-[#A78BFA] shrink-0" />
+                {sidebarOpen && <span className="text-sm font-bold truncate">{t.navPortfolio}</span>}
+              </span>
+              {sidebarOpen && <span className="font-mono text-xs text-[#93C5FD]">.md</span>}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                playSound('toggle');
+                setIsFloatingDockOpen((v) => !v);
+              }}
+              title={t.floatingPanelShort}
+              className={`w-full flex items-center rounded-xl border transition-colors cursor-pointer ${
+                sidebarOpen ? 'px-3.5 py-2.5 justify-between gap-2' : 'p-2.5 justify-center'
+              } ${
+                isFloatingDockOpen
+                  ? 'bg-[#2563EB]/30 border-[#60A5FA]/60 text-white'
+                  : 'bg-white/5 hover:bg-white/10 border-white/10 text-[#CBD5E1]'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <StickyNote className="w-4 h-4 text-[#60A5FA] shrink-0" />
+                {sidebarOpen && (
+                  <span className="text-sm font-bold truncate">{t.floatingPanelShort}</span>
+                )}
+              </span>
+              {sidebarOpen && (
+                <span className="font-mono text-xs text-[#C4B5FD]">
+                  {isFloatingDockOpen ? 'ON' : 'OFF'}
+                </span>
+              )}
+            </button>
+          </div>
+        </motion.aside>
+      )}
+
+      {/* RIGHT CONTENT COLUMN */}
       <div className="relative z-10 flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 h-[72px] border-b border-[#E5E7F5] dark:border-[#232A52] bg-white/88 dark:bg-[#0D1025]/90 backdrop-blur-xl">
+        {/* Minimalist Glass Top Utility Strip (No duplicate nav links!) */}
+        <header className="sticky top-0 z-20 h-16 border-b border-[#E4E1F7] dark:border-[#232854] bg-[#F7F6FF]/88 dark:bg-[#0B0D21]/88 backdrop-blur-xl">
           <div className="w-full max-w-[1320px] h-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
-            {/* Left: Brand Wordmark or Focus Mode Exit */}
-            <div className="flex items-center gap-3 shrink-0">
+            {/* Left: Mobile Brand OR Lesson Focus Mode Exit OR Subtle Search */}
+            <div className="flex items-center gap-3 min-w-0">
               {activeModule && activeLesson ? (
                 <button
                   type="button"
@@ -704,7 +905,7 @@ export default function App() {
                     setActiveModuleId(null);
                     setActiveLessonId(null);
                   }}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#DCE0F4] dark:border-[#2B3466] bg-white dark:bg-[#151A3B] hover:border-[#4F46E5] text-xs sm:text-sm font-extrabold text-[#13163B] dark:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#DDD6FE] dark:border-[#312B66] bg-white dark:bg-[#131632] hover:border-[#7C3AED] text-xs sm:text-sm font-extrabold text-[#14163A] dark:text-white transition-colors cursor-pointer"
                 >
                   <KoraBaseLogo className="w-6 h-6" />
                   <span>← Volver a la Ruta</span>
@@ -716,77 +917,19 @@ export default function App() {
                     playSound('click');
                     handleNavigate('inicio');
                   }}
-                  className="group flex items-center gap-2.5 text-left whitespace-nowrap rounded-xl p-1 cursor-pointer"
+                  className="lg:hidden flex items-center gap-2 whitespace-nowrap cursor-pointer"
                 >
-                  <KoraBaseLogo className="w-9 h-9 transition-transform group-hover:scale-105" />
-                  <div className="leading-tight">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[17px] font-extrabold tracking-[-0.03em] text-[#13163B] dark:text-white">
-                        KoraBase Atlas
-                      </span>
-                      <span className="hidden sm:inline-flex items-center gap-0.5 ml-0.5" aria-hidden="true">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#EC4899]" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
-                      </span>
-                    </div>
-                    <div className="hidden sm:block text-[11px] font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
-                      {t.brandTagline}
-                    </div>
-                  </div>
+                  <KoraBaseLogo className="w-8 h-8" />
+                  <span
+                    className="text-lg font-bold text-[#14163A] dark:text-white"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    KoraBase
+                  </span>
                 </button>
               )}
-            </div>
 
-            {/* Center: Sleek Horizontal SaaS Navigation Links (Desktop) */}
-            {!(activeModule && activeLesson) && (
-              <nav
-                aria-label="Primary navigation"
-                className="hidden lg:flex items-center gap-1 p-1 rounded-2xl bg-[#F4F5FF]/90 dark:bg-[#151A38] border border-[#E5E7F5] dark:border-[#242C56]"
-              >
-                {navItems.map((item) => {
-                  const Icon = item.icon;
-                  const active = section === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        playSound('click');
-                        handleNavigate(item.id);
-                      }}
-                      aria-current={active ? 'page' : undefined}
-                      className={`relative px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
-                        active
-                          ? 'text-[#3730A3] dark:text-white'
-                          : 'text-[#47507A] dark:text-[#B8C1E0] hover:text-[#13163B] dark:hover:text-white'
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="activeTopNavPill"
-                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 rounded-xl bg-white dark:bg-[#232B5C] border border-[#DCE0F4] dark:border-[#394485] shadow-[0_4px_14px_-6px_rgba(79,70,229,0.28)]"
-                        />
-                      )}
-                      <span className="relative z-10 flex items-center gap-2">
-                        <StickerIcon
-                          icon={Icon}
-                          color={active ? item.color : '#64748B'}
-                          strokeWidth={2.2}
-                          sizeClass="w-4 h-4"
-                        />
-                        <span>{item.label}</span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </nav>
-            )}
-
-            {/* Right: Search + Gamification HUD + Utilities Popover + Theme + Quick CTA */}
-            <div className="flex items-center gap-2 shrink-0">
-              {/* Search Button (Ctrl+K) */}
+              {/* Wide Clean Search Trigger */}
               <button
                 type="button"
                 onClick={() => {
@@ -794,57 +937,61 @@ export default function App() {
                   setIsSearchOpen(true);
                 }}
                 aria-label={t.searchPlaceholder}
-                title={t.searchPlaceholder}
-                className="btn-tactile-soft h-10 px-3 rounded-full border border-[#DCE0F4] dark:border-[#2B3466] bg-[#F8F9FF] dark:bg-[#151A3B] hover:border-[#6366F1] text-xs font-bold text-[#333A5C] dark:text-[#D5DDF4] flex items-center gap-2 transition-colors cursor-pointer"
+                className="btn-tactile-soft hidden sm:flex items-center justify-between gap-3 h-10 w-64 md:w-80 px-4 rounded-full border border-[#DDD6FE] dark:border-[#2B2F5E] bg-white dark:bg-[#131632] hover:border-[#7C3AED] text-sm text-[#454975] dark:text-[#C2C7E8] transition-colors cursor-pointer"
               >
-                <Search className="w-4 h-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
-                <span className="hidden xl:inline">Buscar</span>
-                <kbd className="hidden sm:inline font-mono text-[11px] font-bold text-[#4338CA] dark:text-[#A5B4FC] bg-[#EEF2FF] dark:bg-[#232B5C] px-2 py-0.5 rounded-full">
+                <span className="flex items-center gap-2 truncate">
+                  <Search className="w-4 h-4 text-[#7C3AED] dark:text-[#A78BFA] shrink-0" />
+                  <span className="truncate">{t.searchPlaceholder}</span>
+                </span>
+                <kbd className="font-mono text-xs font-bold text-[#5B4FE8] dark:text-[#C4B5FD] bg-[#EDE9FE] dark:bg-[#232052] px-2 py-0.5 rounded-full shrink-0">
                   Ctrl+K
                 </kbd>
               </button>
+            </div>
 
-              {/* Live Animated Gamification HUD */}
+            {/* Right: Mobile Search + Gamification HUD + .db + Settings + Theme + CTA */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  playSound('click');
+                  setIsSearchOpen(true);
+                }}
+                aria-label={t.searchPlaceholder}
+                className="sm:hidden w-10 h-10 rounded-full border border-[#DDD6FE] dark:border-[#2B2F5E] bg-white dark:bg-[#131632] flex items-center justify-center cursor-pointer"
+              >
+                <Search className="w-4 h-4 text-[#7C3AED]" />
+              </button>
+
+              {/* Live XP & Streak Pill */}
               <motion.div
                 key={gamification.xp}
                 initial={{ scale: 0.94 }}
                 animate={{ scale: [1.08, 1] }}
                 transition={{ type: 'spring', stiffness: 420, damping: 18 }}
-                title={`Nivel ${levelInfo.level} (${levelInfo.title}) · Meta hoy: ${gamification.dailyXp}/${gamification.dailyGoal} XP`}
-                className="hidden sm:inline-flex items-center gap-2 h-10 px-3 rounded-full border border-[#DCE0F4] dark:border-[#2B3466] bg-white dark:bg-[#151A3B] text-xs font-extrabold font-mono tabular-nums"
+                title={`Nivel ${levelInfo.level} (${levelInfo.title})`}
+                className="hidden sm:inline-flex items-center gap-2 h-10 px-3.5 rounded-full border border-[#DDD6FE] dark:border-[#2B2F5E] bg-white dark:bg-[#131632] text-xs font-extrabold font-mono tabular-nums"
               >
-                <motion.span
-                  animate={{ scale: [1, 1.16, 1] }}
-                  transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                  className="text-[#EA580C] dark:text-[#FB923C] inline-flex items-center gap-0.5"
-                  title="Racha diaria"
-                >
-                  🔥 {gamification.streakDays}
-                </motion.span>
+                <span className="text-[#EA580C] dark:text-[#FB923C]">🔥 {gamification.streakDays}</span>
                 <span className="text-[#CBD5E1] dark:text-[#334155]">|</span>
-                <span className="text-[#4F46E5] dark:text-[#A5B4FC]" title="Experiencia total">
-                  ⚡ {gamification.xp} XP
-                </span>
+                <span className="text-[#5B4FE8] dark:text-[#A78BFA]">⚡ {gamification.xp} XP</span>
               </motion.div>
 
               {/* Theme Toggle */}
               <button
                 type="button"
                 onClick={handleToggleTheme}
-                aria-label={
-                  prefs.theme === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'
-                }
-                title={prefs.theme === 'light' ? 'Modo oscuro' : 'Modo claro'}
-                className="btn-tactile-soft w-10 h-10 rounded-full border border-[#DCE0F4] dark:border-[#2B3466] bg-white dark:bg-[#151A3B] text-[#333A5C] dark:text-[#D5DDF4] flex items-center justify-center transition-colors cursor-pointer"
+                aria-label={prefs.theme === 'light' ? 'Modo oscuro' : 'Modo claro'}
+                className="btn-tactile-soft w-10 h-10 rounded-full border border-[#DDD6FE] dark:border-[#2B2F5E] bg-white dark:bg-[#131632] flex items-center justify-center cursor-pointer"
               >
                 {prefs.theme === 'light' ? (
-                  <Moon className="w-4 h-4 text-[#4F46E5]" />
+                  <Moon className="w-4 h-4 text-[#5B4FE8]" />
                 ) : (
-                  <Sun className="w-4 h-4 text-[#F59E0B]" />
+                  <Sun className="w-4 h-4 text-[#FBBF24]" />
                 )}
               </button>
 
-              {/* Compact Settings / Tools Popover (Desktop & Mobile: .db, Portafolio, Panel movible, Idioma, Sonido) */}
+              {/* Settings / .db / Language / Sound Popover */}
               <div className="relative">
                 <button
                   type="button"
@@ -853,15 +1000,14 @@ export default function App() {
                     setIsMobileSettingsOpen((v) => !v);
                   }}
                   aria-expanded={isMobileSettingsOpen}
-                  aria-label="Herramientas y ajustes"
-                  title="Portafolio, .db, Idioma y Sonido"
-                  className={`btn-tactile-soft w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                  aria-label="Ajustes"
+                  className={`btn-tactile-soft w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer ${
                     isMobileSettingsOpen
                       ? 'atlas-pastel-active'
-                      : 'border-[#DCE0F4] dark:border-[#2B3466] bg-white dark:bg-[#151A3B] text-[#333A5C] dark:text-[#D5DDF4]'
+                      : 'border-[#DDD6FE] dark:border-[#2B2F5E] bg-white dark:bg-[#131632]'
                   }`}
                 >
-                  <SlidersHorizontal className="w-4 h-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
+                  <SlidersHorizontal className="w-4 h-4 text-[#7C3AED] dark:text-[#A78BFA]" />
                 </button>
 
                 {isMobileSettingsOpen && (
@@ -879,19 +1025,17 @@ export default function App() {
                           setIsMobileSettingsOpen(false);
                           setIsDbModalOpen(true);
                         }}
-                        className="btn-tactile-soft w-full px-3 py-2.5 rounded-xl border border-[#DCE0F4] dark:border-[#2B3466] bg-[#F8F9FF] dark:bg-[#191F45] text-left flex items-center justify-between gap-2 cursor-pointer"
+                        className="w-full px-3 py-2.5 rounded-xl border border-[#DDD6FE] dark:border-[#2B2F5E] bg-[#F7F6FF] dark:bg-[#191D42] text-left flex items-center gap-2.5 cursor-pointer"
                       >
-                        <span className="flex items-center gap-2.5 min-w-0">
-                          <Database className={`w-4 h-4 shrink-0 ${dbState ? 'text-[#059669]' : 'text-[#4F46E5]'}`} />
-                          <span className="min-w-0">
-                            <span className="block text-sm font-bold text-[#13163B] dark:text-white truncate">
-                              {dbState ? dbState.archivo_nombre : t.freeMode}
-                            </span>
-                            <span className="block text-xs text-[#47507A] dark:text-[#C5CEEA]">
-                              {dbState
-                                ? `${completedLessonIds.size}/${ALL_LESSONS.length} ${t.lessonsLabel}`
-                                : t.enableDb}
-                            </span>
+                        <Database className={`w-4 h-4 shrink-0 ${dbState ? 'text-[#10B981]' : 'text-[#5B4FE8]'}`} />
+                        <span className="min-w-0">
+                          <span className="block text-sm font-bold text-[#14163A] dark:text-white truncate">
+                            {dbState ? dbState.archivo_nombre : t.freeMode}
+                          </span>
+                          <span className="block text-xs text-[#454975] dark:text-[#C2C7E8]">
+                            {dbState
+                              ? `${completedLessonIds.size}/${ALL_LESSONS.length} ${t.lessonsLabel}`
+                              : t.enableDb}
                           </span>
                         </span>
                       </button>
@@ -903,36 +1047,18 @@ export default function App() {
                           setIsMobileSettingsOpen(false);
                           handleNavigate('portafolio');
                         }}
-                        className="btn-tactile-soft w-full px-3 py-2.5 rounded-xl border border-[#DCE0F4] dark:border-[#2B3466] bg-white dark:bg-[#151A3B] flex items-center justify-between gap-2 text-sm font-bold text-[#13163B] dark:text-white cursor-pointer"
+                        className="w-full px-3 py-2.5 rounded-xl border border-[#E4E1F7] dark:border-[#2B2F5E] bg-white dark:bg-[#131632] flex items-center justify-between text-sm font-bold text-[#14163A] dark:text-white cursor-pointer"
                       >
                         <span className="flex items-center gap-2.5">
-                          <Briefcase className="w-4 h-4 text-[#0D9488]" />
+                          <Briefcase className="w-4 h-4 text-[#7C3AED]" />
                           <span>{t.navPortfolio}</span>
                         </span>
-                        <span className="font-mono text-xs text-[#0D9488] dark:text-[#2DD4BF]">.md</span>
+                        <span className="font-mono text-xs text-[#5B4FE8]">.md</span>
                       </button>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          playSound('toggle');
-                          setIsMobileSettingsOpen(false);
-                          setIsFloatingDockOpen((v) => !v);
-                        }}
-                        className="btn-tactile-soft w-full px-3 py-2.5 rounded-xl border border-[#DCE0F4] dark:border-[#2B3466] bg-white dark:bg-[#151A3B] flex items-center justify-between gap-2 text-sm font-bold text-[#13163B] dark:text-white cursor-pointer"
-                      >
+                      <label className="w-full px-3 py-2.5 rounded-xl border border-[#E4E1F7] dark:border-[#2B2F5E] bg-white dark:bg-[#131632] flex items-center justify-between text-sm font-bold text-[#14163A] dark:text-white cursor-pointer">
                         <span className="flex items-center gap-2.5">
-                          <StickyNote className="w-4 h-4 text-[#F59E0B]" />
-                          <span>{t.floatingPanelShort}</span>
-                        </span>
-                        <span className="font-mono text-xs text-[#4F46E5] dark:text-[#A5B4FC]">
-                          {isFloatingDockOpen ? 'ON' : 'OFF'}
-                        </span>
-                      </button>
-
-                      <label className="w-full px-3 py-2.5 rounded-xl border border-[#DCE0F4] dark:border-[#2B3466] bg-white dark:bg-[#151A3B] flex items-center justify-between gap-2 text-sm font-bold text-[#13163B] dark:text-white cursor-pointer">
-                        <span className="flex items-center gap-2.5">
-                          <Languages className="w-4 h-4 text-[#4F46E5]" />
+                          <Languages className="w-4 h-4 text-[#2563EB]" />
                           <span>Idioma</span>
                         </span>
                         <select
@@ -942,14 +1068,10 @@ export default function App() {
                             playSound('toggle');
                             setLocale(e.target.value as AppLocale);
                           }}
-                          className="bg-transparent text-xs font-mono font-extrabold text-[#4F46E5] dark:text-[#A5B4FC] focus:outline-none cursor-pointer"
+                          className="bg-transparent text-xs font-mono font-extrabold text-[#5B4FE8] dark:text-[#A78BFA] focus:outline-none cursor-pointer"
                         >
                           {LOCALE_OPTIONS.map((opt) => (
-                            <option
-                              key={opt.code}
-                              value={opt.code}
-                              className="bg-white dark:bg-[#111A2E] text-[#13163B] dark:text-white"
-                            >
+                            <option key={opt.code} value={opt.code} className="bg-white dark:bg-[#131632]">
                               {opt.short} · {opt.nativeLabel}
                             </option>
                           ))}
@@ -959,17 +1081,17 @@ export default function App() {
                       <button
                         type="button"
                         onClick={handleToggleSound}
-                        className="btn-tactile-soft w-full px-3 py-2.5 rounded-xl border border-[#DCE0F4] dark:border-[#2B3466] bg-white dark:bg-[#151A3B] flex items-center justify-between gap-2 text-sm font-bold text-[#13163B] dark:text-white cursor-pointer"
+                        className="w-full px-3 py-2.5 rounded-xl border border-[#E4E1F7] dark:border-[#2B2F5E] bg-white dark:bg-[#131632] flex items-center justify-between text-sm font-bold text-[#14163A] dark:text-white cursor-pointer"
                       >
                         <span className="flex items-center gap-2.5">
                           {prefs.sound_enabled ? (
-                            <Volume2 className="w-4 h-4 text-[#4F46E5]" />
+                            <Volume2 className="w-4 h-4 text-[#7C3AED]" />
                           ) : (
                             <VolumeX className="w-4 h-4 text-[#64748B]" />
                           )}
                           <span>Sonido UI</span>
                         </span>
-                        <span className="font-mono text-xs text-[#4F46E5] dark:text-[#A5B4FC]">
+                        <span className="font-mono text-xs text-[#5B4FE8] dark:text-[#A78BFA]">
                           {prefs.sound_enabled ? 'ON' : 'OFF'}
                         </span>
                       </button>
@@ -978,7 +1100,6 @@ export default function App() {
                 )}
               </div>
 
-              {/* Primary SaaS Top-Right CTA */}
               {!(activeModule && activeLesson) && (
                 <button
                   type="button"
@@ -996,8 +1117,8 @@ export default function App() {
           </div>
         </header>
 
-        {/* Full-Width Airy SaaS Content Viewport */}
-        <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+        {/* Full-Width Airy Viewport */}
+        <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-16">
           <AnimatePresence mode="wait">
             <motion.div
               key={viewKey}
