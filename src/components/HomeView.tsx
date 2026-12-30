@@ -157,109 +157,109 @@ export const HomeView: React.FC<HomeViewProps> = ({
         }}
       />
 
-      {/* 3 Unmistakable Entry Doors — Distinct Top Accents, Step Numbers & Clear Clickable Buttons */}
-      <section aria-label="Puertas de entrada rápidas" className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#D6E4F5] dark:border-[#233252]">
-          <div className="flex items-center gap-2.5">
-            <span className="w-1.5 h-6 rounded-full bg-[#0EA5E9]" aria-hidden="true" />
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-              ¿Cómo quieres empezar hoy?
-            </h2>
-          </div>
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-white dark:bg-[#111A2E] border border-[#D6E4F5] dark:border-[#263659] text-[#475569] dark:text-[#94A3B8]">
-            3 accesos directos · 100% interactivo
+      {/* 3 Airy QuickSpace-Inspired SaaS Entry Cards (Centered Header + Pure White Floating Cards) */}
+      <section aria-label="Puertas de entrada rápidas" className="pt-2 space-y-7">
+        <div className="text-center max-w-2xl mx-auto space-y-2.5">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#4F46E5]/15 border border-[#E0E7FF] dark:border-[#4F46E5]/35 text-xs font-extrabold uppercase tracking-wider text-[#4338CA] dark:text-[#A5B4FC]">
+            3 formas de aprender · 100% interactivo
           </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#13163B] dark:text-white">
+            Una plataforma clara para aprender de verdad
+          </h2>
+          <p className="text-[15px] sm:text-base text-[#47507A] dark:text-[#C5CEEA] leading-relaxed">
+            Elige tu punto de entrada según tu nivel actual: sigue el mapa guiado, salta a un lenguaje concreto o entrena en simuladores reales.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Door 1: Guided Route (Sky Blue + Stripe 3D Spotlight) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Door 1: Guided Route (Coral Pink Pastel Well) */}
           <InteractiveSpotlightCard
-            glowColor="rgba(14, 165, 233, 0.2)"
+            glowColor="rgba(236, 72, 153, 0.14)"
             onClick={() => {
               playSound('pop');
               onNavigate('ruta');
             }}
-            className="group text-left rounded-2xl p-6 border border-[#C7DCF2] dark:border-[#263B63] border-t-4 border-t-[#0EA5E9] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] shadow-sm hover:shadow-xl hover:shadow-sky-500/12 transition-colors cursor-pointer"
+            className="group text-left rounded-[22px] p-7 border border-[#E5E7F5] dark:border-[#242B52] bg-white dark:bg-[#13162E] hover:border-[#F472B6] dark:hover:border-[#EC4899]/60 shadow-[0_10px_28px_-14px_rgba(30,27,75,0.1)] hover:shadow-[0_18px_36px_-14px_rgba(236,72,153,0.18)] transition-all cursor-pointer flex flex-col justify-between gap-6"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <div className="w-11 h-11 rounded-xl bg-[#E0F2FE] dark:bg-[#0EA5E9]/15 border border-[#7DD3FC] dark:border-[#38BDF8]/35 flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8]">
+                <div className="w-13 h-13 rounded-2xl bg-[#FFF1F2] dark:bg-[#EC4899]/15 border border-[#FECDD3] dark:border-[#EC4899]/35 flex items-center justify-center text-[#E11D48] dark:text-[#FB7185]">
                   <Compass className="w-6 h-6" />
                 </div>
-                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#F0F9FF] dark:bg-[#0EA5E9]/10 text-[#0284C7] dark:text-[#7DD3FC]">
+                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#FFF1F2] dark:bg-[#EC4899]/10 text-[#BE123C] dark:text-[#FDA4AF]">
                   01 · RUTA
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors">
+              <h3 className="mt-5 text-xl font-extrabold text-[#13163B] dark:text-white group-hover:text-[#BE123C] dark:group-hover:text-[#FB7185] transition-colors">
                 Seguir la ruta paso a paso
               </h3>
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
-                Ideal si empiezas desde cero o quieres orden: 6 etapas claras con filtro de ruta esencial (Troncal).
+              <p className="mt-2 text-[15px] text-[#47507A] dark:text-[#CBD5E1] leading-relaxed">
+                Ideal si empiezas desde cero o quieres orden: 6 etapas progresivas con filtro de ruta esencial (Troncal).
               </p>
             </div>
-            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#0EA5E9] group-hover:bg-[#0284C7] text-white font-extrabold text-sm shadow-xs transition-colors">
+            <span className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-[#FFF1F2] group-hover:bg-[#E11D48] dark:bg-[#EC4899]/15 dark:group-hover:bg-[#EC4899] text-[#BE123C] group-hover:text-white dark:text-[#FDA4AF] font-extrabold text-sm transition-colors">
               <span>Abrir Ruta Guiada</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
           </InteractiveSpotlightCard>
 
-          {/* Door 2: Languages & Tools (Indigo + Stripe 3D Spotlight) */}
+          {/* Door 2: Languages & Tools (Royal Indigo Pastel Well) */}
           <InteractiveSpotlightCard
-            glowColor="rgba(99, 102, 241, 0.2)"
+            glowColor="rgba(79, 70, 229, 0.16)"
             onClick={() => {
               playSound('pop');
               onOpenAtlasResource('lenguajes');
             }}
-            className="group text-left rounded-2xl p-6 border border-[#D4D8F7] dark:border-[#2C3366] border-t-4 border-t-[#6366F1] bg-white dark:bg-[#111A2E] hover:border-[#6366F1] shadow-sm hover:shadow-xl hover:shadow-indigo-500/12 transition-colors cursor-pointer"
+            className="group text-left rounded-[22px] p-7 border border-[#E5E7F5] dark:border-[#242B52] bg-white dark:bg-[#13162E] hover:border-[#6366F1] dark:hover:border-[#818CF8]/60 shadow-[0_10px_28px_-14px_rgba(30,27,75,0.1)] hover:shadow-[0_18px_36px_-14px_rgba(79,70,229,0.2)] transition-all cursor-pointer flex flex-col justify-between gap-6"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <div className="w-11 h-11 rounded-xl bg-[#EEF2FF] dark:bg-[#6366F1]/15 border border-[#C7D2FE] dark:border-[#818CF8]/35 flex items-center justify-center text-[#4F46E5] dark:text-[#A5B4FC]">
+                <div className="w-13 h-13 rounded-2xl bg-[#EEF2FF] dark:bg-[#6366F1]/15 border border-[#C7D2FE] dark:border-[#818CF8]/35 flex items-center justify-center text-[#4F46E5] dark:text-[#A5B4FC]">
                   <Code2 className="w-6 h-6" />
                 </div>
-                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#6366F1]/10 text-[#4F46E5] dark:text-[#C7D2FE]">
+                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#6366F1]/10 text-[#4338CA] dark:text-[#C7D2FE]">
                   02 · CATÁLOGO
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#4F46E5] dark:group-hover:text-[#A5B4FC] transition-colors">
-                Ir directo a un lenguaje o herramienta
+              <h3 className="mt-5 text-xl font-extrabold text-[#13163B] dark:text-white group-hover:text-[#4F46E5] dark:group-hover:text-[#A5B4FC] transition-colors">
+                Ir directo a un lenguaje o tool
               </h3>
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
+              <p className="mt-2 text-[15px] text-[#47507A] dark:text-[#CBD5E1] leading-relaxed">
                 Python, JavaScript, SQL, Git, Docker, FastAPI, Postman y 117 mini-cursos prácticos sin rodeos.
               </p>
             </div>
-            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#6366F1] group-hover:bg-[#4F46E5] text-white font-extrabold text-sm shadow-xs transition-colors">
+            <span className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-[#4F46E5] group-hover:bg-[#4338CA] text-white font-extrabold text-sm shadow-xs transition-colors">
               <span>Explorar Lenguajes y Tools</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
           </InteractiveSpotlightCard>
 
-          {/* Door 3: Interactive Simulators (Amber + Stripe 3D Spotlight) */}
+          {/* Door 3: Interactive Simulators (Warm Amber Pastel Well) */}
           <InteractiveSpotlightCard
-            glowColor="rgba(245, 158, 11, 0.22)"
+            glowColor="rgba(245, 158, 11, 0.16)"
             onClick={() => {
               playSound('pop');
               onNavigate('simuladores');
             }}
-            className="group text-left rounded-2xl p-6 border border-[#F3DFA8] dark:border-[#523F18] border-t-4 border-t-[#F59E0B] bg-white dark:bg-[#111A2E] hover:border-[#F59E0B] shadow-sm hover:shadow-xl hover:shadow-amber-500/12 transition-colors cursor-pointer"
+            className="group text-left rounded-[22px] p-7 border border-[#E5E7F5] dark:border-[#242B52] bg-white dark:bg-[#13162E] hover:border-[#F59E0B] dark:hover:border-[#FBBF24]/60 shadow-[0_10px_28px_-14px_rgba(30,27,75,0.1)] hover:shadow-[0_18px_36px_-14px_rgba(245,158,11,0.18)] transition-all cursor-pointer flex flex-col justify-between gap-6"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <div className="w-11 h-11 rounded-xl bg-[#FEF3C7] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#FBBF24]/35 flex items-center justify-center text-[#D97706] dark:text-[#FBBF24]">
+                <div className="w-13 h-13 rounded-2xl bg-[#FEF3C7] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#FBBF24]/35 flex items-center justify-center text-[#D97706] dark:text-[#FBBF24]">
                   <FlaskConical className="w-6 h-6" />
                 </div>
                 <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#FFFBEB] dark:bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FDE68A]">
                   03 · LABS
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] transition-colors">
+              <h3 className="mt-5 text-xl font-extrabold text-[#13163B] dark:text-white group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] transition-colors">
                 Abrir simuladores interactivos
               </h3>
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
+              <p className="mt-2 text-[15px] text-[#47507A] dark:text-[#CBD5E1] leading-relaxed">
                 15 laboratorios reales en tu navegador: SQLite, Terminal Git, Redes CCNA, HTTP, Docker y Finanzas.
               </p>
             </div>
-            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#F59E0B] group-hover:bg-[#D97706] text-[#1A1002] font-extrabold text-sm shadow-xs transition-colors">
+            <span className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-[#FEF3C7] group-hover:bg-[#D97706] dark:bg-[#F59E0B]/15 dark:group-hover:bg-[#D97706] text-[#B45309] group-hover:text-white dark:text-[#FDE68A] font-extrabold text-sm transition-colors">
               <span>Abrir 15 Simuladores</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
@@ -281,12 +281,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div>
             <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
               <div>
-                <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8] mb-1">
+                <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#4F46E5] dark:text-[#A5B4FC] mb-1">
                   <span>Laboratorio rápido en vivo</span>
                   <span>·</span>
                   <span className="font-mono">{formattedInput}</span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#13163B] dark:text-[#F8FAFC]">
                   {t.homeDemoTitle}
                 </h2>
                 <p className="text-sm font-medium text-[#475569] dark:text-[#C5CEEA] mt-1">
@@ -590,10 +590,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="surface-tactile atlas-card rounded-2xl p-6 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
             <div>
-              <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8]">
+              <div className="text-sm font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                 {t.homeStage1Tag}
               </div>
-              <h2 className="mt-1 text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+              <h2 className="mt-1 text-xl font-extrabold text-[#13163B] dark:text-[#F8FAFC]">
                 {getStageTitle(stage1.number, stage1.title)}
               </h2>
             </div>
@@ -603,7 +603,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 playSound('click');
                 onNavigate('ruta');
               }}
-              className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] hover:underline whitespace-nowrap"
+              className="text-sm font-bold text-[#4F46E5] dark:text-[#A5B4FC] hover:underline whitespace-nowrap"
             >
               {t.homeViewAllStages}
             </button>
@@ -672,11 +672,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="surface-tactile atlas-card-lilac rounded-2xl p-6 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-4 max-w-2xl">
-              <div className="w-12 h-12 rounded-2xl bg-[#E0F2FE] dark:bg-[#142A4A] border border-[#BAE6FD] dark:border-[#23436E] text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#4F46E5]/15 border border-[#C7D2FE] dark:border-[#6366F1]/35 text-[#4F46E5] dark:text-[#A5B4FC] flex items-center justify-center shrink-0">
                 <FlaskConical className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                <h2 className="text-xl font-extrabold text-[#13163B] dark:text-[#F8FAFC]">
                   {t.homeLabsTitle}
                 </h2>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
@@ -703,11 +703,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="surface-tactile atlas-card rounded-2xl p-6 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-4 max-w-2xl">
-              <div className="w-12 h-12 rounded-2xl bg-[#E0F2FE] dark:bg-[#142A4A] border border-[#BAE6FD] dark:border-[#23436E] text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#FFF1F2] dark:bg-[#EC4899]/15 border border-[#FECDD3] dark:border-[#EC4899]/35 text-[#E11D48] dark:text-[#FB7185] flex items-center justify-center shrink-0">
                 <BookOpen className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                <h2 className="text-xl font-extrabold text-[#13163B] dark:text-[#F8FAFC]">
                   {t.homeAtlasTitle}
                 </h2>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
