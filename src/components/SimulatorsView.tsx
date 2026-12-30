@@ -236,31 +236,50 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
 
   return (
     <div className="space-y-7 pb-16">
-      {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="max-w-[680px]">
-          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
-            <FlaskConical className="w-4 h-4" />
-            <span>Laboratorios interactivos · 100% offline en tu navegador</span>
-          </div>
-          <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            Simuladores
-          </h1>
-          <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D6DCF2]">
-            Experimenta sin miedo a romper nada: ejecuta lógica paso a paso, consulta tablas SQL animadas, practica Git/Terminal, construye interfaces, prueba APIs HTTP, levanta contenedores Docker y entrena escenarios laborales reales en local.
-          </p>
-        </div>
+      {/* Airy SaaS Hero Banner for Simulators */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28 }}
+        className="relative overflow-hidden rounded-[26px] border border-[#E5E7F5] dark:border-[#242B52] bg-gradient-to-br from-white via-[#F9FAFF] to-[#EEF0FF] dark:from-[#10132A] dark:via-[#121633] dark:to-[#171C40] p-6 sm:p-8 shadow-[0_12px_34px_-16px_rgba(30,27,75,0.1)]"
+      >
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-70 dark:opacity-25"
+          viewBox="0 0 1100 220"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <path d="M -30 40 Q 340 190 760 90 T 1140 175" stroke="#C7D2FE" strokeWidth="1.5" strokeDasharray="5 7" />
+          <circle cx="990" cy="175" r="76" stroke="#FDE68A" strokeWidth="1.6" strokeDasharray="5 6" />
+          <circle cx="920" cy="42" r="7" fill="#EC4899" opacity="0.55" />
+        </svg>
 
-        <div className="surface-tactile self-start lg:self-auto rounded-2xl px-4 py-2.5 flex items-center gap-3 shrink-0">
-          <div className="text-xs font-semibold text-[#475569] dark:text-[#CBD5E1]">
-            Simuladores probados
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="max-w-[700px]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF3C7] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#F59E0B]/35 text-xs font-extrabold uppercase tracking-wider text-[#B45309] dark:text-[#FDE68A]">
+              <FlaskConical className="w-3.5 h-3.5" />
+              <span>Laboratorios interactivos · 100% offline en tu navegador</span>
+            </div>
+            <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#13163B] dark:text-white">
+              Simuladores en vivo
+            </h1>
+            <p className="mt-2 text-base leading-relaxed text-[#47507A] dark:text-[#D6DCF2]">
+              Experimenta sin miedo a romper nada: ejecuta lógica paso a paso, consulta tablas SQL animadas, practica Git/Terminal, construye interfaces, prueba APIs HTTP, levanta contenedores Docker y entrena escenarios laborales reales en local.
+            </p>
           </div>
-          <span className="font-mono text-sm font-extrabold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
-            {triedLabIds.size}/{LAB_CATALOG.length}
-            {dbState ? ' · .db' : ''}
-          </span>
+
+          <div className="self-start lg:self-auto rounded-2xl bg-white/95 dark:bg-[#151A3B] border border-[#DCE0F4] dark:border-[#2B3466] px-4 py-3 flex items-center gap-3 shrink-0 shadow-2xs">
+            <div className="text-xs font-bold text-[#47507A] dark:text-[#CBD5E1]">
+              Simuladores probados
+            </div>
+            <span className="font-mono text-base font-extrabold text-[#4F46E5] dark:text-[#A5B4FC] tabular-nums">
+              {triedLabIds.size}/{LAB_CATALOG.length}
+              {dbState ? ' · .db' : ''}
+            </span>
+          </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Mode A: Visual Gallery of all 7 offline simulators */}
       {!selectedLabId && (
@@ -298,7 +317,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
 
           {/* Visual Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {visibleLabs.map((lab) => {
+            {visibleLabs.map((lab, idx) => {
               const Icon = LAB_ICONS[lab.id];
               const accent = LAB_ACCENT_STYLES[lab.id];
               const tried = triedLabIds.has(lab.id);
@@ -306,11 +325,12 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
               return (
                 <motion.article
                   key={lab.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.18 }}
-                  className="surface-tactile atlas-card rounded-2xl p-6 flex flex-col justify-between gap-5"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.24, delay: Math.min(idx * 0.04, 0.24) }}
+                  className="surface-tactile atlas-card rounded-[22px] p-6 flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-4">
                     {/* Top row: Icon + Stage + Difficulty */}
