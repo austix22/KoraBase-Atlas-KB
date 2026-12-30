@@ -1995,7 +1995,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
         className={
           hasMultipleLessons && !focusMode
             ? 'flex flex-col lg:flex-row items-start gap-7'
-            : 'max-w-[820px] mx-auto'
+            : 'w-full max-w-[1280px] mx-auto'
         }
       >
         {/* Clean navigable course sidebar on desktop when user exits Focus Mode */}
@@ -2210,14 +2210,14 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
           {module.moduleNotice && (
             <div
               role="note"
-              className="max-w-[780px] mb-4 rounded-xl border border-[#BAE6FD] dark:border-[#24426D] bg-[#F0F9FF]/90 dark:bg-[#0F1E36]/90 px-4 py-3 text-xs sm:text-[13px] leading-relaxed text-[#334155] dark:text-[#CBD5E1]"
+              className="w-full mb-4 rounded-xl border border-[#BAE6FD] dark:border-[#24426D] bg-[#F0F9FF]/90 dark:bg-[#0F1E36]/90 px-4 py-3 text-xs sm:text-[13px] leading-relaxed text-[#334155] dark:text-[#CBD5E1]"
             >
               {module.moduleNotice}
             </div>
           )}
 
           {module.stageNumber === 6 && onOpenLab && (
-            <div className="max-w-[780px] mb-5 rounded-xl border border-[#99F6E4] dark:border-[#0D9488]/35 bg-[#F0FDFA] dark:bg-[#0D9488]/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="w-full mb-5 rounded-xl border border-[#99F6E4] dark:border-[#0D9488]/35 bg-[#F0FDFA] dark:bg-[#0D9488]/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-[#0F766E] dark:text-[#99F6E4]">
                 <MessageSquare className="w-4 h-4 shrink-0" />
                 <span>
@@ -2238,7 +2238,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             </div>
           )}
 
-          <div className="max-w-[720px] mb-6">
+          <div className="w-full mb-6">
             {hasMultipleLessons && (
               <div className="text-sm font-mono font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1.5 tabular-nums">
                 {activeLesson.order}/{module.lessons.length} · {localizedModuleTitle}
@@ -2347,21 +2347,17 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18 }}
-                className={
-                  activeLesson.embeddedSimulator
-                    ? 'max-w-[940px] space-y-6'
-                    : 'max-w-[720px] space-y-6'
-                }
+                className="w-full space-y-6"
               >
                 <div
-                  className={activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''}
+                  className="w-full"
                 >
                   <PrimmRealProblemBanner problem={realProblem} />
                 </div>
 
                 {simpleGlossaryTerms.length > 0 && (
                   <div
-                    className={activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''}
+                    className="w-full"
                   >
                     <SimpleGlossaryBlock
                       key={`${activeLesson.id}-g1`}
@@ -2374,7 +2370,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
                 <div
                   className={`atlas-card rounded-3xl p-6 sm:p-8 ${
-                    activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''
+                    'w-full'
                   }`}
                 >
                   <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-2">
@@ -2435,14 +2431,14 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
                 {lessonDeepGuide && (
                   <div
-                    className={activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''}
+                    className="w-full"
                   >
                     <LessonDeepGuideCard guide={lessonDeepGuide} />
                   </div>
                 )}
 
                 <div
-                  className={activeLesson.embeddedSimulator ? 'max-w-[780px]' : ''}
+                  className="w-full"
                 >
                   <PredictionGateCard
                     lessonId={activeLesson.id}
@@ -2495,7 +2491,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 transition={{ duration: 0.18 }}
                 className="space-y-6"
               >
-                <div className="max-w-[700px]">
+                <div className="w-full">
                   <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1">
                     Paso 2 de 4 · Pseudocódigo en español
                   </div>
@@ -3089,7 +3085,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18 }}
-                className="max-w-[700px] space-y-6"
+                className="w-full space-y-6"
               >
                 <div>
                   <div className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1">
@@ -3785,7 +3781,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
           {officialSources.length > 0 && (
             <section
               aria-label="Fuentes oficiales verificables"
-              className="max-w-[780px] mt-8 surface-tactile rounded-2xl p-5 space-y-3"
+              className="w-full mt-8 surface-tactile rounded-2xl p-5 space-y-3"
             >
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
                 <BookOpen className="w-4 h-4" />
@@ -3815,11 +3811,11 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
           {/* Discreet "Lecturas abiertas recomendadas" at the bottom of module 1.1 */}
           {module.openReadings && (
-            <div className="max-w-[720px]">{renderOpenReadings()}</div>
+            <div className="w-full">{renderOpenReadings()}</div>
           )}
 
           {/* Extra curated bilingual video resources (Spanish & English) for every module */}
-          <div className="max-w-[780px] mt-8">
+          <div className="w-full mt-8">
             <ModuleVideoResourcesPanel moduleId={module.id} playSound={playSound} />
           </div>
             </>
