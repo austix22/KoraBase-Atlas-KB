@@ -28,11 +28,11 @@ import {
 export const PrimmRealProblemBanner: React.FC<{
   problem: string;
 }> = ({ problem }) => (
-  <div className="rounded-2xl border border-[#BAE6FD] dark:border-[#24426D] bg-[#F0F9FF] dark:bg-[#0F1E36] p-4 sm:p-5 space-y-1.5">
-    <div className="text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
-      1. Problema real
+  <div className="border-l-4 border-[#0EA5E9] pl-4 sm:pl-5 py-1.5 space-y-1">
+    <div className="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
+      Por qué importa en el mundo real
     </div>
-    <p className="text-[15px] leading-relaxed font-medium text-[#0F172A] dark:text-[#F8FAFC]">
+    <p className="text-base leading-relaxed font-medium text-[#0F172A] dark:text-[#F8FAFC]">
       {problem}
     </p>
   </div>
@@ -83,66 +83,84 @@ export const PredictionGateCard: React.FC<{
   return (
     <section
       aria-label="Predice antes de ejecutar"
-      className="atlas-card rounded-3xl p-6 sm:p-7 space-y-4"
+      className="max-w-3xl mx-auto space-y-5"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <div className="text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
-            3. Predice antes de ejecutar
+      {/* Centered Challenge Header (no outer white box!) */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#6366F1]/20 text-xs font-extrabold uppercase tracking-wider text-[#4F46E5] dark:text-[#A5B4FC]">
+            Reto de predicción · Antes de ejecutar
+          </span>
+          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#475569] dark:text-[#CBD5E1] tabular-nums">
+            {gate.codeLanguage && <span>{gate.codeLanguage}</span>}
+            {gate.codeLanguage && <span aria-hidden="true">·</span>}
+            <span>{gate.codeLines.length} líneas</span>
+            {revealed && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="text-[#0F766E] dark:text-[#9EE6CA] font-bold">
+                  ✓ Guardado
+                </span>
+              </>
+            )}
           </div>
-          <h3 className="mt-0.5 text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            {gate.question}
-          </h3>
         </div>
-        <div className="flex items-center gap-2 font-mono text-xs text-[#475569] dark:text-[#CBD5E1] tabular-nums">
-          {gate.codeLanguage && <span>{gate.codeLanguage}</span>}
-          {gate.codeLanguage && <span aria-hidden="true">·</span>}
-          <span>{gate.codeLines.length} líneas</span>
-          {revealed && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="text-[#0F766E] dark:text-[#9EE6CA] font-bold">
-                Guardado
-              </span>
-            </>
-          )}
-        </div>
+        <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-white leading-snug">
+          {gate.question}
+        </h3>
       </div>
 
-      {/* Short 4-10 line snippet */}
-      <pre className="rounded-2xl bg-[#0B1120] border border-[#233252] p-4 font-mono text-[13px] leading-6 text-[#F8FAFC] overflow-x-auto">
-        {gate.codeLines.map((line, i) => (
-          <div key={i} className="flex gap-3">
-            <span className="w-5 text-right text-xs text-[#64748B] select-none tabular-nums">
-              {i + 1}
-            </span>
-            <span className="whitespace-pre">{line}</span>
+      {/* Sleek Dark Code Stage with Mac Window Chrome */}
+      <div className="rounded-2xl bg-[#0B1120] border border-[#1E293B] shadow-lg shadow-slate-900/15 overflow-hidden">
+        <div className="px-4 py-2 bg-[#11192E] border-b border-white/10 flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FB7185]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
           </div>
-        ))}
-      </pre>
+          <span className="font-mono text-[11px] font-bold text-[#94A3B8]">
+            {gate.codeLanguage || 'Código'}
+          </span>
+        </div>
+        <pre className="p-4 sm:p-5 font-mono text-[13.5px] leading-7 text-[#F8FAFC] overflow-x-auto">
+          {gate.codeLines.map((line, i) => (
+            <div key={i} className="flex gap-3.5">
+              <span className="w-5 text-right text-xs text-[#64748B] select-none tabular-nums">
+                {i + 1}
+              </span>
+              <span className="whitespace-pre">{line}</span>
+            </div>
+          ))}
+        </pre>
+      </div>
 
-      {/* 3-4 plausible choices */}
-      <div className="space-y-2" role="radiogroup" aria-label="Opciones de predicción">
+      {/* Tactile Interactive Option Cards with Bold Letter Badges */}
+      <div className="grid grid-cols-1 gap-3" role="radiogroup" aria-label="Opciones de predicción">
         {gate.options.map((opt, idx) => {
           const isPicked = selectedId === opt.id;
           const letter = String.fromCharCode(65 + idx);
           let stateClasses =
-            'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#38BDF8]';
+            'border-[#DCE6F5] dark:border-[#263659] bg-white dark:bg-[#131D34] text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#6366F1] hover:-translate-y-0.5 shadow-xs hover:shadow-md';
+          let badgeClasses =
+            'bg-[#F1F5F9] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1]';
 
           if (revealed) {
             if (opt.isCorrect) {
               stateClasses =
-                'border-[#6CB59B] bg-[#F1FBF6] dark:bg-[#0E2A22] text-[#0F766E] dark:text-[#9EE6CA]';
+                'border-[#10B981] bg-[#ECFDF5] dark:bg-[#0E2A22] text-[#065F46] dark:text-[#A7F3D0] shadow-sm';
+              badgeClasses = 'bg-[#10B981] text-white';
             } else if (isPicked && !opt.isCorrect) {
               stateClasses =
-                'border-[#F5A4BC] bg-[#FFF4F7] dark:bg-[#2B1420] text-[#9F1239] dark:text-[#FDA4AF]';
+                'border-[#F43F5E] bg-[#FFF1F2] dark:bg-[#2B1420] text-[#9F1239] dark:text-[#FDA4AF]';
+              badgeClasses = 'bg-[#F43F5E] text-white';
             } else {
               stateClasses =
-                'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#64748B] dark:text-[#94A3B8] opacity-80';
+                'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#64748B] dark:text-[#94A3B8] opacity-65';
             }
           } else if (isPicked) {
             stateClasses =
-              'border-[#0284C7] dark:border-[#38BDF8] bg-[#F0F9FF] dark:bg-[#142D4F] text-[#0C4A6E] dark:text-[#F0F9FF]';
+              'border-[#4F46E5] dark:border-[#818CF8] bg-[#EEF2FF] dark:bg-[#1E2452] text-[#1E1B4B] dark:text-white shadow-md shadow-indigo-500/15 -translate-y-0.5';
+            badgeClasses = 'bg-[#4F46E5] text-white';
           }
 
           return (
@@ -156,17 +174,19 @@ export const PredictionGateCard: React.FC<{
                 playSound('click');
                 setSelectedId(opt.id);
               }}
-              className={`w-full text-left rounded-2xl border px-4 py-3 text-sm transition-colors flex items-start gap-3 ${stateClasses}`}
+              className={`w-full text-left rounded-2xl border-2 px-4 py-3.5 text-sm transition-all flex items-center gap-3.5 cursor-pointer disabled:cursor-default ${stateClasses}`}
             >
-              <span className="font-mono text-xs font-extrabold mt-0.5 shrink-0">
-                {letter}.
+              <span
+                className={`w-8 h-8 rounded-xl font-mono text-xs font-extrabold flex items-center justify-center shrink-0 transition-colors ${badgeClasses}`}
+              >
+                {letter}
               </span>
-              <span className="font-mono text-[13px] leading-relaxed break-words flex-1">
+              <span className="font-mono text-[13.5px] font-semibold leading-relaxed break-words flex-1">
                 {opt.label}
               </span>
               {revealed && opt.isCorrect && (
-                <span className="text-xs font-sans font-bold text-[#0F766E] dark:text-[#9EE6CA] shrink-0">
-                  Resultado real
+                <span className="px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-xs font-sans font-extrabold text-[#047857] dark:text-[#6EE7B7] shrink-0">
+                  ✓ Correcta
                 </span>
               )}
             </button>

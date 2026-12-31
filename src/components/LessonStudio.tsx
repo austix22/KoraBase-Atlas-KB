@@ -2097,115 +2097,137 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
           </aside>
         )}
 
-        {/* Active Lesson Content Column */}
-        <div className="flex-1 min-w-0 w-full">
+        {/* Active Lesson Content Column (pb-24 guarantees bottom action bar NEVER overlaps content) */}
+        <div className="flex-1 min-w-0 w-full pb-24">
           <ConfettiBurst triggerKey={celebration.key} xpLabel={celebration.label} />
 
-          {/* Duolingo-style Gamified Kora Coach + Candy Progress Strip */}
-          {studioTab === 'lecciones' && (() => {
+          {/* Unified Clean Studio Header — 1 compact bar replacing 4 stacked bars, with Stage-specific semantic color */}
+          {(() => {
+            const stageAccents: Record<number, { hex: string; pill: string; bar: string; text: string }> = {
+              1: { hex: '#0284C7', pill: 'bg-[#E0F2FE] text-[#0369A1] dark:bg-[#0EA5E9]/20 dark:text-[#7DD3FC]', bar: 'bg-[#0EA5E9]', text: 'text-[#0284C7] dark:text-[#38BDF8]' },
+              2: { hex: '#4F46E5', pill: 'bg-[#EEF2FF] text-[#4338CA] dark:bg-[#6366F1]/20 dark:text-[#C7D2FE]', bar: 'bg-[#6366F1]', text: 'text-[#4F46E5] dark:text-[#A5B4FC]' },
+              3: { hex: '#7C3AED', pill: 'bg-[#F5F3FF] text-[#6D28D9] dark:bg-[#8B5CF6]/20 dark:text-[#DDD6FE]', bar: 'bg-[#8B5CF6]', text: 'text-[#7C3AED] dark:text-[#C4B5FD]' },
+              4: { hex: '#D97706', pill: 'bg-[#FEF3C7] text-[#B45309] dark:bg-[#F59E0B]/20 dark:text-[#FDE68A]', bar: 'bg-[#F59E0B]', text: 'text-[#D97706] dark:text-[#FBBF24]' },
+              5: { hex: '#E11D48', pill: 'bg-[#FFE4E6] text-[#BE123C] dark:bg-[#F43F5E]/20 dark:text-[#FDA4AF]', bar: 'bg-[#F43F5E]', text: 'text-[#E11D48] dark:text-[#FB7185]' },
+              6: { hex: '#0D9488', pill: 'bg-[#CCFBF1] text-[#0F766E] dark:bg-[#14B8A6]/20 dark:text-[#99F6E4]', bar: 'bg-[#14B8A6]', text: 'text-[#0D9488] dark:text-[#5EEAD4]' },
+            };
+            const st = stageAccents[module.stageNumber] ?? stageAccents[1];
             const koraMood: KoraMood = isCompleted
               ? 'celebrating'
               : step <= 2
                 ? 'happy'
                 : step === 3
                   ? 'thinking'
-                  : step <= 5
-                    ? 'excited'
-                    : 'celebrating';
-            const koraCoachMsg = isCompleted
-              ? '¡Lección completada! Sigue avanzando en tu ruta.'
-              : step === 1
-                ? 'Pantalla 1/6 · Toca la visualización interactiva para verlo en acción.'
-                : step === 2
-                  ? 'Pantalla 2/6 · Entiende la idea clave en tarjetas cortas (sin muros de texto).'
-                  : step === 3
-                    ? 'Pantalla 3/6 · Predice qué pasará antes de ejecutar.'
-                    : step === 4
-                      ? 'Pantalla 4/6 · Mueve los controles y mira cómo cambia la lógica.'
-                      : step === 5
-                        ? 'Pantalla 5/6 · Revisa el código real y evita el error clásico.'
-                        : 'Pantalla 6/6 · ¡Reto final! Resuelve la práctica para completar la lección.';
-            const stepPct = isCompleted ? 100 : Math.round((step / 6) * 100);
+                  : 'excited';
 
             return (
-              <div className="mb-4 surface-tactile rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3 bg-gradient-to-r from-[#F0F9FF] via-white to-[#EEF2FF] dark:from-[#0F1D38] dark:via-[#111A2E] dark:to-[#171A38]">
-                <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <KoraMascot mood={koraMood} size="sm" showOrbitals={false} />
+              <div className="mb-7 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
-                        Guía Kora · Pantalla {step} de 6
+                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold ${st.pill}`}>
+                        Etapa {module.stageNumber} · {localizedModuleTitle}
                       </span>
-                      <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
-                          isCompleted
-                            ? 'bg-[#DCFCE7] dark:bg-[#10B981]/20 text-[#15803D] dark:text-[#6EE7B7] border-[#86EFAC] dark:border-[#10B981]/40'
-                            : 'bg-[#E0F2FE] dark:bg-[#0EA5E9]/20 text-[#0369A1] dark:text-[#7DD3FC] border-[#BAE6FD] dark:border-[#0EA5E9]/40'
-                        }`}
-                      >
-                        {isCompleted ? '✓ Completada' : `${stepPct}% de la lección`}
-                      </span>
+                      {hasMultipleLessons && (
+                        <span className="font-mono text-xs font-bold text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+                          Lección {activeLesson.order} de {module.lessons.length}
+                        </span>
+                      )}
+                      {isCompleted && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] dark:bg-[#10B981]/20 text-[#15803D] dark:text-[#6EE7B7] text-xs font-extrabold">
+                          ✓ Completada
+                        </span>
+                      )}
                     </div>
-                    <p className="mt-0.5 text-sm font-bold text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
-                      {koraCoachMsg}
+
+                    <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-tight">
+                      {hasMultipleLessons
+                        ? `${activeLesson.order}. ${activeLesson.title}`
+                        : `${module.stageNumber}.${module.orderInStage} ${localizedModuleTitle}`}
+                    </h1>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-[#475569] dark:text-[#CBD5E1] max-w-3xl">
+                      {activeLesson.shortSummary}
                     </p>
-                    <div className="mt-2 h-2.5 w-full rounded-full bg-[#DCE9F7] dark:bg-[#1E2E4D] overflow-hidden border border-[#C6DCF2] dark:border-[#2A3F66]">
-                      <motion.div
-                        initial={false}
-                        animate={{ width: `${stepPct}%` }}
-                        transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-                        className="relative h-full rounded-full bg-gradient-to-r from-[#0EA5E9] via-[#6366F1] to-[#38BDF8] kora-xp-shimmer"
-                      />
+                  </div>
+
+                  {/* Right Compact Controls: Kora + Optional Syllabus Switcher */}
+                  <div className="flex items-center gap-3 shrink-0">
+                    {courseBlueprint && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playSound('toggle');
+                          setStudioTab(studioTab === 'lecciones' ? 'programa' : 'lecciones');
+                        }}
+                        className="px-3.5 py-2 rounded-xl border border-[#DCE6F5] dark:border-[#263659] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] text-xs font-extrabold text-[#334155] dark:text-[#E2E8F0] transition-colors cursor-pointer"
+                      >
+                        {studioTab === 'programa'
+                          ? `← Volver a la lección`
+                          : `Guía y ${courseBlueprint.practiceProjects.length} proyectos`}
+                      </button>
+                    )}
+                    <div className="hidden sm:block">
+                      <KoraMascot mood={koraMood} size="sm" showOrbitals={false} />
                     </div>
                   </div>
                 </div>
+
+                {/* Sleek Borderless 6-Segment Interactive Progress Track (Zero heavy box!) */}
+                {studioTab === 'lecciones' && !(activeLesson.deepChapter && showDeepChapter) && (
+                  <div
+                    role="tablist"
+                    aria-label={localizedModuleTitle}
+                    className="grid grid-cols-6 gap-2"
+                  >
+                    {localizedSteps.map((item) => {
+                      const active = step === item.num;
+                      const visited = step > item.num;
+                      const labelShort =
+                        item.num === 5 && practicalTemplate ? 'Plantilla' : item.short.replace(/^\d+\.\s*/, '');
+                      return (
+                        <button
+                          key={item.num}
+                          role="tab"
+                          aria-selected={active}
+                          type="button"
+                          onClick={() => goToStep(item.num)}
+                          className="group text-left space-y-1.5 cursor-pointer focus:outline-none"
+                        >
+                          <div className="h-2 w-full rounded-full bg-[#E2E8F0] dark:bg-[#1E293B] overflow-hidden">
+                            <motion.div
+                              initial={false}
+                              animate={{ width: active || visited ? '100%' : '0%' }}
+                              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                              className={`h-full rounded-full ${
+                                visited && !active ? 'bg-[#10B981]' : st.bar
+                              }`}
+                            />
+                          </div>
+                          <div className="flex items-center justify-between gap-1 px-0.5">
+                            <span
+                              className={`text-xs truncate transition-colors ${
+                                active
+                                  ? `font-extrabold ${st.text}`
+                                  : visited
+                                    ? 'font-bold text-[#0F766E] dark:text-[#6EE7B7]'
+                                    : 'font-semibold text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#0F172A] dark:group-hover:text-white'
+                              }`}
+                            >
+                              <span className="hidden sm:inline">{item.num}. </span>
+                              {labelShort}
+                            </span>
+                            {visited && !active && (
+                              <Check className="w-3.5 h-3.5 text-[#10B981] shrink-0 hidden sm:inline" />
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             );
           })()}
-
-          {/* Course View Switcher: Lesson vs Full Multi-Hour Syllabus & Projects */}
-          {courseBlueprint && (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <div
-                role="tablist"
-                aria-label="Modo de estudio del módulo"
-                className="surface-tactile inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl sm:rounded-full"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={studioTab === 'lecciones'}
-                  onClick={() => {
-                    playSound('toggle');
-                    setStudioTab('lecciones');
-                  }}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-colors whitespace-nowrap ${
-                    studioTab === 'lecciones'
-                      ? 'atlas-pastel-active'
-                      : 'text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white'
-                  }`}
-                >
-                  Lección {activeLesson.order} de {module.lessons.length}
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={studioTab === 'programa'}
-                  onClick={() => {
-                    playSound('toggle');
-                    setStudioTab('programa');
-                  }}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-colors whitespace-nowrap ${
-                    studioTab === 'programa'
-                      ? 'atlas-pastel-active'
-                      : 'text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white'
-                  }`}
-                >
-                  Guía semanal y {courseBlueprint.practiceProjects.length} proyectos ({courseBlueprint.estimatedHours} h)
-                </button>
-              </div>
-            </div>
-          )}
 
           {studioTab === 'programa' && courseBlueprint ? (
             <CourseSyllabusPanel
@@ -2219,18 +2241,18 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
           {module.moduleNotice && (
             <div
               role="note"
-              className="w-full mb-4 rounded-xl border border-[#BAE6FD] dark:border-[#24426D] bg-[#F0F9FF]/90 dark:bg-[#0F1E36]/90 px-4 py-3 text-xs sm:text-[13px] leading-relaxed text-[#334155] dark:text-[#CBD5E1]"
+              className="w-full mb-5 border-l-4 border-[#0EA5E9] pl-4 py-1 text-sm leading-relaxed text-[#334155] dark:text-[#CBD5E1]"
             >
               {module.moduleNotice}
             </div>
           )}
 
           {module.stageNumber === 6 && onOpenLab && (
-            <div className="w-full mb-5 rounded-xl border border-[#99F6E4] dark:border-[#0D9488]/35 bg-[#F0FDFA] dark:bg-[#0D9488]/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-[#0F766E] dark:text-[#99F6E4]">
+            <div className="w-full mb-5 rounded-2xl bg-[#F0FDFA] dark:bg-[#0D9488]/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 text-sm font-semibold text-[#0F766E] dark:text-[#99F6E4]">
                 <MessageSquare className="w-4 h-4 shrink-0" />
                 <span>
-                  Practica estos conceptos en el <strong>Simulador de Escenarios Laborales</strong> (8 casos interactivos).
+                  Practica estos conceptos en el <strong>Simulador de Escenarios Laborales</strong>.
                 </span>
               </div>
               <button
@@ -2239,7 +2261,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   playSound('step');
                   onOpenLab('laboral');
                 }}
-                className="btn-tactile-soft self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#5EEAD4] dark:border-[#0D9488]/50 bg-white dark:bg-[#14233C] text-xs font-extrabold text-[#0F766E] dark:text-[#2DD4BF] whitespace-nowrap"
+                className="btn-tactile-soft self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#5EEAD4] dark:border-[#0D9488]/50 bg-white dark:bg-[#14233C] text-xs font-extrabold text-[#0F766E] dark:text-[#2DD4BF] whitespace-nowrap cursor-pointer"
               >
                 Abrir simulador
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -2247,30 +2269,14 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             </div>
           )}
 
-          <div className="w-full mb-6">
-            {hasMultipleLessons && (
-              <div className="text-sm font-mono font-bold text-[#0284C7] dark:text-[#38BDF8] mb-1.5 tabular-nums">
-                {activeLesson.order}/{module.lessons.length} · {localizedModuleTitle}
-              </div>
-            )}
-            <h1 className="text-3xl sm:text-[34px] font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
-              {hasMultipleLessons
-                ? `${activeLesson.order}. ${activeLesson.title}`
-                : `${module.stageNumber}.${module.orderInStage} ${localizedModuleTitle}`}
-            </h1>
-            <p className="mt-2.5 text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
-              {activeLesson.shortSummary}
-            </p>
-          </div>
-
           {activeLesson.deepChapter && (
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2EAF4] dark:border-[#1E2D4A] bg-[#F8FAFC] dark:bg-[#0D1526] px-4 py-3">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F1F5F9]/80 dark:bg-[#111A2E] px-4 py-2.5">
               <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#334155] dark:text-[#CBD5E1]">
                 <BookOpen className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0" />
                 <span>
                   {showDeepChapter
                     ? 'Viendo lectura extendida completa de este capítulo.'
-                    : 'Modo práctico rápido activado (tarjetas 1 a 1 + simulador).'}
+                    : 'Modo práctico interactivo activado.'}
                 </span>
               </div>
               <button
@@ -2279,9 +2285,9 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   playSound('toggle');
                   setShowDeepChapter((v) => !v);
                 }}
-                className="px-3.5 py-1.5 rounded-xl border border-[#BAE6FD] dark:border-[#24426D] bg-white dark:bg-[#111A2E] text-xs font-extrabold text-[#0369A1] dark:text-[#7DD3FC] hover:border-[#0EA5E9] transition-colors cursor-pointer"
+                className="px-3 py-1 rounded-lg bg-white dark:bg-[#1B2845] border border-[#CBD5E1] dark:border-[#2A3F66] text-xs font-extrabold text-[#0369A1] dark:text-[#7DD3FC] hover:border-[#0EA5E9] transition-colors cursor-pointer"
               >
-                {showDeepChapter ? 'Volver al modo interactivo' : 'Abrir lectura extendida opcional'}
+                {showDeepChapter ? 'Volver al modo interactivo' : 'Lectura extendida opcional'}
               </button>
             </div>
           )}
@@ -2303,49 +2309,6 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             />
           ) : (
             <>
-          {/* Animated 6-screen Brilliant/Duolingo segmented stepper */}
-          <div
-            role="tablist"
-            aria-label={localizedModuleTitle}
-            className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 p-1.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#121936] border border-[#D6E4F5] dark:border-[#233252] mb-6"
-          >
-            {localizedSteps.map((item) => {
-              const active = step === item.num;
-              const visited = step > item.num;
-              const labelShort =
-                item.num === 5 && practicalTemplate
-                  ? '5. Plantilla'
-                  : item.short;
-              return (
-                <button
-                  key={item.num}
-                  role="tab"
-                  aria-selected={active}
-                  type="button"
-                  onClick={() => goToStep(item.num)}
-                  className={`relative px-3.5 py-2.5 rounded-xl text-left transition-colors flex items-center justify-between gap-2 ${
-                    active
-                      ? 'text-[#0C4A6E] dark:text-[#F0F9FF] font-bold'
-                      : 'text-[#475569] dark:text-[#C5CEEA] font-semibold hover:bg-[#F0F9FF] dark:hover:bg-[#1B2448]'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="lessonStepActiveBg"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl atlas-pastel-active"
-                    />
-                  )}
-                  <span className="relative z-10 text-sm whitespace-nowrap">
-                    {labelShort}
-                  </span>
-                  {visited && !active && (
-                    <Check className="relative z-10 w-4 h-4 text-[#55967F] dark:text-[#9EE6CA] shrink-0" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
 
           {/* Step Content */}
           <AnimatePresence mode="wait">
@@ -2382,15 +2345,15 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
               </motion.section>
             )}
 
-            {/* SCREEN 2: BITE-SIZED 1-BY-1 IDEA CARDS & ANALOGY */}
+            {/* SCREEN 2: CLEAN EDITORIAL MAGAZINE SPLIT (No white-box-inside-white-box!) */}
             {step === 2 && (
               <motion.section
                 key={`${activeLesson.id}-step-2`}
-                initial={{ opacity: 0, x: 14 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -14 }}
-                transition={{ duration: 0.2 }}
-                className="w-full space-y-5"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22 }}
+                className="w-full space-y-8"
               >
                 {lessonDeepGuide && (
                   <div className="w-full">
@@ -2398,25 +2361,31 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   </div>
                 )}
 
-                <div className="atlas-card rounded-2xl p-6 sm:p-7 w-full">
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8] mb-2">
-                    Analogía cotidiana y diagrama
-                  </div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                    {lessonContent.analogy.title}
-                  </h2>
-                  <p className="mt-3 text-base leading-[1.72] text-[#1E293B] dark:text-[#E2E8F0]">
-                    {lessonContent.analogy.everydayStory}
-                  </p>
-
-                  <div className="mt-5">{renderAnalogyDiagram()}</div>
-
-                  <div className="mt-5 rounded-2xl border border-[#CBD5E1] dark:border-[#233252] bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] dark:from-[#122642] dark:to-[#10243E] p-4 flex items-start gap-3">
-                    <Lightbulb className="w-5 h-5 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5" />
-                    <p className="text-[15px] leading-relaxed text-[#0F172A] dark:text-[#F8FAFC]">
-                      <strong className="font-bold">Idea clave para recordar: </strong>
-                      {lessonContent.analogy.takeaway}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B]">
+                  {/* Left Editorial Story Column */}
+                  <div className="lg:col-span-6 space-y-4">
+                    <div className="text-xs font-extrabold uppercase tracking-widest text-[#0284C7] dark:text-[#38BDF8]">
+                      Analogía cotidiana
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white leading-tight">
+                      {lessonContent.analogy.title}
+                    </h2>
+                    <p className="text-base sm:text-[17px] leading-[1.78] text-[#1E293B] dark:text-[#E2E8F0]">
+                      {lessonContent.analogy.everydayStory}
                     </p>
+
+                    <div className="border-l-4 border-[#0EA5E9] bg-[#F0F9FF]/80 dark:bg-[#0F1E36] rounded-r-2xl px-4 py-3.5 flex items-start gap-3">
+                      <Lightbulb className="w-5 h-5 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5" />
+                      <p className="text-[15px] leading-relaxed text-[#0F172A] dark:text-[#F8FAFC]">
+                        <strong className="font-extrabold">Para recordar siempre: </strong>
+                        {lessonContent.analogy.takeaway}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Right Interactive Diagram Column */}
+                  <div className="lg:col-span-6">
+                    {renderAnalogyDiagram()}
                   </div>
                 </div>
               </motion.section>
@@ -3709,8 +3678,9 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             )}
           </AnimatePresence>
 
-          {/* Brilliant / Duolingo-style Sticky Bottom Action Bar (1 clear button to advance!) */}
-          <div className="sticky bottom-3 z-30 mt-6 rounded-2xl border border-[#CBD5E1] dark:border-[#263B63] bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md px-4 py-3 shadow-lg shadow-slate-900/8 flex items-center justify-between gap-3">
+          {/* Clean Docked Bottom Navigation Bar (Fixed at bottom, zero overlap thanks to pb-24 above) */}
+          <div className="fixed bottom-0 inset-x-0 z-30 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-white/95 dark:bg-[#0D1528]/95 backdrop-blur-xl px-4 sm:px-6 py-3">
+            <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
             <button
               type="button"
               disabled={step <= 1}
@@ -3765,6 +3735,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 <span>{isCompleted ? '¡Completada!' : 'Completar lección'}</span>
               </button>
             )}
+            </div>
           </div>
             </>
           )}
