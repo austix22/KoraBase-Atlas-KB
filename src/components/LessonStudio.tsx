@@ -71,9 +71,6 @@ import { LessonDeepGuideCard } from './LessonDeepGuideCard';
 import { KoraMascot, KoraMood } from './KoraMascot';
 import { ConfettiBurst } from './ConfettiBurst';
 import { LessonVisualScene } from './LessonVisualScene';
-import { startAmbientFocus, stopAmbientFocus } from '../lib/ambientAudio';
-import { LiveEqualizerBars } from './MotionPrimitives';
-import { Volume2, VolumeX } from '../lib/icons';
 
 interface LessonStudioProps {
   module: CurriculumModule;
@@ -153,20 +150,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
   const [step, setStep] = useState<number>(Math.min(6, Math.max(1, initialStep)));
   const [mobileIndexOpen, setMobileIndexOpen] = useState(false);
   const [focusMode, setFocusMode] = useState(true);
-  const [ambientOn, setAmbientOn] = useState(true);
   const [showDeepChapter, setShowDeepChapter] = useState(false);
-
-  // Soft concentration ambient theme activates automatically while inside LessonStudio
-  useEffect(() => {
-    if (ambientOn) {
-      startAmbientFocus();
-    } else {
-      stopAmbientFocus();
-    }
-    return () => {
-      stopAmbientFocus();
-    };
-  }, [ambientOn]);
   const [studioTab, setStudioTab] = useState<'lecciones' | 'programa'>('lecciones');
   const [celebration, setCelebration] = useState<{ key: number; label: string }>({
     key: 0,
@@ -2166,39 +2150,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     </p>
                   </div>
 
-                  {/* Right Compact Controls: Ambient Focus Toggle + Optional Syllabus Switcher + Kora */}
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSound('toggle');
-                        setAmbientOn((v) => !v);
-                      }}
-                      title={
-                        ambientOn
-                          ? 'Tema ambiente de concentración activo (clic para pausar)'
-                          : 'Activar tema ambiente suave'
-                      }
-                      className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-extrabold transition-colors cursor-pointer ${
-                        ambientOn
-                          ? 'bg-[#EEF2FF] dark:bg-[#6366F1]/20 border-[#C7D2FE] dark:border-[#6366F1]/40 text-[#4338CA] dark:text-[#C7D2FE]'
-                          : 'bg-white dark:bg-[#111A2E] border-[#DCE6F5] dark:border-[#263659] text-[#64748B] dark:text-[#94A3B8]'
-                      }`}
-                    >
-                      {ambientOn ? (
-                        <>
-                          <Volume2 className="w-3.5 h-3.5 shrink-0" />
-                          <span className="hidden md:inline">Ambiente</span>
-                          <LiveEqualizerBars colorClass="bg-[#4F46E5] dark:bg-[#A5B4FC]" />
-                        </>
-                      ) : (
-                        <>
-                          <VolumeX className="w-3.5 h-3.5 shrink-0" />
-                          <span className="hidden md:inline">Ambiente OFF</span>
-                        </>
-                      )}
-                    </button>
-
+                  {/* Right Compact Controls: Optional Syllabus Switcher + Kora */}
+                  <div className="flex items-center gap-3 shrink-0">
                     {courseBlueprint && (
                       <button
                         type="button"
