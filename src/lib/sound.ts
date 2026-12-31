@@ -1,15 +1,18 @@
 import { useCallback } from 'react';
 
 /**
- * Studio-grade harmonic Web Audio synthesizer inspired by Duolingo & Brilliant.
- * Synthesizes warm marimba/kalimba plucks, crystal bell chimes, wooden switches,
- * friendly error "boop-bop", XP gems, combo chimes, and celebratory fanfare.
- * Zero external MP3s required — 100% offline and instant.
+ * Rich, varied Web Audio synthesizer for KoraBase Atlas.
+ * Uses pentatonic pitch cycling, micro-humanization, stereo-like harmonic layering,
+ * filtered noise whooshes, and distinct acoustic recipes (kalimba, Rhodes, glass bell,
+ * tactile wood switch, celesta) so interactions feel alive and never repetitive.
  */
 
 let audioCtx: AudioContext | null = null;
+let tapCycleIndex = 0;
+let popCycleIndex = 0;
+let stepCycleIndex = 0;
 
-function getContext(): AudioContext | null {
+export function getSharedAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   const Ctx =
     window.AudioContext ||
@@ -35,12 +38,18 @@ export type SoundKind =
   | 'pop'
   | 'xp'
   | 'combo'
-  | 'complete';
+  | 'complete'
+  | 'nav'
+  | 'tab'
+  | 'code'
+  | 'hint'
+  | 'whoosh';
 
-/**
- * Plays a rich marimba/bell note with harmonic overtone, soft attack, and lowpass warmth.
- */
-function playHarmonicNote(
+const CLICK_SCALE = [440, 493.88, 523.25, 587.33, 659.25, 587.33]; // A4-E5 soft pentatonic
+const POP_SCALE = [392, 440, 523.25, 587.33]; // G4-D5 bubble notes
+const STEP_ROOTS = [523.25, 587.33, 659.25, 587.33]; // C5, D5, E5, D5
+
+function playTone(
   ctx: AudioContext,
   freq: number,
   startTime: number,
@@ -52,190 +61,272 @@ function playHarmonicNote(
     overtoneGain?: number;
     pitchEnd?: number;
     filterFreq?: number;
+    attack?: number;
   }
 ): void {
   const wave = opts?.wave ?? 'triangle';
   const overtoneRatio = opts?.overtoneRatio ?? 2;
-  const overtoneGainVal = opts?.overtoneGain ?? 0.28;
+  const overtoneGainVal = opts?.overtoneGain ?? 0.26;
   const filterFreq = opts?.filterFreq ?? 3200;
+  const attack = opts?.attack ?? 0.008;
+
+  // Subtle +/- 1.2% humanization so consecutive sounds never feel robotic
+  const humanize = 1 + (Math.random() - 0.5) * 0.024;
+  const f0 = freq * humanize;
 
   const filter = ctx.createBiquadFilter();
   filter.type = 'lowpass';
   filter.frequency.setValueAtTime(filterFreq, startTime);
-  filter.frequency.exponentialRampToValueAtTime(Math.max(400, filterFreq * 0.35), startTime + duration);
+  filter.frequency.exponentialRampToValueAtTime(
+    Math.max(320, filterFreq * 0.32),
+    startTime + duration
+  );
 
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, startTime);
-  master.gain.linearRampToValueAtTime(volume, startTime + 0.008);
+  master.gain.linearRampToValueAtTime(volume, startTime + attack);
   master.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
   filter.connect(master);
   master.connect(ctx.destination);
 
-  // Fundamental oscillator
   const osc1 = ctx.createOscillator();
   osc1.type = wave;
-  osc1.frequency.setValueAtTime(freq, startTime);
+  osc1.frequency.setValueAtTime(f0, startTime);
   if (opts?.pitchEnd) {
-    osc1.frequency.exponentialRampToValueAtTime(opts.pitchEnd, startTime + duration * 0.85);
+    osc1.frequency.exponentialRampToValueAtTime(
+      opts.pitchEnd * humanize,
+      startTime + duration * 0.85
+    );
   }
   osc1.connect(filter);
   osc1.start(startTime);
   osc1.stop(startTime + duration + 0.02);
 
-  // Warm harmonic overtone (gives marimba/bell body instead of cheap raw beep)
   if (overtoneGainVal > 0) {
     const osc2 = ctx.createOscillator();
     const g2 = ctx.createGain();
     osc2.type = 'sine';
-    osc2.frequency.setValueAtTime(freq * overtoneRatio, startTime);
+    osc2.frequency.setValueAtTime(f0 * overtoneRatio, startTime);
     g2.gain.setValueAtTime(overtoneGainVal, startTime);
-    g2.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.55);
+    g2.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.58);
     osc2.connect(g2);
     g2.connect(filter);
     osc2.start(startTime);
-    osc2.stop(startTime + duration * 0.6);
+    osc2.stop(startTime + duration * 0.62);
   }
+}
+
+/**
+ * Soft filtered air-whoosh for page transitions or advancing cards.
+ */
+function playSoftAirWhoosh(ctx: AudioContext, startTime: number, volume = 0.045): void {
+  const bufferSize = Math.floor(ctx.sampleRate * 0.14);
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * 0.6;
+  }
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.Q.setValueAtTime(1.4, startTime);
+  filter.frequency.setValueAtTime(600, startTime);
+  filter.frequency.exponentialRampToValueAtTime(1800, startTime + 0.12);
+
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.linearRampToValueAtTime(volume, startTime + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.14);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  noise.start(startTime);
+  noise.stop(startTime + 0.15);
 }
 
 export function playUiSound(kind: SoundKind, enabled: boolean): void {
   if (!enabled) return;
-  const ctx = getContext();
+  const ctx = getSharedAudioContext();
   if (!ctx) return;
 
   const now = ctx.currentTime;
 
   try {
-    // 1. Soft woody marimba tap (buttons & cards)
+    // 1. Musical kalimba tap (cycles softly so clicks never sound monotonous)
     if (kind === 'click') {
-      playHarmonicNote(ctx, 520, now, 0.065, 0.11, {
+      const freq = CLICK_SCALE[tapCycleIndex % CLICK_SCALE.length];
+      tapCycleIndex += 1;
+      playTone(ctx, freq, now, 0.075, 0.095, {
         wave: 'sine',
-        pitchEnd: 360,
-        overtoneRatio: 2.8,
-        overtoneGain: 0.18,
-        filterFreq: 2400,
+        pitchEnd: freq * 0.72,
+        overtoneRatio: 2.75,
+        overtoneGain: 0.16,
+        filterFreq: 2200,
       });
       return;
     }
 
-    // 2. Playful bubble pop (selecting cards/nodes)
+    // 2. Playful water-drop / bubble pop
     if (kind === 'pop') {
-      playHarmonicNote(ctx, 390, now, 0.085, 0.12, {
+      const base = POP_SCALE[popCycleIndex % POP_SCALE.length];
+      popCycleIndex += 1;
+      playTone(ctx, base, now, 0.095, 0.105, {
         wave: 'sine',
-        pitchEnd: 680,
+        pitchEnd: base * 1.68,
         overtoneRatio: 2,
-        overtoneGain: 0.22,
-        filterFreq: 3000,
+        overtoneGain: 0.2,
+        filterFreq: 2900,
       });
       return;
     }
 
-    // 3. Crisp two-tone wooden toggle switch
-    if (kind === 'toggle') {
-      playHarmonicNote(ctx, 440, now, 0.055, 0.09, {
+    // 3. Crisp mechanical-wood toggle switch
+    if (kind === 'toggle' || kind === 'tab') {
+      playTone(ctx, 415, now, 0.05, 0.08, {
+        wave: 'triangle',
+        overtoneRatio: 2,
+        overtoneGain: 0.18,
+        filterFreq: 2100,
+      });
+      playTone(ctx, 622.25, now + 0.032, 0.08, 0.09, {
+        wave: 'sine',
+        overtoneRatio: 2.5,
+        overtoneGain: 0.18,
+        filterFreq: 2900,
+      });
+      return;
+    }
+
+    // 4. Crisp glass-bell copy chime
+    if (kind === 'copy') {
+      playTone(ctx, 880, now, 0.09, 0.085, {
+        wave: 'sine',
+        overtoneRatio: 3,
+        overtoneGain: 0.22,
+        filterFreq: 4200,
+      });
+      playTone(ctx, 1318.51, now + 0.05, 0.16, 0.095, {
+        wave: 'sine',
+        overtoneRatio: 2,
+        overtoneGain: 0.24,
+        filterFreq: 4800,
+      });
+      return;
+    }
+
+    // 5. Advancing step / screen (Rhodes fifth + soft air whoosh)
+    if (kind === 'step' || kind === 'nav' || kind === 'whoosh') {
+      const root = STEP_ROOTS[stepCycleIndex % STEP_ROOTS.length];
+      stepCycleIndex += 1;
+      playSoftAirWhoosh(ctx, now, 0.038);
+      playTone(ctx, root, now, 0.12, 0.095, {
         wave: 'triangle',
         overtoneRatio: 2,
         overtoneGain: 0.2,
-        filterFreq: 2200,
-      });
-      playHarmonicNote(ctx, 660, now + 0.035, 0.075, 0.1, {
-        wave: 'sine',
-        overtoneRatio: 2,
-        overtoneGain: 0.18,
         filterFreq: 2800,
       });
+      playTone(ctx, root * 1.5, now + 0.055, 0.18, 0.105, {
+        wave: 'sine',
+        overtoneRatio: 2,
+        overtoneGain: 0.24,
+        filterFreq: 3400,
+      });
       return;
     }
 
-    // 4. Crisp crystalline copy double-ping
-    if (kind === 'copy') {
-      playHarmonicNote(ctx, 783.99, now, 0.09, 0.1, { wave: 'sine', overtoneRatio: 2, overtoneGain: 0.3, filterFreq: 4200 }); // G5
-      playHarmonicNote(ctx, 1046.5, now + 0.05, 0.14, 0.11, { wave: 'sine', overtoneRatio: 2, overtoneGain: 0.25, filterFreq: 4800 }); // C6
+    // 6. Soft mechanical code-run / hint / sparkle chime
+    if (kind === 'code' || kind === 'hint' || kind === 'xp') {
+      playTone(ctx, 783.99, now, 0.11, 0.095, {
+        wave: 'sine',
+        overtoneRatio: 2,
+        overtoneGain: 0.28,
+        filterFreq: 4200,
+      });
+      playTone(ctx, 1174.66, now + 0.055, 0.21, 0.105, {
+        wave: 'sine',
+        overtoneRatio: 2,
+        overtoneGain: 0.25,
+        filterFreq: 5000,
+      });
       return;
     }
 
-    // 5. Advancing step / screen (warm rising marimba fifth)
-    if (kind === 'step') {
-      playHarmonicNote(ctx, 523.25, now, 0.11, 0.11, { wave: 'triangle', overtoneRatio: 2, overtoneGain: 0.22, filterFreq: 3000 }); // C5
-      playHarmonicNote(ctx, 783.99, now + 0.055, 0.16, 0.12, { wave: 'sine', overtoneRatio: 2, overtoneGain: 0.24, filterFreq: 3600 }); // G5
-      return;
-    }
-
-    // 6. XP Gem sparkle chime
-    if (kind === 'xp') {
-      playHarmonicNote(ctx, 987.77, now, 0.12, 0.11, { wave: 'sine', overtoneRatio: 2, overtoneGain: 0.35, filterFreq: 5200 }); // B5
-      playHarmonicNote(ctx, 1318.51, now + 0.06, 0.22, 0.13, { wave: 'sine', overtoneRatio: 2, overtoneGain: 0.3, filterFreq: 5800 }); // E6
-      return;
-    }
-
-    // 7. Combo streak rising chime
+    // 7. Combo streak ascending kalimba sparkle
     if (kind === 'combo') {
-      const notes = [659.25, 880, 1174.66, 1318.51]; // E5 A5 D6 E6
+      const notes = [659.25, 783.99, 987.77, 1318.51];
       notes.forEach((freq, idx) => {
-        playHarmonicNote(ctx, freq, now + idx * 0.055, 0.18, 0.11, {
+        playTone(ctx, freq, now + idx * 0.055, 0.19, 0.1, {
           wave: 'sine',
           overtoneRatio: 2,
-          overtoneGain: 0.3,
-          filterFreq: 4800,
-        });
-      });
-      return;
-    }
-
-    // 8. Duolingo-style joyful correct-answer bell chime (G5 -> B5 -> D6)
-    if (kind === 'success') {
-      const notes = [
-        { f: 587.33, t: 0, d: 0.16, v: 0.12 },     // D5
-        { f: 783.99, t: 0.065, d: 0.18, v: 0.13 }, // G5
-        { f: 987.77, t: 0.13, d: 0.28, v: 0.14 },  // B5
-      ];
-      notes.forEach((n) => {
-        playHarmonicNote(ctx, n.f, now + n.t, n.d, n.v, {
-          wave: 'triangle',
-          overtoneRatio: 2,
-          overtoneGain: 0.32,
-          filterFreq: 4200,
-        });
-      });
-      return;
-    }
-
-    // 9. Celebratory Lesson Complete Fanfare (C5 -> E5 -> G5 -> B5 -> C6 chord shimmer)
-    if (kind === 'complete') {
-      const fanfare = [
-        { f: 523.25, t: 0.0, d: 0.18, v: 0.12 },   // C5
-        { f: 659.25, t: 0.07, d: 0.18, v: 0.12 },  // E5
-        { f: 783.99, t: 0.14, d: 0.22, v: 0.13 },  // G5
-        { f: 1046.5, t: 0.21, d: 0.42, v: 0.15 },  // C6
-        { f: 1318.51, t: 0.27, d: 0.45, v: 0.11 }, // E6 sparkle
-      ];
-      fanfare.forEach((n) => {
-        playHarmonicNote(ctx, n.f, now + n.t, n.d, n.v, {
-          wave: 'triangle',
-          overtoneRatio: 2,
-          overtoneGain: 0.34,
+          overtoneGain: 0.28,
           filterFreq: 4600,
         });
       });
       return;
     }
 
-    // 10. Friendly Duolingo-style soft descending "bonk-bop" (warm, never harsh!)
+    // 8. Lush Rhodes-marimba correct-answer chime (Gmaj9 feel)
+    if (kind === 'success') {
+      const notes = [
+        { f: 587.33, t: 0, d: 0.18, v: 0.105 },
+        { f: 783.99, t: 0.06, d: 0.22, v: 0.11 },
+        { f: 987.77, t: 0.12, d: 0.3, v: 0.12 },
+        { f: 1174.66, t: 0.17, d: 0.36, v: 0.085 },
+      ];
+      notes.forEach((n) => {
+        playTone(ctx, n.f, now + n.t, n.d, n.v, {
+          wave: 'triangle',
+          overtoneRatio: 2,
+          overtoneGain: 0.28,
+          filterFreq: 4000,
+        });
+      });
+      return;
+    }
+
+    // 9. Celebratory Lesson Complete Chord Bloom
+    if (kind === 'complete') {
+      playSoftAirWhoosh(ctx, now, 0.045);
+      const fanfare = [
+        { f: 523.25, t: 0.0, d: 0.22, v: 0.11 },
+        { f: 659.25, t: 0.07, d: 0.24, v: 0.11 },
+        { f: 783.99, t: 0.14, d: 0.28, v: 0.115 },
+        { f: 987.77, t: 0.2, d: 0.38, v: 0.1 },
+        { f: 1046.5, t: 0.25, d: 0.48, v: 0.13 },
+        { f: 1318.51, t: 0.31, d: 0.52, v: 0.09 },
+      ];
+      fanfare.forEach((n) => {
+        playTone(ctx, n.f, now + n.t, n.d, n.v, {
+          wave: 'triangle',
+          overtoneRatio: 2,
+          overtoneGain: 0.3,
+          filterFreq: 4500,
+        });
+      });
+      return;
+    }
+
+    // 10. Friendly warm wood "bonk-bop" (gentle, never harsh)
     if (kind === 'error') {
-      playHarmonicNote(ctx, 311.13, now, 0.13, 0.13, {
+      playTone(ctx, 311.13, now, 0.12, 0.11, {
         wave: 'triangle',
-        pitchEnd: 293.66,
-        overtoneRatio: 1.5,
-        overtoneGain: 0.15,
-        filterFreq: 1200,
-      }); // Eb4
-      playHarmonicNote(ctx, 233.08, now + 0.11, 0.22, 0.14, {
-        wave: 'triangle',
-        pitchEnd: 215,
+        pitchEnd: 290,
         overtoneRatio: 1.5,
         overtoneGain: 0.12,
-        filterFreq: 1000,
-      }); // Bb3
+        filterFreq: 1100,
+      });
+      playTone(ctx, 233.08, now + 0.1, 0.21, 0.12, {
+        wave: 'triangle',
+        pitchEnd: 212,
+        overtoneRatio: 1.5,
+        overtoneGain: 0.1,
+        filterFreq: 950,
+      });
     }
   } catch {
     // Ignore audio context restrictions if user has not interacted yet
