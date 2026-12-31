@@ -5,6 +5,7 @@ import { CURRICULUM_STAGES, getModuleCompletion } from '../data/curriculum';
 import { CurriculumModule } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { KoraMascot } from './KoraMascot';
+import { AnimatedProgressRing } from './MotionPrimitives';
 import { getModuleEstimatedHours } from '../data/courseBlueprints';
 
 interface DuolingoPathViewProps {
@@ -112,8 +113,12 @@ export const DuolingoPathView: React.FC<DuolingoPathViewProps> = ({
 
         return (
           <section key={stage.number} className="space-y-6">
-            {/* Duolingo-style Colorful Stage Unit Banner */}
-            <div
+            {/* Duolingo-style Colorful Stage Unit Banner with Animated Progress Ring */}
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className={`rounded-2xl p-5 sm:p-6 text-white bg-gradient-to-r ${theme.bg} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
             >
               <div>
@@ -127,11 +132,22 @@ export const DuolingoPathView: React.FC<DuolingoPathViewProps> = ({
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
+                <AnimatedProgressRing
+                  percent={stagePct}
+                  size={48}
+                  strokeWidth={4.5}
+                  strokeColor="#FFFFFF"
+                  trackColor="rgba(255,255,255,0.25)"
+                >
+                  <span className="font-mono text-[11px] font-extrabold text-white">
+                    {stagePct}%
+                  </span>
+                </AnimatedProgressRing>
                 <div className="px-3.5 py-2 rounded-xl bg-white/15 backdrop-blur-xs border border-white/25 font-mono text-xs font-extrabold">
                   {stageLessonsDone}/{stageLessonsTotal} lecciones
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Winding Interactive Node Path */}
             <div className="relative py-4 flex flex-col items-center">

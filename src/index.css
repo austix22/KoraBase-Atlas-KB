@@ -743,6 +743,54 @@ a.atlas-card:focus-visible {
   background: rgba(2, 132, 199, 0.62);
 }
 
+/* =========================================================
+ * Motion System Keyframes: Morphing Blobs, Equalizer Bars, Shimmer Fills
+ * ========================================================= */
+@keyframes koraMorphBlob {
+  0%, 100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    border-radius: 35% 65% 62% 38% / 44% 58% 42% 56%;
+    transform: translate3d(6px, -6px, 0) scale(1.06) rotate(12deg);
+  }
+  66% {
+    border-radius: 72% 28% 46% 54% / 36% 64% 36% 64%;
+    transform: translate3d(-5px, 5px, 0) scale(0.96) rotate(-10deg);
+  }
+}
+
+.kora-morph-blob {
+  animation: koraMorphBlob 11s ease-in-out infinite;
+  will-change: transform, border-radius;
+}
+
+@keyframes koraEqBounce {
+  0%, 100% { height: 28%; opacity: 0.7; }
+  50% { height: 100%; opacity: 1; }
+}
+
+.kora-eq-bar-1 { animation: koraEqBounce 0.9s ease-in-out infinite 0s; }
+.kora-eq-bar-2 { animation: koraEqBounce 0.75s ease-in-out infinite 0.15s; }
+.kora-eq-bar-3 { animation: koraEqBounce 1.05s ease-in-out infinite 0.3s; }
+.kora-eq-bar-4 { animation: koraEqBounce 0.85s ease-in-out infinite 0.45s; }
+
+@keyframes koraBarShimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+.kora-bar-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 100%
+  );
+  animation: koraBarShimmer 2.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

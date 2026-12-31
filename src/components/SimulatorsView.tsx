@@ -21,6 +21,7 @@ import {
 import { KoraBaseDbState } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { LAB_BY_ID, LAB_CATALOG, LabDifficulty, LabId } from './labs/labTypes';
+import { AnimatedProgressRing, LiveEqualizerBars, PulseBeaconDot } from './MotionPrimitives';
 const FlowSequenceLab = lazy(() =>
   import('./labs/FlowSequenceLab').then((m) => ({ default: m.FlowSequenceLab }))
 );
@@ -252,13 +253,27 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
         </div>
 
         <div className="surface-tactile self-start lg:self-auto rounded-2xl px-4 py-2.5 flex items-center gap-3 shrink-0">
-          <div className="text-xs font-semibold text-[#475569] dark:text-[#CBD5E1]">
-            Simuladores probados
+          <AnimatedProgressRing
+            percent={Math.round((triedLabIds.size / Math.max(1, LAB_CATALOG.length)) * 100)}
+            size={42}
+            strokeWidth={4}
+            strokeColor="#0EA5E9"
+          >
+            <span className="font-mono text-[11px] font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
+              {triedLabIds.size}
+            </span>
+          </AnimatedProgressRing>
+          <div>
+            <div className="text-xs font-semibold text-[#475569] dark:text-[#CBD5E1] flex items-center gap-1.5">
+              <PulseBeaconDot />
+              <span>Simuladores probados</span>
+            </div>
+            <span className="font-mono text-sm font-extrabold text-[#0284C7] dark:text-[#38BDF8] tabular-nums inline-flex items-center gap-2">
+              {triedLabIds.size}/{LAB_CATALOG.length}
+              {dbState ? ' · .db' : ''}
+              <LiveEqualizerBars />
+            </span>
           </div>
-          <span className="font-mono text-sm font-extrabold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
-            {triedLabIds.size}/{LAB_CATALOG.length}
-            {dbState ? ' · .db' : ''}
-          </span>
         </div>
       </div>
 
@@ -298,7 +313,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
 
           {/* Visual Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {visibleLabs.map((lab) => {
+            {visibleLabs.map((lab, idx) => {
               const Icon = LAB_ICONS[lab.id];
               const accent = LAB_ACCENT_STYLES[lab.id];
               const tried = triedLabIds.has(lab.id);
@@ -306,10 +321,11 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
               return (
                 <motion.article
                   key={lab.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.18 }}
+                  initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  whileHover={{ y: -5, scale: 1.01 }}
+                  transition={{ duration: 0.28, delay: Math.min(idx * 0.04, 0.24), ease: [0.22, 1, 0.36, 1] }}
                   className="surface-tactile atlas-card rounded-2xl p-6 flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-4">

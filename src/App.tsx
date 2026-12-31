@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import {
   BookOpen,
   Briefcase,
@@ -282,6 +282,14 @@ export default function App() {
   }, []);
 
   const playSound = useUiSound(prefs.sound_enabled);
+
+  // Smooth spring-driven linear reading progress bar at the very top of the page
+  const { scrollYProgress } = useScroll();
+  const smoothScrollScaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   // Persist to linked File System Access handle if present
   const commitDbUpdate = useCallback(
@@ -696,6 +704,13 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen atlas-canvas-bg text-[#0F172A] dark:text-[#F8FAFC] flex flex-col md:flex-row transition-colors duration-200">
+      {/* Progressive Linear Scroll Fill Bar pinned to top edge */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothScrollScaleX }}
+        className="fixed top-0 left-0 right-0 h-[3px] origin-left z-50 bg-gradient-to-r from-[#0EA5E9] via-[#6366F1] to-[#38BDF8] pointer-events-none"
+      />
+
       {/* Living Animated & Interactive Pastel Dot Grid + Drifting Ambient Orbs */}
       <InteractiveDotGrid theme={prefs.theme} />
 
@@ -1285,10 +1300,10 @@ export default function App() {
           <AnimatePresence mode="wait">
             <motion.div
               key={viewKey}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
+              initial={{ opacity: 0, y: 14, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.99 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
               <Suspense fallback={LazyViewFallback}>
               {activeModule && activeLesson ? (

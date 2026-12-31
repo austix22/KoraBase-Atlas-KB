@@ -24,6 +24,7 @@ import { PRODUCTION_TECH_GUIDES, TECH_CATEGORIES, TECH_CATEGORY_MAP } from '../d
 import { TechCategoryId } from '../types/atlas';
 import { ActiveSkillCourse, SkillCourseStudio } from './SkillCourseStudio';
 import { DuolingoPathView } from './DuolingoPathView';
+import { AnimatedFillBar } from './MotionPrimitives';
 
 const COMPLETED_SKILLS_STORAGE_KEY = 'korabase_completed_skills_v1';
 
@@ -408,10 +409,11 @@ export const RouteView: React.FC<RouteViewProps> = ({
                     <span className="text-sm font-mono font-bold text-[#475569] dark:text-[#D5DDF4] tabular-nums">
                       {stageLessonsDone}/{stageLessonsTotal} {t.lessonsLabel}
                     </span>
-                    <div className="w-28 h-2.5 rounded-full bg-[#E2E8F0] dark:bg-[#232D54] overflow-hidden">
-                      <div
-                        className={`h-full transition-all duration-300 ${stageTheme.barClass}`}
-                        style={{ width: `${progressPct}%` }}
+                    <div className="w-28">
+                      <AnimatedFillBar
+                        percent={progressPct}
+                        barClass={stageTheme.barClass}
+                        heightClass="h-2.5"
                       />
                     </div>
                   </div>
@@ -419,7 +421,7 @@ export const RouteView: React.FC<RouteViewProps> = ({
 
                 {/* Module grid */}
                 <div className={`mt-5 grid ${gridColsClass} gap-4`}>
-                  {visibleModules.map((mod) => {
+                  {visibleModules.map((mod, modIdx) => {
                     const { completed, total } = getModuleCompletion(
                       mod,
                       completedLessonIds
@@ -437,7 +439,11 @@ export const RouteView: React.FC<RouteViewProps> = ({
                       <motion.button
                         key={mod.id}
                         type="button"
-                        whileHover={{ y: -3 }}
+                        initial={{ opacity: 0, y: 14, scale: 0.97 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, amount: 0.1 }}
+                        transition={{ duration: 0.28, delay: Math.min(modIdx * 0.04, 0.2) }}
+                        whileHover={{ y: -4, scale: 1.01 }}
                         onClick={() => {
                           playSound('step');
                           onOpenModule(mod.id, mod.lessons[0]?.id, 1);

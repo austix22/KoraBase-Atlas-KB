@@ -15,6 +15,13 @@ import {
 import { AtlasHeroIde } from './AtlasHeroIde';
 import { QuickPlayChallenge } from './QuickPlayChallenge';
 import { InteractiveSpotlightCard } from './InteractiveSpotlightCard';
+import {
+  AnimatedFillBar,
+  AnimatedProgressRing,
+  LiveEqualizerBars,
+  PulseBeaconDot,
+  ScrollReveal,
+} from './MotionPrimitives';
 import { HOME_DEMO_SCENARIOS } from '../data/atlasData';
 import {
   ALL_LESSONS,
@@ -173,13 +180,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* Door 1: Guided Route (Sky Blue + Stripe 3D Spotlight) */}
+          <ScrollReveal variant="zoom" delay={0.02} className="h-full">
           <InteractiveSpotlightCard
             glowColor="rgba(14, 165, 233, 0.2)"
             onClick={() => {
               playSound('pop');
               onNavigate('ruta');
             }}
-            className="group text-left rounded-2xl p-6 border border-[#C7DCF2] dark:border-[#263B63] border-t-4 border-t-[#0EA5E9] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] shadow-sm hover:shadow-xl hover:shadow-sky-500/12 transition-colors cursor-pointer"
+            className="h-full group text-left rounded-2xl p-6 border border-[#C7DCF2] dark:border-[#263B63] border-t-4 border-t-[#0EA5E9] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] shadow-sm hover:shadow-xl hover:shadow-sky-500/12 transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -202,15 +210,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
           </InteractiveSpotlightCard>
+          </ScrollReveal>
 
           {/* Door 2: Languages & Tools (Indigo + Stripe 3D Spotlight) */}
+          <ScrollReveal variant="zoom" delay={0.09} className="h-full">
           <InteractiveSpotlightCard
             glowColor="rgba(99, 102, 241, 0.2)"
             onClick={() => {
               playSound('pop');
               onOpenAtlasResource('lenguajes');
             }}
-            className="group text-left rounded-2xl p-6 border border-[#D4D8F7] dark:border-[#2C3366] border-t-4 border-t-[#6366F1] bg-white dark:bg-[#111A2E] hover:border-[#6366F1] shadow-sm hover:shadow-xl hover:shadow-indigo-500/12 transition-colors cursor-pointer"
+            className="h-full group text-left rounded-2xl p-6 border border-[#D4D8F7] dark:border-[#2C3366] border-t-4 border-t-[#6366F1] bg-white dark:bg-[#111A2E] hover:border-[#6366F1] shadow-sm hover:shadow-xl hover:shadow-indigo-500/12 transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -233,15 +243,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
           </InteractiveSpotlightCard>
+          </ScrollReveal>
 
           {/* Door 3: Interactive Simulators (Amber + Stripe 3D Spotlight) */}
+          <ScrollReveal variant="zoom" delay={0.16} className="h-full">
           <InteractiveSpotlightCard
             glowColor="rgba(245, 158, 11, 0.22)"
             onClick={() => {
               playSound('pop');
               onNavigate('simuladores');
             }}
-            className="group text-left rounded-2xl p-6 border border-[#F3DFA8] dark:border-[#523F18] border-t-4 border-t-[#F59E0B] bg-white dark:bg-[#111A2E] hover:border-[#F59E0B] shadow-sm hover:shadow-xl hover:shadow-amber-500/12 transition-colors cursor-pointer"
+            className="h-full group text-left rounded-2xl p-6 border border-[#F3DFA8] dark:border-[#523F18] border-t-4 border-t-[#F59E0B] bg-white dark:bg-[#111A2E] hover:border-[#F59E0B] shadow-sm hover:shadow-xl hover:shadow-amber-500/12 transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -264,6 +276,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
           </InteractiveSpotlightCard>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -282,7 +295,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8] mb-1">
+                  <PulseBeaconDot />
                   <span>Laboratorio rápido en vivo</span>
+                  {liveAutoPlay && <LiveEqualizerBars />}
                   <span>·</span>
                   <span className="font-mono">{formattedInput}</span>
                 </div>
@@ -647,11 +662,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   </div>
 
                   <div className="space-y-2">
-                    <div className="h-2 w-full rounded-full bg-[#E2E8F0] dark:bg-[#222B50] overflow-hidden">
-                      <div
-                        className="h-full atlas-pastel-bar transition-all duration-300"
-                        style={{ width: `${pct}%` }}
-                      />
+                    <div className="flex items-center gap-3">
+                      <AnimatedProgressRing percent={pct} size={36} strokeWidth={4} strokeColor="#0EA5E9">
+                        <span className="font-mono text-[10px] font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
+                          {pct}%
+                        </span>
+                      </AnimatedProgressRing>
+                      <div className="flex-1">
+                        <AnimatedFillBar percent={pct} />
+                      </div>
                     </div>
                     <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#475569] dark:text-[#C5CEEA] tabular-nums">
                       <span className="font-mono font-bold text-[#0F172A] dark:text-[#E2E8F0]">

@@ -13,6 +13,7 @@ import {
   Terminal,
 } from '../lib/icons';
 import { KoraMascot } from './KoraMascot';
+import { LiveEqualizerBars, MorphingBlob, PulseBeaconDot } from './MotionPrimitives';
 
 interface CodeTokenLine {
   text: string;
@@ -188,6 +189,16 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
 
   return (
     <section className="relative rounded-3xl overflow-hidden border border-[#C7DCF2] dark:border-[#243659] bg-gradient-to-b from-[#F2F8FF] via-[#FFFFFF] to-[#EEF5FC] dark:from-[#0E172A] dark:via-[#101A30] dark:to-[#0C1425] shadow-md shadow-sky-900/5">
+      {/* Organic Morphing Blobs for lively ambient depth */}
+      <MorphingBlob
+        className="absolute -top-20 -right-16 w-72 h-72"
+        colorClass="bg-gradient-to-br from-[#38BDF8]/22 via-[#6366F1]/14 to-[#0EA5E9]/18"
+      />
+      <MorphingBlob
+        className="absolute -bottom-24 -left-16 w-64 h-64"
+        colorClass="bg-gradient-to-tr from-[#6366F1]/15 via-[#38BDF8]/16 to-[#F59E0B]/10"
+      />
+
       {/* Subtle architectural dot pattern for visual depth */}
       <div
         aria-hidden="true"
@@ -468,8 +479,22 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
 
               {/* Integrated Output Terminal Strip */}
               <div className="border-t border-[#D6E4F5] dark:border-[#1E2E4D] bg-[#F5F9FE] dark:bg-[#0E1729] px-4 py-2.5 font-mono text-xs">
+                {/* Progressive Typing Fill Line */}
+                <div className="h-1 w-full rounded-full bg-[#DCE9F7] dark:bg-[#1E2E4D] overflow-hidden mb-2">
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-[#0EA5E9] via-[#6366F1] to-[#38BDF8]"
+                    animate={{ width: `${Math.round((typedChars / Math.max(1, fullChars)) * 100)}%` }}
+                    transition={{ duration: 0.12, ease: 'linear' }}
+                  />
+                </div>
                 <div className="flex items-center justify-between text-[10px] uppercase tracking-wider font-bold text-[#64748B] dark:text-[#94A3B8] mb-1">
-                  <span>TERMINAL · SALIDA EN VIVO</span>
+                  <span className="inline-flex items-center gap-2">
+                    <PulseBeaconDot colorClass="bg-[#0EA5E9]" ringClass="bg-[#38BDF8]" />
+                    <span>TERMINAL · SALIDA EN VIVO</span>
+                    {isPlaying && !isSlideFinished && (
+                      <LiveEqualizerBars colorClass="bg-[#0EA5E9]" />
+                    )}
+                  </span>
                   <span>{file.language}</span>
                 </div>
                 <div className="text-[#475569] dark:text-[#94A3B8] truncate">{file.terminalCmd}</div>
