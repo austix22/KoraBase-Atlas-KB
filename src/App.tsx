@@ -45,11 +45,6 @@ import { LabId } from './components/labs/labTypes';
 import { AppLocale, LOCALE_OPTIONS, useI18n } from './lib/i18n';
 import { StickerIcon } from './components/StickerIcon';
 import { KoraBaseLogo } from './components/KoraBaseLogo';
-import {
-  GamificationState,
-  getLevelInfo,
-  loadGamificationState,
-} from './lib/gamification';
 import type { LucideProps } from 'lucide-react';
 
 // Code-split heavy views and modals so initial load stays fast on mobile
@@ -197,17 +192,6 @@ export default function App() {
 
   // UI Preferences persisted strictly in localStorage
   const [prefs, setPrefs] = useState<UiPreferences>(() => loadUiPreferences());
-
-  // Live Duolingo-style Gamification HUD (Streak, XP, Level)
-  const [gamification, setGamification] = useState<GamificationState>(() =>
-    loadGamificationState(loadLocalCompletedLessons().size)
-  );
-  useEffect(() => {
-    const sync = () => setGamification(loadGamificationState(loadLocalCompletedLessons().size));
-    window.addEventListener('korabase-gamification-updated', sync);
-    return () => window.removeEventListener('korabase-gamification-updated', sync);
-  }, []);
-  const levelInfo = useMemo(() => getLevelInfo(gamification.xp), [gamification.xp]);
 
   // Expandable desktop sidebar preference
   const [sidebarExpanded, setSidebarExpanded] = useState<boolean>(() => {
@@ -1012,32 +996,6 @@ export default function App() {
                 sizeClass="w-4 h-4"
               />
             </button>
-
-            {/* Live Animated Gamification HUD (Flickering Flame + Spring-Pop XP Counter + Level) */}
-            <motion.div
-              key={gamification.xp}
-              initial={{ scale: 0.94 }}
-              animate={{ scale: [1.08, 1] }}
-              transition={{ type: 'spring', stiffness: 420, damping: 18 }}
-              title={`Nivel ${levelInfo.level} (${levelInfo.title}) · Meta hoy: ${gamification.dailyXp}/${gamification.dailyGoal} XP`}
-              className="hidden sm:inline-flex items-center gap-2 h-10 px-3 rounded-full border border-[#E2EAF4] dark:border-[#243659] bg-white dark:bg-[#131F36] text-xs font-extrabold font-mono tabular-nums"
-            >
-              <motion.span
-                animate={{ scale: [1, 1.15, 1] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="text-[#EA580C] dark:text-[#FB923C] inline-flex items-center gap-0.5"
-                title="Racha diaria"
-              >
-                🔥 {gamification.streakDays}
-              </motion.span>
-              <span className="text-[#CBD5E1] dark:text-[#334155]">|</span>
-              <span className="text-[#0284C7] dark:text-[#38BDF8]" title="Experiencia total">
-                ⚡ {gamification.xp} XP
-              </span>
-              <span className="hidden 2xl:inline-flex items-center px-2 py-0.5 rounded-full bg-[#EEF2FF] dark:bg-[#6366F1]/20 text-[#4F46E5] dark:text-[#C7D2FE] text-[10px]">
-                Nv.{levelInfo.level} {levelInfo.title}
-              </span>
-            </motion.div>
 
             {/* Mobile-only Compact Language Capsule (2-letter code e.g. ES) */}
             <label

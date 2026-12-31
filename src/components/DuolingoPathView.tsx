@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Play, Sparkles } from '../lib/icons';
+import { ArrowRight, CheckCircle2, Play } from '../lib/icons';
 import { CURRICULUM_STAGES, getModuleCompletion } from '../data/curriculum';
 import { CurriculumModule } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
@@ -252,9 +252,6 @@ export const DuolingoPathView: React.FC<DuolingoPathViewProps> = ({
                                   {mod.title}
                                 </h3>
                               </div>
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF3C7] dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#FDE68A] text-[11px] font-extrabold shrink-0">
-                                <Sparkles className="w-3 h-3" />+{total * 50} XP
-                              </span>
                             </div>
 
                             <p className="mt-1.5 text-xs sm:text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">

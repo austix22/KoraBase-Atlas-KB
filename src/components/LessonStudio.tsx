@@ -71,7 +71,6 @@ import { LessonDeepGuideCard } from './LessonDeepGuideCard';
 import { KoraMascot, KoraMood } from './KoraMascot';
 import { ConfettiBurst } from './ConfettiBurst';
 import { LessonVisualScene } from './LessonVisualScene';
-import { awardXp } from '../lib/gamification';
 
 interface LessonStudioProps {
   module: CurriculumModule;
@@ -2114,7 +2113,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                     ? 'excited'
                     : 'celebrating';
             const koraCoachMsg = isCompleted
-              ? '¡Lección dominada! +50 XP sumados a tu ruta.'
+              ? '¡Lección completada! Sigue avanzando en tu ruta.'
               : step === 1
                 ? 'Pantalla 1/6 · Toca la visualización interactiva para verlo en acción.'
                 : step === 2
@@ -2125,7 +2124,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       ? 'Pantalla 4/6 · Mueve los controles y mira cómo cambia la lógica.'
                       : step === 5
                         ? 'Pantalla 5/6 · Revisa el código real y evita el error clásico.'
-                        : 'Pantalla 6/6 · ¡Reto final! Resuelve la práctica y reclama +50 XP.';
+                        : 'Pantalla 6/6 · ¡Reto final! Resuelve la práctica para completar la lección.';
             const stepPct = isCompleted ? 100 : Math.round((step / 6) * 100);
 
             return (
@@ -2140,11 +2139,11 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       <span
                         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
                           isCompleted
-                            ? 'bg-[#FEF3C7] dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#FDE68A] border-[#FDE68A] dark:border-[#F59E0B]/40'
+                            ? 'bg-[#DCFCE7] dark:bg-[#10B981]/20 text-[#15803D] dark:text-[#6EE7B7] border-[#86EFAC] dark:border-[#10B981]/40'
                             : 'bg-[#E0F2FE] dark:bg-[#0EA5E9]/20 text-[#0369A1] dark:text-[#7DD3FC] border-[#BAE6FD] dark:border-[#0EA5E9]/40'
                         }`}
                       >
-                        ⚡ {isCompleted ? '+50 XP ganados' : 'Meta: +50 XP'}
+                        {isCompleted ? '✓ Completada' : `${stepPct}% de la lección`}
                       </span>
                     </div>
                     <p className="mt-0.5 text-sm font-bold text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
@@ -3657,9 +3656,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       type="button"
                       onClick={() => {
                         onCompleteLesson(activeLesson.id);
-                        awardXp(50);
                         playSound('complete');
-                        triggerCelebration('⚡ +50 XP · ¡Lección completada!');
+                        triggerCelebration('¡Lección completada!');
                       }}
                       className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-extrabold transition-all whitespace-nowrap ${
                         isCompleted
@@ -3758,14 +3756,13 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 type="button"
                 onClick={() => {
                   onCompleteLesson(activeLesson.id);
-                  awardXp(50);
                   playSound('complete');
-                  triggerCelebration('⚡ +50 XP · ¡Lección completada!');
+                  triggerCelebration('¡Lección completada!');
                 }}
                 className="btn-tactile-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                <span>{isCompleted ? '¡Completada!' : 'Completar (+50 XP)'}</span>
+                <span>{isCompleted ? '¡Completada!' : 'Completar lección'}</span>
               </button>
             )}
           </div>

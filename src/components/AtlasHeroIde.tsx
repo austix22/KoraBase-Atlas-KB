@@ -263,10 +263,8 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
             </div>
 
             {hasProgress && (
-              <div className="mt-3.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF3C7] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#F59E0B]/35 text-xs font-extrabold text-[#B45309] dark:text-[#FDE68A]">
-                <span>⚡ {completedCount * 50} XP ganados</span>
-                <span>·</span>
-                <span>{completedCount}/{totalLessons} lecciones completadas</span>
+              <div className="mt-3.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#0EA5E9]/15 border border-[#BAE6FD] dark:border-[#0EA5E9]/35 text-xs font-extrabold text-[#0369A1] dark:text-[#7DD3FC]">
+                <span>✓ {completedCount}/{totalLessons} lecciones completadas</span>
               </div>
             )}
           </div>

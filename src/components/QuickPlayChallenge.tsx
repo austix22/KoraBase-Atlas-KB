@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Sparkles, XCircle } from '../lib/icons';
 import { KoraMascot, KoraMood } from './KoraMascot';
 import { ConfettiBurst } from './ConfettiBurst';
-import { awardXp } from '../lib/gamification';
 import { SoundKind } from '../lib/sound';
 
 interface QuickChallengeItem {
@@ -105,7 +104,6 @@ export const QuickPlayChallenge: React.FC<QuickPlayChallengeProps> = ({ playSoun
   const [index, setIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [combo, setCombo] = useState(0);
-  const [sessionXp, setSessionXp] = useState(0);
   const [confetti, setConfetti] = useState<{ key: number; label: string }>({ key: 0, label: '' });
 
   const item = QUICK_CHALLENGES[index];
@@ -121,14 +119,11 @@ export const QuickPlayChallenge: React.FC<QuickPlayChallengeProps> = ({ playSoun
     const chosen = item.options.find((o) => o.id === optId);
     if (chosen?.correct) {
       const nextCombo = combo + 1;
-      const earned = nextCombo >= 3 ? 35 : 25;
       setCombo(nextCombo);
-      setSessionXp((prev) => prev + earned);
-      awardXp(earned, { isQuickChallenge: true });
       playSound(nextCombo >= 3 ? 'combo' : 'success');
       setConfetti((prev) => ({
         key: prev.key + 1,
-        label: nextCombo >= 3 ? `🔥 Combo x${nextCombo} · +${earned} XP` : `⚡ +${earned} XP`,
+        label: nextCombo >= 3 ? `¡Excelente! ${nextCombo} seguidas` : '¡Respuesta correcta!',
       }));
     } else {
       setCombo(0);
@@ -164,20 +159,17 @@ export const QuickPlayChallenge: React.FC<QuickPlayChallengeProps> = ({ playSoun
               </span>
             </div>
             <p className="text-sm font-bold text-[#0F172A] dark:text-white mt-0.5">
-              Responde en 10 segundos y gana XP real al instante
+              Responde en 10 segundos y comprueba tu criterio al instante
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 font-mono text-xs font-extrabold">
           {combo > 0 && (
-            <span className="px-2.5 py-1 rounded-full bg-[#FEF3C7] dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#FDE68A]">
-              🔥 Combo x{combo}
+            <span className="px-2.5 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#0EA5E9]/20 text-[#0369A1] dark:text-[#7DD3FC]">
+              ✓ {combo} seguidas
             </span>
           )}
-          <span className="px-2.5 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#0EA5E9]/20 text-[#0369A1] dark:text-[#7DD3FC]">
-            ⚡ +{sessionXp} XP hoy
-          </span>
           <span className="text-[#64748B] dark:text-[#94A3B8]">
             {index + 1}/{QUICK_CHALLENGES.length}
           </span>
