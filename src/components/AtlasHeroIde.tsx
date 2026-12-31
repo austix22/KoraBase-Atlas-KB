@@ -3,14 +3,9 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   CheckCircle2,
-  ChevronRight,
   Compass,
-  FlaskConical,
-  GitBranch,
   Pause,
   Play,
-  Search,
-  Terminal,
 } from '../lib/icons';
 import { KoraMascot } from './KoraMascot';
 import { LiveEqualizerBars, MorphingBlob, PulseBeaconDot } from './MotionPrimitives';
@@ -296,26 +291,26 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
           </div>
         </div>
 
-        {/* Authentic IDE Window Frame (Titlebar + Activity Bar + Folder Tree + Tabs + Breadcrumbs + Gutter + Terminal) */}
+        {/* Clean Uncluttered IDE Preview (Titlebar + Compact Folder Tree + Code + Live Terminal) */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
           className="mt-8 max-w-4xl mx-auto rounded-2xl border border-[#CBD5E1] dark:border-[#263B63] bg-white dark:bg-[#0D1526] text-[#0F172A] dark:text-[#F1F5F9] shadow-lg shadow-slate-900/5 dark:shadow-black/30 overflow-hidden"
         >
-          {/* 1. IDE Top Window Title Bar */}
-          <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#E6EFF9] dark:bg-[#131F36] border-b border-[#C8DCF0] dark:border-[#223454]">
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-[#FB7185] border border-[#E11D48]/30" />
-              <span className="w-3 h-3 rounded-full bg-[#FBBF24] border border-[#D97706]/30" />
-              <span className="w-3 h-3 rounded-full bg-[#34D399] border border-[#059669]/30" />
-              <span className="ml-2 font-mono text-xs font-bold text-[#334155] dark:text-[#CBD5E1] hidden sm:inline">
-                mi-carrera-dev — KoraBase Studio
+          {/* 1. Single Clean Title Bar */}
+          <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#F1F6FC] dark:bg-[#131F36] border-b border-[#D6E4F5] dark:border-[#223454]">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FB7185]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
+              <span className="ml-2 font-mono text-xs font-bold text-[#334155] dark:text-[#CBD5E1] truncate">
+                {file.folder}/{file.fileName}
               </span>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/80 dark:bg-[#0D1526] border border-[#C8DCF0] dark:border-[#263B61] font-mono text-[11px] font-semibold text-[#0369A1] dark:text-[#7DD3FC]">
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/90 dark:bg-[#0D1526] border border-[#D6E4F5] dark:border-[#263B61] font-mono text-[11px] font-semibold text-[#0369A1] dark:text-[#7DD3FC]">
                 {file.stageTag}
               </span>
               <button
@@ -330,112 +325,48 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
             </div>
           </div>
 
-          {/* 2. IDE Main Body: Activity Bar + Folder Tree + Editor */}
+          {/* 2. IDE Body: Compact File Tree + Code Editor */}
           <div className="flex flex-col md:flex-row">
-            {/* Left Activity Bar (VS Code style) */}
-            <div
-              aria-hidden="true"
-              className="hidden md:flex flex-col items-center gap-4 w-11 py-3.5 bg-[#EDF4FC] dark:bg-[#0A1120] border-r border-[#D6E4F5] dark:border-[#1E2E4D] shrink-0"
-            >
-              <div className="w-full flex justify-center border-l-2 border-[#0EA5E9] py-1 text-[#0284C7] dark:text-[#38BDF8]">
-                <Terminal className="w-4 h-4" />
-              </div>
-              <Search className="w-4 h-4 text-[#94A3B8]" />
-              <GitBranch className="w-4 h-4 text-[#94A3B8]" />
-              <FlaskConical className="w-4 h-4 text-[#94A3B8]" />
-            </div>
-
-            {/* Explorer Folder Tree Sidebar */}
-            <aside className="md:w-56 lg:w-60 border-b md:border-b-0 md:border-r border-[#D6E4F5] dark:border-[#1E2E4D] bg-[#F5F9FE] dark:bg-[#0E1729] p-3 shrink-0">
-              <div className="px-1.5 pb-2 text-[11px] font-mono font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
-                EXPLORADOR
-              </div>
-
-              {/* Root Workspace Folder */}
-              <div className="font-mono text-xs">
-                <div className="flex items-center gap-1.5 px-1.5 py-1 font-extrabold text-[#0F172A] dark:text-[#E2E8F0]">
-                  <span className="text-[#0EA5E9]">▾</span>
-                  <span>MI-CARRERA-DEV</span>
-                </div>
-
-                {/* Nested Folders & Clickable Files */}
-                <div className="mt-1 space-y-1.5 pl-2.5 border-l border-[#D6E4F5] dark:border-[#223454] ml-2">
-                  {IDE_WORKSPACE_FILES.map((item, idx) => {
-                    const active = idx === activeIdx;
-                    const done = idx < activeIdx;
-                    return (
-                      <div key={item.id} className="space-y-0.5">
-                        <div className="flex items-center gap-1.5 px-1.5 py-0.5 text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
-                          <span>▾</span>
-                          <span>{item.folder}/</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleSelectFile(idx)}
-                          className={`w-full flex items-center justify-between gap-2 pl-4 pr-2 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-[#DFF1FE] dark:bg-[#173056] text-[#0369A1] dark:text-[#E0F2FE] font-bold ring-1 ring-[#7DD3FC] dark:ring-[#38BDF8]/50'
-                              : 'text-[#334155] dark:text-[#CBD5E1] hover:bg-[#EAF3FC] dark:hover:bg-[#16233D]'
-                          }`}
-                        >
-                          <span className="flex items-center gap-1.5 min-w-0">
-                            <span
-                              className={`px-1 py-0.2 rounded text-[9px] font-extrabold shrink-0 ${item.extColorClass}`}
-                            >
-                              {item.extBadge}
-                            </span>
-                            <span className="truncate">{item.fileName}</span>
-                          </span>
-                          {done || (active && isSlideFinished) ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0EA5E9] dark:text-[#38BDF8] shrink-0" />
-                          ) : active ? (
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] animate-pulse shrink-0" />
-                          ) : null}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </aside>
-
-            {/* Right Code Editor + Breadcrumb + Terminal */}
-            <div className="flex-1 min-w-0 flex flex-col justify-between bg-white dark:bg-[#0B1221]">
-              {/* Open File Tabs Strip */}
-              <div className="flex items-center overflow-x-auto border-b border-[#D6E4F5] dark:border-[#1E2E4D] bg-[#EEF4FB] dark:bg-[#101A2F]">
+            {/* Compact Folder & File Sidebar */}
+            <aside className="md:w-52 border-b md:border-b-0 md:border-r border-[#E2ECF8] dark:border-[#1E2E4D] bg-[#F8FBFF] dark:bg-[#0E1729] p-3 shrink-0">
+              <div className="font-mono text-xs space-y-1">
                 {IDE_WORKSPACE_FILES.map((item, idx) => {
                   const active = idx === activeIdx;
+                  const done = idx < activeIdx;
                   return (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => handleSelectFile(idx)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs border-r border-[#D6E4F5] dark:border-[#1E2E4D] whitespace-nowrap transition-colors cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-white dark:bg-[#0B1221] text-[#0369A1] dark:text-[#7DD3FC] font-bold border-t-2 border-t-[#0EA5E9]'
-                          : 'text-[#64748B] dark:text-[#94A3B8] hover:bg-[#F5F9FE] dark:hover:bg-[#15223C]'
+                          ? 'bg-[#DFF1FE] dark:bg-[#173056] text-[#0369A1] dark:text-[#E0F2FE] font-bold ring-1 ring-[#7DD3FC] dark:ring-[#38BDF8]/50'
+                          : 'text-[#334155] dark:text-[#CBD5E1] hover:bg-[#EAF3FC] dark:hover:bg-[#16233D]'
                       }`}
                     >
-                      <span className={`px-1 rounded text-[9px] font-extrabold ${item.extColorClass}`}>
-                        {item.extBadge}
+                      <span className="flex items-center gap-2 min-w-0">
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold shrink-0 ${item.extColorClass}`}
+                        >
+                          {item.extBadge}
+                        </span>
+                        <span className="truncate">{item.folder}/{item.fileName}</span>
                       </span>
-                      <span>{item.fileName}</span>
+                      {done || (active && isSlideFinished) ? (
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0EA5E9] dark:text-[#38BDF8] shrink-0" />
+                      ) : active ? (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] animate-pulse shrink-0" />
+                      ) : null}
                     </button>
                   );
                 })}
               </div>
+            </aside>
 
-              {/* Breadcrumb Bar */}
-              <div className="flex items-center gap-1 px-4 py-1.5 border-b border-[#E8F0FA] dark:border-[#182540] bg-[#FAFDFE] dark:bg-[#0D1526] font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8]">
-                <span>mi-carrera-dev</span>
-                <ChevronRight className="w-3 h-3" />
-                <span>{file.folder}</span>
-                <ChevronRight className="w-3 h-3" />
-                <span className="font-bold text-[#0F172A] dark:text-[#E2E8F0]">{file.fileName}</span>
-              </div>
-
+            {/* Right Code Editor + Live Terminal */}
+            <div className="flex-1 min-w-0 flex flex-col justify-between bg-white dark:bg-[#0B1221]">
               {/* Code Lines with Numbered Gutter & Blinking | Cursor */}
-              <div className="flex-1 overflow-x-auto py-3 px-2 sm:px-3 font-mono text-xs sm:text-[13.5px] leading-7 bg-white dark:bg-[#0B1221]">
+              <div className="flex-1 overflow-x-auto py-4 px-2 sm:px-4 font-mono text-xs sm:text-[13.5px] leading-7 bg-white dark:bg-[#0B1221]">
                 {renderedLines.map((line, idx) => (
                   <div
                     key={`${file.id}-${idx}`}
@@ -478,7 +409,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               </div>
 
               {/* Integrated Output Terminal Strip */}
-              <div className="border-t border-[#D6E4F5] dark:border-[#1E2E4D] bg-[#F5F9FE] dark:bg-[#0E1729] px-4 py-2.5 font-mono text-xs">
+              <div className="border-t border-[#E2ECF8] dark:border-[#1E2E4D] bg-[#F5F9FE] dark:bg-[#0E1729] px-4 py-2.5 font-mono text-xs">
                 {/* Progressive Typing Fill Line */}
                 <div className="h-1 w-full rounded-full bg-[#DCE9F7] dark:bg-[#1E2E4D] overflow-hidden mb-2">
                   <motion.div
@@ -508,23 +439,6 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
                   {isSlideFinished ? file.terminalOut : 'Ejecutando pruebas...'}
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* 3. IDE Bottom Status Bar */}
-          <div className="px-4 py-1.5 bg-[#0284C7] dark:bg-[#0369A1] text-white flex flex-wrap items-center justify-between gap-2 text-xs font-bold font-mono">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex items-center gap-1">
-                <GitBranch className="w-3.5 h-3.5" />
-                main
-              </span>
-              <span>·</span>
-              <span>{file.folder}/{file.fileName}</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span>0 errores</span>
-              <span className="hidden sm:inline">·</span>
-              <span className="hidden sm:inline">178 lecciones · 15 simuladores</span>
             </div>
           </div>
         </motion.div>
