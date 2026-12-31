@@ -12,6 +12,16 @@ import { KoraBaseDbState, RetoResueltoRow } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { LAB_CATALOG } from './labs/labTypes';
 import { useI18n } from '../lib/i18n';
+import { AnimatedFillBar } from './MotionPrimitives';
+
+const PRACTICE_STAGE_ACCENTS: Record<number, { borderLeft: string; badge: string; bar: string }> = {
+  1: { borderLeft: 'border-l-4 border-l-[#0EA5E9]', badge: 'text-[#0284C7] dark:text-[#38BDF8]', bar: 'bg-[#0EA5E9]' },
+  2: { borderLeft: 'border-l-4 border-l-[#6366F1]', badge: 'text-[#4F46E5] dark:text-[#A5B4FC]', bar: 'bg-[#6366F1]' },
+  3: { borderLeft: 'border-l-4 border-l-[#8B5CF6]', badge: 'text-[#7C3AED] dark:text-[#C4B5FD]', bar: 'bg-[#8B5CF6]' },
+  4: { borderLeft: 'border-l-4 border-l-[#F59E0B]', badge: 'text-[#D97706] dark:text-[#FBBF24]', bar: 'bg-[#F59E0B]' },
+  5: { borderLeft: 'border-l-4 border-l-[#F43F5E]', badge: 'text-[#E11D48] dark:text-[#FDA4AF]', bar: 'bg-[#F43F5E]' },
+  6: { borderLeft: 'border-l-4 border-l-[#0D9488]', badge: 'text-[#0D9488] dark:text-[#5EEAD4]', bar: 'bg-[#0D9488]' },
+};
 
 export type PracticeTab = 'retos' | 'srs';
 
@@ -187,11 +197,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </div>
 
           <div className="space-y-8 relative z-10">
-            {visibleStages.map((stage) => (
+            {visibleStages.map((stage) => {
+              const stAccent = PRACTICE_STAGE_ACCENTS[stage.number] ?? PRACTICE_STAGE_ACCENTS[1];
+              return (
               <section key={stage.number} className="relative z-10 space-y-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F8FBFF]/95 dark:bg-[#0F172A]/95 px-5 py-3.5 shadow-xs">
+                <div className={`flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F8FBFF]/95 dark:bg-[#0F172A]/95 px-5 py-3.5 shadow-xs ${stAccent.borderLeft}`}>
                   <div>
-                    <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
+                    <span className={`font-mono text-xs font-extrabold ${stAccent.badge}`}>
                       {t.routeStageOf} {stage.number} / {CURRICULUM_STAGES.length}
                     </span>
                     <h2 className="mt-0.5 text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
@@ -204,26 +216,31 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {stage.modules.map((mod) => {
+                  {stage.modules.map((mod, modIdx) => {
                     const solvedCount = solvedByModule.get(mod.id) || 0;
+                    const solvedPct = Math.round((solvedCount / 3) * 100);
                     return (
                       <motion.button
                         key={mod.id}
                         type="button"
+                        initial={{ opacity: 0, y: 12 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.1 }}
+                        transition={{ duration: 0.24, delay: Math.min(modIdx * 0.04, 0.2) }}
                         whileHover={{ y: -3 }}
                         whileTap={{ scale: 0.985 }}
                         onClick={() => {
                           playSound('step');
                           onOpenModuleChallenge(mod.id);
                         }}
-                        className="surface-tactile atlas-card text-left rounded-2xl p-5 transition-all flex flex-col justify-between gap-4 group"
+                        className="surface-tactile atlas-card text-left rounded-2xl p-5 transition-all flex flex-col justify-between gap-4 group cursor-pointer"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
                             <span>
                               {mod.stageNumber}.{mod.orderInStage} · {mod.area}
                             </span>
-                            <span className="font-mono text-[#0284C7] dark:text-[#38BDF8] tabular-nums shrink-0">
+                            <span className={`font-mono tabular-nums shrink-0 ${stAccent.badge}`}>
                               {mod.lessons.length}{' '}
                               {mod.lessons.length === 1 ? 'reto' : 'lecciones'}
                             </span>
@@ -236,28 +253,32 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                           </p>
                         </div>
 
-                        <div className="pt-3.5 border-t border-[#D6E4F5] dark:border-[#2A355B] flex items-center justify-between text-sm">
-                          <span className="font-mono font-semibold tabular-nums text-[#475569] dark:text-[#C5CEEA]">
-                            {solvedCount > 0 ? (
-                              <span className="inline-flex items-center gap-1.5 text-[#55967F] dark:text-[#9EE6CA] font-bold">
-                                <CheckCircle2 className="w-4 h-4" />
-                                {solvedCount}/3
-                              </span>
-                            ) : (
-                              '0/3'
-                            )}
-                          </span>
-                          <span className="inline-flex items-center gap-1 font-bold text-[#0284C7] dark:text-[#38BDF8]">
-                            {t.practiceOpenChallenge}{' '}
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                          </span>
+                        <div className="space-y-2.5 pt-3.5 border-t border-[#D6E4F5] dark:border-[#2A355B]">
+                          <AnimatedFillBar percent={solvedPct} barClass={stAccent.bar} heightClass="h-1.5" />
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="font-mono font-semibold tabular-nums text-[#475569] dark:text-[#C5CEEA]">
+                              {solvedCount > 0 ? (
+                                <span className="inline-flex items-center gap-1.5 text-[#55967F] dark:text-[#9EE6CA] font-bold">
+                                  <CheckCircle2 className="w-4 h-4" />
+                                  {solvedCount}/3
+                                </span>
+                              ) : (
+                                '0/3'
+                              )}
+                            </span>
+                            <span className={`inline-flex items-center gap-1 font-bold ${stAccent.badge}`}>
+                              {t.practiceOpenChallenge}{' '}
+                              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            </span>
+                          </div>
                         </div>
                       </motion.button>
                     );
                   })}
                 </div>
               </section>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}

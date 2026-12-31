@@ -1,5 +1,5 @@
 // KoraBase Atlas — Offline-First Service Worker (GitHub Pages compatible)
-const CACHE_NAME = 'korabase-atlas-v30';
+const CACHE_NAME = 'korabase-atlas-v31';
 const PRECACHE_URLS = ['./', './index.html', './manifest.webmanifest', './korabase-logo.png', './favicon.png'];
 
 self.addEventListener('install', (event) => {
