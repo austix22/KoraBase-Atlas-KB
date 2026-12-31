@@ -13,6 +13,7 @@ import {
   Square,
 } from '../../lib/icons';
 import { LAB_BY_ID, LabCommonProps } from './labTypes';
+import { PulseBeaconDot } from '../MotionPrimitives';
 
 type ServiceId = 'caddy' | 'api' | 'postgres' | 'redis';
 
@@ -205,14 +206,15 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
         </div>
       </div>
 
-      {/* Docker Compose Bridge Network Visual Canvas */}
-      <div className="rounded-2xl border border-dashed border-[#93C5FD] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#0B1120] p-4 sm:p-5 space-y-4">
+      {/* Docker Desktop-style Dark Cluster Network Canvas */}
+      <div className="rounded-2xl border border-[#1E293B] bg-[#0B1120] text-white p-4 sm:p-5 space-y-4 shadow-md shadow-slate-900/15">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold">
-          <span className="text-[#0284C7] dark:text-[#38BDF8]">
-            Red privada Docker Compose: bridge «app_net»
+          <span className="inline-flex items-center gap-2 text-[#38BDF8]">
+            <PulseBeaconDot colorClass="bg-[#38BDF8]" ringClass="bg-[#38BDF8]" />
+            <span>docker network: bridge «app_net»</span>
           </span>
-          <span className="text-[#475569] dark:text-[#A9B6DB] tabular-nums">
-            {containers.filter((c) => c.running).length}/4 contenedores activos
+          <span className="text-[#94A3B8] tabular-nums">
+            {containers.filter((c) => c.running).length}/4 contenedores UP
           </span>
         </div>
 
@@ -220,45 +222,44 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
           {containers.map((c) => (
             <motion.div
               key={`${c.id}-${trafficStep}`}
-              animate={c.running && trafficStep > 0 ? { scale: [1, 1.02, 1] } : {}}
+              animate={c.running && trafficStep > 0 ? { scale: [1, 1.03, 1] } : {}}
               transition={{ duration: 0.25 }}
               className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 transition-colors ${
                 c.running
-                  ? 'border-[#0EA5E9]/60 bg-white dark:bg-[#141F3D] shadow-xs'
-                  : 'border-[#E2E8F0] dark:border-[#242F56] bg-[#F8FAFC] dark:bg-[#0E152B] opacity-75'
+                  ? 'border-[#38BDF8]/50 bg-[#131C31]'
+                  : 'border-white/10 bg-[#0F172A]/70 opacity-65'
               }`}
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                    <Box className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-white">
+                    <Box className="w-4 h-4 text-[#38BDF8]" />
                     {c.name}
                   </span>
                   <span
-                    className={`font-mono text-xs font-extrabold ${
-                      c.running
-                        ? 'text-[#498A73] dark:text-[#9EE6CA]'
-                        : 'text-[#B55C76] dark:text-[#FFB8CC]'
+                    className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold ${
+                      c.running ? 'text-[#34D399]' : 'text-[#FB7185]'
                     }`}
                   >
-                    {c.running ? 'RUNNING' : 'STOPPED'}
+                    <span className={`w-2 h-2 rounded-full ${c.running ? 'bg-[#34D399]' : 'bg-[#FB7185]'}`} />
+                    {c.running ? 'UP' : 'STOP'}
                   </span>
                 </div>
 
-                <div className="font-mono text-xs text-[#475569] dark:text-[#A9B6DB] space-y-0.5">
-                  <div>Imagen: {c.image}</div>
-                  <div>Puerto: {c.port}</div>
-                  <div>Acceso: {c.exposure}</div>
+                <div className="font-mono text-xs text-[#94A3B8] space-y-0.5">
+                  <div>img: {c.image}</div>
+                  <div>port: {c.port}</div>
+                  <div>net: {c.exposure}</div>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => toggleContainer(c.id)}
-                className={`w-full py-1.5 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${
+                className={`w-full py-1.5 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                   c.running
-                    ? 'border-[#FECDD3] dark:border-[#6B273B] text-[#B55C76] dark:text-[#FFB8CC] hover:bg-[#FFF3F6] dark:hover:bg-[#3A1624]'
-                    : 'border-[#A7F3D0] dark:border-[#235443] text-[#498A73] dark:text-[#9EE6CA] hover:bg-[#F1FBF6] dark:hover:bg-[#0F3528]'
+                    ? 'border-[#FB7185]/40 text-[#FDA4AF] hover:bg-[#FB7185]/15'
+                    : 'border-[#34D399]/40 text-[#6EE7B7] hover:bg-[#34D399]/15'
                 }`}
               >
                 <Power className="w-3.5 h-3.5" />

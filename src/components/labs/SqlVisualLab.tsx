@@ -441,16 +441,16 @@ export const SqlVisualLab: React.FC<SqlVisualLabProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* Header Card */}
-      <div className="surface-tactile rounded-2xl p-4 sm:p-5 space-y-3.5">
+      {/* TablePlus / Emerald DB Studio Header */}
+      <div className="rounded-2xl border-l-4 border-l-[#0D9488] bg-[#F0FDFA]/80 dark:bg-[#0D9488]/10 px-5 py-4 space-y-3.5">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
+            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0F766E] dark:text-[#5EEAD4]">
               <Database className="w-4 h-4" />
               <span>
                 {embedded
-                  ? 'Micro-simulador interactivo · Módulo 1.3 SQL'
-                  : 'Etapa 1 · Simulador SQL 100% offline'}
+                  ? 'Cliente SQL Interactivo · Módulo 1.3'
+                  : 'SQL Studio · Motor SQLite 100% offline'}
               </span>
             </div>
             <h2

@@ -18,6 +18,7 @@ import {
   ShieldCheck,
 } from '../../lib/icons';
 import { LabCommonProps } from './labTypes';
+import { LiveEqualizerBars, PulseBeaconDot } from '../MotionPrimitives';
 import {
   AuthTokenMode,
   HTTP_MISSIONS,
@@ -407,36 +408,38 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
         )}
       </AnimatePresence>
 
-      {/* STAGE 1: 4-Block Animated Pipeline (Horizontal on desktop, Vertical on mobile) */}
-      <div className="rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F8FBFF] dark:bg-[#0B1222] p-4 sm:p-5 space-y-4">
+      {/* STAGE 1: Dark Network Telemetry Pipeline (Postman / Cloudflare Studio style) */}
+      <div className="rounded-2xl border border-[#1E293B] bg-[#0B1120] text-white p-4 sm:p-5 space-y-4 shadow-md shadow-slate-900/15">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
-            Recorrido animado de la petición HTTP
+          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#38BDF8]">
+            <PulseBeaconDot colorClass="bg-[#38BDF8]" ringClass="bg-[#38BDF8]" />
+            <span>Telemetría de red en vivo · Flujo HTTP</span>
+            {isSending && <LiveEqualizerBars colorClass="bg-[#38BDF8]" />}
           </div>
           {lastResult ? (
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#94A3B8] tabular-nums">
-              <span className="font-mono font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#94A3B8] tabular-nums">
+              <span className="font-mono font-bold text-white">
                 {lastResult.method} {lastResult.path}
               </span>
               <span aria-hidden="true">·</span>
-              <span>Tiempo total: {lastResult.totalMs} ms</span>
+              <span className="text-[#34D399] font-mono font-bold">{lastResult.totalMs} ms</span>
               {!lastResult.reachedDatabase && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="font-bold text-[#B45309] dark:text-[#FDE68A]">
-                    Detenido en Servidor API (no llegó a BD)
+                  <span className="font-bold text-[#FBBF24]">
+                    Detenido en API (sin llegar a BD)
                   </span>
                 </>
               )}
             </div>
           ) : (
-            <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            <span className="text-xs text-[#94A3B8]">
               Pulsa &quot;Enviar petición&quot; para animar el viaje del paquete
             </span>
           )}
         </div>
 
-        {/* 4 Connected Blocks */}
+        {/* 4 Connected Dark Telemetry Nodes */}
         <div className="flex flex-col lg:flex-row items-stretch gap-3">
           {DEFAULT_IDLE_STEPS.map((baseNode, idx) => {
             const Icon = NODE_ICONS[baseNode.node];
@@ -449,23 +452,23 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
             const isDbDownNode = baseNode.node === 'database' && dbDown;
 
             const cardStateClass = isActiveNow
-              ? 'border-[#0284C7] ring-2 ring-[#0284C7]/35 bg-[#E0F2FE]/70 dark:bg-[#0284C7]/20'
+              ? 'border-[#38BDF8] ring-2 ring-[#38BDF8]/40 bg-[#0EA5E9]/20'
               : isSkipped
-                ? 'border-dashed border-[#CBD5E1] dark:border-[#334155] bg-[#F1F5F9]/75 dark:bg-[#111827]/60 opacity-65'
+                ? 'border-dashed border-white/15 bg-white/3 opacity-55'
                 : isError
                   ? lastResult?.semanticFamily === '5xx'
-                    ? 'border-[#EF4444] bg-[#FEF2F2] dark:bg-[#7F1D1D]/25'
-                    : 'border-[#F59E0B] bg-[#FFFBEB] dark:bg-[#78350F]/25'
+                    ? 'border-[#F87171] bg-[#EF4444]/15'
+                    : 'border-[#FBBF24] bg-[#F59E0B]/15'
                   : isOk
-                    ? 'border-[#10B981]/60 bg-[#ECFDF5]/70 dark:bg-[#064E3B]/20'
+                    ? 'border-[#34D399]/70 bg-[#10B981]/15'
                     : isDbDownNode
-                      ? 'border-[#FCA5A5] dark:border-[#EF4444]/40 bg-[#FEF2F2]/60 dark:bg-[#7F1D1D]/15'
-                      : 'border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#152038]';
+                      ? 'border-[#F87171]/60 bg-[#EF4444]/10'
+                      : 'border-white/12 bg-[#131C31]';
 
             return (
               <React.Fragment key={baseNode.node}>
                 <motion.div
-                  animate={isActiveNow ? { scale: 1.02 } : { scale: 1 }}
+                  animate={isActiveNow ? { scale: 1.03 } : { scale: 1 }}
                   transition={{ duration: 0.18 }}
                   className={`relative flex-1 rounded-xl border p-3.5 flex flex-col justify-between gap-2.5 transition-colors ${cardStateClass}`}
                 >
@@ -505,10 +508,10 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
                         )}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+                        <div className="text-[11px] font-bold text-[#94A3B8]">
                           Paso {idx + 1}
                         </div>
-                        <div className="text-xs font-extrabold text-[#0F172A] dark:text-[#F8FAFC] truncate">
+                        <div className="text-xs font-extrabold text-white truncate">
                           {baseNode.label}
                         </div>
                       </div>
@@ -518,12 +521,12 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
                       <span
                         className={`font-mono text-[11px] font-extrabold tabular-nums shrink-0 ${
                           isSkipped
-                            ? 'text-[#64748B] dark:text-[#94A3B8]'
+                            ? 'text-[#94A3B8]'
                             : isError
                               ? lastResult?.semanticFamily === '5xx'
-                                ? 'text-[#B91C1C] dark:text-[#FCA5A5]'
-                                : 'text-[#B45309] dark:text-[#FDE68A]'
-                              : 'text-[#047857] dark:text-[#6EE7B7]'
+                                ? 'text-[#FCA5A5]'
+                                : 'text-[#FDE68A]'
+                              : 'text-[#6EE7B7]'
                         }`}
                       >
                         {isSkipped ? 'Omitido' : `${stepData.durationMs} ms`}
@@ -532,14 +535,14 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
                   </div>
 
                   <div>
-                    <div className="font-mono text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                    <div className="font-mono text-xs font-bold text-[#38BDF8]">
                       {isRevealed && stepData
                         ? stepData.subtitle
                         : isDbDownNode
                           ? 'Caída simulada activa'
                           : baseNode.subtitle}
                     </div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#CBD5E1]">
                       {isRevealed && stepData
                         ? stepData.detail
                         : baseNode.node === 'database'
@@ -555,10 +558,10 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
                     <div
                       className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors ${
                         lastResult && !lastResult.reachedDatabase && idx === 1
-                          ? 'border-dashed border-[#CBD5E1] dark:border-[#334155] text-[#94A3B8]'
+                          ? 'border-dashed border-white/20 text-[#64748B]'
                           : isSending && animStage === idx
-                            ? 'border-[#0284C7] bg-[#E0F2FE] dark:bg-[#0284C7]/25 text-[#0284C7] dark:text-[#38BDF8]'
-                            : 'border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#152038] text-[#64748B] dark:text-[#94A3B8]'
+                            ? 'border-[#38BDF8] bg-[#0EA5E9]/30 text-[#38BDF8]'
+                            : 'border-white/15 bg-[#131C31] text-[#94A3B8]'
                       }`}
                     >
                       <ArrowRight className="hidden lg:block w-3.5 h-3.5" />
