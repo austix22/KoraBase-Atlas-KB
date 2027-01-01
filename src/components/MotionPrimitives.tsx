@@ -186,7 +186,7 @@ export const AnimatedGradientText: React.FC<{
   className?: string;
 }> = ({ children, className = '' }) => (
   <span
-    className={`kora-text-shimmer bg-gradient-to-r from-[#0284C7] via-[#6366F1] to-[#10B981] dark:from-[#38BDF8] dark:via-[#818CF8] dark:to-[#34D399] bg-clip-text text-transparent inline-block ${className}`}
+    className={`kora-text-shimmer bg-gradient-to-r from-[#7C3AED] via-[#EC4899] to-[#FF6B4A] dark:from-[#A78BFA] dark:via-[#F472B6] dark:to-[#FB923C] bg-clip-text text-transparent inline-block ${className}`}
   >
     {children}
   </span>

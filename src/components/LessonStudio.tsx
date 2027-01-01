@@ -32,6 +32,7 @@ import { CourseSyllabusPanel } from './CourseSyllabusPanel';
 import { getCourseBlueprint } from '../data/courseBlueprints';
 import { LabId } from './labs/labTypes';
 import { EmbeddedLessonSimulator } from './EmbeddedLessonSimulator';
+import { InteractiveConceptDeck } from './InteractiveConceptDeck';
 import {
   CommonMistakeCard,
   LocalBridgeCard,
@@ -2350,7 +2351,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
               </motion.section>
             )}
 
-            {/* SCREEN 2: CLEAN EDITORIAL MAGAZINE SPLIT (No white-box-inside-white-box!) */}
+            {/* SCREEN 2: INTERACTIVE DUOLINGO-STYLE CONCEPT DECK + MICRO-CHECK */}
             {step === 2 && (
               <motion.section
                 key={`${activeLesson.id}-step-2`}
@@ -2358,41 +2359,20 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.22 }}
-                className="w-full space-y-8"
+                className="w-full"
               >
-                {lessonDeepGuide && (
-                  <div className="w-full">
-                    <LessonDeepGuideCard guide={lessonDeepGuide} />
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B]">
-                  {/* Left Editorial Story Column */}
-                  <div className="lg:col-span-6 space-y-4">
-                    <div className="text-xs font-extrabold uppercase tracking-widest text-[#0284C7] dark:text-[#38BDF8]">
-                      Analogía cotidiana
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white leading-tight">
-                      {lessonContent.analogy.title}
-                    </h2>
-                    <p className="text-base sm:text-[17px] leading-[1.78] text-[#1E293B] dark:text-[#E2E8F0]">
-                      {lessonContent.analogy.everydayStory}
-                    </p>
-
-                    <div className="border-l-4 border-[#0EA5E9] bg-[#F0F9FF]/80 dark:bg-[#0F1E36] rounded-r-2xl px-4 py-3.5 flex items-start gap-3">
-                      <Lightbulb className="w-5 h-5 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5" />
-                      <p className="text-[15px] leading-relaxed text-[#0F172A] dark:text-[#F8FAFC]">
-                        <strong className="font-extrabold">Para recordar siempre: </strong>
-                        {lessonContent.analogy.takeaway}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Right Interactive Diagram Column */}
-                  <div className="lg:col-span-6">
-                    {renderAnalogyDiagram()}
-                  </div>
-                </div>
+                <InteractiveConceptDeck
+                  lessonId={activeLesson.id}
+                  lessonTitle={activeLesson.title}
+                  analogyTitle={lessonContent.analogy.title}
+                  everydayStory={lessonContent.analogy.everydayStory}
+                  takeaway={lessonContent.analogy.takeaway}
+                  commonMistake={commonMistake.whyItHappens}
+                  guide={lessonDeepGuide}
+                  diagram={renderAnalogyDiagram()}
+                  onGoToNextStep={() => goToStep(3)}
+                  playSound={playSound}
+                />
               </motion.section>
             )}
 

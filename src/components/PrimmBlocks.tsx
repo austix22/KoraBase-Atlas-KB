@@ -140,27 +140,27 @@ export const PredictionGateCard: React.FC<{
           const isPicked = selectedId === opt.id;
           const letter = String.fromCharCode(65 + idx);
           let stateClasses =
-            'border-[#DCE6F5] dark:border-[#263659] bg-white dark:bg-[#131D34] text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#6366F1] hover:-translate-y-0.5 shadow-xs hover:shadow-md';
+            'border-[#DDD6FE] dark:border-[#302857] border-b-[4px] bg-white dark:bg-[#171430] text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#7C3AED] hover:-translate-y-0.5';
           let badgeClasses =
-            'bg-[#F1F5F9] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1]';
+            'bg-[#F5F3FF] dark:bg-[#251E4C] border border-[#DDD6FE] dark:border-[#3B2E66] text-[#6D28D9] dark:text-[#C4B5FD]';
 
           if (revealed) {
             if (opt.isCorrect) {
               stateClasses =
-                'border-[#10B981] bg-[#ECFDF5] dark:bg-[#0E2A22] text-[#065F46] dark:text-[#A7F3D0] shadow-sm';
-              badgeClasses = 'bg-[#10B981] text-white';
+                'border-[#009E70] border-b-[4px] bg-[#ECFDF5] dark:bg-[#0D2E25] text-[#065F46] dark:text-[#A7F3D0]';
+              badgeClasses = 'bg-[#00C48C] text-white';
             } else if (isPicked && !opt.isCorrect) {
               stateClasses =
-                'border-[#F43F5E] bg-[#FFF1F2] dark:bg-[#2B1420] text-[#9F1239] dark:text-[#FDA4AF]';
-              badgeClasses = 'bg-[#F43F5E] text-white';
+                'border-[#E11D48] border-b-[4px] bg-[#FFF1F2] dark:bg-[#2F1320] text-[#9F1239] dark:text-[#FDA4AF]';
+              badgeClasses = 'bg-[#FF5E7E] text-white';
             } else {
               stateClasses =
-                'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#64748B] dark:text-[#94A3B8] opacity-65';
+                'border-[#E2E8F0] dark:border-[#241E46] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#64748B] dark:text-[#94A3B8] opacity-65';
             }
           } else if (isPicked) {
             stateClasses =
-              'border-[#4F46E5] dark:border-[#818CF8] bg-[#EEF2FF] dark:bg-[#1E2452] text-[#1E1B4B] dark:text-white shadow-md shadow-indigo-500/15 -translate-y-0.5';
-            badgeClasses = 'bg-[#4F46E5] text-white';
+              'border-[#7C3AED] border-b-[4px] bg-[#F5F3FF] dark:bg-[#231B4A] text-[#4C1D95] dark:text-white -translate-y-0.5';
+            badgeClasses = 'bg-[#7C3AED] text-white';
           }
 
           return (

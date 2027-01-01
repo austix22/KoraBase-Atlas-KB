@@ -788,8 +788,8 @@ export default function App() {
                     aria-current={active ? 'page' : undefined}
                     className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-sm font-extrabold transition-all whitespace-nowrap cursor-pointer ${
                       active
-                        ? 'bg-[#DDF4FF] dark:bg-[#1CB0F6]/20 text-[#1899D6] dark:text-[#7DD3FC] border-2 border-[#84D8FF] dark:border-[#38BDF8]/50 border-b-[4px]'
-                        : 'text-[#475569] dark:text-[#CBD5E1] border-2 border-transparent hover:bg-[#F1F6FC] dark:hover:bg-[#16213B] hover:text-[#0F172A] dark:hover:text-white'
+                        ? 'bg-[#EDE9FE] dark:bg-[#7C3AED]/20 text-[#6D28D9] dark:text-[#C4B5FD] border-2 border-[#C4B5FD] dark:border-[#7C3AED]/50 border-b-[4px]'
+                        : 'text-[#475569] dark:text-[#CBD5E1] border-2 border-transparent hover:bg-[#F5F3FF] dark:hover:bg-[#1B1638] hover:text-[#1E1B4B] dark:hover:text-white'
                     }`}
                   >
                     <StickerIcon
