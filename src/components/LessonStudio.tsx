@@ -3511,7 +3511,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   <ParsonsProblemCard problem={parsonsProblem} playSound={playSound} />
                 )}
 
-                {/* Optional "Dato pro" expandable block */}
+                {/* Optional "Dato pro" expandable block (compact, no stacked footer clutter) */}
                 <div className="surface-tactile rounded-2xl overflow-hidden">
                   <button
                     type="button"
@@ -3520,135 +3520,32 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                       setShowProTip((v) => !v);
                     }}
                     aria-expanded={showProTip}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F5F7FB]/60 dark:hover:bg-[#0B1120]/40 transition-colors"
+                    className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2] dark:hover:bg-[#1E1914] transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Sparkles className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
-                      <span className="text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                      <Sparkles className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C]" />
+                      <span className="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">
                         Dato pro (opcional): {lessonContent.challenge.proTip.title}
                       </span>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#475569] dark:text-[#C5CEEA] transition-transform ${
+                      className={`w-4 h-4 text-[#57534E] dark:text-[#A8A29E] transition-transform ${
                         showProTip ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {showProTip && (
-                    <div className="px-5 pb-5 pt-1 border-t border-[#D6E4F5] dark:border-[#233252] space-y-3">
-                      <p className="text-sm leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
+                    <div className="px-5 pb-5 pt-2 border-t border-[#E7DFD5] dark:border-[#382B22] space-y-3">
+                      <p className="text-sm leading-relaxed text-[#44403C] dark:text-[#D6D3D1]">
                         {lessonContent.challenge.proTip.body}
                       </p>
                       {lessonContent.challenge.proTip.example && (
-                        <pre className="rounded-xl bg-[#0B1120] border border-[#233252] p-3.5 font-mono text-xs text-[#38BDF8] overflow-x-auto">
+                        <pre className="rounded-xl bg-[#1C1917] border border-[#382B22] p-3.5 font-mono text-xs text-[#FDBA74] overflow-x-auto">
                           {lessonContent.challenge.proTip.example}
                         </pre>
                       )}
                     </div>
                   )}
-                </div>
-
-                {/* Extended Multi-Hour Practice Bridge */}
-                {courseBlueprint && courseBlueprint.practiceProjects.length > 0 && (
-                  <div className="surface-tactile rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="space-y-1">
-                      <div className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
-                        Práctica extendida sin pistas (~{courseBlueprint.hoursBreakdown.projectsAndLabs} h estimadas de proyectos)
-                      </div>
-                      <h3 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                        Lleva esto a tu editor con los {courseBlueprint.practiceProjects.length} proyectos del módulo
-                      </h3>
-                      <p className="text-sm text-[#475569] dark:text-[#CBD5E1]">
-                        Incluye enunciados reales, casos borde obligatorios y rúbrica interactiva de autoevaluación.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSound('step');
-                        setStudioTab('programa');
-                      }}
-                      className="btn-tactile-soft px-4 py-2.5 rounded-xl border border-[#CBD5E1] dark:border-[#263659] bg-white dark:bg-[#16213B] text-sm font-extrabold text-[#0284C7] dark:text-[#38BDF8] whitespace-nowrap self-start sm:self-auto"
-                    >
-                      Abrir proyectos del módulo →
-                    </button>
-                  </div>
-                )}
-
-                {localBridgeInfo.shouldShow && (
-                  <LocalBridgeCard
-                    bridgeId={localBridgeInfo.bridgeId}
-                    bridge={localBridgeInfo.bridge}
-                    isStageClosing={localBridgeInfo.isStageClosing}
-                    onOpenSetupPc={onOpenSetupPc}
-                    playSound={playSound}
-                  />
-                )}
-
-                {/* Complete lesson & continue footer */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#D6E4F5] dark:border-[#233252]">
-                  <button
-                    type="button"
-                    onClick={() => goToStep(5)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] dark:text-[#C5CEEA] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                    Anterior
-                  </button>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onCompleteLesson(activeLesson.id);
-                        playSound('complete');
-                        triggerCelebration('¡Lección completada!');
-                      }}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-extrabold transition-all whitespace-nowrap ${
-                        isCompleted
-                          ? 'border border-[#6EE7B7] bg-[#F1FBF6] dark:bg-[#9EE6CA]/15 text-[#498A73] dark:text-[#9EE6CA]'
-                          : 'atlas-pastel-cta hover:brightness-[1.03]'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                      {isCompleted
-                        ? isDbActive
-                          ? t.lessonCompletedDb
-                          : t.lessonCompletedFree
-                        : allChallengesSolved
-                          ? t.lessonComplete
-                          : t.lessonComplete}
-                    </button>
-
-                    {nextLessonInModule ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          playSound('step');
-                          onSelectLesson(nextLessonInModule.id);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111A2E] text-sm font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#0EA5E9] transition-colors whitespace-nowrap"
-                      >
-                        {nextLessonInModule.order}. {nextLessonInModule.title}
-                        <ArrowRight className="w-4 h-4 shrink-0" />
-                      </button>
-                    ) : (
-                      onOpenNextModule &&
-                      nextModuleTitle && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            playSound('step');
-                            onOpenNextModule();
-                          }}
-                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111A2E] text-sm font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#0EA5E9] transition-colors whitespace-nowrap"
-                        >
-                          {nextModuleTitle}
-                          <ArrowRight className="w-4 h-4 shrink-0" />
-                        </button>
-                      )
-                    )}
-                  </div>
                 </div>
               </motion.section>
             )}
@@ -3716,48 +3613,36 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
             </>
           )}
 
-          {/* Extra reference resources shown ONLY on Screen 6 so Screens 1–5 stay 100% distraction-free */}
-          {step === 6 && officialSources.length > 0 && (
-            <section
-              aria-label="Fuentes oficiales verificables"
-              className="w-full mt-8 surface-tactile rounded-2xl p-5 space-y-3"
-            >
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
-                <BookOpen className="w-4 h-4" />
-                <span>7. Fuentes oficiales verificables</span>
+          {/* Optional collapsible reference drawer on Screen 6 (keeps challenge 100% focused) */}
+          {step === 6 && (officialSources.length > 0 || module.openReadings) && (
+            <details className="mt-6 surface-tactile rounded-2xl overflow-hidden">
+              <summary className="px-5 py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#C2410C] dark:text-[#FDBA74] cursor-pointer select-none flex items-center justify-between">
+                <span>Recursos extra del módulo (Fuentes oficiales, lecturas y videos)</span>
+                <span className="font-mono text-[11px] opacity-75">Abrir ▾</span>
+              </summary>
+              <div className="px-5 pb-5 pt-2 border-t border-[#E7DFD5] dark:border-[#382B22] space-y-5">
+                {officialSources.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {officialSources.map((src) => (
+                      <a
+                        key={src.url}
+                        href={src.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-xl border border-[#E7DFD5] dark:border-[#382B22] bg-[#FAF7F2] dark:bg-[#1C1712] hover:border-[#EA580C] px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition-colors group"
+                      >
+                        <span className="text-xs sm:text-sm font-bold text-[#1C1917] dark:text-[#F5F5F4] group-hover:text-[#EA580C] leading-snug">
+                          {src.label}
+                        </span>
+                        <ExternalLink className="w-3.5 h-3.5 text-[#78716C] group-hover:text-[#EA580C] shrink-0" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+                {module.openReadings && <div className="w-full">{renderOpenReadings()}</div>}
+                <ModuleVideoResourcesPanel moduleId={module.id} playSound={playSound} />
               </div>
-              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#CBD5E1]">
-                Documentación pública y referencias estables para profundizar este tema sin depender de fuentes de pago.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {officialSources.map((src) => (
-                  <a
-                    key={src.url}
-                    href={src.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#0F172A] hover:bg-white dark:hover:bg-[#16213B] hover:border-[#38BDF8] px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition-colors group"
-                  >
-                    <span className="text-xs sm:text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] leading-snug">
-                      {src.label}
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] shrink-0" />
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* Discreet "Lecturas abiertas recomendadas" on Screen 6 */}
-          {step === 6 && module.openReadings && (
-            <div className="w-full">{renderOpenReadings()}</div>
-          )}
-
-          {/* Extra curated bilingual video resources on Screen 6 */}
-          {step === 6 && (
-            <div className="w-full mt-8">
-              <ModuleVideoResourcesPanel moduleId={module.id} playSound={playSound} />
-            </div>
+            </details>
           )}
             </>
           )}
