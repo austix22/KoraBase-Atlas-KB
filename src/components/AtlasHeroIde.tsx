@@ -189,37 +189,37 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
   const isSlideFinished = typedChars >= fullChars;
 
   return (
-    <section className="relative rounded-3xl overflow-hidden border border-[#C7DCF2] dark:border-[#243659] bg-gradient-to-b from-[#F2F8FF] via-[#FFFFFF] to-[#EEF5FC] dark:from-[#0E172A] dark:via-[#101A30] dark:to-[#0C1425] shadow-md shadow-sky-900/5">
+    <section className="relative rounded-[2rem] overflow-hidden border-2 border-[#A78BFA]/45 border-b-[6px] border-b-[#4C1D95] bg-gradient-to-br from-[#5B21B6] via-[#7C3AED] to-[#EC4899] text-white shadow-xl shadow-violet-950/15">
       {/* Organic Morphing Blobs for lively ambient depth */}
       <MorphingBlob
         className="absolute -top-20 -right-16 w-72 h-72"
-        colorClass="bg-gradient-to-br from-[#38BDF8]/22 via-[#6366F1]/14 to-[#0EA5E9]/18"
+        colorClass="bg-gradient-to-br from-[#F472B6]/35 via-[#FFD43B]/25 to-[#FB923C]/25"
       />
       <MorphingBlob
         className="absolute -bottom-24 -left-16 w-64 h-64"
-        colorClass="bg-gradient-to-tr from-[#6366F1]/15 via-[#38BDF8]/16 to-[#F59E0B]/10"
+        colorClass="bg-gradient-to-tr from-[#00C48C]/30 via-[#38BDF8]/25 to-[#A78BFA]/20"
       />
 
       {/* Subtle architectural dot pattern for visual depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-50 dark:opacity-35"
+        className="pointer-events-none absolute inset-0 opacity-25"
         style={{
-          backgroundImage: 'radial-gradient(rgba(14, 165, 233, 0.2) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px)',
           backgroundSize: '22px 22px',
         }}
       />
 
       <div className="relative z-10 px-5 sm:px-8 lg:px-10 pt-8 sm:pt-10 pb-8 sm:pb-10">
-        {/* Playful Duolingo-Grade Hero Row: Kora Animated Mascot + Kinetic Headline + Self-Drawing Loop */}
+        {/* Playful Duolingo-Grade Hero Row: Kora Animated Mascot + Kinetic Headline */}
         <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10">
           <div className="flex-1 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#152544] border border-[#BAE6FD] dark:border-[#2B4C80] text-xs font-extrabold text-[#0369A1] dark:text-[#7DD3FC]">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-extrabold text-white">
               {/* Self-drawing SVG infinity micro-animation (SVGator style) */}
               <svg width="26" height="14" viewBox="0 0 56 26" fill="none" aria-hidden="true">
                 <path
                   d="M15 21 C7 21 4 15 4 13 C4 11 7 5 15 5 C24 5 32 21 41 21 C49 21 52 15 52 13 C52 11 49 5 41 5 C32 5 24 21 15 21 Z"
-                  stroke="#CBD5E1"
+                  stroke="rgba(255,255,255,0.35)"
                   strokeWidth="4.5"
                   strokeLinecap="round"
                 />
@@ -232,22 +232,24 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
                 />
                 <defs>
                   <linearGradient id="koraInfGrad" x1="0" y1="0" x2="56" y2="26" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#0EA5E9" />
-                    <stop offset="50%" stopColor="#6366F1" />
-                    <stop offset="100%" stopColor="#F59E0B" />
+                    <stop offset="0%" stopColor="#FFD43B" />
+                    <stop offset="50%" stopColor="#00C48C" />
+                    <stop offset="100%" stopColor="#38BDF8" />
                   </linearGradient>
                 </defs>
               </svg>
               <span>KoraBase Atlas · Aprende jugando y programando</span>
             </div>
 
-            <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#0F172A] dark:text-white">
+            <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-white">
               <AnimatedTextLine>Aprende a programar,</AnimatedTextLine>{' '}
-              <AnimatedGradientText>practica real</AnimatedGradientText>{' '}
+              <span className="text-[#FFD43B] underline decoration-[#00C48C] decoration-4 underline-offset-4">
+                practica real
+              </span>{' '}
               <AnimatedTextLine delay={0.08}>y llega a producción.</AnimatedTextLine>
             </h1>
 
-            <p className="mt-3.5 text-base sm:text-lg text-[#334155] dark:text-[#CBD5E1] max-w-3xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="mt-3.5 text-base sm:text-lg text-white/90 max-w-3xl mx-auto lg:mx-0 leading-relaxed">
               <AnimatedTextLine delay={0.14}>
                 Ejecuta Python, SQL y JavaScript reales en tu navegador, entrena en 15 simuladores y domina cada tema con retos interactivos paso a paso.
               </AnimatedTextLine>
@@ -257,7 +259,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               <button
                 type="button"
                 onClick={onStartOrContinue}
-                className="btn-duo-green group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-extrabold text-base transition-all cursor-pointer"
+                className="btn-duo-gold group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-extrabold text-base transition-all cursor-pointer"
               >
                 <span>
                   {hasProgress && resumeLabel
@@ -270,9 +272,9 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               <button
                 type="button"
                 onClick={onOpenRoute}
-                className="btn-tactile-soft inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white dark:bg-[#16233D] hover:bg-[#F0F9FF] dark:hover:bg-[#1C2E50] text-[#0F172A] dark:text-[#E0F2FE] font-extrabold text-sm sm:text-base border-2 border-[#C7DCF2] dark:border-[#2B4370] hover:border-[#0EA5E9] transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-extrabold text-sm sm:text-base border-2 border-white/30 border-b-[4px] transition-all cursor-pointer"
               >
-                <Compass className="w-4 h-4 text-[#6366F1] dark:text-[#A5B4FC]" />
+                <Compass className="w-4 h-4 text-[#FFD43B]" />
                 Ver toda la ruta (6 etapas)
               </button>
             </div>
@@ -292,7 +294,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               transition={{ duration: 0.35 }}
               className="relative"
             >
-              <div className="mb-1 px-3.5 py-1.5 rounded-2xl bg-white dark:bg-[#16233D] border border-[#BAE6FD] dark:border-[#2B4C80] shadow-xs text-xs font-extrabold text-[#0369A1] dark:text-[#E0F2FE] text-center whitespace-nowrap">
+              <div className="mb-1.5 px-3.5 py-1.5 rounded-2xl bg-white/95 text-[#4C1D95] shadow-md text-xs font-extrabold text-center whitespace-nowrap">
                 {hasProgress ? '¡Sigamos practicando! 🚀' : '¡Hola! Soy Kora, tu guía dev ✨'}
               </div>
               <KoraMascot mood={hasProgress ? 'excited' : 'happy'} size="lg" />

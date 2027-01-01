@@ -184,8 +184,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Door 1: Guided Route (Sky Blue + Stripe 3D Spotlight) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* Bento Tile 1: Guided Route (Sky Blue Color-Blocked) */}
           <ScrollReveal variant="zoom" delay={0.02} className="h-full">
           <InteractiveSpotlightCard
             glowColor="rgba(14, 165, 233, 0.2)"
@@ -193,92 +193,125 @@ export const HomeView: React.FC<HomeViewProps> = ({
               playSound('pop');
               onNavigate('ruta');
             }}
-            className="h-full flex flex-col justify-between gap-5 group text-left rounded-2xl p-6 border border-[#C7DCF2] dark:border-[#263B63] border-t-4 border-t-[#0EA5E9] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] shadow-sm hover:shadow-xl hover:shadow-sky-500/12 transition-colors cursor-pointer"
+            className="h-full flex flex-col justify-between gap-5 group text-left rounded-3xl p-6 border-2 border-[#7DD3FC] border-b-[5px] bg-gradient-to-br from-[#E0F2FE] to-[#F0F9FF] dark:from-[#0F2442] dark:to-[#132C50] dark:border-[#264C7D] transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <div className="w-11 h-11 rounded-xl bg-[#E0F2FE] dark:bg-[#0EA5E9]/15 border border-[#7DD3FC] dark:border-[#38BDF8]/35 flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8]">
+                <div className="w-11 h-11 rounded-2xl bg-white dark:bg-[#16365F] border-2 border-[#7DD3FC] dark:border-[#38BDF8]/40 flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8]">
                   <Compass className="w-6 h-6" />
                 </div>
-                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#F0F9FF] dark:bg-[#0EA5E9]/10 text-[#0284C7] dark:text-[#7DD3FC]">
+                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#0EA5E9]/20 text-[#0284C7] dark:text-[#7DD3FC]">
                   01 · RUTA
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors">
+              <h3 className="mt-4 text-lg font-extrabold text-[#0C4A6E] dark:text-white">
                 Seguir la ruta paso a paso
               </h3>
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
-                Ideal si empiezas desde cero o quieres orden: 6 etapas claras con filtro de ruta esencial (Troncal).
+              <p className="mt-1.5 text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+                6 etapas claras con camino visual interactivo y filtro esencial (Troncal).
               </p>
             </div>
-            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#0EA5E9] group-hover:bg-[#0284C7] text-white font-extrabold text-sm shadow-xs transition-colors">
+            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-2xl bg-[#0284C7] text-white font-extrabold text-sm shadow-xs">
               <span>Abrir Ruta Guiada</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
           </InteractiveSpotlightCard>
           </ScrollReveal>
 
-          {/* Door 2: Languages & Tools (Indigo + Stripe 3D Spotlight) */}
-          <ScrollReveal variant="zoom" delay={0.09} className="h-full">
+          {/* Bento Tile 2: Languages & Tools (Soft Lavender-Violet Color-Blocked) */}
+          <ScrollReveal variant="zoom" delay={0.07} className="h-full">
           <InteractiveSpotlightCard
-            glowColor="rgba(99, 102, 241, 0.2)"
+            glowColor="rgba(124, 58, 237, 0.22)"
             onClick={() => {
               playSound('pop');
               onOpenAtlasResource('lenguajes');
             }}
-            className="h-full flex flex-col justify-between gap-5 group text-left rounded-2xl p-6 border border-[#D4D8F7] dark:border-[#2C3366] border-t-4 border-t-[#6366F1] bg-white dark:bg-[#111A2E] hover:border-[#6366F1] shadow-sm hover:shadow-xl hover:shadow-indigo-500/12 transition-colors cursor-pointer"
+            className="h-full flex flex-col justify-between gap-5 group text-left rounded-3xl p-6 border-2 border-[#C4B5FD] border-b-[5px] bg-gradient-to-br from-[#EDE9FE] to-[#F5F3FF] dark:from-[#21174A] dark:to-[#291C59] dark:border-[#4C398F] transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <div className="w-11 h-11 rounded-xl bg-[#EEF2FF] dark:bg-[#6366F1]/15 border border-[#C7D2FE] dark:border-[#818CF8]/35 flex items-center justify-center text-[#4F46E5] dark:text-[#A5B4FC]">
+                <div className="w-11 h-11 rounded-2xl bg-white dark:bg-[#2F2166] border-2 border-[#C4B5FD] dark:border-[#A78BFA]/40 flex items-center justify-center text-[#6D28D9] dark:text-[#C4B5FD]">
                   <Code2 className="w-6 h-6" />
                 </div>
-                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#6366F1]/10 text-[#4F46E5] dark:text-[#C7D2FE]">
+                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE]">
                   02 · CATÁLOGO
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#4F46E5] dark:group-hover:text-[#A5B4FC] transition-colors">
-                Ir directo a un lenguaje o herramienta
+              <h3 className="mt-4 text-lg font-extrabold text-[#4C1D95] dark:text-white">
+                117 lenguajes y herramientas
               </h3>
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
-                Python, JavaScript, SQL, Git, Docker, FastAPI, Postman y 117 mini-cursos prácticos sin rodeos.
+              <p className="mt-1.5 text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+                Python, JavaScript, SQL, Git, Docker, FastAPI y Postman en mini-cursos prácticos.
               </p>
             </div>
-            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#6366F1] group-hover:bg-[#4F46E5] text-white font-extrabold text-sm shadow-xs transition-colors">
+            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-2xl bg-[#7C3AED] text-white font-extrabold text-sm shadow-xs">
               <span>Explorar Lenguajes y Tools</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
           </InteractiveSpotlightCard>
           </ScrollReveal>
 
-          {/* Door 3: Interactive Simulators (Amber + Stripe 3D Spotlight) */}
-          <ScrollReveal variant="zoom" delay={0.16} className="h-full">
+          {/* Bento Tile 3: Interactive Simulators (Warm Tangerine-Peach Color-Blocked) */}
+          <ScrollReveal variant="zoom" delay={0.12} className="h-full">
           <InteractiveSpotlightCard
-            glowColor="rgba(245, 158, 11, 0.22)"
+            glowColor="rgba(249, 115, 22, 0.22)"
             onClick={() => {
               playSound('pop');
               onNavigate('simuladores');
             }}
-            className="h-full flex flex-col justify-between gap-5 group text-left rounded-2xl p-6 border border-[#F3DFA8] dark:border-[#523F18] border-t-4 border-t-[#F59E0B] bg-white dark:bg-[#111A2E] hover:border-[#F59E0B] shadow-sm hover:shadow-xl hover:shadow-amber-500/12 transition-colors cursor-pointer"
+            className="h-full flex flex-col justify-between gap-5 group text-left rounded-3xl p-6 border-2 border-[#FDBA74] border-b-[5px] bg-gradient-to-br from-[#FFEDD5] to-[#FFF7ED] dark:from-[#3D1D0D] dark:to-[#4A2411] dark:border-[#7C3B19] transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <div className="w-11 h-11 rounded-xl bg-[#FEF3C7] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#FBBF24]/35 flex items-center justify-center text-[#D97706] dark:text-[#FBBF24]">
+                <div className="w-11 h-11 rounded-2xl bg-white dark:bg-[#572912] border-2 border-[#FDBA74] dark:border-[#FB923C]/40 flex items-center justify-center text-[#EA580C] dark:text-[#FDBA74]">
                   <FlaskConical className="w-6 h-6" />
                 </div>
-                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#FFFBEB] dark:bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FDE68A]">
+                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#EA580C]/25 text-[#C2410C] dark:text-[#FED7AA]">
                   03 · LABS
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] transition-colors">
-                Abrir simuladores interactivos
+              <h3 className="mt-4 text-lg font-extrabold text-[#7C2D12] dark:text-white">
+                Abrir 15 simuladores reales
               </h3>
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
-                15 laboratorios reales en tu navegador: SQLite, Terminal Git, Redes CCNA, HTTP, Docker y Finanzas.
+              <p className="mt-1.5 text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+                SQLite, Terminal Git, Redes CCNA, HTTP, Docker y Finanzas en tu navegador.
               </p>
             </div>
-            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#F59E0B] group-hover:bg-[#D97706] text-[#1A1002] font-extrabold text-sm shadow-xs transition-colors">
+            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-2xl bg-[#EA580C] text-white font-extrabold text-sm shadow-xs">
               <span>Abrir 15 Simuladores</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </InteractiveSpotlightCard>
+          </ScrollReveal>
+
+          {/* Bento Tile 4: Practice & SRS (Fresh Mint-Emerald Color-Blocked) */}
+          <ScrollReveal variant="zoom" delay={0.17} className="h-full">
+          <InteractiveSpotlightCard
+            glowColor="rgba(0, 196, 140, 0.22)"
+            onClick={() => {
+              playSound('pop');
+              onNavigate('practicar');
+            }}
+            className="h-full flex flex-col justify-between gap-5 group text-left rounded-3xl p-6 border-2 border-[#6EE7B7] border-b-[5px] bg-gradient-to-br from-[#D1FAE5] to-[#ECFDF5] dark:from-[#0B2E24] dark:to-[#0F3B2E] dark:border-[#1B6650] transition-colors cursor-pointer"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="w-11 h-11 rounded-2xl bg-white dark:bg-[#134737] border-2 border-[#6EE7B7] dark:border-[#34D399]/40 flex items-center justify-center text-[#059669] dark:text-[#6EE7B7]">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#059669]/25 text-[#047857] dark:text-[#A7F3D0]">
+                  04 · PRÁCTICA
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-extrabold text-[#064E3B] dark:text-white">
+                Retos graduales y repaso SRS
+              </h3>
+              <p className="mt-1.5 text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+                Pon a prueba lo aprendido con desafíos en 3 niveles y tarjetas de memoria espaciada.
+              </p>
+            </div>
+            <span className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-2xl bg-[#00A878] text-white font-extrabold text-sm shadow-xs">
+              <span>Entrar a Practicar</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
           </InteractiveSpotlightCard>

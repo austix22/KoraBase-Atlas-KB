@@ -714,10 +714,10 @@ export default function App() {
       {/* Living Animated & Interactive Pastel Dot Grid + Drifting Ambient Orbs */}
       <InteractiveDotGrid theme={prefs.theme} />
 
-      {/* Full-Width Top-Navbar Layout (Zero Left Sidebar!) */}
+      {/* Full-Width Floating Top-Navbar Layout (Zero Left Sidebar!) */}
       <div className="relative z-10 flex-1 flex flex-col min-w-0">
-        {/* Crisp Duolingo-Style Top Navigation Header */}
-        <header className="sticky top-0 z-30 min-h-16 py-2 border-b-2 border-[#DCE7F5] dark:border-[#233252] bg-white/95 dark:bg-[#0D1528]/95 backdrop-blur-xl px-3.5 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+        {/* Floating Frosted-Glass Pill Header */}
+        <header className="sticky top-2.5 z-30 mx-3 sm:mx-6 lg:mx-8 mt-2.5 min-h-16 py-2 rounded-3xl border-2 border-white/90 dark:border-[#2B2552] bg-white/80 dark:bg-[#14122B]/85 backdrop-blur-xl shadow-lg shadow-violet-950/5 px-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
           {/* Mobile Brand Wordmark */}
           <button
             type="button"
