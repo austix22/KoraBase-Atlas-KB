@@ -716,7 +716,7 @@ export default function App() {
       {!(activeModule && activeLesson) && (
         <aside
           aria-label="Navegación principal"
-          className="hidden md:flex flex-col items-center justify-between w-[92px] shrink-0 sticky top-0 h-screen py-5 px-2 border-r-2 border-white/75 dark:border-[#232046] bg-white/70 dark:bg-[#121026]/85 backdrop-blur-xl z-20"
+          className="hidden md:flex flex-col items-center justify-between w-[92px] shrink-0 sticky top-0 h-screen py-5 px-2 border-r-2 border-[#F2E2CC] dark:border-[#382B22] bg-[#FFFDF9]/85 dark:bg-[#1E1712]/90 backdrop-blur-xl z-20"
         >
           {/* Top Brand */}
           <button
@@ -729,7 +729,7 @@ export default function App() {
             className="flex flex-col items-center gap-1 rounded-2xl p-1.5 hover:scale-105 transition-transform cursor-pointer"
           >
             <KoraBaseLogo className="w-10 h-10" />
-            <span className="text-[11px] font-extrabold tracking-tight text-[#4C1D95] dark:text-[#DDD6FE]">
+            <span className="text-[11px] font-extrabold tracking-tight text-[#9A3412] dark:text-[#FDBA74]">
               KoraBase
             </span>
           </button>
@@ -751,13 +751,13 @@ export default function App() {
                   title={item.label}
                   className={`w-full py-2.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] border-2 border-[#C4B5FD] dark:border-[#7C3AED]/60 border-b-[4px]'
-                      : 'text-[#475569] dark:text-[#CBD5E1] border-2 border-transparent hover:bg-white/80 dark:hover:bg-[#1D193C]'
+                      ? 'bg-[#FFEDD5] dark:bg-[#F97316]/25 text-[#C2410C] dark:text-[#FED7AA] border-2 border-[#FDBA74] dark:border-[#F97316]/60 border-b-[4px]'
+                      : 'text-[#5C493A] dark:text-[#D6C4B4] border-2 border-transparent hover:bg-[#FFF7ED] dark:hover:bg-[#2B2119]'
                   }`}
                 >
                   <StickerIcon
                     icon={Icon}
-                    color={active ? '#7C3AED' : item.color}
+                    color={active ? '#EA580C' : item.color}
                     strokeWidth={2.1}
                     sizeClass="w-5 h-5"
                   />
@@ -1068,10 +1068,10 @@ export default function App() {
             <div className="surface-tactile rounded-3xl p-5 space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#7C3AED] dark:text-[#C4B5FD]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C] dark:text-[#FDBA74]">
                     Tu avance real
                   </span>
-                  <h2 className="text-lg font-extrabold text-[#1E1B4B] dark:text-white tabular-nums">
+                  <h2 className="text-lg font-extrabold text-[#291D14] dark:text-white tabular-nums">
                     {doneCount}/{totalCount} lecciones
                   </h2>
                 </div>
@@ -1090,11 +1090,11 @@ export default function App() {
               <AnimatedFillBar percent={pct} />
 
               {nextLoc && (
-                <div className="rounded-2xl bg-[#F5F3FF] dark:bg-[#1D183D] border border-[#DDD6FE] dark:border-[#342C66] px-3.5 py-2.5">
-                  <div className="text-[11px] font-extrabold text-[#6D28D9] dark:text-[#A78BFA] truncate">
+                <div className="rounded-2xl bg-[#FFF7ED] dark:bg-[#2B2017] border border-[#FED7AA] dark:border-[#4A3728] px-3.5 py-2.5">
+                  <div className="text-[11px] font-extrabold text-[#C2410C] dark:text-[#FDBA74] truncate">
                     Siguiente: {nextLoc.module.title}
                   </div>
-                  <div className="text-xs font-bold text-[#1E1B4B] dark:text-white truncate mt-0.5">
+                  <div className="text-xs font-bold text-[#291D14] dark:text-white truncate mt-0.5">
                     {nextLoc.lesson.order}. {nextLoc.lesson.title}
                   </div>
                 </div>

@@ -369,8 +369,8 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                 }}
                 className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-extrabold border-2 transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#EDE9FE] dark:bg-[#7C3AED]/25 border-[#7C3AED] text-[#5B21B6] dark:text-[#DDD6FE]'
-                    : 'border-transparent hover:bg-[#FAF8FF] dark:hover:bg-[#1E1A3D] text-[#334155] dark:text-[#CBD5E1]'
+                    ? 'bg-[#FFEDD5] dark:bg-[#F97316]/25 border-[#F97316] text-[#9A3412] dark:text-[#FED7AA]'
+                    : 'border-transparent hover:bg-[#FFF7ED] dark:hover:bg-[#2B2017] text-[#5C493A] dark:text-[#D6C4B4]'
                 }`}
               >
                 {tab.label}

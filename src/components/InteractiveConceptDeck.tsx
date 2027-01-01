@@ -168,10 +168,10 @@ export const InteractiveConceptDeck: React.FC<InteractiveConceptDeckProps> = ({
               }}
               className={`px-3.5 py-1.5 rounded-2xl text-xs font-extrabold border-2 transition-all cursor-pointer ${
                 cardIndex === tab.idx
-                  ? 'bg-[#7C3AED] text-white border-[#5B21B6] border-b-[3px]'
+                  ? 'bg-[#F97316] text-white border-[#C2410C] border-b-[3px]'
                   : tab.idx < cardIndex
-                    ? 'bg-[#ECFDF5] dark:bg-[#0D2E25] text-[#00996D] dark:text-[#34D399] border-[#6EE7B7] dark:border-[#1B6650]'
-                    : 'bg-white dark:bg-[#171430] text-[#475569] dark:text-[#CBD5E1] border-[#DDD6FE] dark:border-[#302857]'
+                    ? 'bg-[#ECFDF5] dark:bg-[#0D2E25] text-[#047857] dark:text-[#34D399] border-[#6EE7B7] dark:border-[#1B6650]'
+                    : 'bg-[#FFFDF9] dark:bg-[#211A14] text-[#5C493A] dark:text-[#D6C4B4] border-[#F2E2CC] dark:border-[#382B22]'
               }`}
             >
               {tab.label}
@@ -309,20 +309,20 @@ export const InteractiveConceptDeck: React.FC<InteractiveConceptDeckProps> = ({
               {microCheck.map((opt, idx) => {
                 const selected = pickedOption === idx;
                 let cls =
-                  'border-[#DDD6FE] dark:border-[#302857] border-b-[4px] bg-white dark:bg-[#171430] text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#7C3AED]';
+                  'border-[#F2E2CC] dark:border-[#382B22] border-b-[4px] bg-[#FFFDF9] dark:bg-[#211A14] text-[#291D14] dark:text-[#FFF8F0] hover:border-[#F97316]';
                 if (checked) {
                   if (opt.isCorrect) {
                     cls =
-                      'border-[#009E70] border-b-[4px] bg-[#ECFDF5] dark:bg-[#0D2E25] text-[#065F46] dark:text-[#A7F3D0]';
+                      'border-[#047857] border-b-[4px] bg-[#ECFDF5] dark:bg-[#0D2E25] text-[#065F46] dark:text-[#A7F3D0]';
                   } else if (selected) {
                     cls =
                       'border-[#E11D48] border-b-[4px] bg-[#FFF1F2] dark:bg-[#2F1320] text-[#9F1239] dark:text-[#FDA4AF]';
                   } else {
-                    cls = 'border-[#E2E8F0] dark:border-[#241E46] opacity-60';
+                    cls = 'border-[#F2E2CC] dark:border-[#382B22] opacity-60';
                   }
                 } else if (selected) {
                   cls =
-                    'border-[#7C3AED] border-b-[4px] bg-[#F5F3FF] dark:bg-[#231B4A] text-[#4C1D95] dark:text-white';
+                    'border-[#F97316] border-b-[4px] bg-[#FFEDD5] dark:bg-[#3A2414] text-[#7C2D12] dark:text-white';
                 }
 
                 return (

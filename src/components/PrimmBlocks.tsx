@@ -140,27 +140,27 @@ export const PredictionGateCard: React.FC<{
           const isPicked = selectedId === opt.id;
           const letter = String.fromCharCode(65 + idx);
           let stateClasses =
-            'border-[#DDD6FE] dark:border-[#302857] border-b-[4px] bg-white dark:bg-[#171430] text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#7C3AED] hover:-translate-y-0.5';
+            'border-[#F2E2CC] dark:border-[#382B22] border-b-[4px] bg-[#FFFDF9] dark:bg-[#211A14] text-[#291D14] dark:text-[#FFF8F0] hover:border-[#F97316] hover:-translate-y-0.5';
           let badgeClasses =
-            'bg-[#F5F3FF] dark:bg-[#251E4C] border border-[#DDD6FE] dark:border-[#3B2E66] text-[#6D28D9] dark:text-[#C4B5FD]';
+            'bg-[#FFF7ED] dark:bg-[#2D2219] border border-[#FED7AA] dark:border-[#4A3828] text-[#C2410C] dark:text-[#FDBA74]';
 
           if (revealed) {
             if (opt.isCorrect) {
               stateClasses =
-                'border-[#009E70] border-b-[4px] bg-[#ECFDF5] dark:bg-[#0D2E25] text-[#065F46] dark:text-[#A7F3D0]';
-              badgeClasses = 'bg-[#00C48C] text-white';
+                'border-[#047857] border-b-[4px] bg-[#ECFDF5] dark:bg-[#0D2E25] text-[#065F46] dark:text-[#A7F3D0]';
+              badgeClasses = 'bg-[#10B981] text-white';
             } else if (isPicked && !opt.isCorrect) {
               stateClasses =
                 'border-[#E11D48] border-b-[4px] bg-[#FFF1F2] dark:bg-[#2F1320] text-[#9F1239] dark:text-[#FDA4AF]';
               badgeClasses = 'bg-[#FF5E7E] text-white';
             } else {
               stateClasses =
-                'border-[#E2E8F0] dark:border-[#241E46] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#64748B] dark:text-[#94A3B8] opacity-65';
+                'border-[#F2E2CC] dark:border-[#382B22] bg-[#FDF6EC] dark:bg-[#1B1510] text-[#78614E] dark:text-[#A89482] opacity-65';
             }
           } else if (isPicked) {
             stateClasses =
-              'border-[#7C3AED] border-b-[4px] bg-[#F5F3FF] dark:bg-[#231B4A] text-[#4C1D95] dark:text-white -translate-y-0.5';
-            badgeClasses = 'bg-[#7C3AED] text-white';
+              'border-[#F97316] border-b-[4px] bg-[#FFEDD5] dark:bg-[#3A2414] text-[#7C2D12] dark:text-white -translate-y-0.5';
+            badgeClasses = 'bg-[#F97316] text-white';
           }
 
           return (

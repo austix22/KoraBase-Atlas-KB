@@ -336,8 +336,8 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
                   }}
                   className={`btn-tactile-soft px-3.5 py-1.5 rounded-2xl text-xs font-extrabold border-2 transition-all whitespace-nowrap cursor-pointer ${
                     stageFilter === opt.id
-                      ? 'bg-[#7C3AED] text-white border-[#5B21B6]'
-                      : 'border-[#E2DCFA] dark:border-[#2B2552] bg-white/85 dark:bg-[#161430] text-[#334155] dark:text-[#D5DDF4]'
+                      ? 'bg-[#F97316] text-white border-[#C2410C]'
+                      : 'border-[#F2E2CC] dark:border-[#382B22] bg-[#FFFDF9] dark:bg-[#211A14] text-[#5C493A] dark:text-[#D6C4B4]'
                   }`}
                 >
                   {opt.label}
@@ -364,8 +364,8 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
                       }}
                       className={`w-full text-left rounded-2xl p-3 flex items-center justify-between gap-3 transition-all cursor-pointer border-2 ${
                         isCurrent
-                          ? 'bg-[#EDE9FE] dark:bg-[#7C3AED]/20 border-[#7C3AED] dark:border-[#A78BFA]'
-                          : 'bg-transparent border-transparent hover:bg-[#FAF8FF] dark:hover:bg-[#1E1A3D]'
+                          ? 'bg-[#FFEDD5] dark:bg-[#F97316]/20 border-[#F97316] dark:border-[#FB923C]'
+                          : 'bg-transparent border-transparent hover:bg-[#FFF7ED] dark:hover:bg-[#2B2017]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -418,11 +418,11 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
                   {previewLab.subtitle}
                 </p>
 
-                <div className="rounded-2xl bg-[#F5F3FF] dark:bg-[#191636] border-2 border-[#DDD6FE] dark:border-[#2B2552] p-4 space-y-2">
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
+                <div className="rounded-2xl bg-[#FFF7ED] dark:bg-[#2B2017] border-2 border-[#FED7AA] dark:border-[#4A3728] p-4 space-y-2">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#C2410C] dark:text-[#FDBA74]">
                     Vista previa del entorno interactivo
                   </div>
-                  <pre className="font-mono text-sm font-bold text-[#1E1B4B] dark:text-[#E2E8F0] overflow-x-auto">
+                  <pre className="font-mono text-sm font-bold text-[#291D14] dark:text-[#FFF8F0] overflow-x-auto">
                     {previewAccent.miniPreview}
                   </pre>
                 </div>

@@ -2138,12 +2138,12 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
 
                   {/* Continuous Thick Glossy Progress Track */}
                   <div className="flex-1 min-w-0 space-y-1">
-                    <div className="h-3.5 w-full rounded-full bg-[#EDE9FE] dark:bg-[#1E1A3D] overflow-hidden relative">
+                    <div className="h-3.5 w-full rounded-full bg-[#FFEDD5] dark:bg-[#2D2219] overflow-hidden relative">
                       <motion.div
                         initial={false}
                         animate={{ width: `${Math.round((step / 6) * 100)}%` }}
                         transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-                        className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] via-[#EC4899] to-[#00C48C] relative overflow-hidden"
+                        className="h-full rounded-full bg-gradient-to-r from-[#EA580C] via-[#F59E0B] to-[#10B981] relative overflow-hidden"
                       >
                         <span
                           aria-hidden="true"
@@ -2167,10 +2167,10 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                               onClick={() => goToStep(item.num)}
                               className={`text-[11px] px-2 py-0.5 rounded-full transition-colors whitespace-nowrap cursor-pointer ${
                                 active
-                                  ? 'bg-[#7C3AED] text-white font-extrabold'
+                                  ? 'bg-[#F97316] text-white font-extrabold'
                                   : visited
-                                    ? 'text-[#00996D] dark:text-[#34D399] font-extrabold'
-                                    : 'text-[#64748B] dark:text-[#94A3B8] font-semibold hover:text-[#1E1B4B] dark:hover:text-white'
+                                    ? 'text-[#047857] dark:text-[#34D399] font-extrabold'
+                                    : 'text-[#5C493A] dark:text-[#D6C4B4] font-semibold hover:text-[#291D14] dark:hover:text-white'
                               }`}
                             >
                               {item.num}. {labelShort}

@@ -178,7 +178,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Rail: Stage Filter Selector */}
           <div className="lg:col-span-4 surface-tactile rounded-3xl p-3.5 space-y-1.5">
-            <div className="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#6D28D9] dark:text-[#C4B5FD]">
+            <div className="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#C2410C] dark:text-[#FDBA74]">
               Selecciona una etapa
             </div>
             {(['all', 1, 2, 3, 4, 5, 6] as const).map((st) => {
@@ -194,8 +194,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   }}
                   className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-extrabold border-2 transition-all flex items-center justify-between gap-2 cursor-pointer ${
                     active
-                      ? 'bg-[#EDE9FE] dark:bg-[#7C3AED]/20 border-[#7C3AED] text-[#5B21B6] dark:text-[#DDD6FE]'
-                      : 'border-transparent hover:bg-[#FAF8FF] dark:hover:bg-[#1E1A3D] text-[#334155] dark:text-[#CBD5E1]'
+                      ? 'bg-[#FFEDD5] dark:bg-[#F97316]/20 border-[#F97316] text-[#9A3412] dark:text-[#FED7AA]'
+                      : 'border-transparent hover:bg-[#FFF7ED] dark:hover:bg-[#2B2017] text-[#5C493A] dark:text-[#D6C4B4]'
                   }`}
                 >
                   <span className="truncate">
@@ -244,13 +244,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                             playSound('step');
                             onOpenModuleChallenge(mod.id);
                           }}
-                          className="w-full text-left rounded-2xl border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-white/85 dark:bg-[#181433] hover:border-[#7C3AED] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all group cursor-pointer"
+                          className="w-full text-left rounded-2xl border-2 border-[#F2E2CC] dark:border-[#382B22] bg-[#FFFDF9] dark:bg-[#211A14] hover:border-[#F97316] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all group cursor-pointer"
                         >
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8]">
+                            <div className="text-xs font-bold text-[#78614E] dark:text-[#A89482]">
                               {mod.stageNumber}.{mod.orderInStage} · {mod.area}
                             </div>
-                            <div className="text-sm font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#7C3AED] dark:group-hover:text-[#C4B5FD] truncate">
+                            <div className="text-sm font-extrabold text-[#291D14] dark:text-white group-hover:text-[#EA580C] dark:group-hover:text-[#FDBA74] truncate">
                               {getModuleTitle(mod.id, mod.title)}
                             </div>
                           </div>
@@ -271,7 +271,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                                 {solvedCount}/3
                               </span>
                             </div>
-                            <span className="px-3 py-1.5 rounded-xl bg-[#7C3AED] text-white text-xs font-extrabold inline-flex items-center gap-1">
+                            <span className="px-3 py-1.5 rounded-xl bg-[#F97316] text-white text-xs font-extrabold inline-flex items-center gap-1">
                               <span>Reto</span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </span>
