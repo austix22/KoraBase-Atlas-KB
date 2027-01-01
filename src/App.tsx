@@ -1,16 +1,15 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import {
+  ArrowRight,
   BookOpen,
   Briefcase,
+  CheckCircle2,
   Compass,
   Database,
   FlaskConical,
-  Home,
   Languages,
   Moon,
-  PanelLeftClose,
-  PanelLeftOpen,
   Search,
   SlidersHorizontal,
   StickyNote,
@@ -36,8 +35,9 @@ import {
   writeDbToHandle,
 } from './lib/storage';
 import { playUiSound, useUiSound } from './lib/sound';
-import { ALL_LESSONS, ALL_MODULES, findModuleById } from './data/curriculum';
-import { HomeView } from './components/HomeView';
+import { ALL_LESSONS, ALL_MODULES, findLessonLocation, findModuleById } from './data/curriculum';
+import { KoraMascot } from './components/KoraMascot';
+import { AnimatedFillBar, AnimatedProgressRing } from './components/MotionPrimitives';
 import type { PracticeTab } from './components/PracticeView';
 import type { AtlasTab } from './components/AtlasView';
 import { InteractiveDotGrid } from './components/InteractiveDotGrid';
@@ -154,39 +154,32 @@ export default function App() {
     color: string;
   }> = [
     {
-      id: 'inicio',
-      label: t.navHome,
-      subtitle: t.navHomeSub,
-      icon: Home,
-      color: '#0EA5E9',
-    },
-    {
       id: 'ruta',
-      label: t.navRoute,
+      label: 'Aprender',
       subtitle: t.navRouteSub,
       icon: Compass,
-      color: '#6366F1',
+      color: '#7C3AED',
     },
     {
       id: 'simuladores',
       label: t.navSimulators,
       subtitle: t.navSimulatorsSub,
       icon: FlaskConical,
-      color: '#F59E0B',
+      color: '#EA580C',
     },
     {
       id: 'practicar',
       label: t.navPractice,
       subtitle: t.navPracticeSub,
       icon: Terminal,
-      color: '#8B5CF6',
+      color: '#00A878',
     },
     {
       id: 'atlas',
       label: t.navAtlas,
       subtitle: t.navAtlasSub,
       icon: BookOpen,
-      color: '#F43F5E',
+      color: '#E11D48',
     },
   ];
 
@@ -206,8 +199,8 @@ export default function App() {
   // Freely movable floating study dock
   const [isFloatingDockOpen, setIsFloatingDockOpen] = useState(false);
 
-  // Navigation & active views
-  const [section, setSection] = useState<NavSection>('inicio');
+  // Navigation & active views (opens directly into Duolingo Path!)
+  const [section, setSection] = useState<NavSection>('ruta');
   const [practiceTab, setPracticeTab] = useState<PracticeTab>('retos');
   const [atlasTab, setAtlasTab] = useState<AtlasTab>('enciclopedia');
   const [pendingTechGuideId, setPendingTechGuideId] = useState<string | null>(null);
@@ -714,18 +707,143 @@ export default function App() {
       {/* Living Animated & Interactive Pastel Dot Grid + Drifting Ambient Orbs */}
       <InteractiveDotGrid theme={prefs.theme} />
 
-      {/* Full-Width Floating Top-Navbar Layout (Zero Left Sidebar!) */}
-      <div className="relative z-10 flex-1 flex flex-col min-w-0">
-        {/* Floating Frosted-Glass Pill Header */}
-        <header className="sticky top-2.5 z-30 mx-3 sm:mx-6 lg:mx-8 mt-2.5 min-h-16 py-2 rounded-3xl border-2 border-white/90 dark:border-[#2B2552] bg-white/80 dark:bg-[#14122B]/85 backdrop-blur-xl shadow-lg shadow-violet-950/5 px-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-          {/* Mobile Brand Wordmark */}
+      {/* =====================================================================
+          PURE DUOLINGO 3-ZONE APP SHELL (Zero Landing Page!)
+          1. Left Compact Icon Rail (desktop, hidden inside active lesson)
+          2. Center Protagonist Stage (Path / Simulators / Practice / Atlas / Lesson)
+          3. Right Sticky Coach & Quick-Labs Rail (desktop, hidden inside lesson)
+         ===================================================================== */}
+      {!(activeModule && activeLesson) && (
+        <aside
+          aria-label="Navegación principal"
+          className="hidden md:flex flex-col items-center justify-between w-[92px] shrink-0 sticky top-0 h-screen py-5 px-2 border-r-2 border-white/75 dark:border-[#232046] bg-white/70 dark:bg-[#121026]/85 backdrop-blur-xl z-20"
+        >
+          {/* Top Brand */}
           <button
             type="button"
             onClick={() => {
               playSound('click');
-              handleNavigate('inicio');
+              handleNavigate('ruta');
             }}
-            className="md:hidden flex items-center gap-2 whitespace-nowrap shrink-0 rounded-xl p-0.5 cursor-pointer"
+            title="KoraBase Atlas · Aprender"
+            className="flex flex-col items-center gap-1 rounded-2xl p-1.5 hover:scale-105 transition-transform cursor-pointer"
+          >
+            <KoraBaseLogo className="w-10 h-10" />
+            <span className="text-[11px] font-extrabold tracking-tight text-[#4C1D95] dark:text-[#DDD6FE]">
+              KoraBase
+            </span>
+          </button>
+
+          {/* Center 4 Core Game Modes + Portfolio */}
+          <nav className="flex flex-col items-center gap-2.5 w-full" aria-label="Modos">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = section === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    playSound('click');
+                    handleNavigate(item.id);
+                  }}
+                  aria-current={active ? 'page' : undefined}
+                  title={item.label}
+                  className={`w-full py-2.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                    active
+                      ? 'bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] border-2 border-[#C4B5FD] dark:border-[#7C3AED]/60 border-b-[4px]'
+                      : 'text-[#475569] dark:text-[#CBD5E1] border-2 border-transparent hover:bg-white/80 dark:hover:bg-[#1D193C]'
+                  }`}
+                >
+                  <StickerIcon
+                    icon={Icon}
+                    color={active ? '#7C3AED' : item.color}
+                    strokeWidth={2.1}
+                    sizeClass="w-5 h-5"
+                  />
+                  <span className="text-[11px] font-extrabold leading-none truncate max-w-full">
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click');
+                handleNavigate('portafolio');
+              }}
+              aria-current={section === 'portafolio' ? 'page' : undefined}
+              title={t.navPortfolio}
+              className={`w-full py-2 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                section === 'portafolio'
+                  ? 'bg-[#CCFBF1] dark:bg-[#0D9488]/25 text-[#0F766E] dark:text-[#5EEAD4] border-2 border-[#5EEAD4] border-b-[4px]'
+                  : 'text-[#475569] dark:text-[#CBD5E1] border-2 border-transparent hover:bg-white/80 dark:hover:bg-[#1D193C]'
+              }`}
+            >
+              <StickerIcon icon={Briefcase} color="#0D9488" strokeWidth={2} sizeClass="w-4 h-4" />
+              <span className="text-[10px] font-extrabold leading-none">.md</span>
+            </button>
+          </nav>
+
+          {/* Bottom Compact Utilities */}
+          <div className="flex flex-col items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click');
+                setIsSearchOpen(true);
+              }}
+              title="Buscar (Ctrl+K)"
+              aria-label="Buscar (Ctrl+K)"
+              className="btn-tactile-soft w-10 h-10 rounded-2xl border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-white dark:bg-[#191636] flex items-center justify-center cursor-pointer"
+            >
+              <StickerIcon icon={Search} color="#7C3AED" strokeWidth={2.2} sizeClass="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleToggleSound}
+              title={prefs.sound_enabled ? 'Sonido activo' : 'Sonido silenciado'}
+              aria-label="Sonido"
+              className="btn-tactile-soft w-10 h-10 rounded-2xl border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-white dark:bg-[#191636] flex items-center justify-center cursor-pointer"
+            >
+              <StickerIcon
+                icon={prefs.sound_enabled ? Volume2 : VolumeX}
+                color={prefs.sound_enabled ? '#00A878' : '#64748B'}
+                strokeWidth={2.2}
+                sizeClass="w-4 h-4"
+              />
+            </button>
+            <button
+              type="button"
+              onClick={handleToggleTheme}
+              title={prefs.theme === 'light' ? 'Modo oscuro' : 'Modo claro'}
+              aria-label="Cambiar tema"
+              className="btn-tactile-soft w-10 h-10 rounded-2xl border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-white dark:bg-[#191636] flex items-center justify-center cursor-pointer"
+            >
+              <StickerIcon
+                icon={prefs.theme === 'light' ? Moon : Sun}
+                color={prefs.theme === 'light' ? '#7C3AED' : '#F59E0B'}
+                strokeWidth={2.2}
+                sizeClass="w-4 h-4"
+              />
+            </button>
+          </div>
+        </aside>
+      )}
+
+      {/* Center Column (Mobile Header + Main Interactive Viewport) */}
+      <div className="relative z-10 flex-1 flex flex-col min-w-0">
+        {/* Mobile-only Compact Header (desktop uses Left Icon Rail + Right Coach Rail) */}
+        <header className="md:hidden sticky top-0 z-30 h-15 border-b-2 border-white/80 dark:border-[#232046] bg-white/85 dark:bg-[#121026]/90 backdrop-blur-xl px-3.5 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              playSound('click');
+              handleNavigate('ruta');
+            }}
+            className="flex items-center gap-2 whitespace-nowrap shrink-0 rounded-xl p-0.5 cursor-pointer"
           >
             <KoraBaseLogo className="w-8 h-8" />
             <span className="text-[15px] font-extrabold tracking-[-0.03em] text-[#0F172A] dark:text-[#F8FAFC]">
@@ -733,142 +851,7 @@ export default function App() {
             </span>
           </button>
 
-          {/* Desktop Brand Wordmark or Exit Lesson button */}
-          {activeModule && activeLesson ? (
-            <button
-              type="button"
-              onClick={() => {
-                playSound('click');
-                setActiveModuleId(null);
-                setActiveLessonId(null);
-              }}
-              className="btn-tactile-soft hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border-2 border-[#DCE7F5] dark:border-[#263659] bg-white dark:bg-[#111A2E] hover:border-[#1CB0F6] text-xs font-extrabold text-[#0F172A] dark:text-[#F8FAFC] transition-colors shrink-0 cursor-pointer"
-            >
-              <KoraBaseLogo className="w-6 h-6" />
-              <span>← Volver a la Ruta</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                playSound('click');
-                handleNavigate('inicio');
-              }}
-              className="hidden md:flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 rounded-xl py-1 pr-2 cursor-pointer"
-            >
-              <KoraBaseLogo className="w-8 h-8" />
-              <div className="leading-tight">
-                <div className="text-[15px] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-[#F8FAFC]">
-                  KoraBase Atlas
-                </div>
-                <div className="text-[11px] font-bold text-[#0284C7] dark:text-[#38BDF8]">
-                  {t.brandTagline}
-                </div>
-              </div>
-            </button>
-          )}
-
-          {/* Desktop Center Horizontal Navigation Pills (replaces old left sidebar) */}
-          {!(activeModule && activeLesson) && (
-            <nav
-              aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-1.5"
-            >
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const active = section === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      playSound('click');
-                      handleNavigate(item.id);
-                    }}
-                    aria-current={active ? 'page' : undefined}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-sm font-extrabold transition-all whitespace-nowrap cursor-pointer ${
-                      active
-                        ? 'bg-[#EDE9FE] dark:bg-[#7C3AED]/20 text-[#6D28D9] dark:text-[#C4B5FD] border-2 border-[#C4B5FD] dark:border-[#7C3AED]/50 border-b-[4px]'
-                        : 'text-[#475569] dark:text-[#CBD5E1] border-2 border-transparent hover:bg-[#F5F3FF] dark:hover:bg-[#1B1638] hover:text-[#1E1B4B] dark:hover:text-white'
-                    }`}
-                  >
-                    <StickerIcon
-                      icon={Icon}
-                      color={active ? '#1899D6' : item.color}
-                      strokeWidth={2}
-                      sizeClass="w-4 h-4"
-                    />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </nav>
-          )}
-
-          {/* Tablet-only Compact Horizontal Nav (md to lg) */}
-          {!(activeModule && activeLesson) && (
-            <nav
-              aria-label="Tablet navigation"
-              className="hidden md:flex lg:hidden items-center gap-1"
-            >
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const active = section === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      playSound('click');
-                      handleNavigate(item.id);
-                    }}
-                    title={item.label}
-                    aria-current={active ? 'page' : undefined}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer ${
-                      active
-                        ? 'bg-[#DDF4FF] dark:bg-[#1CB0F6]/20 text-[#1899D6] dark:text-[#7DD3FC] border-2 border-[#84D8FF]'
-                        : 'text-[#475569] dark:text-[#CBD5E1] hover:bg-[#F1F6FC] dark:hover:bg-[#16213B]'
-                    }`}
-                  >
-                    <StickerIcon
-                      icon={Icon}
-                      color={active ? '#1899D6' : item.color}
-                      strokeWidth={2}
-                      sizeClass="w-4 h-4"
-                    />
-                    <span className="hidden xl:inline">{item.label}</span>
-                  </button>
-                );
-              })}
-            </nav>
-          )}
-
-          {/* Desktop Compact Search Capsule Trigger (Ctrl+K) */}
-          <button
-            type="button"
-            onClick={() => {
-              playSound('click');
-              setIsSearchOpen(true);
-            }}
-            title={t.searchPlaceholder}
-            className="btn-tactile-soft hidden md:inline-flex h-10 px-3 rounded-2xl border-2 border-[#DCE7F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-xs font-bold text-[#334155] dark:text-[#D5DDF4] transition-colors items-center gap-2 cursor-pointer shrink-0"
-          >
-            <StickerIcon
-              icon={Search}
-              color="#0EA5E9"
-              stickerStrokeWidth={8.5}
-              strokeWidth={2.2}
-              sizeClass="w-4 h-4"
-            />
-            <span className="hidden 2xl:inline max-w-[160px] truncate">{t.searchPlaceholder}</span>
-            <kbd className="font-mono text-[11px] font-extrabold text-[#0284C7] dark:text-[#38BDF8] bg-[#E0F2FE] dark:bg-[#192847] px-2 py-0.5 rounded-lg shrink-0">
-              Ctrl+K
-            </kbd>
-          </button>
-
-          {/* Header Utility Status Capsules */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Mobile-only Search Icon Capsule (opens Ctrl+K palette without crushing layout) */}
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -876,209 +859,24 @@ export default function App() {
                 setIsSearchOpen(true);
               }}
               aria-label={t.searchPlaceholder}
-              title={t.searchPlaceholder}
-              className="btn-tactile-soft md:hidden w-10 h-10 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] flex items-center justify-center transition-colors"
+              className="btn-tactile-soft w-9 h-9 rounded-full border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-white dark:bg-[#191636] flex items-center justify-center"
             >
-              <StickerIcon
-                icon={Search}
-                color="#0EA5E9"
-                stickerStrokeWidth={8.5}
-                strokeWidth={2.2}
-                sizeClass="w-4 h-4"
-              />
+              <StickerIcon icon={Search} color="#7C3AED" strokeWidth={2.2} sizeClass="w-4 h-4" />
             </button>
-
-            {/* Mobile-only Compact Language Capsule (2-letter code e.g. ES) */}
-            <label
-              title={t.languageLabel}
-              className="btn-tactile-soft md:hidden h-10 px-3 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] inline-flex items-center gap-1 transition-colors cursor-pointer"
-            >
-              <select
-                value={locale}
-                aria-label={t.languageLabel}
-                onChange={(e) => {
-                  playSound('toggle');
-                  setLocale(e.target.value as AppLocale);
-                }}
-                className="bg-transparent text-xs font-mono font-extrabold text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none cursor-pointer shadow-none uppercase"
-              >
-                {LOCALE_OPTIONS.map((opt) => (
-                  <option
-                    key={opt.code}
-                    value={opt.code}
-                    className="bg-white dark:bg-[#111A2E] text-[#0F172A] dark:text-[#F8FAFC]"
-                  >
-                    {opt.short}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {/* Desktop Portfolio & Floating Dock Quick Pills */}
-            <button
-              type="button"
-              onClick={() => {
-                playSound('click');
-                handleNavigate('portafolio');
-              }}
-              title={t.navPortfolio}
-              className={`btn-tactile-soft hidden xl:inline-flex h-10 px-3 rounded-2xl border-2 text-xs font-extrabold items-center gap-1.5 transition-colors cursor-pointer ${
-                section === 'portafolio' && !activeModule
-                  ? 'border-[#0D9488] bg-[#CCFBF1] dark:bg-[#0D9488]/20 text-[#0F766E] dark:text-[#5EEAD4]'
-                  : 'border-[#DCE7F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
-              }`}
-            >
-              <StickerIcon
-                icon={Briefcase}
-                color="#0D9488"
-                strokeWidth={2}
-                sizeClass="w-4 h-4"
-              />
-              <span>.md</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                playSound('toggle');
-                setIsFloatingDockOpen((v) => !v);
-              }}
-              title={t.floatingPanelShort}
-              className={`btn-tactile-soft hidden xl:inline-flex h-10 px-3 rounded-2xl border-2 text-xs font-extrabold items-center gap-1.5 transition-colors cursor-pointer ${
-                isFloatingDockOpen
-                  ? 'border-[#F59E0B] bg-[#FEF3C7] dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#FDE68A]'
-                  : 'border-[#DCE7F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
-              }`}
-            >
-              <StickerIcon
-                icon={StickyNote}
-                color="#EA7A2E"
-                strokeWidth={2}
-                sizeClass="w-4 h-4"
-              />
-            </button>
-
-            {/* Desktop Full Language Capsule */}
-            <label
-              title={t.languageLabel}
-              className="btn-tactile-soft hidden md:inline-flex h-10 px-3.5 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <StickerIcon
-                icon={Languages}
-                color="#0284C7"
-                stickerStrokeWidth={8.5}
-                strokeWidth={2.2}
-                sizeClass="w-4 h-4"
-              />
-              <select
-                value={locale}
-                aria-label={t.languageLabel}
-                onChange={(e) => {
-                  playSound('toggle');
-                  setLocale(e.target.value as AppLocale);
-                }}
-                className="bg-transparent text-xs font-mono font-extrabold text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none cursor-pointer pr-1 shadow-none"
-              >
-                {LOCALE_OPTIONS.map((opt) => (
-                  <option
-                    key={opt.code}
-                    value={opt.code}
-                    className="bg-white dark:bg-[#111A2E] text-[#0F172A] dark:text-[#F8FAFC]"
-                  >
-                    {opt.short} · {opt.nativeLabel}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {/* Desktop-only Single Location for Modo libre / .db Status Capsule */}
-            <button
-              type="button"
-              onClick={() => {
-                playSound('click');
-                setIsDbModalOpen(true);
-              }}
-              className={`btn-tactile-soft hidden md:inline-flex h-10 px-3.5 rounded-full border text-sm font-semibold items-center gap-2 transition-colors whitespace-nowrap ${
-                dbState
-                  ? 'border-[#6CB59B]/55 bg-[#F1FBF6] dark:bg-[#55967F]/20 text-[#447E6A] dark:text-[#9EE6CA]'
-                  : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
-              }`}
-              title={
-                dbState
-                  ? `${dbState.archivo_nombre} · ${completedLessonIds.size}/${ALL_LESSONS.length} ${t.lessonsLabel}`
-                  : t.enableDb
-              }
-            >
-              <StickerIcon
-                icon={Database}
-                color={dbState ? '#0D9488' : '#0284C7'}
-                stickerStrokeWidth={8.5}
-                strokeWidth={2.2}
-                sizeClass="w-4 h-4"
-              />
-              <span className="font-mono text-xs font-bold">
-                {dbState ? dbState.archivo_nombre : t.freeMode}
-              </span>
-            </button>
-
-            {/* Desktop Sound Toggle Capsule */}
-            <button
-              type="button"
-              onClick={handleToggleSound}
-              aria-label={prefs.sound_enabled ? 'Silenciar sonido UI' : 'Activar sonido UI'}
-              title={prefs.sound_enabled ? 'Sonido UI activo' : 'Sonido UI silenciado'}
-              className="btn-tactile-soft hidden md:flex w-10 h-10 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] items-center justify-center transition-colors"
-            >
-              {prefs.sound_enabled ? (
-                <StickerIcon
-                  icon={Volume2}
-                  color="#0EA5E9"
-                  stickerStrokeWidth={8.5}
-                  strokeWidth={2.2}
-                  sizeClass="w-4 h-4"
-                />
-              ) : (
-                <StickerIcon
-                  icon={VolumeX}
-                  color="#64748B"
-                  stickerStrokeWidth={8.5}
-                  strokeWidth={2.2}
-                  sizeClass="w-4 h-4"
-                />
-              )}
-            </button>
-
-            {/* Theme Toggle Capsule (Desktop & Mobile) */}
             <button
               type="button"
               onClick={handleToggleTheme}
-              aria-label={
-                prefs.theme === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'
-              }
-              title={prefs.theme === 'light' ? 'Modo oscuro' : 'Modo claro'}
-              className="btn-tactile-soft w-10 h-10 rounded-full border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4] flex items-center justify-center transition-colors"
+              aria-label="Tema"
+              className="btn-tactile-soft w-9 h-9 rounded-full border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-white dark:bg-[#191636] flex items-center justify-center"
             >
-              {prefs.theme === 'light' ? (
-                <StickerIcon
-                  icon={Moon}
-                  color="#2563EB"
-                  stickerStrokeWidth={8.5}
-                  strokeWidth={2.2}
-                  sizeClass="w-4 h-4"
-                />
-              ) : (
-                <StickerIcon
-                  icon={Sun}
-                  color="#F59E0B"
-                  stickerStrokeWidth={8.5}
-                  strokeWidth={2.2}
-                  sizeClass="w-4 h-4"
-                />
-              )}
+              <StickerIcon
+                icon={prefs.theme === 'light' ? Moon : Sun}
+                color={prefs.theme === 'light' ? '#7C3AED' : '#F59E0B'}
+                strokeWidth={2.2}
+                sizeClass="w-4 h-4"
+              />
             </button>
-
-            {/* Mobile-only Compact Settings/Preferences Capsule (contains .db, Floating Panel & Sound) */}
-            <div className="relative md:hidden">
+            <div className="relative">
               <button
                 type="button"
                 onClick={() => {
@@ -1087,30 +885,14 @@ export default function App() {
                 }}
                 aria-expanded={isMobileSettingsOpen}
                 aria-label="Ajustes y archivo .db"
-                title="Ajustes"
-                className={`btn-tactile-soft w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
-                  isMobileSettingsOpen
-                    ? 'atlas-pastel-active'
-                    : 'border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] text-[#334155] dark:text-[#D5DDF4]'
-                }`}
+                className="btn-tactile-soft w-9 h-9 rounded-full border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-white dark:bg-[#191636] flex items-center justify-center"
               >
-                <StickerIcon
-                  icon={SlidersHorizontal}
-                  color="#0EA5E9"
-                  stickerStrokeWidth={8.5}
-                  strokeWidth={2.2}
-                  sizeClass="w-4 h-4"
-                />
+                <StickerIcon icon={SlidersHorizontal} color="#7C3AED" strokeWidth={2.2} sizeClass="w-4 h-4" />
               </button>
-
               {isMobileSettingsOpen && (
                 <>
-                  <div
-                    className="fixed inset-0 z-40"
-                    aria-hidden="true"
-                    onClick={() => setIsMobileSettingsOpen(false)}
-                  />
-                  <div className="surface-tactile absolute right-0 mt-2 w-64 z-50 rounded-2xl p-2.5 space-y-1.5">
+                  <div className="fixed inset-0 z-40" aria-hidden="true" onClick={() => setIsMobileSettingsOpen(false)} />
+                  <div className="surface-tactile absolute right-0 mt-2 w-60 z-50 rounded-2xl p-2.5 space-y-1.5">
                     <button
                       type="button"
                       onClick={() => {
@@ -1118,29 +900,11 @@ export default function App() {
                         setIsMobileSettingsOpen(false);
                         setIsDbModalOpen(true);
                       }}
-                      className="btn-tactile-soft w-full px-3 py-2.5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-[#F5F9FF] dark:bg-[#16213B] text-left flex items-center justify-between gap-2"
+                      className="btn-tactile-soft w-full px-3 py-2 rounded-xl border border-[#E2DCFA] bg-white dark:bg-[#191636] text-left flex items-center gap-2 text-xs font-extrabold"
                     >
-                      <span className="flex items-center gap-2.5 min-w-0">
-                        <StickerIcon
-                          icon={Database}
-                          color={dbState ? '#0D9488' : '#0284C7'}
-                          stickerStrokeWidth={8.5}
-                          strokeWidth={2.2}
-                          sizeClass="w-4 h-4"
-                        />
-                        <span className="min-w-0">
-                          <span className="block text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] truncate">
-                            {dbState ? dbState.archivo_nombre : t.freeMode}
-                          </span>
-                          <span className="block text-xs text-[#475569] dark:text-[#C5CEEA]">
-                            {dbState
-                              ? `${completedLessonIds.size}/${ALL_LESSONS.length} ${t.lessonsLabel}`
-                              : t.enableDb}
-                          </span>
-                        </span>
-                      </span>
+                      <Database className="w-4 h-4 text-[#00A878]" />
+                      <span>{dbState ? dbState.archivo_nombre : t.freeMode}</span>
                     </button>
-
                     <button
                       type="button"
                       onClick={() => {
@@ -1148,65 +912,18 @@ export default function App() {
                         setIsMobileSettingsOpen(false);
                         handleNavigate('portafolio');
                       }}
-                      className="btn-tactile-soft w-full px-3 py-2.5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] flex items-center justify-between gap-2 text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]"
+                      className="btn-tactile-soft w-full px-3 py-2 rounded-xl border border-[#E2DCFA] bg-white dark:bg-[#191636] text-left flex items-center gap-2 text-xs font-extrabold"
                     >
-                      <span className="flex items-center gap-2.5">
-                        <StickerIcon
-                          icon={Briefcase}
-                          color="#0D9488"
-                          stickerStrokeWidth={8.5}
-                          strokeWidth={2.2}
-                          sizeClass="w-4 h-4"
-                        />
-                        <span>{t.navPortfolio}</span>
-                      </span>
-                      <span className="font-mono text-xs text-[#0D9488] dark:text-[#2DD4BF]">
-                        .md
-                      </span>
+                      <Briefcase className="w-4 h-4 text-[#0D9488]" />
+                      <span>{t.navPortfolio} (.md)</span>
                     </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSound('toggle');
-                        setIsMobileSettingsOpen(false);
-                        setIsFloatingDockOpen((v) => !v);
-                      }}
-                      className="btn-tactile-soft w-full px-3 py-2.5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] flex items-center justify-between gap-2 text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <StickerIcon
-                          icon={StickyNote}
-                          color="#EA7A2E"
-                          stickerStrokeWidth={8.5}
-                          strokeWidth={2.2}
-                          sizeClass="w-4 h-4"
-                        />
-                        <span>{t.floatingPanelShort}</span>
-                      </span>
-                      <span className="font-mono text-xs text-[#0284C7] dark:text-[#38BDF8]">
-                        {isFloatingDockOpen ? 'ON' : 'OFF'}
-                      </span>
-                    </button>
-
                     <button
                       type="button"
                       onClick={handleToggleSound}
-                      className="btn-tactile-soft w-full px-3 py-2.5 rounded-xl border border-[#D6E4F5] dark:border-[#263659] bg-white dark:bg-[#16213B] flex items-center justify-between gap-2 text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]"
+                      className="btn-tactile-soft w-full px-3 py-2 rounded-xl border border-[#E2DCFA] bg-white dark:bg-[#191636] text-left flex items-center gap-2 text-xs font-extrabold"
                     >
-                      <span className="flex items-center gap-2.5">
-                        <StickerIcon
-                          icon={prefs.sound_enabled ? Volume2 : VolumeX}
-                          color={prefs.sound_enabled ? '#0EA5E9' : '#64748B'}
-                          stickerStrokeWidth={8.5}
-                          strokeWidth={2.2}
-                          sizeClass="w-4 h-4"
-                        />
-                        <span>Sonido UI</span>
-                      </span>
-                      <span className="font-mono text-xs text-[#0284C7] dark:text-[#38BDF8]">
-                        {prefs.sound_enabled ? 'ON' : 'OFF'}
-                      </span>
+                      {prefs.sound_enabled ? <Volume2 className="w-4 h-4 text-[#00A878]" /> : <VolumeX className="w-4 h-4 text-[#64748B]" />}
+                      <span>Sonido: {prefs.sound_enabled ? 'ON' : 'OFF'}</span>
                     </button>
                   </div>
                 </>
@@ -1216,7 +933,7 @@ export default function App() {
         </header>
 
         {/* Main Content Viewport */}
-        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-7 pb-10">
+        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 pt-6 pb-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={viewKey}
@@ -1255,19 +972,7 @@ export default function App() {
                   nextModuleTitle={nextModule?.title}
                   playSound={playSound}
                 />
-              ) : section === 'inicio' ? (
-                <HomeView
-                  dbState={dbState}
-                  completedLessonIds={completedLessonIds}
-                  onOpenModule={handleOpenModule}
-                  onOpenLab={handleOpenLab}
-                  onOpenAtlasResource={handleOpenAtlasResource}
-                  onNavigate={handleNavigate}
-                  onOpenDbModal={() => setIsDbModalOpen(true)}
-                  onOpenFloatingDock={() => setIsFloatingDockOpen(true)}
-                  playSound={playSound}
-                />
-              ) : section === 'ruta' ? (
+              ) : section === 'inicio' || section === 'ruta' ? (
                 <RouteView
                   dbState={dbState}
                   completedLessonIds={completedLessonIds}
@@ -1346,10 +1051,200 @@ export default function App() {
         </footer>
       </div>
 
-      {/* Mobile Fixed 5-Icon Bottom Navigation Bar with Animated Pastel Active Highlight */}
+      {/* Zone 3: Right Sticky Duolingo Coach & Labs Rail (desktop, hidden inside active lessons) */}
+      {!(activeModule && activeLesson) && (() => {
+        const doneCount = completedLessonIds.size;
+        const totalCount = ALL_LESSONS.length;
+        const pct = Math.round((doneCount / Math.max(1, totalCount)) * 100);
+        const nextLoc =
+          ALL_LESSONS.find((l) => !completedLessonIds.has(l.lesson.id)) ?? ALL_LESSONS[0] ?? null;
+
+        return (
+          <aside
+            aria-label="Panel lateral de práctica y simuladores"
+            className="hidden xl:flex flex-col gap-5 w-[330px] 2xl:w-[360px] shrink-0 sticky top-0 h-screen overflow-y-auto py-6 pr-6 z-20"
+          >
+            {/* Card 1: Next Lesson & Real Progress */}
+            <div className="surface-tactile rounded-3xl p-5 space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#7C3AED] dark:text-[#C4B5FD]">
+                    Tu avance real
+                  </span>
+                  <h2 className="text-lg font-extrabold text-[#1E1B4B] dark:text-white tabular-nums">
+                    {doneCount}/{totalCount} lecciones
+                  </h2>
+                </div>
+                <AnimatedProgressRing
+                  percent={pct}
+                  size={50}
+                  strokeWidth={5}
+                  strokeColor="#00C48C"
+                >
+                  <span className="font-mono text-[11px] font-extrabold text-[#00996D] dark:text-[#34D399]">
+                    {pct}%
+                  </span>
+                </AnimatedProgressRing>
+              </div>
+
+              <AnimatedFillBar percent={pct} />
+
+              {nextLoc && (
+                <div className="rounded-2xl bg-[#F5F3FF] dark:bg-[#1D183D] border border-[#DDD6FE] dark:border-[#342C66] px-3.5 py-2.5">
+                  <div className="text-[11px] font-extrabold text-[#6D28D9] dark:text-[#A78BFA] truncate">
+                    Siguiente: {nextLoc.module.title}
+                  </div>
+                  <div className="text-xs font-bold text-[#1E1B4B] dark:text-white truncate mt-0.5">
+                    {nextLoc.lesson.order}. {nextLoc.lesson.title}
+                  </div>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  playSound('step');
+                  if (nextLoc) {
+                    handleOpenModule(nextLoc.module.id, nextLoc.lesson.id, 1);
+                  } else {
+                    handleOpenModule('etapa-1-logica-pseudocodigo', 'm11-l1-algoritmo-eps', 1);
+                  }
+                }}
+                className="btn-duo-green w-full py-3 px-4 rounded-2xl font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>{doneCount > 0 ? 'Continuar lección' : 'Empezar Lección 1.1'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  playSound('click');
+                  setIsDbModalOpen(true);
+                }}
+                className="btn-tactile-soft w-full py-2 px-3 rounded-2xl border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-white dark:bg-[#181433] text-xs font-extrabold text-[#334155] dark:text-[#E2E8F0] inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Database className="w-4 h-4 text-[#00A878]" />
+                <span className="truncate">
+                  {dbState ? dbState.archivo_nombre : 'Activar archivo .db local'}
+                </span>
+              </button>
+            </div>
+
+            {/* Card 2: Kora Coach + Quick Practice */}
+            <div className="surface-tactile rounded-3xl p-5 space-y-3.5">
+              <div className="flex items-center gap-3">
+                <div className="shrink-0">
+                  <KoraMascot mood={doneCount > 0 ? 'excited' : 'happy'} size="sm" showOrbitals={false} />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#7C3AED] dark:text-[#A78BFA]">
+                    Kora · Tu Coach
+                  </div>
+                  <p className="mt-0.5 text-xs font-bold text-[#1E1B4B] dark:text-white leading-snug">
+                    Toca cualquier nodo del camino para abrir su lección interactiva o practica en los retos.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  playSound('click');
+                  handleNavigate('practicar');
+                }}
+                className="btn-tactile-soft w-full py-2.5 px-3 rounded-2xl border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-[#FAF8FF] dark:bg-[#181433] text-xs font-extrabold text-[#1E1B4B] dark:text-white inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4 text-[#00A878]" />
+                <span>Abrir Retos y Repaso SRS</span>
+              </button>
+            </div>
+
+            {/* Card 3: Quick Launch 15 Simulators */}
+            <div className="surface-tactile rounded-3xl p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C] dark:text-[#FDBA74]">
+                  Simuladores en vivo
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSound('click');
+                    handleNavigate('simuladores');
+                  }}
+                  className="text-xs font-extrabold text-[#7C3AED] dark:text-[#C4B5FD] hover:underline cursor-pointer"
+                >
+                  Ver los 15 →
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                {(
+                  [
+                    { id: 'sql' as LabId, label: 'SQLite', bg: 'bg-[#ECFDF5] border-[#6EE7B7] text-[#065F46]' },
+                    { id: 'git' as LabId, label: 'Git CLI', bg: 'bg-[#FFF7ED] border-[#FDBA74] text-[#9A3412]' },
+                    { id: 'http' as LabId, label: 'HTTP API', bg: 'bg-[#EFF6FF] border-[#93C5FD] text-[#1E40AF]' },
+                    { id: 'docker' as LabId, label: 'Docker', bg: 'bg-[#F5F3FF] border-[#C4B5FD] text-[#5B21B6]' },
+                  ]
+                ).map((lab) => (
+                  <button
+                    key={lab.id}
+                    type="button"
+                    onClick={() => handleOpenLab(lab.id)}
+                    className={`btn-tactile-soft px-3 py-2.5 rounded-2xl border-2 text-xs font-extrabold text-center cursor-pointer dark:bg-[#191636] dark:text-white dark:border-[#2B2552] ${lab.bg}`}
+                  >
+                    {lab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Card 4: Language + Floating Notes */}
+            <div className="surface-tactile rounded-3xl p-4 flex items-center justify-between gap-2">
+              <label className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#334155] dark:text-[#CBD5E1] cursor-pointer">
+                <Languages className="w-4 h-4 text-[#7C3AED]" />
+                <select
+                  value={locale}
+                  aria-label={t.languageLabel}
+                  onChange={(e) => {
+                    playSound('toggle');
+                    setLocale(e.target.value as AppLocale);
+                  }}
+                  className="bg-transparent font-mono font-extrabold text-xs focus:outline-none cursor-pointer"
+                >
+                  {LOCALE_OPTIONS.map((opt) => (
+                    <option key={opt.code} value={opt.code} className="bg-white dark:bg-[#14122B]">
+                      {opt.short} · {opt.nativeLabel}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <button
+                type="button"
+                onClick={() => {
+                  playSound('toggle');
+                  setIsFloatingDockOpen((v) => !v);
+                }}
+                title={t.floatingPanelShort}
+                className={`px-3 py-1.5 rounded-xl border text-[11px] font-extrabold inline-flex items-center gap-1 cursor-pointer ${
+                  isFloatingDockOpen
+                    ? 'bg-[#FEF3C7] border-[#F59E0B] text-[#B45309]'
+                    : 'bg-[#FAF8FF] dark:bg-[#191636] border-[#E2DCFA] dark:border-[#2B2552] text-[#475569] dark:text-[#CBD5E1]'
+                }`}
+              >
+                <StickyNote className="w-3.5 h-3.5 text-[#EA580C]" />
+                <span>Notas</span>
+              </button>
+            </div>
+          </aside>
+        );
+      })()}
+
+      {/* Mobile Fixed Bottom Navigation Bar (4 Core Modes) */}
       <nav
         aria-label="Navegación móvil"
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 h-[68px] border-t border-[#D6E4F5] dark:border-[#233252] bg-[#F8FBFF]/95 dark:bg-[#0F172A]/95 backdrop-blur-xl grid grid-cols-5 px-1.5 py-1.5 gap-1"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 h-[68px] border-t-2 border-white/80 dark:border-[#232046] bg-white/95 dark:bg-[#121026]/95 backdrop-blur-xl grid grid-cols-4 px-1.5 py-1.5 gap-1"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
