@@ -2193,15 +2193,20 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                           onClick={() => goToStep(item.num)}
                           className="group text-left space-y-1.5 cursor-pointer focus:outline-none"
                         >
-                          <div className="h-2 w-full rounded-full bg-[#E2E8F0] dark:bg-[#1E293B] overflow-hidden">
+                          <div className="h-3 w-full rounded-full bg-[#E5E7EB] dark:bg-[#1E293B] overflow-hidden relative">
                             <motion.div
                               initial={false}
                               animate={{ width: active || visited ? '100%' : '0%' }}
                               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                              className={`h-full rounded-full ${
-                                visited && !active ? 'bg-[#10B981]' : st.bar
+                              className={`h-full rounded-full relative overflow-hidden ${
+                                visited && !active ? 'bg-[#58CC02]' : st.bar
                               }`}
-                            />
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="absolute inset-x-1 top-0.5 h-1 rounded-full bg-white/35"
+                              />
+                            </motion.div>
                           </div>
                           <div className="flex items-center justify-between gap-1 px-0.5">
                             <span
@@ -3716,7 +3721,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
               <button
                 type="button"
                 onClick={() => goToStep(step + 1)}
-                className="btn-tactile-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-extrabold cursor-pointer"
+                className="btn-duo-green inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl text-sm font-extrabold uppercase tracking-wide cursor-pointer"
               >
                 <span>Continuar</span>
                 <ArrowRight className="w-4 h-4" />
@@ -3729,7 +3734,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
                   playSound('complete');
                   triggerCelebration('¡Lección completada!');
                 }}
-                className="btn-tactile-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold cursor-pointer"
+                className="btn-duo-green inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-extrabold uppercase tracking-wide cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{isCompleted ? '¡Completada!' : 'Completar lección'}</span>

@@ -15,6 +15,7 @@ import {
 import { AtlasHeroIde } from './AtlasHeroIde';
 import { QuickPlayChallenge } from './QuickPlayChallenge';
 import { InteractiveSpotlightCard } from './InteractiveSpotlightCard';
+import { KoraMascot } from './KoraMascot';
 import {
   AnimatedFillBar,
   AnimatedGradientText,
@@ -135,9 +136,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
       ? `$${demoInput}`
       : `${demoInput}${scenario.inputUnit ? ` ${scenario.inputUnit}` : ''}`;
 
+  const doneLessonsCount = resumeInfo ? resumeInfo.completedCount : completedLessonIds.size;
+  const totalPct = Math.round((doneLessonsCount / Math.max(1, ALL_LESSONS.length)) * 100);
+
   return (
-    <div className="space-y-8 pb-16">
-      {/* KoraBase Dark-Emerald Hero + Animated Educational IDE with blinking | cursor */}
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start pb-16">
+      <div className="xl:col-span-8 space-y-8 min-w-0">
+        {/* KoraBase Duolingo-Grade Hero + Animated Educational IDE with blinking | cursor */}
       <AtlasHeroIde
         hasProgress={completedLessonIds.size > 0 || Boolean(resumeInfo && resumeInfo.completedCount > 0)}
         resumeLabel={
@@ -763,6 +768,157 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
       </section>
+      </div>
+
+      {/* Right Sticky Duolingo-Style Coach & Live Progress Rail (Desktop 2-column Hub) */}
+      <aside className="xl:col-span-4 space-y-5 xl:sticky xl:top-24">
+        {/* Card 1: Tu Progreso Real (Zero XP/points, 100% real lesson progress) */}
+        <div className="surface-tactile rounded-3xl p-5 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
+                Tu avance real
+              </span>
+              <h2 className="text-lg font-extrabold text-[#0F172A] dark:text-white">
+                {doneLessonsCount}/{ALL_LESSONS.length} lecciones
+              </h2>
+            </div>
+            <AnimatedProgressRing
+              percent={totalPct}
+              size={54}
+              strokeWidth={5}
+              strokeColor="#58CC02"
+            >
+              <span className="font-mono text-xs font-extrabold text-[#46A302] dark:text-[#6EE7B7]">
+                {totalPct}%
+              </span>
+            </AnimatedProgressRing>
+          </div>
+
+          <AnimatedFillBar percent={totalPct} />
+
+          <div className="flex flex-col gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                playSound('step');
+                if (resumeInfo) {
+                  onOpenModule(resumeInfo.module.id, resumeInfo.lesson.id, resumeInfo.step);
+                } else {
+                  onOpenModule('etapa-1-logica-pseudocodigo', 'm11-l1-algoritmo-eps', 1);
+                }
+              }}
+              className="btn-duo-green w-full py-3 px-4 rounded-2xl font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>{doneLessonsCount > 0 ? 'Continuar mi lección' : 'Empezar Lección 1.1'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click');
+                onOpenDbModal();
+              }}
+              className="btn-tactile-soft w-full py-2.5 px-4 rounded-2xl border-2 border-[#DCE7F5] dark:border-[#263659] bg-[#F8FBFF] dark:bg-[#16233D] text-xs font-extrabold text-[#334155] dark:text-[#E2E8F0] inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Database className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
+              <span>{dbState ? `Guardando en ${dbState.archivo_nombre}` : 'Guardar avance en archivo .db'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Card 2: Kora Coach Bubble */}
+        <div className="surface-tactile rounded-3xl p-5 space-y-3.5">
+          <div className="flex items-center gap-3.5">
+            <div className="shrink-0">
+              <KoraMascot mood={doneLessonsCount > 0 ? 'excited' : 'happy'} size="sm" showOrbitals={false} />
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[#4F46E5] dark:text-[#A5B4FC]">
+                Kora · Tu Coach
+              </div>
+              <p className="mt-1 text-sm font-bold text-[#0F172A] dark:text-white leading-snug">
+                {doneLessonsCount > 0
+                  ? '¡Buen ritmo! Cada lección combina analogía visual, código real y reto.'
+                  : 'Empieza por Lógica 1.1 o prueba un simulador sin instalar nada.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click');
+                onNavigate('ruta');
+              }}
+              className="btn-tactile-soft px-3 py-2.5 rounded-2xl border-2 border-[#DCE7F5] dark:border-[#263659] bg-white dark:bg-[#16233D] text-xs font-extrabold text-[#0F172A] dark:text-white flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Compass className="w-4 h-4 text-[#1CB0F6]" />
+              <span>Camino visual</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click');
+                onNavigate('practicar');
+              }}
+              className="btn-tactile-soft px-3 py-2.5 rounded-2xl border-2 border-[#DCE7F5] dark:border-[#263659] bg-white dark:bg-[#16233D] text-xs font-extrabold text-[#0F172A] dark:text-white flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <CheckCircle2 className="w-4 h-4 text-[#58CC02]" />
+              <span>Retos y SRS</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Card 3: Acceso Rápido a las 6 Etapas */}
+        <div className="surface-tactile rounded-3xl p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+              6 Etapas del Camino
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click');
+                onNavigate('ruta');
+              }}
+              className="text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] hover:underline cursor-pointer"
+            >
+              Ver todas →
+            </button>
+          </div>
+
+          <div className="space-y-2">
+            {CURRICULUM_STAGES.map((stage) => {
+              const stageLessons = stage.modules.reduce((acc, m) => acc + m.lessons.length, 0);
+              const stageDone = stage.modules.reduce(
+                (acc, m) => acc + getModuleCompletion(m, completedLessonIds).completed,
+                0
+              );
+              const firstMod = stage.modules[0];
+              return (
+                <button
+                  key={stage.number}
+                  type="button"
+                  onClick={() => {
+                    playSound('click');
+                    if (firstMod) onOpenModule(firstMod.id, firstMod.lessons[0]?.id, 1);
+                  }}
+                  className="btn-tactile-soft w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#E2EAF4] dark:border-[#233252] bg-[#F8FBFF] dark:bg-[#131F36] hover:border-[#1CB0F6] flex items-center justify-between gap-2 text-left cursor-pointer"
+                >
+                  <span className="text-xs font-extrabold text-[#0F172A] dark:text-white truncate">
+                    {stage.number}. {stage.title}
+                  </span>
+                  <span className="font-mono text-[11px] font-extrabold text-[#0284C7] dark:text-[#38BDF8] shrink-0">
+                    {stageDone}/{stageLessons}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </aside>
     </div>
   );
 };

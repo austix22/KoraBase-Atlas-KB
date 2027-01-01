@@ -257,7 +257,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               <button
                 type="button"
                 onClick={onStartOrContinue}
-                className="btn-tactile-primary group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-extrabold text-base transition-all cursor-pointer"
+                className="btn-duo-green group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-extrabold text-base transition-all cursor-pointer"
               >
                 <span>
                   {hasProgress && resumeLabel
@@ -305,7 +305,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mt-8 w-full rounded-2xl border border-[#CBD5E1] dark:border-[#263B63] bg-white dark:bg-[#0D1526] text-[#0F172A] dark:text-[#F1F5F9] shadow-lg shadow-slate-900/5 dark:shadow-black/30 overflow-hidden"
+          className="mt-8 w-full rounded-3xl border-2 border-[#CBD5E1] dark:border-[#263B63] border-b-[5px] bg-white dark:bg-[#0D1526] text-[#0F172A] dark:text-[#F1F5F9] shadow-sm overflow-hidden"
         >
           {/* 1. Single Clean Title Bar */}
           <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#F1F6FC] dark:bg-[#131F36] border-b border-[#D6E4F5] dark:border-[#223454]">

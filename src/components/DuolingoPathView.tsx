@@ -17,49 +17,61 @@ interface DuolingoPathViewProps {
 
 const STAGE_BANNER_COLORS: Record<
   number,
-  { bg: string; ring: string; nodeBg: string; pill: string; text: string }
+  { bg: string; lip: string; ring: string; nodeBg: string; nodeLip: string; pill: string; text: string }
 > = {
   1: {
-    bg: 'from-[#0EA5E9] to-[#0284C7]',
-    ring: 'ring-[#7DD3FC]',
-    nodeBg: 'bg-[#0EA5E9]',
-    pill: 'text-[#0284C7]',
+    bg: 'from-[#1CB0F6] to-[#0EA5E9]',
+    lip: 'border-b-[6px] border-b-[#1899D6]',
+    ring: 'ring-[#BAE6FD]',
+    nodeBg: 'bg-[#1CB0F6] border-2 border-[#1899D6] border-b-[6px]',
+    nodeLip: 'border-b-[#1899D6]',
+    pill: 'text-[#1899D6]',
     text: 'text-[#0284C7] dark:text-[#38BDF8]',
   },
   2: {
     bg: 'from-[#6366F1] to-[#4F46E5]',
+    lip: 'border-b-[6px] border-b-[#3730A3]',
     ring: 'ring-[#C7D2FE]',
-    nodeBg: 'bg-[#6366F1]',
+    nodeBg: 'bg-[#6366F1] border-2 border-[#4338CA] border-b-[6px]',
+    nodeLip: 'border-b-[#4338CA]',
     pill: 'text-[#4F46E5]',
     text: 'text-[#4F46E5] dark:text-[#A5B4FC]',
   },
   3: {
-    bg: 'from-[#8B5CF6] to-[#7C3AED]',
-    ring: 'ring-[#DDD6FE]',
-    nodeBg: 'bg-[#8B5CF6]',
-    pill: 'text-[#7C3AED]',
+    bg: 'from-[#CE82FF] to-[#A855F7]',
+    lip: 'border-b-[6px] border-b-[#7E22CE]',
+    ring: 'ring-[#E9D5FF]',
+    nodeBg: 'bg-[#A855F7] border-2 border-[#7E22CE] border-b-[6px]',
+    nodeLip: 'border-b-[#7E22CE]',
+    pill: 'text-[#7E22CE]',
     text: 'text-[#7C3AED] dark:text-[#C4B5FD]',
   },
   4: {
-    bg: 'from-[#F59E0B] to-[#D97706]',
+    bg: 'from-[#FF9600] to-[#F59E0B]',
+    lip: 'border-b-[6px] border-b-[#D97706]',
     ring: 'ring-[#FDE68A]',
-    nodeBg: 'bg-[#F59E0B]',
+    nodeBg: 'bg-[#FF9600] border-2 border-[#D97706] border-b-[6px]',
+    nodeLip: 'border-b-[#D97706]',
     pill: 'text-[#B45309]',
     text: 'text-[#D97706] dark:text-[#FBBF24]',
   },
   5: {
-    bg: 'from-[#F43F5E] to-[#E11D48]',
+    bg: 'from-[#FF4B4B] to-[#E11D48]',
+    lip: 'border-b-[6px] border-b-[#BE123C]',
     ring: 'ring-[#FECDD3]',
-    nodeBg: 'bg-[#F43F5E]',
+    nodeBg: 'bg-[#FF4B4B] border-2 border-[#BE123C] border-b-[6px]',
+    nodeLip: 'border-b-[#BE123C]',
     pill: 'text-[#BE123C]',
     text: 'text-[#E11D48] dark:text-[#FDA4AF]',
   },
   6: {
-    bg: 'from-[#14B8A6] to-[#0D9488]',
-    ring: 'ring-[#99F6E4]',
-    nodeBg: 'bg-[#14B8A6]',
-    pill: 'text-[#0F766E]',
-    text: 'text-[#0D9488] dark:text-[#5EEAD4]',
+    bg: 'from-[#58CC02] to-[#46A302]',
+    lip: 'border-b-[6px] border-b-[#3B8700]',
+    ring: 'ring-[#BBF7D0]',
+    nodeBg: 'bg-[#58CC02] border-2 border-[#46A302] border-b-[6px]',
+    nodeLip: 'border-b-[#46A302]',
+    pill: 'text-[#46A302]',
+    text: 'text-[#46A302] dark:text-[#6EE7B7]',
   },
 };
 
@@ -119,7 +131,7 @@ export const DuolingoPathView: React.FC<DuolingoPathViewProps> = ({
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className={`rounded-2xl p-5 sm:p-6 text-white bg-gradient-to-r ${theme.bg} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
+              className={`rounded-3xl p-5 sm:p-6 text-white bg-gradient-to-r ${theme.bg} ${theme.lip} flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
             >
               <div>
                 <div className="text-xs font-extrabold uppercase tracking-widest opacity-90">
@@ -187,32 +199,36 @@ export const DuolingoPathView: React.FC<DuolingoPathViewProps> = ({
                         className="flex flex-col items-center transition-transform"
                         style={{ transform: `translateX(${offset}px)` }}
                       >
-                        {/* Floating EMPEZAR / CONTINUAR tooltip over active node */}
+                        {/* Floating Duolingo EMPEZAR / CONTINUAR speech bubble over active node */}
                         {isActive && (
                           <motion.div
-                            animate={{ y: [0, -5, 0] }}
-                            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                            className={`mb-2 px-3 py-1 rounded-full bg-white dark:bg-[#111A2E] border border-[#CBD5E1] dark:border-[#2A3F66] text-[11px] font-extrabold uppercase tracking-wider shadow-sm ${theme.pill} dark:text-[#7DD3FC]`}
+                            animate={{ y: [0, -6, 0] }}
+                            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                            className={`relative mb-3 px-4 py-1.5 rounded-2xl bg-white dark:bg-[#111A2E] border-2 border-[#DCE7F5] dark:border-[#2A3F66] border-b-[4px] text-xs font-extrabold uppercase tracking-wider shadow-sm ${theme.pill} dark:text-[#7DD3FC]`}
                           >
-                            {completed > 0 ? 'Continuar aquí' : 'Empezar aquí'}
+                            {completed > 0 ? 'Continuar' : 'Empezar'}
+                            <span
+                              aria-hidden="true"
+                              className="absolute left-1/2 -bottom-2 -translate-x-1/2 w-3 h-3 rotate-45 bg-white dark:bg-[#111A2E] border-r-2 border-b-2 border-[#DCE7F5] dark:border-[#2A3F66]"
+                            />
                           </motion.div>
                         )}
 
-                        {/* Circular Interactive Path Node */}
+                        {/* Chunky 3D Circular Duolingo Stepping-Stone Node */}
                         <motion.button
                           type="button"
-                          whileHover={{ scale: 1.07 }}
-                          whileTap={{ scale: 0.95 }}
+                          whileHover={{ scale: 1.07, y: -2 }}
+                          whileTap={{ scale: 0.96, y: 3 }}
                           onClick={() => {
                             playSound('click');
                             setSelectedModuleId((prev) => (prev === mod.id ? null : mod.id));
                           }}
                           className={`relative w-20 h-20 rounded-full flex flex-col items-center justify-center font-extrabold transition-all cursor-pointer ${
                             isDone
-                              ? 'bg-[#10B981] text-white ring-4 ring-[#A7F3D0] dark:ring-[#10B981]/30'
+                              ? 'bg-[#58CC02] text-white border-2 border-[#46A302] border-b-[6px] ring-4 ring-[#BBF7D0] dark:ring-[#58CC02]/30'
                               : isActive
                                 ? `${theme.nodeBg} text-white ring-8 ${theme.ring} dark:ring-[#38BDF8]/30 shadow-lg`
-                                : 'bg-white dark:bg-[#111A2E] text-[#0F172A] dark:text-[#F1F5F9] border-2 border-[#CBD5E1] dark:border-[#2A3E63] hover:border-[#0EA5E9]'
+                                : 'bg-white dark:bg-[#111A2E] text-[#0F172A] dark:text-[#F1F5F9] border-2 border-[#CBD5E1] dark:border-[#2A3E63] border-b-[6px] hover:border-[#1CB0F6]'
                           }`}
                           aria-label={`${stage.number}.${mod.orderInStage} ${mod.title}`}
                         >
@@ -257,7 +273,7 @@ export const DuolingoPathView: React.FC<DuolingoPathViewProps> = ({
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -6, scale: 0.97 }}
                             transition={{ duration: 0.18 }}
-                            className="mt-3 w-full max-w-md rounded-2xl border border-[#CBD5E1] dark:border-[#2B4370] bg-white dark:bg-[#111A2E] p-4 shadow-lg"
+                            className="mt-3 w-full max-w-md rounded-3xl border-2 border-[#DCE7F5] dark:border-[#2B4370] border-b-[5px] bg-white dark:bg-[#111A2E] p-5 shadow-lg"
                           >
                             <div className="flex items-start justify-between gap-2">
                               <div>
