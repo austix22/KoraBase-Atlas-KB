@@ -8,7 +8,13 @@ import {
   Play,
 } from '../lib/icons';
 import { KoraMascot } from './KoraMascot';
-import { LiveEqualizerBars, MorphingBlob, PulseBeaconDot } from './MotionPrimitives';
+import {
+  AnimatedGradientText,
+  AnimatedTextLine,
+  LiveEqualizerBars,
+  MorphingBlob,
+  PulseBeaconDot,
+} from './MotionPrimitives';
 
 interface CodeTokenLine {
   text: string;
@@ -206,7 +212,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
 
       <div className="relative z-10 px-5 sm:px-8 lg:px-10 pt-8 sm:pt-10 pb-8 sm:pb-10">
         {/* Playful Duolingo-Grade Hero Row: Kora Animated Mascot + Kinetic Headline + Self-Drawing Loop */}
-        <div className="max-w-4xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
+        <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10">
           <div className="flex-1 text-center lg:text-left">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#152544] border border-[#BAE6FD] dark:border-[#2B4C80] text-xs font-extrabold text-[#0369A1] dark:text-[#7DD3FC]">
               {/* Self-drawing SVG infinity micro-animation (SVGator style) */}
@@ -236,12 +242,15 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
             </div>
 
             <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#0F172A] dark:text-white">
-              Aprende a programar,{' '}
-              <span className="text-[#0EA5E9] dark:text-[#38BDF8]">practica real</span> y llega a producción.
+              <AnimatedTextLine>Aprende a programar,</AnimatedTextLine>{' '}
+              <AnimatedGradientText>practica real</AnimatedGradientText>{' '}
+              <AnimatedTextLine delay={0.08}>y llega a producción.</AnimatedTextLine>
             </h1>
 
-            <p className="mt-3.5 text-base sm:text-lg text-[#334155] dark:text-[#CBD5E1] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Ejecuta Python, SQL y JavaScript reales en tu navegador, entrena en 15 simuladores y sube de nivel con retos interactivos paso a paso.
+            <p className="mt-3.5 text-base sm:text-lg text-[#334155] dark:text-[#CBD5E1] max-w-3xl mx-auto lg:mx-0 leading-relaxed">
+              <AnimatedTextLine delay={0.14}>
+                Ejecuta Python, SQL y JavaScript reales en tu navegador, entrena en 15 simuladores y domina cada tema con retos interactivos paso a paso.
+              </AnimatedTextLine>
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
@@ -284,7 +293,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
               className="relative"
             >
               <div className="mb-1 px-3.5 py-1.5 rounded-2xl bg-white dark:bg-[#16233D] border border-[#BAE6FD] dark:border-[#2B4C80] shadow-xs text-xs font-extrabold text-[#0369A1] dark:text-[#E0F2FE] text-center whitespace-nowrap">
-                {hasProgress ? '¡Sigamos subiendo de nivel! 🚀' : '¡Hola! Soy Kora, tu guía dev ✨'}
+                {hasProgress ? '¡Sigamos practicando! 🚀' : '¡Hola! Soy Kora, tu guía dev ✨'}
               </div>
               <KoraMascot mood={hasProgress ? 'excited' : 'happy'} size="lg" />
             </motion.div>
@@ -296,7 +305,7 @@ export const AtlasHeroIde: React.FC<AtlasHeroIdeProps> = ({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mt-8 max-w-4xl mx-auto rounded-2xl border border-[#CBD5E1] dark:border-[#263B63] bg-white dark:bg-[#0D1526] text-[#0F172A] dark:text-[#F1F5F9] shadow-lg shadow-slate-900/5 dark:shadow-black/30 overflow-hidden"
+          className="mt-8 w-full rounded-2xl border border-[#CBD5E1] dark:border-[#263B63] bg-white dark:bg-[#0D1526] text-[#0F172A] dark:text-[#F1F5F9] shadow-lg shadow-slate-900/5 dark:shadow-black/30 overflow-hidden"
         >
           {/* 1. Single Clean Title Bar */}
           <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#F1F6FC] dark:bg-[#131F36] border-b border-[#D6E4F5] dark:border-[#223454]">

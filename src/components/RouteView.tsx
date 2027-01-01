@@ -24,7 +24,7 @@ import { PRODUCTION_TECH_GUIDES, TECH_CATEGORIES, TECH_CATEGORY_MAP } from '../d
 import { TechCategoryId } from '../types/atlas';
 import { ActiveSkillCourse, SkillCourseStudio } from './SkillCourseStudio';
 import { DuolingoPathView } from './DuolingoPathView';
-import { AnimatedFillBar } from './MotionPrimitives';
+import { AnimatedFillBar, AnimatedGradientText, AnimatedTextLine } from './MotionPrimitives';
 
 const COMPLETED_SKILLS_STORAGE_KEY = 'korabase_completed_skills_v1';
 
@@ -214,12 +214,12 @@ export const RouteView: React.FC<RouteViewProps> = ({
     <div className="space-y-8 pb-16">
       {/* Header + 3-View Switcher (Guided / Study Plans & Guides / Explore All) */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="max-w-[640px]">
+        <div className="max-w-3xl">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            {t.routeTitle}
+            <AnimatedGradientText>{t.routeTitle}</AnimatedGradientText>
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
-            {t.routeDesc}
+            <AnimatedTextLine>{t.routeDesc}</AnimatedTextLine>
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
             <span>{CURRICULUM_STAGES.length} etapas prácticas</span>

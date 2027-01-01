@@ -791,6 +791,17 @@ a.atlas-card:focus-visible {
   animation: koraBarShimmer 2.4s ease-in-out infinite;
 }
 
+@keyframes koraTextShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.kora-text-shimmer {
+  background-size: 200% auto;
+  animation: koraTextShimmer 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

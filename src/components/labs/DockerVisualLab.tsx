@@ -206,14 +206,14 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
         </div>
       </div>
 
-      {/* Docker Desktop-style Dark Cluster Network Canvas */}
-      <div className="rounded-2xl border border-[#1E293B] bg-[#0B1120] text-white p-4 sm:p-5 space-y-4 shadow-md shadow-slate-900/15">
+      {/* Docker Desktop-style Cluster Network Canvas (Light-first + Dark mode) */}
+      <div className="rounded-2xl border border-[#C7DCF2] dark:border-[#1E293B] bg-[#F4F8FF] dark:bg-[#0B1120] text-[#0F172A] dark:text-white p-4 sm:p-5 space-y-4 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold">
-          <span className="inline-flex items-center gap-2 text-[#38BDF8]">
-            <PulseBeaconDot colorClass="bg-[#38BDF8]" ringClass="bg-[#38BDF8]" />
+          <span className="inline-flex items-center gap-2 text-[#0284C7] dark:text-[#38BDF8]">
+            <PulseBeaconDot colorClass="bg-[#0284C7] dark:bg-[#38BDF8]" ringClass="bg-[#0284C7] dark:bg-[#38BDF8]" />
             <span>docker network: bridge «app_net»</span>
           </span>
-          <span className="text-[#94A3B8] tabular-nums">
+          <span className="text-[#475569] dark:text-[#94A3B8] tabular-nums">
             {containers.filter((c) => c.running).length}/4 contenedores UP
           </span>
         </div>
@@ -226,8 +226,8 @@ export const DockerVisualLab: React.FC<LabCommonProps> = ({
               transition={{ duration: 0.25 }}
               className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 transition-colors ${
                 c.running
-                  ? 'border-[#38BDF8]/50 bg-[#131C31]'
-                  : 'border-white/10 bg-[#0F172A]/70 opacity-65'
+                  ? 'border-[#7DD3FC] dark:border-[#38BDF8]/50 bg-white dark:bg-[#131C31] shadow-xs'
+                  : 'border-[#CBD5E1] dark:border-white/10 bg-[#E2E8F0]/60 dark:bg-[#0F172A]/70 opacity-65'
               }`}
             >
               <div className="space-y-2">

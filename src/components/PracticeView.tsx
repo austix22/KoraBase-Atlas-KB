@@ -12,7 +12,7 @@ import { KoraBaseDbState, RetoResueltoRow } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { LAB_CATALOG } from './labs/labTypes';
 import { useI18n } from '../lib/i18n';
-import { AnimatedFillBar } from './MotionPrimitives';
+import { AnimatedFillBar, AnimatedGradientText, AnimatedTextLine } from './MotionPrimitives';
 
 const PRACTICE_STAGE_ACCENTS: Record<number, { borderLeft: string; badge: string; bar: string }> = {
   1: { borderLeft: 'border-l-4 border-l-[#0EA5E9]', badge: 'text-[#0284C7] dark:text-[#38BDF8]', bar: 'bg-[#0EA5E9]' },
@@ -95,12 +95,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   return (
     <div className="space-y-7 pb-16">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="max-w-[640px]">
+        <div className="max-w-3xl">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            {t.practiceTitle}
+            <AnimatedGradientText>{t.practiceTitle}</AnimatedGradientText>
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D6DCF2]">
-            {t.practiceDesc}
+            <AnimatedTextLine>{t.practiceDesc}</AnimatedTextLine>
           </p>
         </div>
 

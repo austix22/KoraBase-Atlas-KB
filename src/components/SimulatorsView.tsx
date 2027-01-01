@@ -21,7 +21,14 @@ import {
 import { KoraBaseDbState } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
 import { LAB_BY_ID, LAB_CATALOG, LabDifficulty, LabId } from './labs/labTypes';
-import { AnimatedProgressRing, LiveEqualizerBars, PulseBeaconDot } from './MotionPrimitives';
+import {
+  AnimatedCounter,
+  AnimatedGradientText,
+  AnimatedProgressRing,
+  AnimatedTextLine,
+  LiveEqualizerBars,
+  PulseBeaconDot,
+} from './MotionPrimitives';
 const FlowSequenceLab = lazy(() =>
   import('./labs/FlowSequenceLab').then((m) => ({ default: m.FlowSequenceLab }))
 );
@@ -256,16 +263,18 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
     <div className="space-y-7 pb-16">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="max-w-[680px]">
+        <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
             <FlaskConical className="w-4 h-4" />
             <span>Laboratorios interactivos · 100% offline en tu navegador</span>
           </div>
           <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            Simuladores
+            <AnimatedGradientText>Simuladores</AnimatedGradientText>
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D6DCF2]">
-            Experimenta sin miedo a romper nada: ejecuta lógica paso a paso, consulta tablas SQL animadas, practica Git/Terminal, construye interfaces, prueba APIs HTTP, levanta contenedores Docker y entrena escenarios laborales reales en local.
+            <AnimatedTextLine>
+              Experimenta sin miedo a romper nada: ejecuta lógica paso a paso, consulta tablas SQL animadas, practica Git/Terminal, construye interfaces, prueba APIs HTTP, levanta contenedores Docker y entrena escenarios laborales reales en local.
+            </AnimatedTextLine>
           </p>
         </div>
 
@@ -277,7 +286,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
             strokeColor="#0EA5E9"
           >
             <span className="font-mono text-[11px] font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
-              {triedLabIds.size}
+              <AnimatedCounter value={triedLabIds.size} />
             </span>
           </AnimatedProgressRing>
           <div>
@@ -297,7 +306,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
       {/* Mode A: Visual Gallery with Featured Live Studio Bento + Distinct Lab Cards */}
       {!selectedLabId && (
         <div className="space-y-7">
-          {/* Featured Dark-Studio Bento Spotlight (breaks monotony of identical light cards!) */}
+          {/* Featured Live Studio Bento Spotlight (Light-first + Dark mode) */}
           {stageFilter === 'all' && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {(
@@ -307,7 +316,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
                     tag: 'SQL EN VIVO',
                     title: 'SQL Studio Relacional',
                     preview: 'SELECT c.nombre, SUM(p.total)\nFROM clientes c JOIN pedidos p;',
-                    accent: 'text-[#34D399]',
+                    accent: 'text-[#059669] dark:text-[#34D399]',
                     border: 'hover:border-[#10B981]/60',
                   },
                   {
@@ -315,7 +324,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
                     tag: 'MINI-POSTMAN',
                     title: 'Inspector HTTP & APIs',
                     preview: 'POST /api/tareas  [Bearer OK]\n→ 201 Created · 14 ms',
-                    accent: 'text-[#38BDF8]',
+                    accent: 'text-[#0284C7] dark:text-[#38BDF8]',
                     border: 'hover:border-[#38BDF8]/60',
                   },
                   {
@@ -323,7 +332,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
                     tag: 'CONTENEDORES',
                     title: 'Docker Compose Lab',
                     preview: 'caddy-proxy  [UP] :443\npostgres-db  [UP] vol:pg_data',
-                    accent: 'text-[#A5B4FC]',
+                    accent: 'text-[#4F46E5] dark:text-[#A5B4FC]',
                     border: 'hover:border-[#818CF8]/60',
                   },
                 ]
@@ -334,18 +343,18 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
                   whileHover={{ y: -4, scale: 1.01 }}
                   whileTap={{ scale: 0.99 }}
                   onClick={() => handleOpenSimulator(spot.id)}
-                  className={`text-left rounded-2xl border border-[#1E293B] bg-[#0B1120] text-white p-5 flex flex-col justify-between gap-4 shadow-md shadow-slate-900/15 transition-all cursor-pointer ${spot.border}`}
+                  className={`h-full text-left rounded-2xl border border-[#C7DCF2] dark:border-[#1E293B] bg-[#F4F8FF] dark:bg-[#0B1120] text-[#0F172A] dark:text-white p-5 flex flex-col justify-between gap-4 shadow-sm transition-all cursor-pointer ${spot.border}`}
                 >
-                  <div className="space-y-2.5">
+                  <div className="space-y-2.5 w-full">
                     <div className="flex items-center justify-between gap-2">
                       <span className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold uppercase tracking-wider ${spot.accent}`}>
                         <PulseBeaconDot colorClass="bg-current" ringClass="bg-current" />
                         {spot.tag}
                       </span>
-                      <span className="text-xs font-bold text-[#94A3B8]">Destacado →</span>
+                      <span className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Destacado →</span>
                     </div>
-                    <div className="text-lg font-extrabold text-white">{spot.title}</div>
-                    <pre className="rounded-xl bg-[#131C31] border border-white/10 px-3 py-2.5 font-mono text-xs leading-5 text-[#E2E8F0] overflow-x-auto">
+                    <div className="text-lg font-extrabold text-[#0F172A] dark:text-white">{spot.title}</div>
+                    <pre className="rounded-xl bg-white dark:bg-[#131C31] border border-[#D6E4F5] dark:border-white/10 px-3 py-2.5 font-mono text-xs leading-5 text-[#1E293B] dark:text-[#E2E8F0] overflow-x-auto">
                       {spot.preview}
                     </pre>
                   </div>
@@ -437,8 +446,8 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
                       </p>
                     </div>
 
-                    {/* Sleek Dark Mono Preview Strip */}
-                    <div className="rounded-xl bg-[#0F172A] px-3 py-2 font-mono text-xs text-[#7DD3FC] truncate">
+                    {/* Crisp Mono Preview Strip (Light-first + Dark mode) */}
+                    <div className="rounded-xl bg-[#F1F6FC] dark:bg-[#0F172A] border border-[#D6E4F5] dark:border-[#1E293B] px-3 py-2 font-mono text-xs text-[#0369A1] dark:text-[#7DD3FC] truncate">
                       {accent.miniPreview}
                     </div>
                   </div>

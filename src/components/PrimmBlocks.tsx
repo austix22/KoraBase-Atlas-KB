@@ -83,7 +83,7 @@ export const PredictionGateCard: React.FC<{
   return (
     <section
       aria-label="Predice antes de ejecutar"
-      className="max-w-3xl mx-auto space-y-5"
+      className="w-full space-y-5"
     >
       {/* Centered Challenge Header (no outer white box!) */}
       <div className="space-y-2">

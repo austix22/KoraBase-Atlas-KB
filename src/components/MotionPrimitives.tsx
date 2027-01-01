@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 
 /**
  * Animated organic morphing blob (pure GPU CSS border-radius morph + subtle scale/drift).
@@ -177,3 +177,73 @@ export const ScrollReveal: React.FC<{
     </motion.div>
   );
 };
+
+/* =========================================================
+ * 7. AnimatedGradientText — Flowing luminous gradient text
+ * ========================================================= */
+export const AnimatedGradientText: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+}> = ({ children, className = '' }) => (
+  <span
+    className={`kora-text-shimmer bg-gradient-to-r from-[#0284C7] via-[#6366F1] to-[#10B981] dark:from-[#38BDF8] dark:via-[#818CF8] dark:to-[#34D399] bg-clip-text text-transparent inline-block ${className}`}
+  >
+    {children}
+  </span>
+);
+
+/* =========================================================
+ * 8. AnimatedCounter — Smooth number count-up on view
+ * ========================================================= */
+export const AnimatedCounter: React.FC<{
+  value: number;
+  suffix?: string;
+  prefix?: string;
+  className?: string;
+}> = ({ value, suffix = '', prefix = '', className = '' }) => {
+  const ref = React.useRef<HTMLSpanElement | null>(null);
+  const inView = useInView(ref, { once: true, amount: 0.2 });
+  const [display, setDisplay] = React.useState(0);
+
+  React.useEffect(() => {
+    if (!inView) return;
+    let frame = 0;
+    const durationMs = 650;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / durationMs);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(eased * value));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, value]);
+
+  return (
+    <span ref={ref} className={`tabular-nums ${className}`}>
+      {prefix}
+      {display}
+      {suffix}
+    </span>
+  );
+};
+
+/* =========================================================
+ * 9. AnimatedTextLine — Crisp kinetic entrance for headings/copy
+ * ========================================================= */
+export const AnimatedTextLine: React.FC<{
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}> = ({ children, delay = 0, className = '' }) => (
+  <motion.span
+    initial={{ opacity: 0, y: 10 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.2 }}
+    transition={{ duration: 0.34, delay, ease: [0.22, 1, 0.36, 1] }}
+    className={`inline-block ${className}`}
+  >
+    {children}
+  </motion.span>
+);

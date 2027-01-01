@@ -2000,7 +2000,7 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
         className={
           hasMultipleLessons && !focusMode
             ? 'flex flex-col lg:flex-row items-start gap-7'
-            : 'w-full max-w-[1280px] mx-auto'
+            : 'w-full'
         }
       >
         {/* Clean navigable course sidebar on desktop when user exits Focus Mode */}
@@ -3679,8 +3679,8 @@ export const LessonStudio: React.FC<LessonStudioProps> = ({
           </AnimatePresence>
 
           {/* Clean Docked Bottom Navigation Bar (Fixed at bottom, zero overlap thanks to pb-24 above) */}
-          <div className="fixed bottom-0 inset-x-0 z-30 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-white/95 dark:bg-[#0D1528]/95 backdrop-blur-xl px-4 sm:px-6 py-3">
-            <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
+          <div className="fixed bottom-0 inset-x-0 z-30 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-white/95 dark:bg-[#0D1528]/95 backdrop-blur-xl px-4 sm:px-6 lg:px-10 py-3">
+            <div className="w-full flex items-center justify-between gap-3">
             <button
               type="button"
               disabled={step <= 1}

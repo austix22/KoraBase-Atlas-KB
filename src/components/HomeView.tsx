@@ -17,6 +17,7 @@ import { QuickPlayChallenge } from './QuickPlayChallenge';
 import { InteractiveSpotlightCard } from './InteractiveSpotlightCard';
 import {
   AnimatedFillBar,
+  AnimatedGradientText,
   AnimatedProgressRing,
   LiveEqualizerBars,
   PulseBeaconDot,
@@ -170,7 +171,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="flex items-center gap-2.5">
             <span className="w-1.5 h-6 rounded-full bg-[#0EA5E9]" aria-hidden="true" />
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-              ¿Cómo quieres empezar hoy?
+              <AnimatedGradientText>¿Cómo quieres empezar hoy?</AnimatedGradientText>
             </h2>
           </div>
           <span className="text-xs font-bold px-3 py-1 rounded-full bg-white dark:bg-[#111A2E] border border-[#D6E4F5] dark:border-[#263659] text-[#475569] dark:text-[#94A3B8]">
@@ -187,7 +188,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               playSound('pop');
               onNavigate('ruta');
             }}
-            className="h-full group text-left rounded-2xl p-6 border border-[#C7DCF2] dark:border-[#263B63] border-t-4 border-t-[#0EA5E9] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] shadow-sm hover:shadow-xl hover:shadow-sky-500/12 transition-colors cursor-pointer"
+            className="h-full flex flex-col justify-between gap-5 group text-left rounded-2xl p-6 border border-[#C7DCF2] dark:border-[#263B63] border-t-4 border-t-[#0EA5E9] bg-white dark:bg-[#111A2E] hover:border-[#0EA5E9] shadow-sm hover:shadow-xl hover:shadow-sky-500/12 transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -220,7 +221,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               playSound('pop');
               onOpenAtlasResource('lenguajes');
             }}
-            className="h-full group text-left rounded-2xl p-6 border border-[#D4D8F7] dark:border-[#2C3366] border-t-4 border-t-[#6366F1] bg-white dark:bg-[#111A2E] hover:border-[#6366F1] shadow-sm hover:shadow-xl hover:shadow-indigo-500/12 transition-colors cursor-pointer"
+            className="h-full flex flex-col justify-between gap-5 group text-left rounded-2xl p-6 border border-[#D4D8F7] dark:border-[#2C3366] border-t-4 border-t-[#6366F1] bg-white dark:bg-[#111A2E] hover:border-[#6366F1] shadow-sm hover:shadow-xl hover:shadow-indigo-500/12 transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -253,7 +254,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               playSound('pop');
               onNavigate('simuladores');
             }}
-            className="h-full group text-left rounded-2xl p-6 border border-[#F3DFA8] dark:border-[#523F18] border-t-4 border-t-[#F59E0B] bg-white dark:bg-[#111A2E] hover:border-[#F59E0B] shadow-sm hover:shadow-xl hover:shadow-amber-500/12 transition-colors cursor-pointer"
+            className="h-full flex flex-col justify-between gap-5 group text-left rounded-2xl p-6 border border-[#F3DFA8] dark:border-[#523F18] border-t-4 border-t-[#F59E0B] bg-white dark:bg-[#111A2E] hover:border-[#F59E0B] shadow-sm hover:shadow-xl hover:shadow-amber-500/12 transition-colors cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -463,13 +464,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </div>
               </div>
 
-              {/* Right: Python / JS */}
-              <div className="rounded-2xl border border-[#233252] bg-[#0F172A] p-4">
+              {/* Right: Python / JS (Light-first + Dark mode) */}
+              <div className="rounded-2xl border border-[#C7DCF2] dark:border-[#233252] bg-[#F8FBFF] dark:bg-[#0F172A] p-4">
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="text-sm font-bold text-[#38BDF8]">
+                  <span className="text-sm font-bold text-[#0284C7] dark:text-[#38BDF8]">
                     2. Código real
                   </span>
-                  <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#172040]">
+                  <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#E2E8F0] dark:bg-[#172040]">
                     {(['python', 'javascript'] as const).map((lang) => (
                       <button
                         key={lang}
@@ -480,8 +481,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         }}
                         className={`px-2.5 py-0.5 rounded-md text-xs font-mono font-bold transition-colors ${
                           demoLang === lang
-                            ? 'bg-gradient-to-r from-[#38BDF8] to-[#0EA5E9] text-[#0F172A]'
-                            : 'text-[#CBD5E1] hover:text-white'
+                            ? 'bg-gradient-to-r from-[#0EA5E9] to-[#0284C7] dark:from-[#38BDF8] dark:to-[#0EA5E9] text-white dark:text-[#0F172A]'
+                            : 'text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white'
                         }`}
                       >
                         {lang === 'python' ? 'Python' : 'JS'}
@@ -496,8 +497,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         key={i}
                         className={`px-2.5 py-0.5 rounded-lg whitespace-pre transition-colors duration-200 ${
                           row.active
-                            ? 'bg-[#0EA5E9]/20 text-white font-semibold ring-1 ring-inset ring-[#38BDF8]/35'
-                            : 'text-[#A2B3D8]'
+                            ? 'bg-[#E0F2FE] dark:bg-[#0EA5E9]/20 text-[#0C4A6E] dark:text-white font-semibold ring-1 ring-inset ring-[#BAE6FD] dark:ring-[#38BDF8]/35'
+                            : 'text-[#475569] dark:text-[#A2B3D8]'
                         }`}
                       >
                         {row.line}

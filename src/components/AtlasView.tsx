@@ -33,6 +33,7 @@ import {
   TechCategoryId,
 } from '../types/atlas';
 import { SoundKind } from '../lib/sound';
+import { AnimatedGradientText, AnimatedTextLine } from './MotionPrimitives';
 import { LAB_BY_ID, LAB_CATALOG, LabId } from './labs/labTypes';
 import { useI18n } from '../lib/i18n';
 import { VideoResourcesLibrary } from './VideoResourcesPanel';
@@ -336,12 +337,12 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
   return (
     <div className="space-y-8 pb-16">
       <div className="flex flex-col gap-4">
-        <div className="max-w-[700px]">
+        <div className="max-w-3xl">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            {t.atlasTitle}
+            <AnimatedGradientText>{t.atlasTitle}</AnimatedGradientText>
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
-            {t.atlasDesc}
+            <AnimatedTextLine>{t.atlasDesc}</AnimatedTextLine>
           </p>
         </div>
 

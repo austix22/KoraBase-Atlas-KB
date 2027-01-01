@@ -1296,7 +1296,7 @@ export default function App() {
         </header>
 
         {/* Main Content Viewport */}
-        <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-10">
+        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-7 pb-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={viewKey}
@@ -1407,7 +1407,7 @@ export default function App() {
         </main>
 
         {/* Discreet Legal Footer — pb-24 on mobile clears the fixed bottom navigation bar */}
-        <footer className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-24 md:pb-8 border-t border-[#D6E4F5]/90 dark:border-[#233252]">
+        <footer className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 pb-24 md:pb-8 border-t border-[#D6E4F5]/90 dark:border-[#233252]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8] max-w-4xl">
               KoraBase Atlas es una guía independiente y gratuita de autoaprendizaje y referencia técnica. No es una institución educativa acreditada ni otorga títulos, grados académicos o certificaciones oficiales. El contenido de comunicación y habilidades laborales es estrictamente informativo y no sustituye asesoría psicológica, médica ni legal.

@@ -408,38 +408,38 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
         )}
       </AnimatePresence>
 
-      {/* STAGE 1: Dark Network Telemetry Pipeline (Postman / Cloudflare Studio style) */}
-      <div className="rounded-2xl border border-[#1E293B] bg-[#0B1120] text-white p-4 sm:p-5 space-y-4 shadow-md shadow-slate-900/15">
+      {/* STAGE 1: Network Telemetry Pipeline (Light-first + Dark mode) */}
+      <div className="rounded-2xl border border-[#C7DCF2] dark:border-[#1E293B] bg-[#F4F8FF] dark:bg-[#0B1120] text-[#0F172A] dark:text-white p-4 sm:p-5 space-y-4 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#38BDF8]">
-            <PulseBeaconDot colorClass="bg-[#38BDF8]" ringClass="bg-[#38BDF8]" />
+          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
+            <PulseBeaconDot colorClass="bg-[#0284C7] dark:bg-[#38BDF8]" ringClass="bg-[#0284C7] dark:bg-[#38BDF8]" />
             <span>Telemetría de red en vivo · Flujo HTTP</span>
-            {isSending && <LiveEqualizerBars colorClass="bg-[#38BDF8]" />}
+            {isSending && <LiveEqualizerBars colorClass="bg-[#0284C7] dark:bg-[#38BDF8]" />}
           </div>
           {lastResult ? (
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#94A3B8] tabular-nums">
-              <span className="font-mono font-bold text-white">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#94A3B8] tabular-nums">
+              <span className="font-mono font-bold text-[#0F172A] dark:text-white">
                 {lastResult.method} {lastResult.path}
               </span>
               <span aria-hidden="true">·</span>
-              <span className="text-[#34D399] font-mono font-bold">{lastResult.totalMs} ms</span>
+              <span className="text-[#059669] dark:text-[#34D399] font-mono font-bold">{lastResult.totalMs} ms</span>
               {!lastResult.reachedDatabase && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="font-bold text-[#FBBF24]">
+                  <span className="font-bold text-[#D97706] dark:text-[#FBBF24]">
                     Detenido en API (sin llegar a BD)
                   </span>
                 </>
               )}
             </div>
           ) : (
-            <span className="text-xs text-[#94A3B8]">
+            <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
               Pulsa &quot;Enviar petición&quot; para animar el viaje del paquete
             </span>
           )}
         </div>
 
-        {/* 4 Connected Dark Telemetry Nodes */}
+        {/* 4 Connected Telemetry Nodes */}
         <div className="flex flex-col lg:flex-row items-stretch gap-3">
           {DEFAULT_IDLE_STEPS.map((baseNode, idx) => {
             const Icon = NODE_ICONS[baseNode.node];
@@ -452,18 +452,18 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
             const isDbDownNode = baseNode.node === 'database' && dbDown;
 
             const cardStateClass = isActiveNow
-              ? 'border-[#38BDF8] ring-2 ring-[#38BDF8]/40 bg-[#0EA5E9]/20'
+              ? 'border-[#0EA5E9] dark:border-[#38BDF8] ring-2 ring-[#0EA5E9]/35 dark:ring-[#38BDF8]/40 bg-[#E0F2FE] dark:bg-[#0EA5E9]/20'
               : isSkipped
-                ? 'border-dashed border-white/15 bg-white/3 opacity-55'
+                ? 'border-dashed border-[#CBD5E1] dark:border-white/15 bg-[#F1F5F9]/70 dark:bg-white/3 opacity-65'
                 : isError
                   ? lastResult?.semanticFamily === '5xx'
-                    ? 'border-[#F87171] bg-[#EF4444]/15'
-                    : 'border-[#FBBF24] bg-[#F59E0B]/15'
+                    ? 'border-[#FCA5A5] dark:border-[#F87171] bg-[#FEF2F2] dark:bg-[#EF4444]/15'
+                    : 'border-[#FCD34D] dark:border-[#FBBF24] bg-[#FFFBEB] dark:bg-[#F59E0B]/15'
                   : isOk
-                    ? 'border-[#34D399]/70 bg-[#10B981]/15'
+                    ? 'border-[#6EE7B7] dark:border-[#34D399]/70 bg-[#ECFDF5] dark:bg-[#10B981]/15'
                     : isDbDownNode
-                      ? 'border-[#F87171]/60 bg-[#EF4444]/10'
-                      : 'border-white/12 bg-[#131C31]';
+                      ? 'border-[#FCA5A5] dark:border-[#F87171]/60 bg-[#FEF2F2] dark:bg-[#EF4444]/10'
+                      : 'border-[#D6E4F5] dark:border-white/12 bg-white dark:bg-[#131C31]';
 
             return (
               <React.Fragment key={baseNode.node}>
@@ -479,7 +479,7 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
                         initial={{ opacity: 0, y: -10, scale: 0.9 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -6, scale: 0.9 }}
-                        className="absolute -top-3 right-3 px-2.5 py-0.5 rounded-md bg-[#0F172A] dark:bg-[#38BDF8] text-white dark:text-[#0F172A] font-mono text-[10px] font-extrabold shadow-sm whitespace-nowrap"
+                        className="absolute -top-3 right-3 px-2.5 py-0.5 rounded-md bg-[#0284C7] dark:bg-[#38BDF8] text-white dark:text-[#0F172A] font-mono text-[10px] font-extrabold shadow-sm whitespace-nowrap"
                       >
                         {idx < 3
                           ? `Paquete ${lastResult.method}`
@@ -490,7 +490,7 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
 
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-white dark:bg-[#0F172A] border border-[#D6E4F5] dark:border-[#263659] flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-[#F0F9FF] dark:bg-[#0F172A] border border-[#BAE6FD] dark:border-[#263659] flex items-center justify-center shrink-0">
                         {isDbDownNode && !isSkipped ? (
                           <ServerCrash className="w-4 h-4 text-[#DC2626] dark:text-[#F87171]" />
                         ) : (
@@ -508,10 +508,10 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
                         )}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-[11px] font-bold text-[#94A3B8]">
+                        <div className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
                           Paso {idx + 1}
                         </div>
-                        <div className="text-xs font-extrabold text-white truncate">
+                        <div className="text-xs font-extrabold text-[#0F172A] dark:text-white truncate">
                           {baseNode.label}
                         </div>
                       </div>
@@ -521,12 +521,12 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
                       <span
                         className={`font-mono text-[11px] font-extrabold tabular-nums shrink-0 ${
                           isSkipped
-                            ? 'text-[#94A3B8]'
+                            ? 'text-[#64748B] dark:text-[#94A3B8]'
                             : isError
                               ? lastResult?.semanticFamily === '5xx'
-                                ? 'text-[#FCA5A5]'
-                                : 'text-[#FDE68A]'
-                              : 'text-[#6EE7B7]'
+                                ? 'text-[#DC2626] dark:text-[#FCA5A5]'
+                                : 'text-[#D97706] dark:text-[#FDE68A]'
+                              : 'text-[#059669] dark:text-[#6EE7B7]'
                         }`}
                       >
                         {isSkipped ? 'Omitido' : `${stepData.durationMs} ms`}
@@ -535,14 +535,14 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
                   </div>
 
                   <div>
-                    <div className="font-mono text-xs font-bold text-[#38BDF8]">
+                    <div className="font-mono text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">
                       {isRevealed && stepData
                         ? stepData.subtitle
                         : isDbDownNode
                           ? 'Caída simulada activa'
                           : baseNode.subtitle}
                     </div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-[#CBD5E1]">
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                       {isRevealed && stepData
                         ? stepData.detail
                         : baseNode.node === 'database'
@@ -558,10 +558,10 @@ export const HttpInspectorLab: React.FC<HttpInspectorLabProps> = ({
                     <div
                       className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors ${
                         lastResult && !lastResult.reachedDatabase && idx === 1
-                          ? 'border-dashed border-white/20 text-[#64748B]'
+                          ? 'border-dashed border-[#CBD5E1] dark:border-white/20 text-[#94A3B8] dark:text-[#64748B]'
                           : isSending && animStage === idx
-                            ? 'border-[#38BDF8] bg-[#0EA5E9]/30 text-[#38BDF8]'
-                            : 'border-white/15 bg-[#131C31] text-[#94A3B8]'
+                            ? 'border-[#0EA5E9] dark:border-[#38BDF8] bg-[#E0F2FE] dark:bg-[#0EA5E9]/30 text-[#0284C7] dark:text-[#38BDF8]'
+                            : 'border-[#D6E4F5] dark:border-white/15 bg-white dark:bg-[#131C31] text-[#64748B] dark:text-[#94A3B8]'
                       }`}
                     >
                       <ArrowRight className="hidden lg:block w-3.5 h-3.5" />
