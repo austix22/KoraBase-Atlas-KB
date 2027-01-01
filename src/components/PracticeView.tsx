@@ -173,110 +173,114 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </button>
       </div>
 
-      {/* Tab 1: Retos graduales (todos los 21 módulos agrupados por etapa) */}
+      {/* Tab 1: 2-Column Mission Board (Stage Rail on Left + Challenge Rows on Right) */}
       {activeTab === 'retos' && (
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center gap-2">
-            {(['all', 1, 2, 3, 4, 5, 6] as const).map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => {
-                  playSound('click');
-                  setStageFilter(st);
-                }}
-                className={`btn-tactile-soft px-4 py-2 rounded-full text-sm font-bold border transition-all whitespace-nowrap ${
-                  stageFilter === st
-                    ? 'atlas-pastel-active'
-                    : 'border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#152038] text-[#334155] dark:text-[#D5DDF4]'
-                }`}
-              >
-                {st === 'all' ? t.practiceAllStages : `${stageWord} ${st}`}
-              </button>
-            ))}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Rail: Stage Filter Selector */}
+          <div className="lg:col-span-4 surface-tactile rounded-3xl p-3.5 space-y-1.5">
+            <div className="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#6D28D9] dark:text-[#C4B5FD]">
+              Selecciona una etapa
+            </div>
+            {(['all', 1, 2, 3, 4, 5, 6] as const).map((st) => {
+              const stageObj = st === 'all' ? null : CURRICULUM_STAGES.find((s) => s.number === st);
+              const active = stageFilter === st;
+              return (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => {
+                    playSound('click');
+                    setStageFilter(st);
+                  }}
+                  className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-extrabold border-2 transition-all flex items-center justify-between gap-2 cursor-pointer ${
+                    active
+                      ? 'bg-[#EDE9FE] dark:bg-[#7C3AED]/20 border-[#7C3AED] text-[#5B21B6] dark:text-[#DDD6FE]'
+                      : 'border-transparent hover:bg-[#FAF8FF] dark:hover:bg-[#1E1A3D] text-[#334155] dark:text-[#CBD5E1]'
+                  }`}
+                >
+                  <span className="truncate">
+                    {st === 'all'
+                      ? t.practiceAllStages
+                      : `${stageWord} ${st} · ${stageObj ? getStageTitle(stageObj.number, stageObj.title) : ''}`}
+                  </span>
+                  {stageObj && (
+                    <span className="font-mono text-[11px] opacity-75 shrink-0">
+                      {stageObj.modules.length}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="space-y-8 relative z-10">
+          {/* Right Stage: Compact Interactive Challenge Rows */}
+          <div className="lg:col-span-8 space-y-4">
             {visibleStages.map((stage) => {
               const stAccent = PRACTICE_STAGE_ACCENTS[stage.number] ?? PRACTICE_STAGE_ACCENTS[1];
               return (
-              <section key={stage.number} className="relative z-10 space-y-4">
-                <div className={`flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#D6E4F5] dark:border-[#233252] bg-[#F8FBFF]/95 dark:bg-[#0F172A]/95 px-5 py-3.5 shadow-xs ${stAccent.borderLeft}`}>
-                  <div>
-                    <span className={`font-mono text-xs font-extrabold ${stAccent.badge}`}>
-                      {t.routeStageOf} {stage.number} / {CURRICULUM_STAGES.length}
+                <div key={stage.number} className="surface-tactile rounded-3xl p-5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-[#F1ECFF] dark:border-[#241E46]">
+                    <div>
+                      <span className={`font-mono text-xs font-extrabold ${stAccent.badge}`}>
+                        {t.routeStageOf} {stage.number} / {CURRICULUM_STAGES.length}
+                      </span>
+                      <h2 className="text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                        {getStageTitle(stage.number, stage.title)}
+                      </h2>
+                    </div>
+                    <span className="text-xs font-mono font-bold text-[#64748B] dark:text-[#94A3B8]">
+                      Predecir · Depurar · Construir
                     </span>
-                    <h2 className="mt-0.5 text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                      {getStageTitle(stage.number, stage.title)}
-                    </h2>
                   </div>
-                  <span className="text-sm font-mono font-semibold text-[#475569] dark:text-[#C5CEEA] tabular-nums">
-                    {stage.modules.length} módulos · Predecir · Depurar · Construir
-                  </span>
-                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {stage.modules.map((mod, modIdx) => {
-                    const solvedCount = solvedByModule.get(mod.id) || 0;
-                    const solvedPct = Math.round((solvedCount / 3) * 100);
-                    return (
-                      <motion.button
-                        key={mod.id}
-                        type="button"
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.1 }}
-                        transition={{ duration: 0.24, delay: Math.min(modIdx * 0.04, 0.2) }}
-                        whileHover={{ y: -3 }}
-                        whileTap={{ scale: 0.985 }}
-                        onClick={() => {
-                          playSound('step');
-                          onOpenModuleChallenge(mod.id);
-                        }}
-                        className="surface-tactile atlas-card text-left rounded-2xl p-5 transition-all flex flex-col justify-between gap-4 group cursor-pointer"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#475569] dark:text-[#C5CEEA]">
-                            <span>
+                  <div className="space-y-2">
+                    {stage.modules.map((mod) => {
+                      const solvedCount = solvedByModule.get(mod.id) || 0;
+                      return (
+                        <button
+                          key={mod.id}
+                          type="button"
+                          onClick={() => {
+                            playSound('step');
+                            onOpenModuleChallenge(mod.id);
+                          }}
+                          className="w-full text-left rounded-2xl border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-white/85 dark:bg-[#181433] hover:border-[#7C3AED] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all group cursor-pointer"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8]">
                               {mod.stageNumber}.{mod.orderInStage} · {mod.area}
-                            </span>
-                            <span className={`font-mono tabular-nums shrink-0 ${stAccent.badge}`}>
-                              {mod.lessons.length}{' '}
-                              {mod.lessons.length === 1 ? 'reto' : 'lecciones'}
-                            </span>
+                            </div>
+                            <div className="text-sm font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#7C3AED] dark:group-hover:text-[#C4B5FD] truncate">
+                              {getModuleTitle(mod.id, mod.title)}
+                            </div>
                           </div>
-                          <h3 className="mt-2.5 text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors">
-                            {getModuleTitle(mod.id, mod.title)}
-                          </h3>
-                          <p className="mt-2 text-sm leading-relaxed text-[#423B66] dark:text-[#C9D2EB] line-clamp-2">
-                            {mod.shortDescription}
-                          </p>
-                        </div>
 
-                        <div className="space-y-2.5 pt-3.5 border-t border-[#D6E4F5] dark:border-[#2A355B]">
-                          <AnimatedFillBar percent={solvedPct} barClass={stAccent.bar} heightClass="h-1.5" />
-                          <div className="flex items-center justify-between text-sm">
-                            <span className="font-mono font-semibold tabular-nums text-[#475569] dark:text-[#C5CEEA]">
-                              {solvedCount > 0 ? (
-                                <span className="inline-flex items-center gap-1.5 text-[#55967F] dark:text-[#9EE6CA] font-bold">
-                                  <CheckCircle2 className="w-4 h-4" />
-                                  {solvedCount}/3
-                                </span>
-                              ) : (
-                                '0/3'
-                              )}
-                            </span>
-                            <span className={`inline-flex items-center gap-1 font-bold ${stAccent.badge}`}>
-                              {t.practiceOpenChallenge}{' '}
-                              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          <div className="flex items-center gap-3 shrink-0">
+                            <div className="flex items-center gap-1" title={`${solvedCount}/3 niveles`}>
+                              {[1, 2, 3].map((lvl) => (
+                                <span
+                                  key={lvl}
+                                  className={`w-2.5 h-2.5 rounded-full ${
+                                    solvedCount >= lvl
+                                      ? 'bg-[#00C48C]'
+                                      : 'bg-[#E2DCFA] dark:bg-[#2B2552]'
+                                  }`}
+                                />
+                              ))}
+                              <span className="ml-1 font-mono text-xs font-extrabold text-[#475569] dark:text-[#CBD5E1]">
+                                {solvedCount}/3
+                              </span>
+                            </div>
+                            <span className="px-3 py-1.5 rounded-xl bg-[#7C3AED] text-white text-xs font-extrabold inline-flex items-center gap-1">
+                              <span>Reto</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
                             </span>
                           </div>
-                        </div>
-                      </motion.button>
-                    );
-                  })}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </section>
               );
             })}
           </div>

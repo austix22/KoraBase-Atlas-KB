@@ -150,32 +150,33 @@ export const InteractiveConceptDeck: React.FC<InteractiveConceptDeckProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* Top Interactive Deck Progress Bar + Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDE9FE] dark:bg-[#7C3AED]/20 text-xs font-extrabold text-[#6D28D9] dark:text-[#C4B5FD]">
-            Tarjeta {cardIndex + 1} de {totalCards}
-          </span>
-          <div className="flex items-center gap-1.5">
-            {[0, 1, 2, 3].map((idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => {
-                  playSound('click');
-                  setCardIndex(idx);
-                }}
-                aria-label={`Ir a tarjeta ${idx + 1}`}
-                className={`h-3 rounded-full transition-all cursor-pointer ${
-                  cardIndex === idx
-                    ? 'w-8 bg-[#7C3AED]'
-                    : idx < cardIndex
-                      ? 'w-3 bg-[#00C48C]'
-                      : 'w-3 bg-[#DDD6FE] dark:bg-[#2B2552]'
-                }`}
-              />
-            ))}
-          </div>
+      {/* Top Interactive Deck Pill Tabs (No duplicate bottom prev/next bar!) */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { idx: 0, label: '1. Simple' },
+            { idx: 1, label: '2. Por debajo' },
+            { idx: 2, label: '3. Real' },
+            { idx: 3, label: '4. Micro-reto' },
+          ].map((tab) => (
+            <button
+              key={tab.idx}
+              type="button"
+              onClick={() => {
+                playSound('click');
+                setCardIndex(tab.idx);
+              }}
+              className={`px-3.5 py-1.5 rounded-2xl text-xs font-extrabold border-2 transition-all cursor-pointer ${
+                cardIndex === tab.idx
+                  ? 'bg-[#7C3AED] text-white border-[#5B21B6] border-b-[3px]'
+                  : tab.idx < cardIndex
+                    ? 'bg-[#ECFDF5] dark:bg-[#0D2E25] text-[#00996D] dark:text-[#34D399] border-[#6EE7B7] dark:border-[#1B6650]'
+                    : 'bg-white dark:bg-[#171430] text-[#475569] dark:text-[#CBD5E1] border-[#DDD6FE] dark:border-[#302857]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
         <button
@@ -408,22 +409,9 @@ export const InteractiveConceptDeck: React.FC<InteractiveConceptDeckProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Deck Bottom Controls */}
-      <div className="flex items-center justify-between gap-3 pt-1">
-        <button
-          type="button"
-          disabled={cardIndex === 0}
-          onClick={() => {
-            playSound('click');
-            setCardIndex((i) => Math.max(0, i - 1));
-          }}
-          className="btn-tactile-soft inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl border-2 border-[#DDD6FE] dark:border-[#302857] bg-white dark:bg-[#171430] text-xs font-extrabold text-[#334155] dark:text-[#E2E8F0] disabled:opacity-40 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Tarjeta anterior</span>
-        </button>
-
-        {cardIndex < totalCards - 1 && (
+      {/* Clean single next-card CTA only when not on final micro-check card (avoids double Prev/Next bars) */}
+      {cardIndex < totalCards - 1 && (
+        <div className="flex justify-end">
           <button
             type="button"
             onClick={() => {
@@ -435,8 +423,8 @@ export const InteractiveConceptDeck: React.FC<InteractiveConceptDeckProps> = ({
             <span>Siguiente tarjeta ({cardIndex + 2}/{totalCards})</span>
             <ArrowRight className="w-4 h-4" />
           </button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

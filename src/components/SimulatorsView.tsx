@@ -232,6 +232,7 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
 }) => {
   const [selectedLabId, setSelectedLabId] = useState<LabId | null>(initialLabId ?? null);
   const [stageFilter, setStageFilter] = useState<'all' | 1 | 2 | 3 | 4 | 5 | 6>('all');
+  const [previewLabId, setPreviewLabId] = useState<LabId>('sql');
 
   useEffect(() => {
     if (initialLabId) {
@@ -303,184 +304,155 @@ export const SimulatorsView: React.FC<SimulatorsViewProps> = ({
         </div>
       </div>
 
-      {/* Mode A: Visual Gallery with Featured Live Studio Bento + Distinct Lab Cards */}
-      {!selectedLabId && (
-        <div className="space-y-7">
-          {/* Featured Live Studio Bento Spotlight (Light-first + Dark mode) */}
-          {stageFilter === 'all' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      {/* Mode A: 2-Column Interactive Studio Workbench (Replaces old 3-col card grid!) */}
+      {!selectedLabId && (() => {
+        const previewLab =
+          visibleLabs.find((l) => l.id === previewLabId) ?? visibleLabs[0] ?? LAB_CATALOG[0];
+        const PreviewIcon = LAB_ICONS[previewLab.id];
+        const previewAccent = LAB_ACCENT_STYLES[previewLab.id];
+        const previewTried = triedLabIds.has(previewLab.id);
+
+        return (
+          <div className="space-y-5">
+            {/* Stage Filter Bar */}
+            <div className="flex flex-wrap items-center gap-2">
               {(
                 [
-                  {
-                    id: 'sql' as LabId,
-                    tag: 'SQL EN VIVO',
-                    title: 'SQL Studio Relacional',
-                    preview: 'SELECT c.nombre, SUM(p.total)\nFROM clientes c JOIN pedidos p;',
-                    accent: 'text-[#059669] dark:text-[#34D399]',
-                    border: 'hover:border-[#10B981]/60',
-                  },
-                  {
-                    id: 'http' as LabId,
-                    tag: 'MINI-POSTMAN',
-                    title: 'Inspector HTTP & APIs',
-                    preview: 'POST /api/tareas  [Bearer OK]\n→ 201 Created · 14 ms',
-                    accent: 'text-[#0284C7] dark:text-[#38BDF8]',
-                    border: 'hover:border-[#38BDF8]/60',
-                  },
-                  {
-                    id: 'docker' as LabId,
-                    tag: 'CONTENEDORES',
-                    title: 'Docker Compose Lab',
-                    preview: 'caddy-proxy  [UP] :443\npostgres-db  [UP] vol:pg_data',
-                    accent: 'text-[#4F46E5] dark:text-[#A5B4FC]',
-                    border: 'hover:border-[#818CF8]/60',
-                  },
-                ]
-              ).map((spot) => (
-                <motion.button
-                  key={spot.id}
+                  { id: 'all', label: `Todos (${LAB_CATALOG.length})` },
+                  { id: 1, label: 'Etapa 1 · Fundamentos' },
+                  { id: 2, label: 'Etapa 2 · Código y Git' },
+                  { id: 3, label: 'Etapa 3 · Web y APIs' },
+                  { id: 4, label: 'Etapa 4 · Infraestructura' },
+                  { id: 5, label: 'Etapa 5 · Empresa' },
+                  { id: 6, label: 'Etapa 6 · Equipo' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
                   type="button"
-                  whileHover={{ y: -4, scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
-                  onClick={() => handleOpenSimulator(spot.id)}
-                  className={`h-full text-left rounded-2xl border border-[#C7DCF2] dark:border-[#1E293B] bg-[#F4F8FF] dark:bg-[#0B1120] text-[#0F172A] dark:text-white p-5 flex flex-col justify-between gap-4 shadow-sm transition-all cursor-pointer ${spot.border}`}
+                  onClick={() => {
+                    playSound('click');
+                    setStageFilter(opt.id);
+                  }}
+                  className={`btn-tactile-soft px-3.5 py-1.5 rounded-2xl text-xs font-extrabold border-2 transition-all whitespace-nowrap cursor-pointer ${
+                    stageFilter === opt.id
+                      ? 'bg-[#7C3AED] text-white border-[#5B21B6]'
+                      : 'border-[#E2DCFA] dark:border-[#2B2552] bg-white/85 dark:bg-[#161430] text-[#334155] dark:text-[#D5DDF4]'
+                  }`}
                 >
-                  <div className="space-y-2.5 w-full">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold uppercase tracking-wider ${spot.accent}`}>
-                        <PulseBeaconDot colorClass="bg-current" ringClass="bg-current" />
-                        {spot.tag}
-                      </span>
-                      <span className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Destacado →</span>
-                    </div>
-                    <div className="text-lg font-extrabold text-[#0F172A] dark:text-white">{spot.title}</div>
-                    <pre className="rounded-xl bg-white dark:bg-[#131C31] border border-[#D6E4F5] dark:border-white/10 px-3 py-2.5 font-mono text-xs leading-5 text-[#1E293B] dark:text-[#E2E8F0] overflow-x-auto">
-                      {spot.preview}
-                    </pre>
-                  </div>
-                </motion.button>
+                  {opt.label}
+                </button>
               ))}
             </div>
-          )}
 
-          {/* Stage Filter Bar */}
-          <div className="flex flex-wrap items-center gap-2">
-            {(
-              [
-                { id: 'all', label: `Todos (${LAB_CATALOG.length})` },
-                { id: 1, label: 'Etapa 1 · Fundamentos' },
-                { id: 2, label: 'Etapa 2 · Código y Git' },
-                { id: 3, label: 'Etapa 3 · Web y APIs' },
-                { id: 4, label: 'Etapa 4 · Infraestructura' },
-                { id: 5, label: 'Etapa 5 · Producción y Empresa' },
-                { id: 6, label: 'Etapa 6 · Equipo y Trabajo' },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => {
-                  playSound('click');
-                  setStageFilter(opt.id);
-                }}
-                className={`btn-tactile-soft px-4 py-2 rounded-full text-sm font-bold border transition-all whitespace-nowrap cursor-pointer ${
-                  stageFilter === opt.id
-                    ? 'atlas-pastel-active'
-                    : 'border-[#D6E4F5] dark:border-[#233252] bg-white dark:bg-[#152038] text-[#334155] dark:text-[#D5DDF4]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Left Rail: Interactive Simulator Selector List */}
+              <div className="lg:col-span-5 surface-tactile rounded-3xl p-3 space-y-1.5 max-h-[620px] overflow-y-auto">
+                {visibleLabs.map((lab) => {
+                  const Icon = LAB_ICONS[lab.id];
+                  const accent = LAB_ACCENT_STYLES[lab.id];
+                  const isCurrent = previewLab.id === lab.id;
+                  const tried = triedLabIds.has(lab.id);
 
-          {/* Visual Cards Grid — Distinct Stage Top Stripes & Crisp Mono Preview (no inner box clutter) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {visibleLabs.map((lab, idx) => {
-              const Icon = LAB_ICONS[lab.id];
-              const accent = LAB_ACCENT_STYLES[lab.id];
-              const tried = triedLabIds.has(lab.id);
-
-              return (
-                <motion.article
-                  key={lab.id}
-                  initial={{ opacity: 0, y: 16, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  whileHover={{ y: -5, scale: 1.01 }}
-                  transition={{ duration: 0.28, delay: Math.min(idx * 0.035, 0.22), ease: [0.22, 1, 0.36, 1] }}
-                  className={`surface-tactile atlas-card rounded-2xl p-6 flex flex-col justify-between gap-5 ${accent.topBorder}`}
-                >
-                  <div className="space-y-3.5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div
-                        className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${accent.iconTile}`}
-                      >
-                        <Icon className="w-5 h-5" />
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-end gap-1.5">
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${DIFFICULTY_STYLES[lab.difficulty]}`}
-                        >
-                          {lab.difficulty}
-                        </span>
-                        {tried && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7] border border-[#A7F3D0] dark:border-[#10B981]/30">
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                            Probado
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className={`text-xs font-extrabold ${accent.stageText}`}>
-                        {lab.stageLabel}
-                      </div>
-                      <h2 className="mt-1 text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-snug">
-                        {lab.title}
-                      </h2>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1] line-clamp-2">
-                        {lab.subtitle}
-                      </p>
-                    </div>
-
-                    {/* Crisp Mono Preview Strip (Light-first + Dark mode) */}
-                    <div className="rounded-xl bg-[#F1F6FC] dark:bg-[#0F172A] border border-[#D6E4F5] dark:border-[#1E293B] px-3 py-2 font-mono text-xs text-[#0369A1] dark:text-[#7DD3FC] truncate">
-                      {accent.miniPreview}
-                    </div>
-                  </div>
-
-                  {/* Clean Aligned Footer */}
-                  <div className="pt-3.5 border-t border-[#E2E8F0] dark:border-[#233252] flex items-center justify-between gap-3">
+                  return (
                     <button
+                      key={lab.id}
                       type="button"
                       onClick={() => {
                         playSound('click');
-                        onOpenModule(lab.moduleId, undefined, 1);
+                        setPreviewLabId(lab.id);
                       }}
-                      className="font-mono text-xs font-bold text-[#475569] dark:text-[#94A3B8] hover:text-[#0284C7] dark:hover:text-[#38BDF8] hover:underline truncate cursor-pointer"
-                      title={`Ir al módulo ${lab.moduleLabel}`}
+                      className={`w-full text-left rounded-2xl p-3 flex items-center justify-between gap-3 transition-all cursor-pointer border-2 ${
+                        isCurrent
+                          ? 'bg-[#EDE9FE] dark:bg-[#7C3AED]/20 border-[#7C3AED] dark:border-[#A78BFA]'
+                          : 'bg-transparent border-transparent hover:bg-[#FAF8FF] dark:hover:bg-[#1E1A3D]'
+                      }`}
                     >
-                      {lab.moduleLabel}
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${accent.iconTile}`}>
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-sm font-extrabold text-[#0F172A] dark:text-white truncate">
+                            {lab.title}
+                          </div>
+                          <div className={`text-[11px] font-bold truncate ${accent.stageText}`}>
+                            {lab.stageLabel} · {lab.difficulty}
+                          </div>
+                        </div>
+                      </div>
+                      {tried && (
+                        <CheckCircle2 className="w-4 h-4 text-[#00A878] shrink-0" />
+                      )}
                     </button>
+                  );
+                })}
+              </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleOpenSimulator(lab.id)}
-                      className="btn-tactile-primary shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer"
-                    >
-                      <span>Abrir</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+              {/* Right Stage: Live Simulator Preview & Launchpad */}
+              <div className="lg:col-span-7 surface-tactile rounded-3xl p-6 sm:p-8 space-y-6">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className={`w-14 h-14 rounded-2xl border-2 flex items-center justify-center shrink-0 ${previewAccent.iconTile}`}>
+                      <PreviewIcon className="w-7 h-7" />
+                    </div>
+                    <div>
+                      <div className={`text-xs font-extrabold uppercase tracking-wider ${previewAccent.stageText}`}>
+                        {previewLab.stageLabel} · {previewLab.difficulty}
+                      </div>
+                      <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white mt-0.5">
+                        {previewLab.title}
+                      </h2>
+                    </div>
                   </div>
-                </motion.article>
-              );
-            })}
+
+                  {previewTried && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] dark:bg-[#0D2E25] border border-[#6EE7B7] text-xs font-extrabold text-[#00996D] dark:text-[#34D399]">
+                      <CheckCircle2 className="w-4 h-4" />
+                      Ya probado
+                    </span>
+                  )}
+                </div>
+
+                <p className="text-base leading-relaxed text-[#334155] dark:text-[#D5DDF4]">
+                  {previewLab.subtitle}
+                </p>
+
+                <div className="rounded-2xl bg-[#F5F3FF] dark:bg-[#191636] border-2 border-[#DDD6FE] dark:border-[#2B2552] p-4 space-y-2">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
+                    Vista previa del entorno interactivo
+                  </div>
+                  <pre className="font-mono text-sm font-bold text-[#1E1B4B] dark:text-[#E2E8F0] overflow-x-auto">
+                    {previewAccent.miniPreview}
+                  </pre>
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSound('click');
+                      onOpenModule(previewLab.moduleId, undefined, 1);
+                    }}
+                    className="btn-tactile-soft px-4 py-2.5 rounded-2xl border-2 border-[#E2DCFA] dark:border-[#2B2552] bg-white dark:bg-[#191636] text-xs font-extrabold text-[#334155] dark:text-[#CBD5E1] cursor-pointer"
+                  >
+                    Ir al módulo: {previewLab.moduleLabel} →
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleOpenSimulator(previewLab.id)}
+                    className="btn-duo-green inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-extrabold uppercase tracking-wide cursor-pointer"
+                  >
+                    <span>Iniciar Simulador</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Mode B: Active Interactive Simulator */}
       {selectedLabId && activeLabMeta && (
